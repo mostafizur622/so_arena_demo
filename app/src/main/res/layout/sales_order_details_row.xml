@@ -1,0 +1,178 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/table_broader_color"
+        android:orientation="horizontal"
+        android:weightSum="100" >
+
+ <!--       <TextView
+            android:id="@+id/txtCallType"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_weight="34"
+            android:background="@color/black"
+            android:gravity="center_vertical|left"
+            android:paddingLeft="5dp"
+            android:textColor="@color/text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+     -->    
+        <TextView
+            android:id="@+id/ProductNametxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="25"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/UPricetxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_weight="18"
+            android:background="@color/table_bg_color"
+            android:gravity="center"
+            android:layout_marginRight="1dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" >
+
+            <EditText
+                android:id="@+id/U_Pricetxt"
+                android:layout_width="47dp"
+                android:layout_height="35dp"
+                android:background="@drawable/bg_et_rounded_orange"
+                android:inputType="numberDecimal"
+                />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/T_Vattxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="14"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+        
+        <!--<TextView
+            android:id="@+id/U_Pricetxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+           
+            android:layout_marginRight="1dp"
+            android:layout_weight="20"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />-->
+        
+
+        
+        <LinearLayout
+            android:id="@+id/Quantitytxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_weight="16"
+            android:background="@color/table_bg_color"
+            android:gravity="center"
+          
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" >
+
+            <EditText
+                android:id="@+id/QuantityEdTxt"
+                android:layout_width="45dp"
+                android:layout_height="35dp"
+                android:background="@drawable/bg_et_rounded_orange"
+                android:inputType="number"
+                android:digits=".0123456789"
+                 />
+        </LinearLayout>
+       
+        
+       
+         <TextView
+            android:id="@+id/T_Pricetxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+           android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="15"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+        
+        <!-- <TextView
+            android:id="@+id/action"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="30"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold"/> -->
+            
+              <LinearLayout
+            android:id="@+id/txtAction"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="12"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" >
+            
+             <ImageView
+            android:id="@+id/ActionBtn"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:src="@drawable/delete_icon"
+            android:layout_gravity="center"/>
+        
+        </LinearLayout>
+            
+          
+    </LinearLayout>
+
+</LinearLayout>

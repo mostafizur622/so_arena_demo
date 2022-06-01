@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.arena.smc.sales"
+    android:installLocation="auto"
+    android:versionCode="11"
+    android:versionName="1.7.6">
+    <!--
+       <uses-sdk
+           android:minSdkVersion="9"
+           android:targetSdkVersion="19" />
+    -->
+
+
+
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
+      devices. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="com.google.android.providers " />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <uses-feature android:name="android.hardware.location.gps" />
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+
+    <uses-feature android:name="android.hardware.usb.host" />
+
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:name="com.arena.print.BaseApplication"
+        android:allowBackup="false"
+        android:allowClearUserData="true"
+        android:icon="@drawable/logo1"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:hardwareAccelerated="false"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name="com.arena.kotlin.OfferDetailsActivity" />
+
+        <activity
+            android:name="com.arena.kotlin.OfferDetailsActivity1" />
+
+        <activity
+            android:name="com.arena.kotlin.CurrentOfferProductActivity" />
+
+        <activity
+            android:name="com.arena.kotlin.BonusCampaignActivity" />
+        <activity
+            android:name="com.arena.kotlin.BonusDetailsActivity" />
+
+        <activity
+            android:name=".policy_set_for_dis_or_bonus"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Translucent"></activity>
+        <activity
+            android:name=".Difference_Between_Web_And_Stock"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".Product_Wise_Memo_Search"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+        <activity
+            android:name=".Coustom_Url"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SplashActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+        </activity>
+
+        <service android:name=".TimerService" />
+        <service android:name=".GPSUpdateService" />
+        <service android:name=".MyStartGPSService" />
+        <service
+            android:name=".MyServiceStart"
+            android:enabled="true" />
+        <service
+            android:name=".MyServiceStop"
+            android:enabled="true" />
+
+        <activity
+            android:name=".LoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Outlet_visit_info_report"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".OutletAccountDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".OutletAccountActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".LastLiftingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".CreditHistoryActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_AccountActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_InboxActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_VisitPlanActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_TargetActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Product_Wise_Challan_report"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Mini_Store_StatusActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".BonusShowListActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Translucent" />
+        <activity
+            android:name=".BonusPolicySet"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Translucent" />
+        <activity
+            android:name="com.arena.policy_set"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Translucent" />
+        <activity
+            android:name=".SO_Receive_ProductActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Claim_Short_ExcessSupplyActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Create_New_MarketActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_New_OutletActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".DepositActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Deposit_PostActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ReturnManagementActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".LedgerActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_ReOpenDayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_CloseDayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SalesOrderActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CollectedListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".CollectedDueListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".CreditListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".CreditHistoryPayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".CurrentPromotionsActivity"
+            android:screenOrientation="portrait" />
+        <!--
+  <activity
+               android:name="com.arena.smc.sales.SO_AddVehicleStoctActivity"
+               android:screenOrientation="portrait"
+               android:windowSoftInputMode="stateAlwaysVisible" >
+           </activity>
+        -->
+        <activity
+            android:name=".SO_AddVehicleStoctActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SO_AddVehicleStoctDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SingleProductRestoreVehicleActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Product_Received_DetailsActivity"
+            android:screenOrientation="portrait" />
+        <!--
+             <activity android:name="SO_Vehicle_Stock_StatusActivity"
+            android:screenOrientation="portrait"></activity>
+        -->
+        <activity
+            android:name=".SO_ViewVehicleStoctActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_VisitPlanDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Target_ListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".MarketProductReturnActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".MarketProductReturnDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ReturnManagementDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ProductReturnNCPActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ProductReturnNCPDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".GPSUpdated"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Casual_Visit_EntryActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SalesOrderDetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_Monthly_Outlet_CoverageTargetActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Monthly_Effective_CallTargetActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Monthly_Session_TargetActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_Send_Message"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_ClaimListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_ClaimListDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_ClaimListEditActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SO_ClaimListEditDetailsActivity"
+            android:screenOrientation="portrait" /> <!-- //.......................Saikat.......................................... -->
+        <activity
+            android:name=".EditMarketActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".EditOutletActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".MarketListActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".OutletListActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SessionHistory"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SessionHistoryDetails"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_AccountEditAllActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".NcpStockStatusActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".NCPSendToASOActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".NCP_ProductReturnDetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_ProductReturnListDetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".Doctor_Visit"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_ProductReturnList"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".Doctor_Visit_Add"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".Docor_Visit_History"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".Doctor_Visit_Add_Data"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReportList"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReportSalesReport"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReportDailySalesReport"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReportBonusPartyReport"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReportGiftItemIssueReport"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReportDailyBonusSalesReport"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_Inbox_General_NoticeActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".LastMemoViewActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_Product_Return_NCP_ListActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReceiveReplacementProductFromASOActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ReceiveReplacementProductFromASO_DetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_ProductReturnActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_ProductReturnDetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".DoctorRegistration"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".BonusPartyActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".BonusPartyAffiliationActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".BonusPartyAffiliationDetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".LedgerActivity_New"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".GiftIssueActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".DoctorAddProductItemActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".BonusProductListActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Translucent"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".OutleReturnNCPSOListActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".MemoDetails"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".MemoEditActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".OutleReturnNCPSOListDetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".Create_Outlet_ClinicActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name="com.arena.print.PrintActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.arena.print.PrintActivity1"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.arena.print.PrintOfVanStoctActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.arena.print.PrintReportDailySalesReportActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.arena.print.PrintAddVehicleStoctDetailsActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.arena.print.PrintAllMemosActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.arena.print.PrintReceiveProductActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.arena.print.PrintDaftMemoActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".SyncActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Docor_Regi_History_List"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Docor_Visit_ProductsDetails"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".DoctorVisitProductActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SessionListActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SessionParticipant2Activity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SessionGiftSampleActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_Stoct_ADDActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_Stoct_SubstractActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".GiftIssueEditListActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".GiftIssueEditDetailsActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".Docor_Regi_Edit_List"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".DoctorRegistrationEdit"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_AddVehicleStoctDetailsPrintActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".DraftMemosListActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".TempMemo"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".TempMemoDetails"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".SO_DoctorVisitPlanActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ProductPriceShowingActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Edit_Deposit_PostActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".EditDepositListActivity_New"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".EditCollectedListActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Edit_CreditHistoryPayActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".AboutActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".FAQ"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".MainServiceActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".OutletViewActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ChangePasswordActivity"
+            android:screenOrientation="portrait" />
+
+        <provider
+            android:name="com.arena.smc.attach.CachedFileProvider"
+            android:authorities="com.arena.smc.sales.provider"
+            android:grantUriPermissions="true" />
+
+        <activity
+            android:name=".updateoutletlocation.OutletLocationUpdateActivity"
+            android:label="@string/title_activity_outlet_location_update" />
+        <activity
+            android:name="com.arena.print.PrintStockActivity"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="7c0ba13c8e20aca5608f06d1ec424ae355615ca3" />
+
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+    </application>
+
+</manifest>

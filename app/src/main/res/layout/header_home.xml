@@ -1,0 +1,168 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="13" >
+
+    <!-- __________________________________________ Header  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="8"
+        android:background="@drawable/header5"
+        android:orientation="vertical" >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" >
+
+            <Button
+                android:id="@+id/btn_back"
+                android:layout_width="34dp"
+                android:layout_height="37dp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerInParent="true"
+                android:layout_margin="5dp"
+                android:background="@drawable/logo" />
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_centerInParent="true"
+                android:layout_toRightOf="@id/btn_back"
+                android:gravity="center_vertical"
+                android:text="SMC E-Sales"
+                android:textColor="#fff"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_list"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerInParent="true"
+                android:layout_marginRight="5dp"
+                android:layout_weight="11"
+                android:background="@drawable/circle_background"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btn_backUp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_centerInParent="true"
+                android:layout_marginRight="5dp"
+                android:layout_toLeftOf="@+id/btnLogout"
+                android:layout_alignBottom="@+id/btn_back"
+                android:background="@drawable/back_up"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignBottom="@+id/btn_back"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="5dp"
+                android:background="@drawable/logout"
+                android:gravity="center_vertical"
+                android:visibility="invisible" />
+
+               <TextView
+                   android:id="@+id/txtUser"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_alignBaseline="@+id/btn_back"
+                   android:layout_alignBottom="@+id/btn_back"
+                   android:layout_marginLeft="18dp"
+                   android:layout_toRightOf="@+id/textView2"
+                   android:text="TextView"
+                   android:textColor="#fff"
+                   android:textSize="14dp" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <!-- __________________________________________ Banner  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/navigation_bar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5"
+        android:background="@drawable/sub_header5"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="10dp" >
+
+        <!--
+             <ImageView
+            android:id="@+id/icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/arrow" />
+        -->
+
+      <!--   <TextView
+            android:id="@+id/txtMarquee"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_gravity="center_vertical"
+            android:ellipsize="marquee"
+            android:fadingEdge="horizontal"
+            android:lines="1"
+            android:marqueeRepeatLimit="marquee_forever"
+            android:paddingLeft="8dp"
+            android:scrollHorizontally="true"
+            android:textColor="@color/text_color"
+            android:textSize="16sp"
+            android:textStyle="bold" /> -->
+            
+            
+             <TextView
+    android:text=""
+    android:singleLine="true"
+    android:ellipsize="marquee"
+    android:marqueeRepeatLimit="marquee_forever"
+    android:scrollHorizontally="true"
+     android:textColor="@color/text_color"
+    android:id="@+id/txtMarquee"
+   android:paddingLeft="8dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Wellcome  ___________________________________________ -->
+
+
+    <!--
+    <LinearLayout 
+        android:layout_width="match_parent"
+        android:layout_height="0dp" 
+        android:layout_weight="5"
+        android:orientation="vertical"
+        android:background="@drawable/bg_wellcome" >
+         
+         <TextView   
+			android:id="@+id/txtWellcome"
+			android:textColor="#FFFFFF"
+			android:layout_width="match_parent" 
+			android:layout_height="match_parent"  
+			android:gravity="center_vertical"
+			android:ellipsize="marquee"
+	        android:focusable="true"
+	        android:focusableInTouchMode="true"
+	        android:marqueeRepeatLimit="marquee_forever"
+	        android:scrollHorizontally="true"
+	        android:singleLine="true"
+         /> 
+    </LinearLayout>-->
+
+</LinearLayout>

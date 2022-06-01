@@ -1,0 +1,445 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+		<ScrollView
+			android:id="@+id/layoutBg12"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:orientation="vertical"
+			android:scrollbars="none">
+
+			<LinearLayout
+				android:id="@+id/layoutBg"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:layout_marginTop="10dp"
+				android:orientation="vertical">
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="42dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<TextView
+						android:id="@+id/InstrumentTypeTV"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Type:"
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<Spinner
+						android:id="@+id/spInstrumentType"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1" />
+
+				</LinearLayout>
+
+
+				<LinearLayout
+					android:id="@+id/InsLayout"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="5dp"
+					android:orientation="horizontal"
+					android:visibility="visible">
+
+					<TextView
+						android:id="@+id/InsTV"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_marginTop="5dp"
+						android:layout_weight="1"
+						android:text="Inst.Type:"
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp" />
+
+					<Spinner
+						android:id="@+id/InsSp"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_marginRight="10dp"
+						android:layout_weight="1" />
+				</LinearLayout>
+
+				<LinearLayout
+					android:id="@+id/InstrumentRefNoLayout"
+					android:layout_width="match_parent"
+					android:layout_height="32dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<TextView
+						android:id="@+id/InstrumentRefNoTV"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Instrument Ref.No:"
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<EditText
+						android:id="@+id/etInstrumentRefNo"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:background="@drawable/bg_et_rounded_orange"
+						android:textSize="14dp" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:id="@+id/llInstrumentDate"
+					android:layout_width="match_parent"
+					android:layout_height="32dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Instrument Date: "
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<Button
+						android:id="@+id/etInstrumentDate"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:background="@drawable/bg_et_rounded_orange"
+						android:gravity="left|center_vertical"
+						android:paddingLeft="5dp"
+						android:textSize="14dp" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:id="@+id/llInsturmentNo"
+					android:layout_width="match_parent"
+					android:layout_height="42dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal"
+					android:visibility="gone">
+
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Instrument No: "
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<Spinner
+						android:id="@+id/spInstrumentNo"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="32dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<TextView
+						android:id="@+id/SlipNoTV"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Reference No:"
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<EditText
+						android:id="@+id/etSlipNo"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:background="@drawable/bg_et_rounded_orange"
+						android:textSize="14dp" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="32dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Deposit Date: "
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<Button
+						android:id="@+id/etSlipDate"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:background="@drawable/bg_et_rounded_orange"
+						android:gravity="left|center_vertical"
+						android:paddingLeft="5dp"
+						android:textSize="14dp" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="42dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal"
+					android:visibility="visible">
+
+					<TextView
+						android:id="@+id/SalesWeekTV"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Sales Week: "
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<Spinner
+						android:id="@+id/spSalesWeek"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="32dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<TextView
+						android:id="@+id/DepositAmountTV"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Deposit Amount:"
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<EditText
+						android:id="@+id/etDepositAmount"
+						android:layout_width="match_parent"
+						android:layout_height="30dp"
+						android:layout_weight="1"
+						android:background="@drawable/bg_et_rounded_orange"
+						android:editable="false"
+						android:inputType="numberDecimal"
+						android:textSize="14dp" />
+
+				</LinearLayout>
+
+				<!--      <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center_vertical"
+                            android:layout_marginRight="10dp"
+                            android:orientation="horizontal" >
+
+                                    <TextView
+                                    android:id="@+id/SalesWeekTV"
+                                    android:layout_width="match_parent"
+                                    android:textSize="14dp"
+                                    android:layout_height="40dp"
+                                    android:layout_weight="1"
+                                    android:gravity="left|center_vertical"
+                                    android:textColor="@color/title_text_color"
+                                    android:text="Sales Week:" />
+
+                                    <Spinner
+                                    android:id="@+id/SpSalesWeek"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp"
+                                    android:layout_weight="1" />
+
+                           </LinearLayout> -->
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="42dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal">
+
+					<TextView
+						android:id="@+id/BankBanchTV"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Bank Banch:"
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<Spinner
+						android:id="@+id/spBankBanch"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="42dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal"
+					android:visibility="gone">
+
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1"
+						android:gravity="left|center_vertical"
+						android:text="Account No:"
+						android:textColor="@color/title_text_color"
+						android:textSize="14dp" />
+
+					<Spinner
+						android:id="@+id/spAccountNo"
+						android:layout_width="match_parent"
+						android:layout_height="40dp"
+						android:layout_weight="1" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="100dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center_vertical"
+					android:orientation="horizontal"
+					android:visibility="gone">
+
+					<!-- <Button
+                                    android:id="@+id/Browsebtn"
+                                    android:layout_width="100dp"
+                                    android:layout_height="35dp"
+                                    android:background="#2D81F3"
+                                    android:textColor="#fff"
+                                    android:text="Browse" /> -->
+
+					<Button
+						android:id="@+id/Browsebtn"
+						style="@style/LoginButton"
+						android:text="Browse"
+						android:visibility="visible" />
+
+					<ImageView
+						android:id="@+id/BrowseIm"
+						android:layout_width="100dp"
+						android:layout_height="100dp"
+						android:layout_marginLeft="10dp" />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="45dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="2dp"
+					android:gravity="center"
+					android:orientation="horizontal">
+
+					<!--  <Button
+                                    android:id="@+id/btnSubmit"
+                                    android:layout_width="100dp"
+                                    android:layout_height="35dp"
+                                    android:background="#2D81F3"
+                                    android:textColor="#fff"
+                                    android:text="submit" /> -->
+
+					<Button
+						android:id="@+id/btnSubmit"
+						style="@style/LoginButton"
+						android:text="submit"
+						android:visibility="visible" />
+
+				</LinearLayout>
+
+
+			</LinearLayout>
+		</ScrollView>
+	</LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+ 
+ 
+ 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

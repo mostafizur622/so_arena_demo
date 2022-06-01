@@ -1,0 +1,66 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        	<LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginTop="50dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical" >
+        			
+        			<Button
+                	android:id="@+id/btnStart"
+                	style="@style/LoginButton"
+                	android:layout_marginTop="20dp"
+               		android:text="Start"
+                	android:visibility="visible" />
+        			
+        			<Button
+                	android:id="@+id/btnStop"
+                	style="@style/LoginButton"
+                	android:layout_marginTop="20dp"
+               		android:text="Stop"
+                	android:visibility="visible" />
+
+        	</LinearLayout>
+       
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

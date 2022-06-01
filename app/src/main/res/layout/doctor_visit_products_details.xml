@@ -1,0 +1,302 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        <!--
+             <ScrollView
+            android:id="@+id/scrollView1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="73"
+            android:scrollbars="none" >      -->
+      <LinearLayout
+            android:id="@+id/layoutbody"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical" >
+
+ <RelativeLayout
+                android:id="@+id/navigation_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" >
+
+                <TextView
+                    android:id="@+id/txtPlaceOfVisit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:paddingLeft="5dp"
+                    android:text="Place Of Visit:"
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/PlaceOfVisitTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:layout_toRightOf="@+id/txtPlaceOfVisit"
+                    android:paddingLeft="5dp"
+                    android:text=""
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/navigation_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical" >
+
+                <TextView
+                    android:id="@+id/NightHaltingTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:paddingLeft="5dp"
+                    android:text="Night Halting:"
+                    android:textColor="@color/title_text_color"
+                    android:layout_weight="1"
+                    android:textSize="14sp" />
+
+               <!--  <TextView
+                    android:id="@+id/NightHaltingTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:layout_toRightOf="@+id/txtNightHalting"
+                    android:paddingLeft="5dp"
+                    android:text=""
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" /> -->
+
+                <TextView
+                     android:layout_weight="1"
+                    android:id="@+id/DateTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginRight="3dip"
+                    android:layout_marginTop="4dp"
+                    android:paddingLeft="5dp"
+                    android:text="Date"
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/claimListDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginTop="5dp"
+                android:visibility="visible" >
+
+                <TextView
+                    android:layout_weight="1"
+                    android:id="@+id/DoctorNameTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:paddingLeft="5dp"
+                    android:text="Doctor:"
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <!-- <TextView
+                    android:id="@+id/DoctorNameTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:layout_toRightOf="@+id/txtMonth"
+                    android:paddingLeft="5dp"
+                    android:text="Doctor"
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" /> -->
+
+                 <TextView
+                     android:layout_weight="1"
+                    android:id="@+id/Outlet_ClinicTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginTop="4dp"
+                    android:paddingLeft="5dp"
+                    android:text="Outlet Clinic"
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+
+          <LinearLayout
+              android:id="@+id/claimListDetails"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_gravity="center_vertical"
+              android:layout_marginTop="5dp"
+              android:visibility="visible" >
+
+              <TextView
+                  android:layout_weight="1"
+                  android:id="@+id/ThanaTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_alignParentLeft="true"
+                  android:layout_gravity="center_vertical"
+                  android:layout_marginTop="4dp"
+                  android:paddingLeft="5dp"
+                  android:text="Thana:"
+                  android:textColor="@color/title_text_color"
+                  android:textSize="14sp" />
+
+              <!-- <TextView
+                  android:id="@+id/DoctorNameTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_gravity="center_vertical"
+                  android:layout_marginTop="4dp"
+                  android:layout_toRightOf="@+id/txtMonth"
+                  android:paddingLeft="5dp"
+                  android:text="Doctor"
+                  android:textColor="@color/title_text_color"
+                  android:textSize="14sp" /> -->
+
+              <TextView
+                  android:layout_weight="1"
+                  android:id="@+id/MarketTxt"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_alignParentRight="true"
+                  android:layout_marginTop="4dp"
+                  android:paddingLeft="5dp"
+                  android:text="Market"
+                  android:textColor="@color/title_text_color"
+                  android:textSize="14sp" />
+          </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp" >
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="25"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center"
+                    android:text="Sample"
+                    android:textColor="@color/text_color"
+                    android:textSize="12dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="25"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center"
+                    android:text="Sample QTY"
+                    android:textColor="@color/text_color"
+                    android:textSize="12dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="25"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center"
+                    android:text="Gift"
+                    android:textColor="@color/text_color"
+                    android:textSize="12dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="25"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center"
+                    android:text="Gift QTY"
+                    android:textColor="@color/text_color"
+                    android:textSize="12dp" />
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/layOutletSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal" >
+
+                    <ListView
+                        android:id="@+id/list_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginBottom="25dp"
+                        android:clickable="false"
+                        android:listSelector="@android:color/transparent"
+                        android:scrollbars="none" />
+                </LinearLayout>
+
+
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

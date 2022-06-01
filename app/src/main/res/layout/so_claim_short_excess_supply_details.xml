@@ -1,0 +1,148 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+       
+            
+        <LinearLayout
+            android:id="@+id/layoutBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" >
+                
+              <LinearLayout 
+                  android:layout_marginTop="7dp"
+	            android:layout_width="match_parent"
+	            android:layout_height="40dp"
+	            android:orientation="horizontal" 
+	            android:weightSum="100" 
+	            android:background="#cd5216" >
+	            
+                <TextView 
+	                android:text="Product Name" 
+	                android:layout_width="0dp"
+	                android:layout_height="match_parent" 
+	                android:gravity="center_vertical|center_horizontal" 
+	                android:textSize="12sp"
+	                android:textStyle="bold"
+	                android:textColor="@color/text_color"
+	                android:paddingLeft="3dp"
+	                android:background="@color/title_bg_color" 
+	                android:layout_weight="30"
+	                android:layout_marginLeft="1dp"
+	                android:layout_marginTop="1dp" /> 
+	                 
+                <TextView  
+	                android:text="Unit" 
+	                android:layout_width="0dp"
+	                android:layout_height="match_parent" 
+	                android:gravity="center_vertical|center_horizontal" 
+	                android:textSize="12sp"
+	                android:textStyle="bold"
+	                android:textColor="@color/text_color"
+	                android:paddingLeft="3dp"
+	                android:background="@color/title_bg_color" 
+	                android:layout_weight="20"
+	                android:layout_marginLeft="1dp"
+	                android:layout_marginTop="1dp" />  
+                <TextView  
+	                android:text="Quantity" 
+	                android:layout_width="0dp"
+	                android:layout_height="match_parent" 
+	                android:gravity="center_vertical|center_horizontal" 
+	                android:textSize="12sp"
+	                android:textStyle="bold"
+	                android:textColor="@color/text_color"
+	                android:paddingLeft="3dp"
+	                android:background="@color/title_bg_color" 
+	                android:layout_weight="20"
+	                android:layout_marginLeft="1dp"
+	                android:layout_marginTop="1dp" />  
+                <TextView  
+                     android:id="@+id/ChargeTitleName"
+	                android:text="Action" 
+	                android:layout_width="0dp"
+	                android:layout_height="match_parent" 
+	                android:gravity="center_vertical|center_horizontal" 
+	                android:textSize="12sp"
+	                android:textStyle="bold"
+	                android:textColor="@color/text_color"
+	                android:paddingRight="5dp"
+	                android:background="@color/title_bg_color" 
+	                android:layout_weight="30"
+	                android:layout_marginLeft="1dp"
+	                android:layout_marginRight="1dp"
+	                android:layout_marginTop="1dp" />  
+        	</LinearLayout>
+
+              <RelativeLayout
+            android:id="@+id/layoutBg222"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            
+    	<ListView  
+            android:id="@+id/list"
+            android:layout_width="fill_parent"
+            android:layout_height="match_parent" 
+            android:clickable="false"
+            android:layout_marginBottom="53dp"
+            android:listSelector="@android:color/transparent"
+            android:scrollbars="none" />
+
+    	<RelativeLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginBottom="5dp"
+                    android:layout_marginTop="15dp"
+                    android:gravity="center"
+                    android:orientation="horizontal" >
+    	
+    	<Button
+    	    android:id="@+id/buttonSaveforClaim"
+    	    style="@style/LoginButton"
+    	    android:text="Save" />
+    	</RelativeLayout>
+    	
+    	</RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

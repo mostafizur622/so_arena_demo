@@ -1,0 +1,134 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    	<LinearLayout
+        android:id="@+id/layoutBg11111"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical"
+      	>
+
+    		     <LinearLayout
+    		    android:layout_width="match_parent"
+    		    android:layout_height="match_parent"
+    		    android:layout_marginLeft="10dp"
+    		    android:layout_marginRight="10dp"
+    		    android:layout_weight="7"
+    		    android:gravity="center_vertical"
+    		    android:orientation="horizontal" >
+
+ 
+    		    </LinearLayout>
+     		     <LinearLayout
+    		    android:layout_width="match_parent"
+    		    android:layout_height="match_parent"
+    		    android:layout_marginLeft="10dp"
+    		    android:layout_marginRight="10dp"
+    		    android:layout_weight="1"
+    		    android:orientation="vertical" >
+
+     		          
+     		                        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="20"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:paddingLeft="3dp"
+                    android:text="Challan No"
+                    android:textColor="@color/text_color"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="30"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:paddingLeft="3dp"
+                    android:text="Challan Date"
+                    android:textColor="@color/text_color"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="50"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:paddingLeft="3dp"
+                    android:text="Action"
+                    android:textColor="@color/text_color"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+     		             
+     		             
+     		             
+
+     		                 <ListView
+     		                 android:id="@+id/listView1"
+     		                 android:layout_width="match_parent"
+     		                 android:layout_height="wrap_content" >
+     		                </ListView>
+
+    		    </LinearLayout>
+     		     <LinearLayout
+    		    android:layout_width="match_parent"
+    		    android:layout_height="match_parent"
+    		    android:layout_marginLeft="10dp"
+    		    android:layout_marginRight="10dp"
+    		    android:layout_weight="7"
+    		    android:gravity="center"
+    		    android:orientation="vertical" >
+
+ 
+    		    </LinearLayout>
+     		     		     
+    	</LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

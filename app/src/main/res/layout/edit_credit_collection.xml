@@ -1,0 +1,472 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        <ScrollView
+            android:id="@+id/layoutBg12"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none"
+            android:orientation="vertical" >
+            <LinearLayout
+                android:id="@+id/layoutBg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" >
+
+                <LinearLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+
+                        android:text="Memo No:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/MemoNoEd"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:inputType="text"
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:editable="false"
+                        android:layout_weight="1"
+                        android:clickable="false"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false">
+
+
+                    </EditText>
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+
+                        android:text="Memo Value:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/MemoValueEd"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:clickable="false"
+                        android:cursorVisible="false"
+                        android:editable="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:inputType="text"
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp">
+
+
+                    </EditText>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layThanaSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp" >
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:text="Due:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/DueEd"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:enabled="true"
+                        android:inputType="numberDecimal"
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp" />
+
+                    <!-- <TextView
+                         android:id="@+id/DueEd"
+                         android:layout_width="match_parent"
+                         android:layout_height="35dp"
+                         android:background="@drawable/bg_et_rounded_orange"
+                         android:inputType="text"
+                         android:paddingLeft="5dp"
+                         android:singleLine="true"
+                         android:textSize="14sp"
+                         android:text="0"
+                         android:gravity="center_vertical"
+                         android:layout_weight="1" />-->
+
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layMarketSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp" >
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:id="@+id/PaymentAmountTV"
+                        android:layout_marginTop="5dp"
+                        android:text="Payment Amount:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/PaymentAmountEd"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:inputType="numberDecimal"
+                        android:layout_weight="1" >
+
+
+                    </EditText>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+
+                        android:text="Tex Amount:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/TexAmountEd2"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:inputType="numberDecimal"
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:layout_weight="1" >
+
+
+                    </EditText>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:id="@+id/TaxNoTV"
+                        android:text="Tax No:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/TaxNoEd2"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:inputType="text"
+
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:layout_weight="1" >
+
+
+                    </EditText>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="5dp"
+                        android:text="Paid Amount:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/txtPaid"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:inputType="numberDecimal"
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp" />
+
+                    <!-- <TextView
+                         android:id="@+id/txtPaid"
+                         android:layout_width="match_parent"
+                         android:layout_height="35dp"
+                         android:background="@drawable/bg_et_rounded_orange"
+                         android:inputType="text"
+                         android:paddingLeft="5dp"
+                         android:singleLine="true"
+                         android:textSize="14sp"
+                         android:gravity="center_vertical"
+                         android:layout_weight="1" />-->
+
+
+
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/layMarketSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp" >
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:id="@+id/InsTypeTV"
+                        android:layout_marginTop="5dp"
+                        android:text="Type:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <Spinner
+                        android:id="@+id/InsTypeSp"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_marginRight="20dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/InsLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/InsTV"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_weight="1"
+                        android:text="Ins.Type:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp" />
+
+                    <Spinner
+                        android:id="@+id/InsSp"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_marginRight="20dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+
+                        android:text="Ins. No:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <EditText
+                        android:id="@+id/InsNoEd"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:background="@drawable/bg_et_rounded_orange"
+                        android:inputType="text"
+
+                        android:paddingLeft="5dp"
+                        android:singleLine="true"
+                        android:textSize="14sp"
+                        android:layout_weight="1" >
+
+
+                    </EditText>
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone"
+                    >
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:id="@+id/BranchTV"
+                        android:text="Bank &amp; Branch:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+
+
+                    <Spinner
+                        android:id="@+id/BranchSp"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_marginRight="20dp"
+                        android:layout_weight="1" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layMarketSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp" >
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="5dp"
+                        android:text="Collect Date:"
+                        android:textColor="@color/title_text_color"
+                        android:textSize="14sp"
+                        />
+
+                    <Button
+                        android:id="@+id/btnDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginRight="20dp"
+                        android:textSize="14dp"
+                        android:background="@drawable/bg_et_rounded_orange" />
+
+
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/layOutletSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginBottom="10dp">
+                    <Button
+                        android:id="@+id/SubmitCreditHistoryPayBtn"
+                        style="@style/LoginButton"
+                        android:layout_marginTop="8dp"
+                        android:text="Submit"
+                        android:visibility="visible" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

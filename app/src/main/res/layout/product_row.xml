@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="6dip" >
+
+    <TextView
+        android:id="@+id/prodcutName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="4dp"
+        android:layout_marginTop="5dp"
+        android:text="prodcut Name" />
+
+    <Spinner
+        android:id="@+id/SpClaimType"
+        android:layout_width="60dp"
+        android:layout_height="30dp"
+          android:layout_toLeftOf="@+id/QuantityEdTxtforProduct"
+          android:layout_marginRight="3dp"
+           android:visibility="invisible"
+        />
+
+    <EditText
+        android:id="@+id/QuantityEdTxtforProduct"
+        android:layout_width="60dp"
+        android:layout_height="30dp"
+        android:layout_toLeftOf="@+id/checkBox1"
+        android:background="@drawable/bg_et_rounded_orange"
+        android:cursorVisible="true"
+        android:descendantFocusability="afterDescendants"
+        android:inputType="number"
+        android:digits=".0123456789"
+        android:paddingLeft="3dp"
+        android:visibility="invisible" >
+
+        <requestFocus />
+
+    </EditText>
+    <!--
+         <EditText
+        android:id="@+id/QuantityEdTxtforProduct_2"
+        android:layout_width="60dp"
+        android:layout_height="30dp"
+        android:layout_toLeftOf="@+id/checkBox1"
+        android:background="@drawable/bg_et_rounded_orange" 
+        android:cursorVisible="true"
+        android:visibility="invisible"
+        android:inputType="phone"/>
+    -->
+
+    <CheckBox
+        android:id="@+id/checkBox1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_marginRight="3dp"
+        android:focusable="false"
+        android:focusableInTouchMode="false" />
+
+</RelativeLayout>

@@ -1,0 +1,157 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@color/table_broader_color"
+        android:orientation="horizontal"
+        android:weightSum="100" >
+  
+  
+  
+  
+  
+  
+  
+ <!--        <TextView
+            android:id="@+id/txtCallType"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_weight="34"
+            android:background="@color/black"
+            android:gravity="center_vertical|left"
+            android:paddingLeft="5dp"
+            android:textColor="@color/text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+     -->    
+        <!-- <TextView
+            android:id="@+id/Phar_T"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="40"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" /> -->
+
+        
+        <LinearLayout
+            android:id="@+id/Quantitytxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_weight="40"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical"
+          
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" >
+
+          <RadioButton
+        android:id="@+id/ItemRadioButton"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_alignParentRight="true"
+        android:layout_centerInParent="true"
+        android:button="@null"
+        android:drawableLeft="@drawable/key_search_selector"
+        android:drawablePadding="5dp"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:text="" 
+         android:layout_centerVertical="true"/>
+          
+          <TextView
+            android:id="@+id/productNameTv"
+            android:layout_width="fill_parent"
+            android:layout_height="40dp"
+            android:text="dummy value that will be show on title"
+            android:textColor="@color/title_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" 
+            android:layout_marginLeft="2dp"
+          
+            android:gravity="center_vertical"
+           />
+          
+        </LinearLayout>
+        
+        <!-- <TextView
+            android:id="@+id/Target_Qtxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+           
+            
+            android:layout_weight="18"
+             android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" /> -->
+        
+        <TextView
+            android:id="@+id/batchNoTv"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+             android:layout_marginLeft="1dp"
+            
+            android:layout_weight="20"
+             android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+        
+       
+        
+        
+        <TextView
+            android:id="@+id/unitTv"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="20"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="10sp"
+            android:textStyle="bold"/>
+            
+        <TextView
+            android:id="@+id/qtyTv"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+         
+            android:layout_marginRight="1dp"
+            android:layout_weight="20"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="11sp"
+            android:textStyle="bold"/>
+            
+          
+    </LinearLayout>
+
+</LinearLayout>

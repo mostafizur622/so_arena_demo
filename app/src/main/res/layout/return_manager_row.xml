@@ -1,0 +1,100 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/table_broader_color"
+        android:orientation="horizontal"
+        android:weightSum="100" >
+  
+  
+  
+  
+  
+  
+  
+ 
+        <TextView
+            android:id="@+id/ProductNametxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="30"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        
+        <TextView
+            android:id="@+id/Quantitytxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+           
+            
+            android:layout_weight="20"
+             android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+        
+        <TextView
+            android:id="@+id/Outlettxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            
+            android:layout_weight="30"
+             android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+        
+       
+        
+        
+        <RelativeLayout
+            android:id="@+id/Actiontxt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="20"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold">
+            
+            
+            
+            <ImageView
+            android:id="@+id/ViewBtn"
+         
+            android:layout_width="50dp"
+            android:layout_height="35dp"
+            android:src="@drawable/processbtn"
+            android:layout_marginLeft="5dp"
+           />
+            
+            
+            </RelativeLayout>
+          
+    </LinearLayout>
+
+</LinearLayout>

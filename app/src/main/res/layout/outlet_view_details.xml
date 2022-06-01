@@ -1,0 +1,515 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        <ScrollView
+            android:id="@+id/layoutListview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="15dp">
+            
+            
+        <LinearLayout
+           
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical" >
+
+            <!--
+            <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="60"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:orientation="vertical" >
+            -->
+           <!-- <CheckBox
+                android:id="@+id/OutletDeativationChk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Outlet DeActivate"
+                android:layout_above="@+id/button"
+                android:layout_centerHorizontal="true"
+                android:textSize="14dp"
+                android:textStyle="bold"
+               android:visibility="invisible"/>-->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="10dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:paddingLeft="3dp"
+                    android:text="Title"
+                    android:textColor="@color/text_color"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/title_bg_color"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:paddingLeft="3dp"
+                    android:text="Information"
+                    android:textColor="@color/text_color"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+               <TextView
+                    android:id="@+id/textView3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Outlet Name: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <!--<CheckBox
+                    android:id="@+id/OutletNameCheck"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Outlet Name: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />-->
+
+                <TextView
+                    android:id="@+id/OutletNameTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Outlet Type: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/OutletTypeTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="NGO/Ins: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/NGOInsTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="NGO Name: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/ngo_nameTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Pharma Type: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/PharmaTypeTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+            
+             <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Incharge Name: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/InchargeNameTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Owner Name: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/OwnerNameTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+            
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Market Name: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/MarketNameTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+           <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Thana Name: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/ThanaNameTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Mobile: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/MobileTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="#cd5216"
+                android:orientation="horizontal"
+                android:weightSum="100" >
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="45"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:text="Address: "
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/AddressTV"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="1dp"
+                    android:layout_marginRight="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_weight="55"
+                    android:background="@color/white"
+                    android:gravity="center_vertical|left"
+                    android:paddingLeft="3dp"
+                    android:textColor="@color/title_bg_color"
+                    android:textSize="14dp" />
+            </LinearLayout>
+          </LinearLayout> 
+</ScrollView>
+        </LinearLayout>
+        <!-- __________________________________________Footer ___________________________________________ -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="5" >
+
+            <include
+                android:layout_width="match_parent"
+                layout="@layout/footer" />
+        </LinearLayout>
+    </LinearLayout>

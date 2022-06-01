@@ -1,0 +1,122 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="20" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="73"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        <LinearLayout
+            android:id="@+id/layoutBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical" >
+
+            <RelativeLayout
+            android:id="@+id/navigation_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" 
+            android:layout_gravity="center_vertical"
+            android:layout_marginTop="20dp"
+            >
+
+            <TextView
+                android:id="@+id/txtMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_gravity="center_vertical"
+                android:paddingLeft="5dp"
+                android:layout_marginTop="4dp"
+                android:text="Current Day Open: "
+                android:textColor="@color/title_text_color"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+            
+            <TextView
+                android:id="@+id/CurrentDayOpenTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@+id/txtMonth"
+                android:layout_gravity="center_vertical"
+                android:paddingLeft="5dp"
+                android:layout_marginTop="4dp"
+                android:text="December"
+                android:textColor="@color/title_text_color"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+           
+        </RelativeLayout>
+        
+                        <LinearLayout
+                android:id="@+id/layThanaSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" 
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1"
+                   
+                    android:layout_marginTop="5dp"
+                    android:text="Select Day For ReOpen : "
+                    android:textColor="#8D38C9"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/SelectDayForReOpenSp"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                   
+                    android:layout_weight="1" />
+            </LinearLayout>
+       <LinearLayout
+                android:id="@+id/layOutletSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center" 
+                 android:layout_marginTop="15dp">
+                <Button
+                android:id="@+id/SaveReOpenBtn"
+                style="@style/LoginButton"
+               android:text="Save"
+                android:visibility="visible" />
+                </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="7" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

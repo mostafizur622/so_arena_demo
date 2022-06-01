@@ -1,0 +1,164 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="13" >
+
+    <include
+        layout="@layout/header_home"
+        android:layout_width="match_parent" />
+</LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        
+         <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="17dp"
+            android:orientation="vertical"
+             android:gravity="center_horizontal"
+             android:id="@+id/layoutBg">
+             
+                <TextView
+                     android:layout_marginTop="15dp"
+                android:id="@+id/txtAppVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:textSize="16dp"
+                android:text="" />
+        
+
+            <!--
+                 <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical" 
+                >
+            -->
+
+            <ProgressBar
+                android:id="@+id/progressBar1"
+                style="?android:attr/progressBarStyleLarge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" 
+                android:layout_marginTop="20dp"
+                 android:gravity="center_horizontal"
+                android:visibility="gone"/>
+
+            
+            
+             <TextView
+                  android:id="@+id/loadingName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+               android:layout_marginLeft="20dp"
+               android:layout_marginRight="20dp"
+                android:text=""
+                android:textSize="18sp" />
+            
+
+            <TextView
+                 android:id="@+id/UserCodeTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="30dp"
+                android:text="User Id"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/editTextUserCode"
+                android:layout_width="match_parent"
+                android:layout_height="37dp"
+                android:layout_marginLeft="40dp"
+                android:layout_marginRight="40dp"
+                android:background="@drawable/bg_et_rounded_orange"
+                android:paddingLeft="5dp"
+                android:singleLine="true"
+                android:textSize="14sp" >
+
+                <requestFocus />
+            </EditText>
+
+            <TextView
+                android:id="@+id/PassTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/editTextMSISDN"
+                android:layout_marginLeft="30dp"
+                android:layout_marginTop="5dp"
+                android:text="Password"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/editTextPass"
+                android:layout_width="match_parent"
+                android:layout_height="37dp"
+                android:layout_below="@+id/editTextMSISDN"
+                android:layout_centerHorizontal="true"
+                android:layout_marginLeft="40dp"
+                android:layout_marginRight="40dp"
+                android:background="@drawable/bg_et_rounded_orange"
+                android:imeOptions="actionDone"
+                android:paddingLeft="5dp"
+                android:password="true"
+                android:singleLine="true"
+                android:textSize="14sp" />
+            
+             <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+             >
+
+
+                 <Button
+                     android:id="@+id/buttonLogin"
+                     style="@style/LoginButton"
+                     android:layout_marginTop="8dp"
+                     android:text="Login"
+                     android:visibility="visible" />
+
+
+
+
+
+
+             </RelativeLayout>
+             <Button
+                 android:id="@+id/changeUrl"
+                 style="@style/LoginButton"
+                 android:layout_marginTop="58dp"
+                 android:text="Change Url"
+                 android:visibility="gone" />
+         </LinearLayout>
+
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer_home" />
+    </LinearLayout>
+
+</LinearLayout>

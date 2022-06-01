@@ -1,0 +1,122 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+        
+          <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/layoutListview"
+            android:orientation="vertical"
+            >
+
+            		       <LinearLayout
+		                    android:layout_width="match_parent"
+		                    android:layout_height="match_parent"
+		                    android:layout_marginTop="10dp"
+		                    android:layout_weight="1"
+		                    android:orientation="vertical" >
+                           
+		                     <LinearLayout
+		                    android:layout_width="match_parent"
+		                    android:layout_height="35dp"
+		                     android:background="#cd5216"
+		                    android:orientation="horizontal" >
+
+		                             <TextView
+		                                  android:layout_marginTop="1dp"
+		                                   android:layout_marginLeft="1dp"
+		                             android:layout_width="match_parent"
+		                             android:layout_height="35dp"
+		                             android:layout_weight="1"
+		                             android:gravity="center"
+		                             android:background="@color/title_bg_color"
+		                             android:textColor="@color/text_color"
+		                            
+		                             android:text="Doctor Name" />
+		                             <TextView
+		                                  android:layout_marginTop="1dp"
+		                             android:layout_width="match_parent"
+		                             android:layout_height="35dp"
+		                             android:layout_weight="1"
+		                             android:gravity="center"
+		                             android:background="@color/title_bg_color"
+		                             android:textColor="@color/text_color"
+		                             android:layout_marginLeft="1dp"
+		                             android:text="Doctor Type" />
+		                             <TextView
+		                                  android:layout_marginTop="1dp"
+		                                  android:layout_marginRight="1dp"
+		                             android:layout_width="match_parent"
+		                             android:layout_height="35dp"
+		                             android:layout_weight="1"
+		                             android:gravity="center"
+		                             android:background="@color/title_bg_color"
+		                             android:textColor="@color/text_color"
+		                             android:layout_marginLeft="1dp"
+		                             android:text="Pharmacy" />
+		                             
+		                             		                             		                             
+		                    </LinearLayout>
+		                    <ListView
+		                    android:id="@+id/listView"
+		                 	android:layout_width="match_parent"
+		                    android:layout_height="match_parent"
+		                    />
+        </LinearLayout>
+               		                     <LinearLayout
+		                    android:layout_width="match_parent"
+		                    android:layout_height="match_parent"
+		                    android:layout_marginTop="10dp"
+		                    android:layout_weight="3"
+		                    android:gravity="center"
+		                    android:orientation="horizontal" >
+		                    
+               		        <Button
+                             android:id="@+id/btnSubmit"
+                             android:layout_width="100dp"
+                             android:layout_height="30dp"
+                            android:textSize="14dp"
+                            android:background="#6365aa"
+                            android:textColor="@color/text_color"
+                            android:gravity="center"
+                             android:text="Submit" /> 	                	                	                	                    
+               		                         
+                           </LinearLayout>
+		                    </LinearLayout>
+       
+        
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

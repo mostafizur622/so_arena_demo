@@ -1,0 +1,1023 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        <LinearLayout
+            android:id="@+id/layoutBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_margin="25dp">
+
+
+            <ScrollView
+                android:id="@+id/lay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/layFaq1333"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+
+                <LinearLayout
+                    android:id="@+id/layFaq1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                     >
+
+                    <TextView
+                        android:id="@+id/Question1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="1dp"
+                        android:layout_marginRight="1dp"
+                        android:layout_marginTop="1dp"
+                        android:background="#dddddd"
+                        android:gravity="left"
+                        android:text="1. আ্যাপিলকেশন  ইনস্টল  করব  কিভাবে"
+                        android:textColor="#3135a1"
+                        android:textSize="14sp"
+                         />
+                    <TextView
+                        android:id="@+id/Answer1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="1dp"
+                        android:layout_marginRight="1dp"
+                        android:layout_marginTop="2dp"
+                        android:background="#dddddd"
+                        android:gravity="left"
+                        android:text="উত্তর: Web browser এ গিয়ে arenaphone.us/smc_sales   url টি লিখে প্রথমে ডাউনলোড করুন এবং তারপর ইনস্টল করুন"
+                        android:textColor="#000000"
+                        android:textSize="14sp"
+                        />
+                </LinearLayout>
+
+
+                    <LinearLayout
+                        android:id="@+id/layFaq2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question3"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer3"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question4"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer4"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:id="@+id/layFaq5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question5"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer5"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:id="@+id/layFaq6"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question6"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer6"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq7"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question7"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer7"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq8"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question8"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer8"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq9"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question9"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer9"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layFaq10"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question10"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer10"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq11"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question11"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer11"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq12"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question12"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer12"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq13"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question13"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer13"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq14"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question14"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer14"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq15"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question15"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer15"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq16"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question16"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer16"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq17"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question17"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer17"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layFaq18"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question18"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer18"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq19"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question19"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer19"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layFaq20"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question20"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer20"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layFaq21"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question21"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer21"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layFaq22"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question22"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer22"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layFaq23"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question23"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer23"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                   <LinearLayout
+                        android:id="@+id/layFaq24"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question24"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer24"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>
+
+                    <!--<LinearLayout
+                        android:id="@+id/layFaq25"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question25"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer25"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout-->
+
+                    <!--<LinearLayout
+                        android:id="@+id/layFaq26"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question26"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+                            android:text=""
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer26"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>-->
+
+                    <!--<LinearLayout
+                        android:id="@+id/layFaq27"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question27"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer27"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>-->
+
+                    <!--<LinearLayout
+                        android:id="@+id/layFaq28"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" >
+
+                        <TextView
+                            android:id="@+id/Question28"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="1dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+
+                            android:textColor="#3135a1"
+                            android:textSize="14sp"
+                            />
+                        <TextView
+                            android:id="@+id/Answer28"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="1dp"
+                            android:layout_marginRight="1dp"
+                            android:layout_marginTop="2dp"
+                            android:background="#dddddd"
+                            android:gravity="left"
+
+                            android:textColor="#000000"
+                            android:textSize="14sp"
+                            />
+                    </LinearLayout>-->
+
+
+                </LinearLayout>
+
+           </ScrollView>
+
+
+
+
+
+        </LinearLayout>
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

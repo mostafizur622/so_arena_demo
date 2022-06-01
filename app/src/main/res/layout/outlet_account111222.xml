@@ -1,0 +1,307 @@
+<LinearLayout xmlns:ads="http://schemas.android.com/apk/lib/com.google.ads"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        <LinearLayout
+            android:id="@+id/layoutBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" >
+
+            <RadioGroup
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" >
+
+                <RadioButton
+                      android:layout_marginTop="3dp"
+                    android:id="@+id/radio_GPSUpdate"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:background="@drawable/card_background_selector"
+                    android:onClick="onRadioButtonClicked"
+                    android:text="GPS Update" />
+
+                <RadioButton
+                    android:id="@+id/radio_ViewLastMemo"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="1dp"
+                    android:background="@drawable/card_background_selector"
+                    android:onClick="onRadioButtonClicked"
+                    android:text="View Last Memo" />
+
+                <RadioButton
+                    android:id="@+id/radio_SalesMemo"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="1dp"
+                    android:background="@drawable/card_background_selector"
+                    android:checked="true"
+                    android:onClick="onRadioButtonClicked"
+                    android:text="Sales Memo" />
+
+                <RadioButton
+                    android:id="@+id/radio_CreditCollection"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="1dp"
+                    android:background="@drawable/card_background_selector"
+                    android:onClick="onRadioButtonClicked"
+                    android:text="Credit Collection" />
+
+                <RadioButton
+                    android:id="@+id/radio_CollectedList"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="1dp"
+                    android:background="@drawable/card_background_selector"
+                    android:onClick="onRadioButtonClicked"
+                    android:text="Collected List" />
+
+                <RadioButton
+                    android:id="@+id/radio_ProductReturn"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="1dp"
+                    android:background="@drawable/card_background_selector"
+                    android:onClick="onRadioButtonClicked"
+                    android:text="Bonus Party Affiliation" />
+            </RadioGroup>
+
+            <ScrollView
+                android:id="@+id/layThanaSpinner15"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:id="@+id/layThanaSpinner12"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical" >
+
+                    <RelativeLayout
+                        android:id="@+id/layThanaSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" >
+
+                        <TextView
+                            android:id="@+id/ThanaTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="35dp"
+                            android:layout_marginTop="5dp"
+                            android:paddingLeft="10dp"
+                            android:text="Thana : "
+                            android:textColor="@color/title_text_color"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <Spinner
+                            android:id="@+id/spThana"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="40dp"
+                            android:layout_toRightOf="@+id/ThanaTv" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/layMarketSpinner100"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                       >
+
+                        <TextView
+                            android:id="@+id/MarketTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="35dp"
+                            android:layout_marginTop="5dp"
+                            android:paddingLeft="10dp"
+                            android:text="Market : "
+                            android:textColor="@color/title_text_color"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <Spinner
+                            android:id="@+id/spMarket"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="40dp"
+                            android:layout_toRightOf="@+id/MarketTv" />
+
+                        <ImageView
+                            android:layout_marginTop="5dp"
+                            android:id="@+id/MarketLinkBtn"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_alignParentRight="true"
+                            android:background="@drawable/plus" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/layOutletTypeSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal" >
+
+                        <TextView
+                             android:id="@+id/OutletTypeTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:paddingLeft="10dp"
+                            android:text="Outlet Type : "
+                            android:textColor="@color/title_text_color"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <Spinner
+                            
+                             android:layout_toRightOf="@+id/OutletTypeTv" 
+                            android:id="@+id/spOutletType"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="40dp"
+                            android:layout_marginTop="2dp"
+                            android:layout_weight="1" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/layOutletSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal" >
+
+                        <TextView
+                             android:id="@+id/OutletTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="35dp"
+                            
+                            android:paddingLeft="10dp"
+                            android:text="Outlet : "
+                            android:textColor="@color/title_text_color"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <Spinner
+                            android:layout_toRightOf="@+id/OutletTv"
+                            android:id="@+id/spOutlet"
+                            android:layout_width="match_parent"
+                            android:visibility="gone"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="40dp"
+                            android:layout_marginTop="2dp"
+                            />
+
+                        <AutoCompleteTextView
+                            android:id="@+id/outltateauto"
+                            android:singleLine="true"
+                            android:layout_toRightOf="@+id/OutletTv"
+                            android:layout_marginRight="40dp"
+                            android:textSize="15dp"
+                            android:nextFocusUp="@id/outltateauto"
+                            android:nextFocusLeft="@id/outltateauto"
+                            android:layout_marginLeft="20dp"
+                            android:layout_marginTop="2dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:id="@+id/OuletlinkBtn"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_alignParentRight="true"
+                            android:layout_gravity="center"
+
+                            android:src="@drawable/plus" />
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layOutletSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:orientation="horizontal" >
+
+                        <Button
+                            android:id="@+id/buttonLogin"
+                            style="@style/LoginButton"
+                            android:text="Next"
+                            android:visibility="visible" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_marginBottom="15dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginLeft="10dp"
+                        android:weightSum="20"
+                        android:orientation="horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_weight="8"
+                            android:textStyle="bold"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:text="Last memo date:" />
+
+                        <TextView
+                            android:id="@+id/lastoutlatememodate"
+                            android:layout_width="0dp"
+                            android:layout_weight="11"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:text="No Outlate Selected" />
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,123 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"  
+	android:orientation="vertical"
+    android:background="@drawable/footer"  >
+    
+<!--     <LinearLayout 
+	        android:layout_width="match_parent"
+	        android:layout_height="match_parent" 
+	        android:orientation="horizontal"
+	        android:layout_marginTop="8dp" 
+	        android:weightSum="100" >
+	         
+            <TextView 
+                android:text="Start Something New"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:textColor="@color/text_color"
+            	android:layout_width="0dp"
+            	android:layout_height="match_parent"  
+            	android:layout_weight="90"
+            	android:gravity="center_vertical"
+            	android:paddingLeft="10dp" />
+             
+             <ImageView 
+            	android:layout_width="0dp"
+            	android:layout_height="match_parent" 
+            	android:background="@drawable/logo_footer" 
+            	android:layout_weight="10"  
+            	android:layout_marginRight="10dp" 
+            	android:layout_marginTop="8dp"
+	        	android:layout_marginBottom="8dp"
+            /> 
+	</LinearLayout>
+ --> 
+ <RelativeLayout 
+        android:id="@+id/sweep"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+       	android:layout_weight="3" 
+       	android:background="@drawable/footer5"
+        android:orientation="horizontal"   >
+         
+        <TextView 
+            android:text="Helping you live better"
+            android:textStyle="bold"
+            android:textSize="14sp" 
+            android:textColor="#fff"
+           	android:layout_width="wrap_content"
+           	android:layout_height="wrap_content"  
+           	android:gravity="center_vertical"
+           	android:paddingLeft="10dp"
+           	android:layout_alignParentLeft="true"
+        	android:layout_centerVertical="true" />
+        </RelativeLayout>
+   <!--  <RelativeLayout 
+        android:id="@+id/sweep"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+       	android:layout_weight="3" 
+       	android:background="@drawable/footer"
+        android:orientation="horizontal"   >
+         
+        <TextView 
+            android:text="Start Something New"
+            android:textStyle="bold"
+            android:textSize="14sp" 
+            android:textColor="@color/text_color"
+           	android:layout_width="wrap_content"
+           	android:layout_height="wrap_content"  
+           	android:gravity="center_vertical"
+           	android:paddingLeft="10dp"
+           	android:layout_alignParentLeft="true"
+        	android:layout_centerVertical="true" />
+         
+        <ImageView 
+            android:id="@+id/share"
+           	android:layout_width="wrap_content"
+           	android:layout_height="32dp" 
+           	android:background="@drawable/ic_share_white"  
+           	android:layout_marginRight="10dp" 
+           	android:layout_marginTop="8dp"
+        	android:layout_marginBottom="8dp"
+        	android:layout_alignParentRight="true"
+        	android:layout_centerVertical="true" />
+           
+        <ImageView 
+            android:id="@+id/youtube"
+           	android:layout_width="wrap_content"
+           	android:layout_height="32dp" 
+           	android:background="@drawable/ic_youtube_white"  
+           	android:layout_marginRight="13dp" 
+           	android:layout_marginTop="8dp"
+        	android:layout_marginBottom="8dp" 
+        	android:layout_centerVertical="true"
+        	android:layout_toLeftOf="@id/share" /> 
+         
+        <ImageView 
+            android:id="@+id/twiter"
+           	android:layout_width="32dp"
+           	android:layout_height="32dp" 
+           	android:background="@drawable/ic_twiter_white"  
+           	android:layout_marginRight="10dp" 
+           	android:layout_marginTop="8dp"
+        	android:layout_marginBottom="8dp" 
+        	android:layout_centerVertical="true"
+        	android:layout_toLeftOf="@id/youtube" /> 
+        
+        <ImageView 
+            android:id="@+id/facebook"
+           	android:layout_width="32dp"
+           	android:layout_height="32dp" 
+           	android:background="@drawable/ic_facebook_white"  
+           	android:layout_marginRight="5dp" 
+           	android:layout_marginTop="8dp"
+        	android:layout_marginBottom="8dp" 
+        	android:layout_centerVertical="true"
+        	android:layout_toLeftOf="@id/twiter" /> 
+    </RelativeLayout> -->
+ 
+    
+</LinearLayout>

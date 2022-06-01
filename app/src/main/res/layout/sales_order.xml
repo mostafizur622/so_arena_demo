@@ -1,0 +1,260 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="100" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="13" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/header" />
+    </LinearLayout>
+
+    <!-- __________________________________________ Buttons  ___________________________________________ -->
+
+    <LinearLayout
+        android:id="@+id/layout4"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="82"
+        android:background="@drawable/body6"
+        android:orientation="vertical" >
+
+        <LinearLayout
+            android:id="@+id/layoutBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" >
+
+            <LinearLayout
+                android:id="@+id/layMarketSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:visibility="gone" >
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_weight="1"
+                    android:text="Market : "
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spMarket"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layOutletSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone" >
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1"
+                    android:text="Outlet : "
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spOutlet"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_weight="1"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            
+                       <LinearLayout
+                android:id="@+id/ChallanNoLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" 
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1"
+                    android:text="Challan No : "
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spChallanNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/ClaimTypeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" 
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1"
+                    android:text="Claim Type : "
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spClaimType"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+            
+            
+            <LinearLayout
+                android:id="@+id/layThanaSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" >
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1"
+                    android:text="Product Category : "
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <Spinner
+                    android:id="@+id/spProductCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layMarketSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="31dp"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:weightSum="100">
+
+                     <TextView
+                    android:id="@+id/txtBonusParty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:visibility="invisible"
+                    android:textColor="#000"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:layout_weight="40"
+                    android:text="" />
+
+
+                <TextView
+                    android:id="@+id/txtGPSUpdate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_weight="30"
+                    android:gravity="center"
+                    android:text=""
+                    android:textColor="#000"
+                    android:visibility="visible" />
+
+
+                <TextView
+                    android:id="@+id/txtProgram"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_weight="30"
+                    android:gravity="center"
+                    android:visibility="visible"
+                    android:textColor="#DB7093"
+                    android:textStyle="bold"
+                    android:text="" />
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+ 
+                <TextView
+                    android:id="@+id/ProductName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_weight="1"
+                    android:text="Product Name : "
+                    android:textColor="@color/title_text_color"
+                    android:textSize="14sp" />
+
+                <ListView
+                    android:id="@+id/ProductListView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/ProductName"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="50dp"></ListView>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginTop="15dp"
+                    android:gravity="center"
+                    android:orientation="horizontal" >
+
+
+
+                    <Button
+
+                        android:layout_marginRight="10dp"
+                        android:id="@+id/VisitButton"
+                        style="@style/LoginButton"
+                        android:text="Visit"
+                        android:layout_alignParentLeft="true"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/NextButton"
+                        style="@style/LoginButton"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginRight="13dp"
+                        android:text="Next"
+                        android:visibility="visible" />
+
+                </RelativeLayout>
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- __________________________________________Footer ___________________________________________ -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" >
+
+        <include
+            android:layout_width="match_parent"
+            layout="@layout/footer" />
+    </LinearLayout>
+
+</LinearLayout>

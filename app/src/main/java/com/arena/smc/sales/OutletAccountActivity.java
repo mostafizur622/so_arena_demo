@@ -1,0 +1,1206 @@
+package com.arena.smc.sales;
+
+import java.lang.reflect.Member;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+
+
+import com.arena.smc.sales.updateoutletlocation.OutletLocationUpdateActivity;
+import com.arena.smc.util.ParentActivity;
+import com.arena.smc.util.TempData;
+import com.google.gson.Gson;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.os.Handler;
+import android.os.StrictMode;
+import android.util.DisplayMetrics;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
+import android.widget.AdapterView.OnItemClickListener;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.RadioButton;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.widget.AdapterView.OnItemSelectedListener;
+import android.widget.LinearLayout.LayoutParams;
+import android.widget.Spinner;
+
+import static com.arena.smc.util.TempData.BPSelected_bonus;
+import static com.arena.smc.util.TempData.BPSelected_option_id;
+import static com.arena.smc.util.TempData.BPSelected_policy_type;
+import static com.arena.smc.util.TempData.BPSelected_product;
+import static com.arena.smc.util.TempData.BPSelected_set;
+import static com.arena.smc.util.TempData.OldBPSelected_bonus;
+import static com.arena.smc.util.TempData.PolicySetRelation;
+import static com.arena.smc.util.TempData.policyArrayList;
+
+public class OutletAccountActivity extends ParentActivity implements OnClickListener,OnItemClickListener{
+
+    Button buttonLogin;
+    Spinner ThanaSp, MarketSp, OutletCategorySp,OutletSp;
+    int autoPos;
+    ArrayAdapter<String> dataAdapter;
+
+    ArrayList<String> ThanaID=new ArrayList<String>();
+    ArrayList<String> ThanaName=new ArrayList<String>();
+    String _ThanaID;
+
+
+    ArrayList<String> MarketID=new ArrayList<String>();
+    ArrayList<String> MarketName=new ArrayList<String>();
+    String _MarketID;
+
+
+    ArrayList<String> OutletCategoryID=new ArrayList<String>();
+    ArrayList<String> OutletCategoryName=new ArrayList<String>();
+    String _OutletCategoryID;
+
+
+    ArrayList<String> OutletID=new ArrayList<String>();
+    ArrayList<String> Is_Pharma_Type=new ArrayList<String>();
+    ArrayList<String> OutletCode=new ArrayList<String>();
+    ArrayList<String> OutletName=new ArrayList<String>();
+    ArrayList<String> ProjectID=new ArrayList<String>();
+    ArrayList<String> InstituteID=new ArrayList<String>();
+    ArrayList<String> BonusPartyType=new ArrayList<String>();
+    ArrayList<String> IsWithinGroup=new ArrayList<String>();
+
+//	ArrayList<String> InstituteID=new ArrayList<String>();
+
+    String _OutletID, _InstituteID, _ProjectID, OUTLET_ID="",_Is_Pharma_Type="",_is_group_within_group;
+
+	/*private Button btnBack, btnHome;
+	TextView HeaderTitleTv, CodeNoTv;
+	*/
+
+    public static final String[] titles = new String[] { "GPS Update",
+            "View Last Memo","Sales Memo","Credit Collection","Collected List","Bonus Party Affiliation"
+    };
+
+    public static final Integer[] images = { R.drawable.ic_launcher,
+            R.drawable.ic_launcher,R.drawable.ic_launcher,R.drawable.ic_launcher,R.drawable.ic_launcher,
+            R.drawable.ic_launcher
+    };
+
+    //	private ListView listView;
+    private List<RowItem> rowItems;
+
+    private Button btnBack, btnHome;
+    TextView HeaderTitleTv, CodeNoTv,lastoutlatememodate;
+    ScrollView layout4;
+    ArrayList<HashMap<String, String>> list;
+    CustomOutletAdapter radioAdapter;
+    AutoCompleteTextView outltateauto;
+    String Distributor_Id="",RSO_Id="",RSO_Code="";
+    public static final String MyPREFERENCES = "MyPrefs" ;
+    SharedPreferences sharedpreferences;
+
+    String itemName = "";
+
+    ImageView OuletlinkBtn,MarketLinkBtn;
+
+    RadioButton radio_GPSUpdate,radio_ViewLastMemo,radio_SalesMemo,radio_CreditCollection,radio_CollectedList,radio_ProductReturn;
+
+    DatabaseHandler db;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+        setContentView(R.layout.outlet_account111222);
+
+        /*
+        StrictMode.VmPolicy policy = new StrictMode.VmPolicy.Builder()
+                .detectLeakedClosableObjects()
+                .detectLeakedSqlLiteObjects()
+                .penaltyDeath()
+                .penaltyLog()
+                .build();
+        StrictMode.setVmPolicy(policy);
+        */
+
+        TextView txtUser=(TextView)findViewById(R.id.txtUser);
+        txtUser.setText(getPreference("UserName"));
+        db=new DatabaseHandler(this);
+
+        DisplayMetrics dm = new DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getMetrics(dm);
+        int width=dm.widthPixels/15;
+
+
+        LinearLayout layout = (LinearLayout)findViewById(R.id.layoutBg);
+        LayoutParams params = new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
+        params.setMargins(width, 0, width, 0);
+        layout.setLayoutParams(params);
+
+        radio_GPSUpdate = (RadioButton)findViewById(R.id.radio_GPSUpdate);
+        outltateauto = findViewById(R.id.outltateauto);
+        layout4 = findViewById(R.id.layThanaSpinner15);
+        radio_ViewLastMemo = (RadioButton)findViewById(R.id.radio_ViewLastMemo);
+        radio_SalesMemo = (RadioButton)findViewById(R.id.radio_SalesMemo);
+        radio_CreditCollection = (RadioButton)findViewById(R.id.radio_CreditCollection);
+        radio_CollectedList = (RadioButton)findViewById(R.id.radio_CollectedList);
+        radio_ProductReturn = (RadioButton)findViewById(R.id.radio_ProductReturn);
+
+
+        buttonLogin = (Button)findViewById(R.id.buttonLogin);
+
+        ThanaSp = (Spinner)findViewById(R.id.spThana);
+        MarketSp = (Spinner)findViewById(R.id.spMarket);
+        OutletCategorySp = (Spinner)findViewById(R.id.spOutletType);
+        OutletSp = (Spinner)findViewById(R.id.spOutlet);
+
+        HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
+        CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
+        lastoutlatememodate = (TextView)findViewById(R.id.lastoutlatememodate);
+        HeaderTitleTv.setText("Access Retailer Account");
+        CodeNoTv.setText(getPreference("SO"));
+
+        initiateButtons(btnBack, R.id.btn_back);
+        initiateButtons(btnHome, R.id.btn_home);
+
+        MarketLinkBtn = (ImageView)findViewById(R.id.MarketLinkBtn);
+        OuletlinkBtn = (ImageView)findViewById(R.id.OuletlinkBtn);
+
+        itemName = radio_SalesMemo.getText().toString();
+        radio_GPSUpdate.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+                buttonLogin.setEnabled(true);
+                Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_GPSUpdate.getText().toString());
+                itemName = radio_GPSUpdate.getText().toString();
+            }
+        });
+        radio_ViewLastMemo.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+                buttonLogin.setEnabled(true);
+                Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_ViewLastMemo.getText().toString());
+                itemName = radio_ViewLastMemo.getText().toString();
+            }
+        });
+        radio_SalesMemo.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+                buttonLogin.setEnabled(true);
+                Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_SalesMemo.getText().toString());
+                itemName = radio_SalesMemo.getText().toString();
+            }
+        });
+        radio_CreditCollection.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+                buttonLogin.setEnabled(true);
+                Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_CreditCollection.getText().toString());
+                itemName = radio_CreditCollection.getText().toString();
+            }
+        });
+        radio_CollectedList.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+                buttonLogin.setEnabled(true);
+                Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_CollectedList.getText().toString());
+                itemName = radio_CollectedList.getText().toString();
+            }
+        });
+
+        radio_ProductReturn.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+                buttonLogin.setEnabled(true);
+                Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_ProductReturn.getText().toString());
+                itemName = radio_ProductReturn.getText().toString();
+            }
+        });
+
+        MarketLinkBtn.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(true);
+                Intent idn = new Intent(OutletAccountActivity.this,SO_Create_New_MarketActivity.class);
+                idn.putExtra("PathName", "OutletAccount");
+                startActivity(idn);
+                finish();
+            }
+        });
+
+        OuletlinkBtn.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(true);
+                Intent idn = new Intent(OutletAccountActivity.this,SO_New_OutletActivity.class);
+                idn.putExtra("PathName", "OutletAccount");
+                startActivity(idn);
+                finish();
+            }
+        });
+
+
+
+        ThanaParse();
+        OutletCategoriesTableParse();
+
+        //.................spinnner selecton................................
+
+
+
+
+
+        //.................spinnner selecton................................
+
+
+        ThanaSp.setOnItemSelectedListener(new OnItemSelectedListener() {
+
+            @Override
+            public void onItemSelected(AdapterView<?> arg0, View arg1,
+                                       int arg2, long arg3) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(true);
+                _ThanaID = ThanaID.get(arg2);
+                String name = ThanaName.get(arg2);
+                savePreference("Thana", name);
+                savePreference("thanaID", _ThanaID);
+
+                MarketParse(_ThanaID);
+                Log.e("****************", "&&&&&&&&&&&&&&&&&&&&&&"+_ThanaID+"     "+name);
+                if(!ThanaID.equals("00"))
+                {
+
+                }
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> arg0) {
+                // TODO Auto-generated method stub
+
+            }
+        });
+
+
+        /*layout4.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                outltateauto.setText(getPreference("FIscalyearCode"));
+                hideKeyboard(OutletAccountActivity.this);
+            }
+        });*/
+
+
+        layout4.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+
+                outltateauto.setText(getPreference("FIscalyearCode"));
+                hideKeyboard(OutletAccountActivity.this);
+                outltateauto.dismissDropDown();
+                return true;
+            }
+        });
+
+        MarketSp.setOnItemSelectedListener(new OnItemSelectedListener() {
+
+            @Override
+            public void onItemSelected(AdapterView<?> arg0, View arg1,
+                                       int arg2, long arg3) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(true);
+                _MarketID = MarketID.get(arg2);
+                savePreference("MarketID", _MarketID);
+                String Market_name = MarketName.get(arg2);
+                savePreference("Market", Market_name);
+
+                //OutletCategoriesTableParse();
+
+                Log.e("****************", "&&&&&&&&&&&&&&&&&&&&&&_Market  "+_MarketID+"     "+Market_name);
+
+
+                if(!_MarketID.equals("00"))
+                {
+                    if(MarketID.size()>0 && OutletCategoryID.size()>0)
+                        OutletAllTableParse(_MarketID,OutletCategoryID.get(OutletCategorySp.getSelectedItemPosition()));
+                }
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> arg0) {
+                // TODO Auto-generated method stub
+
+            }
+        });
+
+        OutletCategorySp.setOnItemSelectedListener(new OnItemSelectedListener() {
+
+            @Override
+            public void onItemSelected(AdapterView<?> arg0, View arg1,
+                                       int arg2, long arg3) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(true);
+                _OutletCategoryID = OutletCategoryID.get(arg2);
+                savePreference("OutletCategoryID", _OutletCategoryID);
+                String _OutletCategoryName = OutletCategoryName.get(arg2);
+                savePreference("OutletCategoryName", _OutletCategoryName);
+
+                // OutletTableParse();
+
+                Log.e("****************", "&&&&&&&&&&&&&&&&&&&&&& OutletCategoryName  "+_OutletCategoryID+"     "+_OutletCategoryName);
+
+
+                Log.e("MarketID size", "...."+MarketID.size());
+                Log.e("utletCategoryID size", "...."+OutletCategoryID.size());
+                Log.e("utletCategoryID size", "...."+MarketSp.getSelectedItemPosition());
+
+                if(MarketSp.getSelectedItemPosition()>=0)
+                {
+                    if(MarketID.size()>0 && OutletCategoryID.size()>0)
+                    {
+
+                        OutletAllTableParse(MarketID.get(MarketSp.getSelectedItemPosition()),_OutletCategoryID);
+                    }
+                }
+
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> arg0) {
+                // TODO Auto-generated method stub
+
+            }
+        });
+
+        outltateauto.setOnItemClickListener(new OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int arg2, long id) {
+
+                buttonLogin.setEnabled(true);
+                autoPos=OutletName.indexOf(dataAdapter.getItem(arg2));
+
+                _OutletID = OutletID.get(autoPos);
+
+
+
+                Log.e("UUUUUUUUUUUUUUUUUU","UUUUUUUUUUU  _OutletID  UUUUUUUUUUUUU "+_OutletID);
+                String _OutletCode = OutletCode.get(autoPos);
+                String _OutletName = OutletName.get(autoPos);
+                String ins = InstituteID.get(autoPos);
+                String ngo = ProjectID.get(autoPos);
+                String is_withinGroup = IsWithinGroup.get(autoPos);
+
+                savePreference("FIscalyearCode", _OutletName) ;
+                savePreference("FiscalYearID", _OutletID) ;
+                setLastMemoDate(_OutletID);
+                savePreference("BonusPartyType", BonusPartyType.get(arg2));
+                savePreference("Is_WithinGroup", is_withinGroup);
+
+                Log.e("------------","--  is_withinGroup  -- "+is_withinGroup);
+                Log.e("------------","--  Is_WithinGroup  -- "+getPreference("Is_WithinGroup"));
+
+                TempData.OutletID= _OutletID;
+                TempData.OutletName=_OutletName;
+
+                TempData.TargetCustomer = ngo;
+                TempData.InstituteID = ins;
+
+
+                Log.e("TargetCustomer", " "+ngo);
+                Log.e("InstituteID", " "+ins);
+
+
+                if(!_OutletID.equals("00"))
+                {
+                    savePreference("OutletCode", _OutletCode);
+
+
+                }
+
+                InputMethodManager in = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                in.hideSoftInputFromWindow(view.getApplicationWindowToken(), 0);
+            }
+        });
+
+
+        OutletSp.setOnItemSelectedListener(new OnItemSelectedListener() {
+
+            @Override
+            public void onItemSelected(AdapterView<?> arg0, View arg1,
+                                       int arg2, long arg3) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(true);
+                _OutletID = OutletID.get(arg2);
+
+                Log.e("UUUUUUUUUUUUUUUUUU","UUUUUUUUUUU  _OutletID  UUUUUUUUUUUUU "+_OutletID);
+                String _OutletCode = OutletCode.get(arg2);
+                String _OutletName = OutletName.get(arg2);
+                String ins = InstituteID.get(arg2);
+                String ngo = ProjectID.get(arg2);
+                String is_withinGroup = IsWithinGroup.get(arg2);
+
+                savePreference("FIscalyearCode", _OutletName);
+                savePreference("FiscalYearID", _OutletID) ;
+                savePreference("BonusPartyType", BonusPartyType.get(arg2));
+                savePreference("Is_WithinGroup", is_withinGroup);
+
+                Log.e("------------","--  is_withinGroup  -- "+is_withinGroup);
+                Log.e("------------","--  Is_WithinGroup  -- "+getPreference("Is_WithinGroup"));
+
+                TempData.OutletID= _OutletID;
+                TempData.OutletName=_OutletName;
+
+                TempData.TargetCustomer = ngo;
+                TempData.InstituteID = ins;
+
+
+                Log.e("TargetCustomer", " "+ngo);
+                Log.e("InstituteID", " "+ins);
+
+
+                if(!_OutletID.equals("00"))
+                {
+                    savePreference("OutletCode", _OutletCode);
+                }
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> arg0) {
+                // TODO Auto-generated method stub
+
+            }
+        });
+
+        buttonLogin.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(false);
+                TempData.SaleScreen="OutletAccount";
+                if(CheckOutletValidation())
+                {
+                    TempData.MarketID= _MarketID;
+                    Log.e("GGGGGGGGGGGGGGGGGGGGG", "DDDDDDDDDDDDDDDDDDDDDDDDDDDDd"+_Is_Pharma_Type);
+
+
+                    Cursor c5 = db.rawQuery("SELECT * FROM outlets where outlet_id = "+"'"+_OutletID+"'");
+                    Log.e("query100","SELECT * FROM outlets where outlet_id = "+"'"+_OutletID+"'");
+                    if (c5 != null) {
+                        if (c5.moveToFirst()) {
+                            do {
+
+
+                                _Is_Pharma_Type = c5.getString(c5.getColumnIndex("pharma_type"));
+
+                                Log.e("PHARMA TYPE", "................."+_Is_Pharma_Type);
+
+                                savePreference("PharmaType", _Is_Pharma_Type);
+
+                            } while (c5.moveToNext());
+                        }
+                    }
+
+
+                    if(itemName.equalsIgnoreCase("GPS Update"))
+                    {
+                        Intent idn = new Intent(OutletAccountActivity.this, GPSUpdated.class);
+                        startActivity(idn);
+                        finish();
+                    }
+
+                    if(itemName.equalsIgnoreCase("View Last Memo"))
+                    {
+                        Intent idn = new Intent(OutletAccountActivity.this, LastMemoViewActivity.class);
+                        startActivity(idn);
+                        finish();
+                    }
+
+                    if(itemName.equals("Sales Memo"))
+                    {
+                        BPSelected_bonus.clear();
+                        BPSelected_product.clear();
+                        BPSelected_set.clear();
+                        BPSelected_policy_type.clear();
+                        BPSelected_option_id.clear();
+                        policyArrayList.clear();
+                        PolicySetRelation.clear();
+
+                        Log.e("Selected_bonus_old",new Gson().toJson(OldBPSelected_bonus));
+                        Log.e("Selected_bonus",new Gson().toJson(BPSelected_bonus));
+
+                        savePreference("Market", MarketSp.getSelectedItem().toString());
+                        savePreference("Thana", ThanaSp.getSelectedItem().toString());
+
+                        TempData.tempThana=ThanaSp.getSelectedItem().toString();
+                        TempData.tempMarket=MarketSp.getSelectedItem().toString();
+
+
+                        Log.e("TempData.tempMarket", ".................."+MarketSp.getSelectedItem().toString());
+                        Log.e("TempData.tempThana", ".............."+ThanaSp.getSelectedItem().toString());
+
+                        /* This below code is not needed
+                        String outletId = "";
+                        Cursor c = db.rawQuery("SELECT * FROM product_boolean_table where outlet_id = "+"'"+_OutletID+"'");
+                        if (c != null) {
+                            if (c.moveToFirst()) {
+                                do {
+                                    outletId = c.getString(c.getColumnIndex("outlet_id"));
+                                    Log.e("EEEEEEEEEEEEEEEEEE", "---------------------- outletId" +outletId);
+                                    if(outletId.equals(_OutletID))
+                                        OUTLET_ID = outletId;
+
+                                    } while (c.moveToNext());
+                            }
+                        }
+
+
+                        Log.e("EEEEEEEEEEEEEEEEEE", "KKKKKKKKKKKKKKKKKKKKK OUTLET_ID" +OUTLET_ID);
+
+                        Log.e("EEEEEEEEEEEEEEEEEE", "KKKKKKKKKKKKKKKKKKKKK OUTLET_ID" +_OutletID);
+
+                    */
+                        //OUTLET_ID = _OutletID;
+					/*if(OUTLET_ID.equals(_OutletID))
+					{
+						//db.excQuery("UPDATE product_boolean_table SET  boolean='false'  WHERE  outlet_id='"+ TempData.FiscalYearID +"'");
+						TempData.editMemo="false";
+
+						Log.e("EEEEEEEEEEEEEEEEEE", "UUUUUUUUUUUUUUUUUUU+++ OUTLET_ID" +OUTLET_ID);
+						Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
+						idn.putExtra("FiscalYearID", _OutletID);
+						startActivity(idn);
+						finish();
+					}
+					else
+					{*/
+
+					    //Cursor c2 = db.rawQuery("SELECT * FROM products ORDER BY product_order ASC");
+                        Cursor c2 = db.rawQuery("SELECT P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id FROM products P INNER JOIN so_stocks SS ON P.product_id=SS.product_id group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC");
+                        if (c2 != null) {
+                            if (c2.moveToFirst()) {
+                                do {
+
+                                    Log.e("EEEEEEEEEEEEEEEEEE", "-----------***********----------");
+
+
+                                    String so_id = c2.getString(c2.getColumnIndex("so_id"));
+                                    String product_id = c2.getString(c2.getColumnIndex("product_id"));
+                                    String product_name = c2.getString(c2.getColumnIndex("product_name"));
+                                    String product_quantity = c2.getString(c2.getColumnIndex("quantity"));
+                                    String product_category_id = c2.getString(c2.getColumnIndex("product_category_id"));
+                                    String product_type_id = c2.getString(c2.getColumnIndex("product_type_id"));
+
+
+                                    savePreference(product_id, "0.0");
+
+                                    String query="SELECT * FROM product_boolean_table WHERE product_id='"+product_id+"' AND outlet_id='"+ _OutletID+"'";
+                                    Log.e("ProductInsertCheckQuery", query);
+                                    Log.e("productcheck","SELECT * FROM product_boolean_table WHERE product_id='"+product_id+"' AND outlet_id='"+ _OutletID+"'");
+                                    Cursor c1=db.rawQuery(query);
+                                    if(c1.getCount()==0)
+                                    {
+                                        HashMap<String,String> map=new HashMap<String,String>();
+                                        map.put("so_id", so_id);
+                                        map.put("outlet_id", _OutletID);
+                                        map.put("product_id", product_id);
+                                        map.put("quantity", product_quantity);
+                                        map.put("boolean","false" );
+                                        map.put("product_category_id", product_category_id);
+                                        map.put("product_type_id", product_type_id);
+
+                                        db.InsertTable(map, "product_boolean_table");
+                                    }
+                                } while (c2.moveToNext());
+                            }
+                        }
+
+                        //Log.e("EEEEEEEEEEEEEEEEEE", "UUUUUUUUUUUUUUUUUUU*** OUTLET_ID" +OUTLET_ID);
+
+                        savePreference("Market", MarketSp.getSelectedItem().toString());
+                        savePreference("Thana", ThanaSp.getSelectedItem().toString());
+
+                        TempData.tempThana=ThanaSp.getSelectedItem().toString();
+                        TempData.tempMarket=MarketSp.getSelectedItem().toString();
+                        savePreference("BonusPartyType", BonusPartyType.get(autoPos));
+
+                        Log.e("TempData.tempMarket", ".................."+MarketSp.getSelectedItem().toString());
+                        Log.e("TempData.tempThana", ".............."+ThanaSp.getSelectedItem().toString());
+                        Log.e("BonusPartyType", ".............."+ BonusPartyType.get(autoPos));
+
+                        TempData.editMemo="false";
+                        Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
+                        idn.putExtra("FiscalYearID", _OutletID);
+                        startActivity(idn);
+                        finish();
+
+//					}
+
+
+                    }
+                    if(itemName.equalsIgnoreCase("Credit Collection"))
+                    {
+                        Intent idn = new Intent(OutletAccountActivity.this, CreditHistoryActivity.class);
+                        startActivity(idn);
+                        finish();
+                    }
+                    if(itemName.equalsIgnoreCase("Collected List"))
+                    {
+                        Intent idn = new Intent(OutletAccountActivity.this, CollectedListActivity.class);
+                        startActivity(idn);
+                        finish();
+                    }
+
+//                    if(itemName.equalsIgnoreCase("Outlet Return NCP to SO"))
+//                    {
+//
+//                        Intent idn = new Intent(OutletAccountActivity.this, SO_ProductReturnActivity.class);
+//                        TempData.RerurnProductDetails.clear();
+//                        TempData.SelectedProductList.clear();
+//                        idn.putExtra("From", "MEMO");
+//                        TempData.FiscalYearID=getPreference("FiscalYearID");
+//                        startActivity(idn);
+//                        finish();
+//
+//                    }
+                    if(itemName.equalsIgnoreCase("Bonus Party Affiliation")){
+                        Intent intent = new Intent(OutletAccountActivity.this, BonusPartyAffiliationActivity.class);
+                        intent.putExtra("Name","OutletAccountActivity");
+                        intent.putExtra("FiscalYearID",_OutletID);
+                        startActivity(intent);
+                        finish();
+                    }
+
+/*				Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
+				idn.putExtra("FiscalYearID", _OutletID);
+				startActivity(idn);
+				finish();*/
+
+                }
+
+            }
+
+        });
+
+
+        outltateauto.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!outltateauto.getText().toString().equalsIgnoreCase(""))
+                outltateauto.setText("");
+                else
+                    outltateauto.showDropDown();
+               /* new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+
+                    }
+                },10);*/
+
+
+            }
+        });
+
+        outltateauto.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (!hasFocus) {
+
+                }
+            }
+        });
+    }
+
+    private void setLastMemoDate(String outletID) {
+
+        Cursor memodate = db.rawQuery("SELECT memo_date FROM memos WHERE outlet_id ='"+outletID+"' ORDER by _id DESC LIMIT 1");
+        memodate.moveToFirst();
+        if (memodate!=null & memodate.getCount()>0){
+            lastoutlatememodate.setText(memodate.getString(0));
+
+        }else {
+            lastoutlatememodate.setText("NO Memo in Last 40 days");
+        }
+    }
+
+    public int getPosofOutlate(String id){
+
+        for (int i = 0; i<OutletID.size();i++){
+            if (OutletID.get(i).equalsIgnoreCase(id)){
+                Log.e("match",OutletID.get(i)+" "+id+" "+i+" "+OutletID.size());
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public boolean CheckOutletValidation()
+    {
+
+        if(OutletName.size()<=0 || outltateauto.getText().toString().trim().equalsIgnoreCase("")|| getPreference("FiscalYearID").equalsIgnoreCase("NO PREFERENCE") || getPreference("FiscalYearID").equalsIgnoreCase(""))
+        {
+            Toast.makeText(getApplicationContext(), "Select outlet first!", Toast.LENGTH_LONG).show();
+            return false;
+        }
+
+        return true;
+
+    }
+
+    public void initiateButtons(Button btn, int id)
+    {
+        btn = (Button) findViewById(id);
+        btn.setOnClickListener((OnClickListener) this);
+    }
+
+    private void ThanaParse()
+    {
+        buttonLogin.setEnabled(true);
+        ThanaID.clear();
+        ThanaName.clear();
+        Cursor c = db.rawQuery("SELECT * FROM thana ORDER BY thana_name ASC");
+        if (c != null) {
+            if (c.moveToFirst()) {
+                do {
+
+                    String Thana_Id = c.getString(c.getColumnIndex("thana_id"));
+                    String Thana_Name = c.getString(c.getColumnIndex("thana_name"));
+
+                    ThanaID.add(Thana_Id);
+                    ThanaName.add(Thana_Name);
+
+                } while (c.moveToNext());
+            }
+
+            ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(OutletAccountActivity.this,R.layout.spinner_text, ThanaName);
+            dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            ThanaSp.setAdapter(dataAdapter);
+
+            if(!getPreference("thanaID").equalsIgnoreCase("NO PREFERENCE")&&!getPreference("thanaID").equalsIgnoreCase(""))
+            {
+                int SelectedPos=ThanaID.indexOf(getPreference("thanaID"));
+                Log.e("MARKET POS:", ".........."+SelectedPos);
+                ThanaSp.setSelection(SelectedPos);
+            }
+
+
+        }
+
+    }
+
+    private void MarketParse(String Thana_ID)
+    {
+        MarketID.clear();
+        MarketName.clear();
+        Cursor c = db.rawQuery("SELECT * FROM markets where thana_id="+"'"+Thana_ID+"' and isDeactivated!='1' ORDER BY market_name COLLATE NOCASE ASC");
+        if (c != null) {
+            if (c.moveToFirst()) {
+                do {
+
+                    String Market_Id = c.getString(c.getColumnIndex("market_id"));
+                    String Market_Name = c.getString(c.getColumnIndex("market_name"));
+
+                    MarketID.add(Market_Id);
+                    MarketName.add(Market_Name);
+
+
+                } while (c.moveToNext());
+            }
+
+            if (MarketID.size()==0){
+                savePreference("FIscalyearCode","");
+                savePreference("FiscalYearID","");
+                outltateauto.setText("");
+            }
+            ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(OutletAccountActivity.this,R.layout.spinner_text, MarketName);
+            dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            MarketSp.setAdapter(dataAdapter);
+            if(!getPreference("MarketID").equalsIgnoreCase("NO PREFERENCE")&&!getPreference("MarketID").equalsIgnoreCase(""))
+            {
+                int SelectedPos=MarketID.indexOf(getPreference("MarketID"));
+                Log.e("MARKET POS:", ".........."+SelectedPos);
+                MarketSp.setSelection(SelectedPos);
+            }
+
+        }
+
+    }
+
+    private void OutletCategoriesTableParse()
+    {
+        buttonLogin.setEnabled(true);
+        OutletCategoryID.clear();
+        OutletCategoryName.clear();
+        OutletCategoryID.add("0");
+        OutletCategoryName.add("All");
+
+        Cursor c = db.rawQuery("SELECT * FROM outlet_categories ORDER BY outlet_category_name COLLATE NOCASE ASC");
+        if (c != null) {
+            if (c.moveToFirst()) {
+                do {
+
+                    String outlet_category_id = c.getString(c.getColumnIndex("outlet_category_id"));
+                    String outlet_category_name = c.getString(c.getColumnIndex("outlet_category_name"));
+
+                    OutletCategoryID.add(outlet_category_id);
+                    OutletCategoryName.add(outlet_category_name);
+
+                } while (c.moveToNext());
+            }
+
+            ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(OutletAccountActivity.this,R.layout.spinner_text, OutletCategoryName);
+            dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            OutletCategorySp.setAdapter(dataAdapter);
+
+            if(!getPreference("OutletCategoryID").equalsIgnoreCase("NO PREFERENCE")&&!getPreference("OutletCategoryID").equalsIgnoreCase(""))
+            {
+                int SelectedPos=OutletCategoryID.indexOf(getPreference("OutletCategoryID"));
+                Log.e("Category POS:", ".........."+SelectedPos);
+                OutletCategorySp.setSelection(SelectedPos);
+            }
+
+        }
+
+    }
+
+    private void OutletAllTableParse( String marketID,String typeID)
+    {
+
+        OutletID.clear();
+        OutletCode.clear();
+        OutletName.clear();
+        ProjectID.clear();
+        InstituteID.clear();
+        IsWithinGroup.clear();
+        BonusPartyType.clear();
+
+        Cursor c;
+        String Query ;
+        if(typeID.equalsIgnoreCase("0")) {
+            Query = "SELECT * FROM outlets  WHERE market_id='" + marketID + "' and isDeactivated!='1' ORDER BY outlet_name COLLATE NOCASE ASC";
+            c = db.rawQuery(Query);
+        }
+        else {
+            Query ="SELECT * FROM outlets  WHERE market_id='" + marketID + "' AND outlet_category_id='" + typeID + "' and isDeactivated!='1' ORDER BY outlet_name COLLATE NOCASE ASC";
+            c = db.rawQuery(Query);
+
+        }
+
+        Log.e("courser count",Query+" "+c.getCount()+"");
+        if (c != null) {
+            if (c.moveToFirst()) {
+                do {
+
+                    String outlet_id = c.getString(c.getColumnIndex("outlet_id"));
+                    String outlet_code = c.getString(c.getColumnIndex("outlet_code"));
+                    String outlet_name = c.getString(c.getColumnIndex("outlet_name"));
+                    String institute_id = c.getString(c.getColumnIndex("ngo_ins_id"));
+                    String project_id = c.getString(c.getColumnIndex("isNgo"));
+                    String bonusPartyType = c.getString(c.getColumnIndex("bonus_party_type"));
+                    String is_within_group = c.getString(c.getColumnIndex("is_within_group"));
+
+                    Log.e("is_within_group",project_id);
+
+                    BonusPartyType.add(bonusPartyType);
+                    OutletID.add(outlet_id);
+                    Log.e("outlateID",outlet_id);
+                    OutletCode.add(outlet_code);
+                    OutletName.add(outlet_name);
+                    ProjectID.add(project_id);
+                    InstituteID.add(institute_id);
+                    IsWithinGroup.add(is_within_group);
+
+                } while (c.moveToNext());
+            }
+
+            for(int i=0;i<OutletName.size();i++)
+            {
+                Log.e("OUTLET_NAME:",OutletName.get(i));
+                Log.e("OUTLET_ID:",OutletID.get(i));
+
+            }
+
+
+
+           dataAdapter = new ArrayAdapter<String>(OutletAccountActivity.this,R.layout.outlet_dw, OutletName);
+            dataAdapter.setDropDownViewResource(R.layout.simple_spinner_dropdown_item);
+            OutletSp.setAdapter(dataAdapter);
+            outltateauto.setAdapter(dataAdapter);
+            outltateauto.setThreshold(1);
+
+
+
+
+
+
+            if(!getPreference("FiscalYearID").equalsIgnoreCase("NO PREFERENCE")&&!getPreference("FiscalYearID").equalsIgnoreCase(""))
+            {
+                int SelectedPos= OutletID.indexOf(getPreference("FiscalYearID").trim());
+               if (SelectedPos>=0) {
+                   Log.e("OUTlET POS:", ".........." + SelectedPos + " " + getPreference("FiscalYearID") + " " + OutletID.size());
+                   OutletSp.setSelection(SelectedPos);
+                   outltateauto.setListSelection(SelectedPos);
+                 outltateauto.setText(OutletName.get(SelectedPos));
+                   savePreference("Is_WithinGroup", IsWithinGroup.get(SelectedPos));
+                   savePreference("FIscalyearCode",OutletName.get(SelectedPos));
+                   TempData.OutletID= OutletID.get(SelectedPos);
+                   Log.e("IamIN","3");
+                   TempData.OutletName=OutletName.get(SelectedPos);
+                   setLastMemoDate(TempData.OutletID);
+                   _OutletID = OutletID.get(SelectedPos);
+                   Log.e("_OutletId",_OutletID);
+                   TempData.TargetCustomer = ProjectID.get(SelectedPos);
+                   TempData.InstituteID = InstituteID.get(SelectedPos);
+                //   savePreference("FiscalYearID",_OutletID);
+               }else {
+                   if (OutletName.size()>0) {
+                       Log.e("IamIN","2");
+                      outltateauto.setText(OutletName.get(0));
+                       savePreference("Is_WithinGroup", IsWithinGroup.get(0));
+                       savePreference("FIscalyearCode",OutletName.get(0));
+                       TempData.OutletID = OutletID.get(0);
+                       TempData.OutletName = OutletName.get(0);
+                       setLastMemoDate(TempData.OutletID);
+                       _OutletID = OutletID.get(0);
+                       Log.e("_Out_OutletId",_OutletID);
+                       TempData.TargetCustomer = ProjectID.get(0);
+                       TempData.InstituteID = InstituteID.get(0);
+                     savePreference("FiscalYearID",_OutletID);
+                   }
+                   else
+                       outltateauto.setText("");
+               }
+            }else {
+                if (OutletName.size()>0) {
+                    Log.e("IamIN","1");
+                    outltateauto.setText(OutletName.get(0));
+                    savePreference("Is_WithinGroup", IsWithinGroup.get(0));
+                    savePreference("FIscalyearCode",OutletName.get(0));
+                    TempData.OutletID = OutletID.get(0);
+                    _OutletID = OutletID.get(0);
+                    TempData.OutletName = OutletName.get(0);
+                    setLastMemoDate(TempData.OutletID);
+                    TempData.TargetCustomer = ProjectID.get(0);
+                    TempData.InstituteID = InstituteID.get(0);
+                    savePreference("FiscalYearID",_OutletID);
+                    Log.e("OutValue_OutletId",_OutletID);
+                }
+                else
+                    outltateauto.setText("");
+                savePreference("Is_WithinGroup", "0");
+
+            }
+
+        }
+
+    }
+
+    private void OutletTableParse()
+    {
+
+        OutletID.clear();
+        OutletCode.clear();
+        OutletName.clear();
+        Is_Pharma_Type.clear();
+
+
+
+        Cursor c = db.rawQuery("SELECT * FROM outlets where outlet_category_id="+"'"+_OutletCategoryID+"'"+" and market_id="+"'"+_MarketID+"' ORDER BY outlet_name ASC");
+        if (c != null) {
+            if (c.moveToFirst()) {
+                do {
+
+                    String outlet_id = c.getString(c.getColumnIndex("outlet_id"));
+                    String outlet_code = c.getString(c.getColumnIndex("outlet_code"));
+                    String outlet_name = c.getString(c.getColumnIndex("outlet_name"));
+
+
+
+                    OutletID.add(outlet_id);
+                    OutletCode.add(outlet_code);
+                    OutletName.add(outlet_name);
+
+
+                } while (c.moveToNext());
+            }
+
+            ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(OutletAccountActivity.this,R.layout.spinner_text, OutletName);
+            dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            OutletSp.setAdapter(dataAdapter);
+        }
+
+    }
+
+    public static void hideKeyboard(Activity activity) {
+        InputMethodManager imm = (InputMethodManager) activity.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        //Find the currently focused view, so we can grab the correct window token from it.
+        View view = activity.getCurrentFocus();
+        //If no view currently has focus, create a new one, just so we can grab a window token from it
+        if (view == null) {
+            view = new View(activity);
+        }
+        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        // TODO Auto-generated method stub
+        if(keyCode==KeyEvent.KEYCODE_BACK)
+        {
+            Intent idd = new Intent(OutletAccountActivity.this, MainActivity.class);
+            startActivity(idd);
+            finish();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+
+    }
+
+    @Override
+    public void onClick(View v) {
+        // TODO Auto-generated method stub
+        if(v.getId()==R.id.btn_back)
+        {
+
+            Intent idd = new Intent(OutletAccountActivity.this, MainActivity.class);
+            startActivity(idd);
+            finish();
+        }
+
+        else if(v.getId()==R.id.btn_home){
+            Intent intent = new Intent(OutletAccountActivity.this, MainActivity.class);
+            startActivity(intent);
+            finish();
+        }
+    }
+
+
+    @Override
+    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+        // TODO Auto-generated method stub
+        Intent intent;
+
+		/*radioAdapter.setSelectedLocation(position);
+		radioAdapter.notifyDataSetChanged();*/
+
+		/*switch (position) {
+		case 0:
+
+			intent = new Intent(OutletAccountActivity.this, GPSUpdated.class);
+			startActivity(intent);
+			finish();
+			break;
+
+		case 1:
+			intent = new Intent(OutletAccountActivity.this, LastLiftingActivity.class);
+			startActivity(intent);
+			finish();
+			break;
+		case 2:
+			intent = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
+			startActivity(intent);
+			finish();
+			break;
+
+			case 3:
+			intent = new Intent(OutletAccountActivity.this, CreditHistoryActivity.class);
+			startActivity(intent);
+			finish();
+			break;
+
+		case 4:
+			intent = new Intent(OutletAccountActivity.this, CollectedListActivity.class);
+			startActivity(intent);
+			finish();
+			break;
+		case 5:
+			intent = new Intent(OutletAccountActivity.this, MarketProductReturnActivity.class);
+			startActivity(intent);
+			finish();
+			break;*/
+		/*case 5:
+			intent = new Intent(OutletAccountDetailsActivity.this, RSO_Commissions_Activity.class);
+			startActivity(intent);
+			finish();
+			break;
+		case 6:
+			intent = new Intent(OutletAccountDetailsActivity.this, Market_Photo_upload_Activation.class);
+			startActivity(intent);
+			finish();
+			break;
+		case 7:
+			intent = new Intent(OutletAccountDetailsActivity.this, TopBottom_List_Activity.class);
+			startActivity(intent);
+			finish();
+			break;
+
+		case 8:
+			intent = new Intent(OutletAccountDetailsActivity.this, New_Outlet_Create_Activation.class);
+			startActivity(intent);
+			finish();
+			break;
+
+		case 9:
+			intent = new Intent(OutletAccountDetailsActivity.this, Pending_Market_Upload_Activity.class);
+			startActivity(intent);
+			finish();
+			break;
+
+		case 10:
+			intent = new Intent(OutletAccountDetailsActivity.this, PendingSMSRequest_Activity.class);
+			startActivity(intent);
+			finish();
+			break;
+
+
+		default:
+			break;*/
+//		}
+    }
+
+}

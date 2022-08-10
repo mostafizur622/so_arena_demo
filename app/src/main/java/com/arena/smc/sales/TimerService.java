@@ -17,7 +17,7 @@ public class TimerService extends Service {
 	public static final long NOTIFY_INTERVAL = 10*1000; // 30minute
     private Handler mHandler = new Handler();
     private Timer mTimer = null;
- 
+
     @Override
     public IBinder onBind(Intent intent) {
         return null;
@@ -37,7 +37,7 @@ public class TimerService extends Service {
     }
  
     class TimeDisplayTimerTaskManager extends TimerTask {
- 
+
         @Override
         public void run() {
             // run on another thread
@@ -50,8 +50,8 @@ public class TimerService extends Service {
                 	if (Helper.isAppRunning(TimerService.this, "com.arena.smc.sales")) {
                 	    // App is running
                     	Log.e("Timer_Service", "Hello start timer service");
-                    	//Toast.makeText(getApplicationContext(), "Service Running", 1000).show();
-                	}
+                    //Toast.makeText(getApplicationContext(), "Service Running", 1000).show();
+                }
                 	
                 }
  

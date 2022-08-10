@@ -109,6 +109,7 @@ public class GPSTracker extends Service implements LocationListener {
 							if (location != null) {
 								latitude = location.getLatitude();
 								longitude = location.getLongitude();
+
 								
 								Log.e("GPS Enabled3", "GPS Enabled3");
 								

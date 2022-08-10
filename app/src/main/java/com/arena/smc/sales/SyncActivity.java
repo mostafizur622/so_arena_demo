@@ -2416,7 +2416,7 @@ public class SyncActivity extends ParentActivity {
 
 
             if (executed != 1) {
-                 new AsyncMemo_Table_LOG().execute(); // If Log off credit collection and depost does not push
+                new AsyncMemo_Table_LOG().execute(); // If Log off credit collection and depost does not push
             } else {
 
             }

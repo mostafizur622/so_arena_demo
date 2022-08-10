@@ -2,6 +2,7 @@ package com.arena.smc.sales;
 
 import android.content.Intent;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
@@ -27,6 +28,8 @@ public class SplashActivity extends ParentActivity {
 
         Handler handler = new Handler();
 
+
+        Log.e("version", Build.VERSION.SDK_INT+"");
         handler.postDelayed(() -> {
             Log.e("HHHHHHHHHHHHHHHHHHHHH", "HHHHHHHH  getPreference(SO)  HHHHHHHHHHH" + getPreference("SO"));
             finish();

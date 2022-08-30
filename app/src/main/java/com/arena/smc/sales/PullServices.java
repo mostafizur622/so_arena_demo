@@ -1648,6 +1648,8 @@ public class PullServices {
                                 String price_bonus_end = obj.getString("price_bonus_end");
 //								String is_injectable = obj.getString("is_injectable");
                                 String qty_in_base = obj.getString("qty_in_base");
+                                String is_virtual = obj.getString("is_virtual");
+                                String parent_id = obj.getString("parent_id");
                                 String sale_unit_id = obj.getString("sales_measurement_unit_id");// Added 21 April 2021
                                 String base_unit_id = obj.getString("base_measurement_unit_id");// Added 21 April 2021
 
@@ -1666,6 +1668,8 @@ public class PullServices {
                                 map.put("price_bonus_end", price_bonus_end);
 //								map.put("is_injectable", is_injectable);
                                 map.put("is_injectable", "0");
+                                map.put("is_virtual", is_virtual);
+                                map.put("parent_id", parent_id);
                                 map.put("qty_in_base", qty_in_base);
                                 map.put("sale_unit_id", sale_unit_id);// Added 21 April 2021
                                 map.put("base_unit_id", base_unit_id);// Added 21 April 2021

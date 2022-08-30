@@ -1059,6 +1059,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "is_injectable" + " INTEGER," +
                 "sale_unit_id" + " INTEGER," +
                 "base_unit_id" + " INTEGER," +
+                "is_virtual" + " INTEGER," +
+                "parent_id" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_PRODUCT_TABLE);
@@ -1554,6 +1556,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "policy_id" + " INTEGER," +
                 "Unit_id" + " INTEGER," +
                 "price_id" + " INTEGER," +
+                "virtual_product_id" + " INTEGER," +
                 "combination_id" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
@@ -2178,6 +2181,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         } finally {
             c.close();
         }
+
+
         return getDate;
     }
 
@@ -2214,6 +2219,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         }
         return memo_no;
     }
+
+
 
 
     public boolean checkDuplicate(String tableName, String culumnName, String culumnValue) {

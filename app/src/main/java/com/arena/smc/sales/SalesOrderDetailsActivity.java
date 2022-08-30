@@ -25,7 +25,6 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.arena.print.PrintActivity;
 import com.arena.print.PrintActivity1;
 import com.arena.print.PrintDaftMemoActivity;
 import com.arena.smc.adaper.SalesOrderDetailsAdaper1;
@@ -38,9 +37,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
-import java.math.RoundingMode;
 import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -553,7 +550,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     Log.e("Quantity: ", "" + Quantity);
                     Log.e("SalesMemoNo: ", "" + TempData.SalesMemoNo);
 
-                    String Memoquery = "SELECT SUM(quantity) FROM memo_details WHERE product_id='" + productId + "' and memo_no='" + TempData.SalesMemoNo + "'";
+                    String Memoquery = "SELECT SUM(quantity) FROM memo_details WHERE "+ checkProductType(productId)+"='" + productId + "' and memo_no='" + TempData.SalesMemoNo + "'";
                     Cursor c3 = db.rawQuery(Memoquery);
                     int count3 = c3.getCount();
 
@@ -817,6 +814,16 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         }
     }
 
+    private String checkProductType(String productId) {
+        Cursor c = db.rawQuery("Select * from products where is_virtual=1 and product_id="+productId);
+        c.moveToFirst();
+        if (c!=null && c.getCount()>0){
+            return "virtual_product_id";
+        }else {
+            return "product_id";
+        }
+    }
+
     private boolean checkBPstatus() {
 
         for (int i = 0; i < BPSelected_product.size(); i++) {
@@ -905,10 +912,11 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
     }
 
+
     private double getmemoqty(String bonus_product_id) {
         Double Qty = 0.0;
         try {
-            Cursor memo_product = db.rawQuery("select quantity,unit_id from memo_details where memo_no='" + TempData.SalesMemoNo + "' and product_id ='" + bonus_product_id + "'", "getmemoqty");
+            Cursor memo_product = db.rawQuery("select quantity,unit_id from memo_details where memo_no='" + TempData.SalesMemoNo + "' and "+ checkProductType(bonus_product_id)+" ='" + bonus_product_id + "'", "getmemoqty");
 
             if (memo_product != null && memo_product.getCount() > 0) {
                 if (memo_product.moveToFirst()) {
@@ -1039,7 +1047,9 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
                     Log.e("SalesMemoNo : ", "" + TempData.SalesMemoNo);
 
-                    String Memoquery = "SELECT SUM(quantity) FROM memo_details WHERE product_id='" + productId + "' and memo_no='" + TempData.SalesMemoNo + "'";
+                    Log.e("memo_query", "SELECT SUM(quantity) FROM memo_details WHERE "+ checkProductType(productId)+"='" + productId + "' and memo_no='" + TempData.SalesMemoNo + "'");
+
+                    String Memoquery = "SELECT SUM(quantity) FROM memo_details WHERE "+ checkProductType(productId)+"='" + productId + "' and memo_no='" + TempData.SalesMemoNo + "'";
                     Cursor c3 = db.rawQuery(Memoquery);
                     int count3 = c3.getCount();
 
@@ -1537,7 +1547,8 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         HashMap<String, String> map = new HashMap<String, String>();
         map.put("memo_no", memoNo);
         map.put("current_inventory_id", TempData.CurrentInventoryID);
-        map.put("product_id", product_id);
+        map.put("product_id", getProductID(product_id));
+        map.put("virtual_product_id", getVirtualProductID(product_id));
         if (price_idMap.get(product_id) != null)
             map.put("price_id", price_idMap.get(product_id));
         if (combination_idMap.get(product_id) != null)
@@ -1579,6 +1590,38 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
     }
 
+    private String getVirtualProductID(String product_id) {
+        Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id="+product_id);
+        virtual_cursor.moveToFirst();
+        if (virtual_cursor!=null && virtual_cursor.getCount()>0){
+            if (virtual_cursor.getInt(0)==0){
+
+                product_id="0";
+
+            }
+
+        }
+
+        return product_id;
+    }
+
+    private String getProductID(String product_id) {
+
+        Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id="+product_id);
+        Log.e("p_id", "select is_virtual,parent_id from products where product_id="+product_id);
+        virtual_cursor.moveToFirst();
+        if (virtual_cursor!=null && virtual_cursor.getCount()>0){
+            if (virtual_cursor.getInt(0)==1){
+
+                product_id=virtual_cursor.getString(1);
+
+            }
+
+        }
+
+        return product_id;
+    }
+
     public void MemoDetailsBP(String type, String product_id, String qunatity, String price, String product_price_id, String vat, String unit_id, String policy_id, String policy_type, String set) {
         Log.e("vatcheck", vat);
         //Toast.makeText(this, "sample", Toast.LENGTH_SHORT).show();
@@ -1587,7 +1630,8 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         HashMap<String, String> map = new HashMap<String, String>();
         map.put("memo_no", memoNo);
         map.put("current_inventory_id", TempData.CurrentInventoryID);
-        map.put("product_id", product_id);
+        map.put("product_id", getProductID(product_id));
+        map.put("virtual_product_id", getVirtualProductID(product_id));
         map.put("product_type", type);
         map.put("quantity", qunatity);
         map.put("Unit_id", unit_id);
@@ -1626,7 +1670,8 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         HashMap<String, String> map = new HashMap<String, String>();
         map.put("memo_no", memoNo);
         map.put("current_inventory_id", TempData.CurrentInventoryID);
-        map.put("product_id", product_id);
+        map.put("product_id", getProductID(product_id));
+        map.put("virtual_product_id", getVirtualProductID(product_id));
         map.put("product_type", "2");
         map.put("quantity", qunatity);
         map.put("price", "0.0");
@@ -2130,8 +2175,8 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                                 if (TempData.editMemo.equalsIgnoreCase("true")) {
                                     String Unitprice = "";
                                     Log.e("is it edit?", "YES");
-                                    Log.e("salesrrrr", "SELECT * FROM memo_details where product_id='" + product_id_ + "' and memo_no='" + TempData.SalesMemoNo + "' and is_bonus='0'");
-                                    Cursor c2 = db.rawQuery("SELECT * FROM memo_details where product_id='" + product_id_ + "' and memo_no='" + TempData.SalesMemoNo + "' and is_bonus='0'");
+                                    Log.e("salesrrrr", "SELECT * FROM memo_details where "+ checkProductType(product_id_)+"='" + product_id_ + "' and memo_no='" + TempData.SalesMemoNo + "' and is_bonus='0'");
+                                    Cursor c2 = db.rawQuery("SELECT * FROM memo_details where "+ checkProductType(product_id_)+"='" + product_id_ + "' and memo_no='" + TempData.SalesMemoNo + "' and is_bonus='0'");
                                     if (c2 != null) {
                                         if (c2.moveToFirst()) {
                                             do {
@@ -2183,7 +2228,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                         Log.e("valusess", product_id + "isbonus" + is_bonus);
                         HashMap<String, String> product_list_map = new HashMap<String, String>();
                         product_list_map.put("product_id", product_id);
-                        product_list_map.put("product_name", product_name);
+                        product_list_map.put("product_name", getProductName(product_id,product_name));
                         product_list_map.put("quantity", quantity);
                         product_list_map.put("is_bonus", is_bonus);
                         product_list_map.put("vat", "");
@@ -2231,7 +2276,41 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
         Log.e("SalesOrderDetailsActivity", " End");
     }
+    
+    
+    private String getProductName(String product_id, String product_name) {
 
+        Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id="+product_id);
+        Log.e("virtual_cursor", "select is_virtual,parent_id from products where product_id="+product_id);
+        virtual_cursor.moveToFirst();
+        if (virtual_cursor!=null && virtual_cursor.getCount()>0){
+
+            if (virtual_cursor.getInt(0)==1){
+                Log.e("cname", "select quantity from van_stocks where product_id="+virtual_cursor.getString(1));
+                Cursor cname = db.rawQuery("select quantity from van_stocks where product_id="+virtual_cursor.getString(1));
+                cname.moveToFirst();
+                Log.e("cname", cname.getCount()+"");
+                if (cname!=null && cname.getCount()>0) {
+                    if (cname.getDouble(0)==0) {
+                        Log.e("childCount", "SELECT count(p._id) from Products as p INNER JOIN van_stocks as vs on p.product_id=vs.product_id WHERE vs.quantity>0 and p.parent_id=" + virtual_cursor.getString(1));
+                        Cursor childCount = db.rawQuery("SELECT count(p._id) from Products as p INNER JOIN van_stocks as vs on p.product_id=vs.product_id WHERE vs.quantity>0 and p.parent_id=" + virtual_cursor.getString(1));
+                        childCount.moveToFirst();
+                        if (childCount.getInt(0) == 1) {
+                            Cursor pro_name = db.rawQuery("select product_name from products where product_id=" + virtual_cursor.getString(1));
+                            pro_name.moveToFirst();
+                            product_name = pro_name.getString(0);
+                        }
+                    }
+
+                }
+            }
+
+        }
+
+        return product_name;
+    }
+    
+    
     private int getIndexPid(String product_id) {
         int index = -1;
         for (int i = 0; i < product_history.size(); i++) {
@@ -2650,38 +2729,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 	}*/
     //---------------------------------------------------
 
-    private void bonus_show() {
-        String bonus_value = "";
-        String query1 = "SELECT BI.product_id, BI.quantity, P.product_name FROM bonus_items BI LEFT JOIN products P ON (BI.product_id = P.product_id) WHERE BI.memo_no='" + TempData.SalesMemoNo + "'";
-        Cursor c2 = db.rawQuery(query1);
-        if (c2 != null) {
-            if (c2.moveToFirst()) {
-                do {
-                    String product_id = c2.getString(0);
-                    String quantity = c2.getString(1);
-                    String product_name = c2.getString(2);
-                    HashMap<String, String> product_list_map = new HashMap<String, String>();
 
-
-                    product_list_map.put("product_id", product_id);
-                    product_list_map.put("product_name", product_name);
-                    product_list_map.put("quantity", quantity);
-
-
-                    TempData.TotalBonusProductList.add(product_list_map);
-
-
-                    String bonus_value2 = product_name + "(" + quantity + ")";
-                    String bonus_value1 = bonus_value + "," + bonus_value2;
-                    bonus_value = bonus_value1.substring(1, bonus_value1.length());
-                    Log.e("bonus_value: ", "bonus_value: " + bonus_value);
-
-
-                } while (c2.moveToNext());
-            }
-        }
-        txtBonusExtra.setText("  " + bonus_value);
-    }
 
 
     private void bonus_show_WithoutDB() {
@@ -2697,7 +2745,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             Log.e("quantity: ", "" + product_list_map2.get("quantity"));
 
             String product_id = product_list_map2.get("product_id");
-            String product_name = product_list_map2.get("product_name");
+            String product_name = getProductName(product_id,product_list_map2.get("product_name"));
             String quantity = product_list_map2.get("quantity");
 
             String bonus_value2 = product_name + "(" + quantity + ")";
@@ -2708,6 +2756,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
         }
     }
+
 
 
     private void bonus_Draft_WithoutDB() {

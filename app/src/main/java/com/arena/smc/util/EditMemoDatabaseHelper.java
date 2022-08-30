@@ -22,14 +22,14 @@ public class EditMemoDatabaseHelper {
     public void UpdateVan(Context context, String SelectedMemoID) {
 
         db = new DatabaseHandler(context);
-        String query = "SELECT product_id,current_inventory_id,quantity,Unit_id FROM memo_details WHERE memo_no='" + SelectedMemoID + "'";
+        String query = "SELECT product_id,current_inventory_id,quantity,Unit_id,virtual_product_id FROM memo_details WHERE memo_no='" + SelectedMemoID + "'";
         Log.e("Memos Query:", query);
         Cursor cursor = db.rawQuery(query);
         if (cursor != null) {
             if (cursor.moveToFirst()) {
                 do {
 
-                    String productID = cursor.getString(0);
+                    String productID = MemoDetails.swapProductID(cursor.getString(0),cursor.getString(4));
                     String currentInventoryID = cursor.getString(1);
                     double SalesQty = Double.parseDouble(ConvertToDispencer(productID, cursor.getString(2), cursor.getString(3)));
 

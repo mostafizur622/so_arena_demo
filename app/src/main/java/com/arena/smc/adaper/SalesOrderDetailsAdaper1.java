@@ -2990,39 +2990,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     //---------------------------------------------------------Bonus related code-------------------------------------------------------------------------------------------
 
-    private boolean checkEligiblity(String salesMemoNo) {
-        boolean flag = true;
 
-        Cursor cursor = db.rawQuery("select product_id,quantity, Unit_id from memo_details where memo_no='" + salesMemoNo + "' and product_type='0'");
-        cursor.moveToFirst();
-        if (cursor != null && cursor.getCount() > 0) {
-
-            do {
-
-                if (cursor.getDouble(1) != Double.parseDouble(getPreference(cursor.getString(0)))) {
-
-                    return false;
-                }
-
-            } while (cursor.moveToNext());
-
-        }
-        cursor.close();
-
-        Cursor cursor1 = db.rawQuery("select count(_id) from memo_details where memo_no='" + salesMemoNo + "' and product_type='0'");
-        Cursor cursor2 = db.rawQuery("select count(_id) from product_boolean_table where outlet_id='" + TempData.OutletID + "' and boolean='true'", "cursor2");
-        cursor2.moveToFirst();
-        cursor1.moveToFirst();
-        if (cursor1 != null && cursor2 != null) {
-            Log.e("check123", cursor2.getInt(0) + " " + cursor1.getInt(0));
-            if (cursor2.getInt(0) != cursor1.getInt(0)) {
-                return false;
-            }
-        }
-
-        return flag;
-
-    }
 
     private String getProductName(String bonus_product_id) {
         Cursor cursor = null;
@@ -3048,18 +3016,40 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         return "unDefine";
     }
 
-    public static String removeDuplicates(String txt, String splitterRegex) {
-        List<String> values = new ArrayList<String>();
-        String[] splitted = txt.split(splitterRegex);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < splitted.length; ++i) {
-            if (!values.contains(splitted[i])) {
-                values.add(splitted[i]);
-                sb.append('-');
-                sb.append(splitted[i]);
+    private String getProductName(String product_id, String product_name) {
+
+        Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id="+product_id);
+        Log.e("virtual_cursor", "select is_virtual,parent_id from products where product_id="+product_id);
+        virtual_cursor.moveToFirst();
+        if (virtual_cursor!=null && virtual_cursor.getCount()>0){
+
+            if (virtual_cursor.getInt(0)==1){
+                Log.e("cname", "select quantity from van_stocks where product_id="+virtual_cursor.getString(1));
+                Cursor cname = db.rawQuery("select quantity from van_stocks where product_id="+virtual_cursor.getString(1));
+                cname.moveToFirst();
+                Log.e("cname", cname.getCount()+"");
+                if (cname!=null && cname.getCount()>0) {
+                    if (cname.getDouble(0)==0) {
+                        Log.e("childCount", "SELECT count(p._id) from Products as p INNER JOIN van_stocks as vs on p.product_id=vs.product_id WHERE vs.quantity>0 and p.parent_id=" + virtual_cursor.getString(1));
+                        Cursor childCount = db.rawQuery("SELECT count(p._id) from Products as p INNER JOIN van_stocks as vs on p.product_id=vs.product_id WHERE vs.quantity>0 and p.parent_id=" + virtual_cursor.getString(1));
+                        childCount.moveToFirst();
+                        if (childCount.getInt(0) == 1) {
+                            Cursor pro_name = db.rawQuery("select product_name from products where product_id=" + virtual_cursor.getString(1));
+                            pro_name.moveToFirst();
+                            product_name = pro_name.getString(0);
+                        }
+                    }
+
+                }
             }
+
         }
-        return sb.substring(1);
+
+        Log.e("product_name", product_name);
+
+
+
+        return product_name;
     }
 
     private void setBPProductBonus() {
@@ -3068,7 +3058,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         Log.e("BPbonus_product_e", new Gson().toJson(BPSelected_product));
 
         for (int i = 0; i < BPSelected_product.size(); i++) {
-            bonusString = bonusString + BPSelected_product.get(i).get("item") + "(" + BPSelected_product.get(i).get("qty") + " " + BPSelected_product.get(i).get("measurement_unit_name") + ")";
+            bonusString = bonusString + getProductName(BPSelected_product.get(i).get("product_id"),BPSelected_product.get(i).get("item")) + "(" + BPSelected_product.get(i).get("qty") + " " + BPSelected_product.get(i).get("measurement_unit_name") + ")";
 
             if (i != BPSelected_product.size() - 1)
                 bonusString = bonusString + ",";
@@ -3106,11 +3096,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
 
-    private void messionFailed(String policy_id) {
-        Log.e("mission_failed", policy_id);
-        db.excQuery("delete from policy_product_Option_temp where policy_id ='" + policy_id + "'");
 
-    }
 
     private String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id) {
         if (measurement_unit_id == null || measurement_unit_id.equalsIgnoreCase("null")) {
@@ -3186,65 +3172,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     }
 
-    private String ConvertToAnyUnitFromDispencer(String product_id, String quantity, String measurement_unit_id) {
-        if (measurement_unit_id == null || measurement_unit_id.equalsIgnoreCase("null")) {
-            return quantity;
-        }
 
-        Double quantityd = Double.parseDouble(quantity);
-        Double measurement_unit_idd = Double.parseDouble(measurement_unit_id);
-
-        if (measurement_unit_idd == 7) {
-            return quantity;
-        } else {
-
-            Cursor cursor = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='" + measurement_unit_id + "'");
-
-            cursor.moveToFirst();
-
-            if (cursor.getCount() > 0 && cursor != null) {
-
-                quantityd = quantityd * cursor.getDouble(0);
-                cursor.close();
-                Log.e("quantityd*", quantityd + "");
-                Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='7'");
-
-                cursor1.moveToFirst();
-
-                if (cursor1.getCount() > 0 && cursor1 != null) {
-
-                    quantityd = quantityd / cursor1.getDouble(0);
-                    quantityd = Double.parseDouble(ParentActivity.SpecialroundTwoDecimals(quantityd + ""));
-                    Log.e("quantityd/", quantityd + "");
-                }
-
-                cursor1.close();
-
-            } else {
-                Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='7'");
-
-                cursor1.moveToFirst();
-
-                if (cursor1.getCount() > 0 && cursor1 != null) {
-
-                    quantityd = quantityd * cursor1.getDouble(0);
-                    quantityd = Double.parseDouble(ParentActivity.SpecialroundTwoDecimals(quantityd + ""));
-                    Log.e("quantityd/", quantityd + "");
-                    Log.e("quantityd_qty", quantityd + "");
-
-                }
-                cursor1.close();
-            }
-
-            cursor.close();
-
-            Log.e("quantityd_last", quantityd + " pn" + getProductName(product_id));
-            return quantityd + "";
-
-        }
-
-
-    }
 
 
     private String getInBPqty(String bonus_product_id, String policy_id) {
@@ -3271,88 +3199,10 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         return qty + "";
     }
 
-    private String getMeasurementUnitName(String mesurement_unit_id) {
-        try {
-            Cursor c = db.rawQuery("select unit_name from unit where unit_id='" + mesurement_unit_id + "'");
-            c.moveToFirst();
-            if (c.getCount() > 0) {
-                return c.getString(0);
-            }
-            c.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
-        return "Not specified";
-    }
 
-    private void checkBonusproductscalculation(HashMap<String, String> map) {
-        Log.e("mapDetailstemp", map.toString());
 
-        if (BPbonus_product_temp.size() == 0) {
-            Log.e("size_Zero", map.toString());
-            BPbonus_product_temp.add(map);
-            return;
-        } else {
-            for (int i = 0; i < BPbonus_product_temp.size(); i++) {
-                Log.e("mapdental", map.toString() + " i=" + i);
-                Log.e("size_product_id", BPbonus_product_temp.get(i).get("product_id") + "  size " + BPbonus_product_temp.size() + "  " + BPbonus_product_temp.get(i).get("measurement_unit_id") + " " + map.get("quantity"));
-                if (BPbonus_product_temp.get(i).get("product_id").equalsIgnoreCase(map.get("product_id")) && BPbonus_product_temp.get(i).get("measurement_unit_id").equalsIgnoreCase(map.get("measurement_unit_id")) && BPbonus_product_temp.get(i).get("policy_id").equalsIgnoreCase(map.get("policy_id"))) {
-                    //Log.e("mapdental",map.toString());
-                    Log.e("map123", map.get("product_id") + "  BPbonus_product_temp  " + Double.parseDouble(map.get("quantity")) + " " + BPbonus_product_temp.get(i).get("quantity") + " i=" + i);
-                    if (BPbonus_product_temp.get(i).get("quantity") != null) {
-                        Log.e("map1234", map.get("product_id") + " BPbonus_product_temp  " + (Double.parseDouble(BPbonus_product_temp.get(i).get("quantity")) + Double.parseDouble(map.get("quantity"))) + " i=" + i);
-                        BPbonus_product_temp.get(i).put("quantity", (Double.parseDouble(BPbonus_product_temp.get(i).get("quantity")) + Double.parseDouble(map.get("quantity"))) + "");
-                    }
-                    return;
 
-                } else {
-                    if (containbonusProductcal(map)) {
-                        BPbonus_product_temp.add(map);
-                        return;
-                    }
-
-                    Log.e("not_match", map.toString());
-
-                }
-
-            }
-
-        }
-
-    }
-
-    private boolean containbonusProduct(HashMap<String, String> map) {
-        Log.e("containbonusProduct", map.toString());
-        for (int i = 0; i < BPbonus_product.size(); i++) {
-            Log.e("BPbonus_product", BPbonus_product.get(i).toString() + " i=" + i);
-            Log.e("size_product_id", BPbonus_product.get(i).get("product_id") + "  size " + BPbonus_product.size() + "  " + BPbonus_product.get(i).get("measurement_unit_id"));
-            if (BPbonus_product.get(i).get("product_id").equalsIgnoreCase(map.get("product_id")) && BPbonus_product.get(i).get("measurement_unit_id").equalsIgnoreCase(map.get("measurement_unit_id")) && BPbonus_product.get(i).get("policy_id").equalsIgnoreCase(map.get("policy_id"))) {
-
-                // Log.e("map1", "  BPbonus_product  " + BPbonus_product.get(i).toString());
-                //Log.e("map12", "  BPbonus_product  " + (Double.parseDouble(BPbonus_product.get(i).get("quantity")) + Double.parseDouble(map.get("quantity"))));
-                //  BPbonus_product.get(i).put("quantity", (Double.parseDouble(BPbonus_product.get(i).get("quantity")) + Double.parseDouble(map.get("quantity"))) + "");
-                return false;
-
-            }
-        }
-        return true;
-    }
-
-    private boolean containbonusProductcal(HashMap<String, String> map) {
-        for (int i = 0; i < BPbonus_product_temp.size(); i++) {
-            Log.e("size_product_id", BPbonus_product_temp.get(i).get("product_id") + "  size " + BPbonus_product_temp.size() + "  " + BPbonus_product_temp.get(i).get("measurement_unit_id"));
-            if (BPbonus_product_temp.get(i).get("product_id").equalsIgnoreCase(map.get("product_id")) && BPbonus_product_temp.get(i).get("measurement_unit_id").equalsIgnoreCase(map.get("measurement_unit_id")) && BPbonus_product_temp.get(i).get("policy_id").equalsIgnoreCase(map.get("policy_id"))) {
-
-                // Log.e("map1", "  BPbonus_product  " + BPbonus_product.get(i).toString());
-                //Log.e("map12", "  BPbonus_product  " + (Double.parseDouble(BPbonus_product.get(i).get("quantity")) + Double.parseDouble(map.get("quantity"))));
-                //  BPbonus_product.get(i).put("quantity", (Double.parseDouble(BPbonus_product.get(i).get("quantity")) + Double.parseDouble(map.get("quantity"))) + "");
-                return false;
-
-            }
-        }
-        return true;
-    }
 
 
     private double getmemoqty(String bonus_product_id) {
@@ -3383,55 +3233,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         return Qty;
     }
 
-    private double getmemoqty(String bonus_product_id, String policy_id) {
 
-        try {
-            Cursor cursor = db.rawQuery("select quantity from memo_details where memo_no='" + TempData.SalesMemoNo + "' and product_id ='" + bonus_product_id + "' and is_bonus='3' and policy_id=" + policy_id, "getmemoqty");
-            cursor.moveToFirst();
-            if (cursor != null && cursor.getCount() > 0) {
-
-                return cursor.getDouble(0);
-            }
-            cursor.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return 0.0;
-    }
-
-    private double getpolicymemoqty(String policy_id) {
-
-        try {
-            Cursor cursor = db.rawQuery("select sum(quantity) from memo_details where memo_no='" + TempData.SalesMemoNo + "' and is_bonus='3' and policy_id=" + policy_id, "getmemoqty");
-            cursor.moveToFirst();
-            if (cursor != null && cursor.getCount() > 0) {
-
-                return cursor.getDouble(0);
-            }
-            cursor.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return 0.0;
-    }
-
-    private double getmemoqtywithpolicy(String policy_id) {
-
-        try {
-            Cursor cursor = db.rawQuery("select Sum(quantity) from memo_details where memo_no='" + TempData.SalesMemoNo + "' and policy_id ='" + policy_id + "' and is_bonus='3'", "getmemoqty");
-            cursor.moveToFirst();
-            if (cursor != null && cursor.getCount() > 0) {
-
-                return cursor.getDouble(0);
-            }
-            cursor.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return 0.0;
-    }
 
     private void setOnlydiscount(String option_id, String discount_type, String discount_amount, String option_product_id, String policy_id, String recall_Qty, String policy_type) {
 
@@ -3479,47 +3281,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     }
 
-    private boolean isRootProductAvailable(String policy_id) {
-        boolean allproductIn = false;
-        try {
 
-            allproductIn = false;
-
-            Log.e("Size", root_product_id.size() + "");
-
-            Log.e("productList", productList.toString() + "");
-
-            Cursor cursor = db.rawQuery("select * from policy_root_product where policy_id='" + policy_id + "'", "Bonus_product_Policy10");
-            cursor.moveToFirst();
-            if (cursor != null && cursor.getCount() > 0) {
-
-                for (int i = 0; i < cursor.getCount(); i++) {
-                    if (!root_product_id.contains(cursor.getString(cursor.getColumnIndex("root_product_id")))) {
-                        root_product_id.add(cursor.getString(cursor.getColumnIndex("root_product_id")));
-                        Log.e("Size2", false + " " + cursor.getString(cursor.getColumnIndex("root_product_id")));
-                    } else {
-                        cursor.close();
-                        return false;
-                    }
-                    if (productList.contains(cursor.getString(cursor.getColumnIndex("root_product_id")))) {
-                        allproductIn = true;
-                        cursor.close();
-                        return allproductIn;
-                    }
-
-                    cursor.moveToNext();
-
-                }
-
-                cursor.close();
-            }
-            cursor.close();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return allproductIn;
-    }
 
     public ArrayList<HashMap<String, String>> getAdapterHashMapList() {
         return returnContent;
@@ -3648,194 +3410,6 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         }
     }
 
-    private void getmemoBonusProduct(String salesMemoNo) {
-        Cursor cursor = db.rawQuery("select product_id,quantity,Unit_id,policy_id from memo_details where memo_no='" + salesMemoNo + "' and is_bonus='3'");
-        cursor.moveToFirst();
-        if (cursor != null && cursor.getCount() > 0) {
-
-            do {
-                String mesurement_unit_id = cursor.getString(2);
-                HashMap<String, String> map = new HashMap<String, String>();
-                map.put("product_id", cursor.getString(0));
-                map.put("item", getProductName(cursor.getString(0)));
-                map.put("selected_s", "true");
-                map.put("policy_id", cursor.getString(3));
-                if (mesurement_unit_id != null) {
-                    map.put("measurement_unit_id", mesurement_unit_id);
-                    map.put("measurement_unit_name", getMeasurementUnitName(mesurement_unit_id));
-                }
-                Log.e("quantitytask", cursor.getString(1));
-                map.put("quantity", cursor.getString(1));
-                BPbonus_product.add(map);
-                // BPbonus_product_t.add(map);
-
-            } while (cursor.moveToNext());
-        }
-        cursor.close();
-
-    }
-
-
-    public void BonusCalculation(ArrayList<HashMap<String, String>> itemListContent) {
-
-
-        Log.e("enter_memo_here", "memo cutting--");
-
-        try {
-
-            txtBonus.setText("");
-
-            Bonus.clear();
-
-            for (int i = 0; i < itemListContent.size(); i++) {
-
-                String givenQty = itemListContent.get(i).get("quantity");
-                String ProductID = itemListContent.get(i).get("product_id");
-                Log.e("BONUS_QUANTITY------", givenQty);
-                Log.e("PRODUCT_ID------", ProductID);
-
-                //String currentDate=getCurrentDate();
-                //Log.e("CURRENTDATE",currentDate);
-
-                String query = "SELECT B.bonus_product_id, P.product_name, B.bonus_product_qty, B.mother_product_qty FROM bonuses B LEFT JOIN products P ON(B.bonus_product_id=P.product_id)  WHERE B.mother_product_id='" + ProductID + "' AND  B.mother_product_qty<='" + givenQty + "' AND '" + memodate + "'>=B.start_date  AND '" + memodate + "'<=B.end_date limit 1";
-                Log.e("BONUS_QUERY:", query);
-
-                Cursor cursor = db.rawQuery(query);
-                Log.e("COURSOR_COUNT:", "" + cursor.getCount());
-                if (cursor.getCount() > 0) {
-                    if (cursor.moveToFirst()) {
-                        do {
-                            HashMap<String, String> map = new HashMap<String, String>();
-                            map.put("product_id", cursor.getString(0));
-                            map.put("item", cursor.getString(1));
-
-                            double bonusQty = Double.parseDouble(cursor.getString(2)); //1 // bonus_product_id
-                            Log.e("bonusQty", String.valueOf(bonusQty));
-                            tableQty = Double.parseDouble(cursor.getString(3));//12 // Mother quentity
-                            Log.e("tableQty", String.valueOf(tableQty));
-
-                            double qty = (Double.parseDouble(givenQty) / tableQty) * bonusQty; //4.66*1.0
-
-                            qty = (int) qty; // 4
-                            String QuantityCheck = "";
-                            Log.e("_qtry_print", String.valueOf(qty));
-
-                            Log.e("QUANTITY_TABLE:", String.valueOf(tableQty));
-                            Log.e("QUANTITY_GIVEN:", givenQty);
-                            Log.e("QUANTITY_PARSE:", String.valueOf(qty));
-
-                            double stockQty = 0;
-                            String stockQtyquey = "SELECT SUM(quantity) as quantity FROM  van_stocks WHERE product_id='" + ProductID + "'";
-                            Log.e("STOCK_QUERY:", stockQtyquey);
-                            Cursor cursor1 = db.rawQuery(stockQtyquey);
-                            if (cursor1 != null) {
-
-                                if (cursor1.moveToFirst()) {
-                                    do {
-                                        //                                    stockQty=Double.parseDouble(cursor1.getString(0));  //0 edit
-                                        stockQty = cursor1.getDouble(0);  //0 edit 14.05.2018
-
-                                        if (TempData.editMemo.equalsIgnoreCase("true")) {
-                                            ///TempData.SalesMemoNo memo no
-                                            /// query and get all memo details from memo_details table with memo no and product id cursor.getString(0))
-                                            // loop through the memo details records and get quantity for cursor.getString(0)) product
-
-                                            String MemoTablequey = "SELECT SUM(quantity) as quantity FROM  memo_details WHERE product_id='" + ProductID + "' and memo_no='" + TempData.SalesMemoNo + "'";
-                                            Log.e("MemoTable_query:", MemoTablequey);
-
-                                            Cursor cur = db.rawQuery(MemoTablequey);
-                                            if (cur != null) {
-                                                if (cur.moveToFirst()) {
-                                                    do {
-                                                        stockQty = stockQty + cur.getDouble(0);
-                                                    } while (cur.moveToNext());
-                                                }
-                                            }
-                                        }
-
-                                    } while (cursor1.moveToNext());
-                                }
-                            }
-
-                            double GivenAndBonusQty = Double.parseDouble(givenQty) + qty;  //22 edit
-                            Log.e("stockQty", "" + stockQty);
-                            Log.e("GivenAndBonusQty", "" + GivenAndBonusQty);
-
-                            if (GivenAndBonusQty > stockQty) {
-                                qty = stockQty - Double.parseDouble(givenQty);
-                                Log.e("quantityvalue", String.valueOf(qty));
-                            }
-
-
-                            if (getIndex(cursor.getString(0)) < 0) {
-                                Log.e("String.valueOf(qty)", String.valueOf(qty));
-                                map.put("quantity", String.valueOf(qty));
-                                Bonus.add(map);
-                            } else {
-                                double QUANTITY = Double.parseDouble(Bonus.get(getIndex(cursor.getString(4))).get("quantity")) + qty;
-                                Log.e("Quantity", String.valueOf(QUANTITY));
-                                Bonus.get(getIndex(cursor.getString(4))).put("quantity", String.valueOf(QUANTITY));  ///// Why index 4 where as query has 3 indexes
-                            }
-                        } while (cursor.moveToNext());
-                    }
-                }
-
-                cursor.close();
-
-            }
-
-            String bonusString = "";
-            BonusShowList.clear();
-            // Bonus.addAll(BPbonus_product);
-            for (int i = 0; i < Bonus.size(); i++) {
-                bonusString = bonusString + Bonus.get(i).get("item") + "(" + Bonus.get(i).get("quantity") + ")";
-
-                HashMap<String, String> product_map = new HashMap<String, String>();
-
-                product_map.put("bonus_name", Bonus.get(i).get("item"));
-                product_map.put("quantity", Bonus.get(i).get("quantity"));
-
-
-                //          BonusItemList.add(product_map);
-                BonusShowList.add(product_map);
-
-                if (i != Bonus.size() - 1)
-                    bonusString = bonusString + ", ";
-            }
-
-            if (bonusString.length() > 0) {
-                Log.e("bonusStringT", bonusString);
-                txtBonus.setVisibility(View.VISIBLE);
-                txtBonus.setText(bonusString);// there are three types of bonus here txtbonus== product bonus
-                TempData.Test = BonusItemList.toString();
-                TempData.ProductBonusSave = bonusString;
-                Log.e("openbonus", bonusString);
-
-            } else
-                txtBonus.setText("");
-            //txtBonus.setVisibility(View.GONE);
-
-            txtBonus.addTextChangedListener(new TextWatcher() {
-                @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-                }
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-                }
-
-                @Override
-                public void afterTextChanged(Editable s) {
-                    Log.e("txtBonus", s.toString());
-                }
-            });
-        } catch (NumberFormatException e) {
-            e.printStackTrace();
-        }
-
-    }
 
 
 }

@@ -371,8 +371,8 @@ public class TempMemoDetails extends ParentActivity  {
 					String discount_amount=cursor.getString(11);
 					String discount_type=cursor.getString(12);
 					String policy_type=cursor.getString(13);
-					String Unit_id=cursor.getString(14);
-					String updated_at=cursor.getString(15);
+					String Unit_id=cursor.getString(17);
+					String updated_at=cursor.getString(18);
 
 
 					HashMap<String,String> map1= new HashMap<String,String>();

@@ -5167,7 +5167,7 @@ public class PullServices {
 
 
             try {
-                String url = URL.Get_Memo_List;
+                String url = URL. Get_Memo_List;
 
 
                 String Memo_updated_at = "2016-11-01";

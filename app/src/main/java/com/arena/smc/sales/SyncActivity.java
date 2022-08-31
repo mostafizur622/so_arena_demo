@@ -1991,6 +1991,9 @@ public class SyncActivity extends ParentActivity {
 
     private  String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id, DatabaseHandler db) {
 
+
+
+
         try {
             if (measurement_unit_id == null || measurement_unit_id.equalsIgnoreCase("null")) {
                 return quantity;
@@ -2056,7 +2059,13 @@ public class SyncActivity extends ParentActivity {
 
     }
 
-    public  String memos_Json(String mac, String memo_no, String memo_date, String sales_person_id, String outlet_id, String market_id, String territory_id, String gross_value, String cash_recieved, String latitude, String longitude, String from_app, String isDistibutor, ArrayList<HashMap<String, String>> arraylistContent, ArrayList<HashMap<String, String>> arraylistContentExpire, ArrayList<HashMap<String, String>> arraylistPayment, ArrayList<HashMap<String, String>> arraylistCollection, ArrayList<HashMap<String, String>> arraylistInstrument, ArrayList<HashMap<String, String>> arraylistDeposit, DatabaseHandler db, String total_discount) {
+    public  String memos_Json(String mac, String memo_no, String memo_date, String sales_person_id, String outlet_id, String market_id, String territory_id, String gross_value, String cash_recieved, String latitude, String longitude, String from_app, String isDistibutor, ArrayList<HashMap<String,
+            String>> arraylistContent,
+                              ArrayList<HashMap<String, String>> arraylistContentExpire,
+                              ArrayList<HashMap<String, String>> arraylistPayment, ArrayList<HashMap<String,
+            String>> arraylistCollection, ArrayList<HashMap<String, String>> arraylistInstrument,
+                              ArrayList<HashMap<String, String>> arraylistDeposit, DatabaseHandler db,
+                              String total_discount) {
 
         try {
             String Json = "";
@@ -2099,7 +2108,7 @@ public class SyncActivity extends ParentActivity {
 //	        	           ob1.put("current_inventory_id",  map.get("current_inventory_id"));
                 ob1.put("current_inventory_id", "");
                 ob1.put("product_type", map.get("product_type"));
-                if (map.get("measurement_unit_id") == null || map.get("measurement_unit_id").equalsIgnoreCase("null")) {
+                if (map.get("measurement_unit_id") == null || map.get("measurement_unit_id").equalsIgnoreCase("null") || map.get("measurement_unit_id").equalsIgnoreCase("")  ) {
                     ob1.put("measurement_unit_id", 0);
                     ob1.put("sales_qty_in_dispencer", map.get("sales_qty"));
                 } else {
@@ -2263,6 +2272,7 @@ public class SyncActivity extends ParentActivity {
 
 
         } catch (Exception e) {
+            Log.e("error",e.getMessage());
             e.printStackTrace();
         } finally {
             Runtime.getRuntime().gc();

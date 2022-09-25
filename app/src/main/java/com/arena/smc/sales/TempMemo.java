@@ -376,8 +376,9 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					String selected_set=cursor.getString(14);
 					String provided_qty=cursor.getString(15);
 					String policy_id=cursor.getString(16);
-					String Unit_id=cursor.getString(17);
-					String updated_at=cursor.getString(18);
+					String virtual_product_id=cursor.getString(17);
+					String Unit_id=cursor.getString(18);
+					String updated_at=cursor.getString(19);
 
 					HashMap<String,String> map1= new HashMap<String,String>();
 					map1.put("memo_no", memo_no);
@@ -396,6 +397,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					map1.put("selected_set",  selected_set);
 					map1.put("provided_qty",  provided_qty);
 					map1.put("policy_id",  policy_id);
+					map1.put("virtual_product_id",  virtual_product_id);
 					map1.put("Unit_id",  Unit_id);
 					map1.put("updated_at",  updated_at);
 					db.InsertTable(map1, "memo_details");
@@ -450,7 +452,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 	{
 
 		//String query="SELECT product_id,current_inventory_id,sales_qty FROM memo_details WHERE memo_id='"+momoID111+"'";
-		String query="SELECT product_id,current_inventory_id,quantity,unit_id FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
+		String query="SELECT case when virtual_product_id=0 Then product_id ELSE virtual_product_id end as product_id,current_inventory_id,quantity,unit_id FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
 		Log.e("Memos Query:", query);
 		Cursor cursor=  db.rawQuery(query);
 		if(cursor!=null)
@@ -662,7 +664,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					
 					//String query="SELECT product_id,current_inventory_id,sales_qty FROM memo_details WHERE memo_id='"+momoID111+"'";
 
-					String query="SELECT product_id,quantity FROM memo_details_temp WHERE memo_no='"+MemoNO+"'";
+					String query="SELECT case when virtual_product_id=0 Then product_id ELSE virtual_product_id end as product_id ,quantity FROM memo_details_temp WHERE memo_no='"+MemoNO+"'";
 					Log.e("Memos Query:", query);
 					Cursor cursor=  db.rawQuery(query);
 					if(cursor!=null)

@@ -310,8 +310,8 @@ public class SyncActivity extends ParentActivity {
                 btnPush.setEnabled(false);
                 if (isInternetOn()) {
                     new UpdatePushTime().execute("");
-                   // new AsyncMemo_Table_LOG().execute(""); // 6/16/2021
-                   // new AsyncPost_Deposit_Table().execute();
+                    // new AsyncMemo_Table_LOG().execute(""); // 6/16/2021
+                    // new AsyncPost_Deposit_Table().execute();
 
                 } else
                     Toast.makeText(getApplicationContext(), "Your device have no internet connectivity!", Toast.LENGTH_LONG).show();
@@ -469,12 +469,12 @@ public class SyncActivity extends ParentActivity {
 
             super.onPreExecute();
 
-         //   pDialog = new ProgressDialog(SyncActivity.this);
-          //  pDialog.setMessage(" Update time pushing. Please wait.....");
-          //  pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            //   pDialog = new ProgressDialog(SyncActivity.this);
+            //  pDialog.setMessage(" Update time pushing. Please wait.....");
+            //  pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 //            pDialog.setIndeterminate(false);
-          //  pDialog.setCancelable(false);
-          //  pDialog.show();
+            //  pDialog.setCancelable(false);
+            //  pDialog.show();
         }
 
         @Override
@@ -541,7 +541,7 @@ public class SyncActivity extends ParentActivity {
                     } catch (Exception e) {
                         Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, Toast.LENGTH_LONG).show();
                     }
-                   // pDialog.dismiss();
+                    // pDialog.dismiss();
                 }
             });
 
@@ -1329,11 +1329,12 @@ public class SyncActivity extends ParentActivity {
 
     class AsyncCreateOutlet_Table extends AsyncTask<String, String, String> {
 
-        String outlet ="";
+        String outlet = "";
+
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-             outlet = CreateNewOutlet();
+            outlet = CreateNewOutlet();
             pDialog = new ProgressDialog(SyncActivity.this);
             pDialog.setMessage("Outlet updating. Please wait.....");
             pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -1351,16 +1352,16 @@ public class SyncActivity extends ParentActivity {
 
 
                 //  Log.e("", "Create_Outlet(): " + CreateNewOutlet());
-                Log.e("Create_Outlet",outlet);
+                Log.e("Create_Outlet", outlet);
                 responseCreateNewOutlet = JsonParse.makeServiceCall(url, outlet);
-                Log.e("Create_Outlet",outlet+"       "+ responseCreateNewOutlet);
+                Log.e("Create_Outlet", outlet + "       " + responseCreateNewOutlet);
                 //responseCreateNewOutlet = JsonParse.makeServiceCall("http://192.168.0.183/pushdata.php",  CreateNewOutlet());
 
                 // Log.e("responseCreateNewOutlet2", responseCreateNewOutlet);
 
             } catch (Exception e) {
 
-                Log.e("", "Create_Outlet(): " +e.getLocalizedMessage());
+                Log.e("", "Create_Outlet(): " + e.getLocalizedMessage());
             }
 
             return null;
@@ -1664,15 +1665,15 @@ public class SyncActivity extends ParentActivity {
 
         ArrayList jsonWhole = new ArrayList();
 
-       // Log.e("SharePref In memo", "............." + getPreference("PushUnPushed"));
+        // Log.e("SharePref In memo", "............." + getPreference("PushUnPushed"));
 
         if (getPreference("PushUnPushed").equalsIgnoreCase("NO PREFERENCE")) {
             db.excQuery("UPDATE memos SET isPushed=0 WHERE isPushed=1");
         }
 
         Cursor c10 = db.rawQuery("SELECT * FROM challan WHERE isAck=0 AND received_date!='null'");
-      //  Log.e("MemoCount:", "............." + c10.getCount());
-       // Log.e("countvalue", String.valueOf(c10.getCount()));
+        //  Log.e("MemoCount:", "............." + c10.getCount());
+        // Log.e("countvalue", String.valueOf(c10.getCount()));
 
         if (c10.getCount() != 0) {
             Runtime.getRuntime().gc();
@@ -1724,6 +1725,7 @@ public class SyncActivity extends ParentActivity {
                                 String discount_amount = c7.getString(c7.getColumnIndex("discount_amount"));
                                 String measurement_unit_id = c7.getString(c7.getColumnIndex("Unit_id"));
                                 String policy_id = c7.getString(c7.getColumnIndex("policy_id"));
+                                String virtual_product_id = c7.getString(c7.getColumnIndex("virtual_product_id"));
                                 String price_id = c7.getString(c7.getColumnIndex("price_id"));// 21 April 2021
                                 String combination_id = c7.getString(c7.getColumnIndex("combination_id"));// 21 April 2021
                                 String selected_set = "";// 30 May 2021 , Added by Naser. for set selection
@@ -1754,6 +1756,7 @@ public class SyncActivity extends ParentActivity {
 
 
                                 product_list_map.put("product_price_id", product_price_id);
+                                product_list_map.put("virtual_product_id", virtual_product_id);
                                 product_list_map.put("bonus_product_id", bonus_product_id);
                                 product_list_map.put("measurement_unit_id", measurement_unit_id);
                                 product_list_map.put("bonus_qty", bonus_qty);
@@ -1989,9 +1992,7 @@ public class SyncActivity extends ParentActivity {
         return jsonWhole;
     }
 
-    private  String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id, DatabaseHandler db) {
-
-
+    private String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id, DatabaseHandler db) {
 
 
         try {
@@ -2013,7 +2014,7 @@ public class SyncActivity extends ParentActivity {
 
                     quantityd = quantityd * cursor.getDouble(0);
 
-                    Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+getsaleUnit(product_id)+"'");
+                    Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='" + getsaleUnit(product_id) + "'");
 
                     cursor1.moveToFirst();
 
@@ -2023,7 +2024,7 @@ public class SyncActivity extends ParentActivity {
                     }
 
                 } else {
-                    Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+getsaleUnit(product_id)+"'");
+                    Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='" + getsaleUnit(product_id) + "'");
 
                     cursor1.moveToFirst();
 
@@ -2046,7 +2047,7 @@ public class SyncActivity extends ParentActivity {
         }
     }
 
-    private  String getsaleUnit(String product_id) {
+    private String getsaleUnit(String product_id) {
 
         Cursor c = db.rawQuery("select sale_unit_id from products where  product_id='" + product_id + "'");
         c.moveToFirst();
@@ -2054,18 +2055,18 @@ public class SyncActivity extends ParentActivity {
 
             return c.getString(0);
 
-        }else
+        } else
             return "7";
 
     }
 
-    public  String memos_Json(String mac, String memo_no, String memo_date, String sales_person_id, String outlet_id, String market_id, String territory_id, String gross_value, String cash_recieved, String latitude, String longitude, String from_app, String isDistibutor, ArrayList<HashMap<String,
+    public String memos_Json(String mac, String memo_no, String memo_date, String sales_person_id, String outlet_id, String market_id, String territory_id, String gross_value, String cash_recieved, String latitude, String longitude, String from_app, String isDistibutor, ArrayList<HashMap<String,
             String>> arraylistContent,
-                              ArrayList<HashMap<String, String>> arraylistContentExpire,
-                              ArrayList<HashMap<String, String>> arraylistPayment, ArrayList<HashMap<String,
+                             ArrayList<HashMap<String, String>> arraylistContentExpire,
+                             ArrayList<HashMap<String, String>> arraylistPayment, ArrayList<HashMap<String,
             String>> arraylistCollection, ArrayList<HashMap<String, String>> arraylistInstrument,
-                              ArrayList<HashMap<String, String>> arraylistDeposit, DatabaseHandler db,
-                              String total_discount) {
+                             ArrayList<HashMap<String, String>> arraylistDeposit, DatabaseHandler db,
+                             String total_discount) {
 
         try {
             String Json = "";
@@ -2108,7 +2109,7 @@ public class SyncActivity extends ParentActivity {
 //	        	           ob1.put("current_inventory_id",  map.get("current_inventory_id"));
                 ob1.put("current_inventory_id", "");
                 ob1.put("product_type", map.get("product_type"));
-                if (map.get("measurement_unit_id") == null || map.get("measurement_unit_id").equalsIgnoreCase("null") || map.get("measurement_unit_id").equalsIgnoreCase("")  ) {
+                if (map.get("measurement_unit_id") == null || map.get("measurement_unit_id").equalsIgnoreCase("null") || map.get("measurement_unit_id").equalsIgnoreCase("")) {
                     ob1.put("measurement_unit_id", 0);
                     ob1.put("sales_qty_in_dispencer", map.get("sales_qty"));
                 } else {
@@ -2127,6 +2128,7 @@ public class SyncActivity extends ParentActivity {
 
                 ob1.put("product_price_id", map.get("product_price_id"));
                 ob1.put("bonus_qty", map.get("bonus_qty"));
+                ob1.put("virtual_product_id", map.get("virtual_product_id"));
                 ob1.put("is_bonus", map.get("is_bonus"));
                 ob1.put("bonus_product_id", map.get("bonus_product_id"));
                 ob1.put("bonus_inventory_id", map.get("bonus_inventory_id"));
@@ -2272,7 +2274,7 @@ public class SyncActivity extends ParentActivity {
 
 
         } catch (Exception e) {
-            Log.e("error",e.getMessage());
+            Log.e("error", e.getMessage());
             e.printStackTrace();
         } finally {
             Runtime.getRuntime().gc();
@@ -2301,7 +2303,7 @@ public class SyncActivity extends ParentActivity {
 
             //Log.e("HHHHHHHHHHHHHHHHHHH","*************MEMOS()**===***" +Memos());
             ArrayList requestJson = Memos();
-            Log.e("requestJson",new Gson().toJson(requestJson));
+            Log.e("requestJson", new Gson().toJson(requestJson));
 
             try {
 
@@ -2723,8 +2725,8 @@ public class SyncActivity extends ParentActivity {
 
                             map.put("bank_branch_id", c1.getString(c1.getColumnIndex("bank_banch_id")));
 
-                            String isPushedMemo=memoPushed(c1.getString(c1.getColumnIndex("memo_no")));
-                             //if (isPushedMemo.equals("1"))
+                            String isPushedMemo = memoPushed(c1.getString(c1.getColumnIndex("memo_no")));
+                            //if (isPushedMemo.equals("1"))
                             map.put("memo_id", c1.getString(c1.getColumnIndex("memo_no")));
 
                             map.put("post_deposit_id", c1.getString(c1.getColumnIndex("post_deposit_id")));
@@ -2842,17 +2844,17 @@ public class SyncActivity extends ParentActivity {
 
     public String memoPushed(String memo_no) {
         String isPushed = "";
-         Cursor c;
-         c=db.rawQuery("SELECT isPushed FROM memos WHERE memo_no="+memo_no);
-          if (c.moveToFirst()) {
-                do {
-                    isPushed = c.getString(c.getColumnIndex("isPushed"));
+        Cursor c;
+        c = db.rawQuery("SELECT isPushed FROM memos WHERE memo_no=" + memo_no);
+        if (c.moveToFirst()) {
+            do {
+                isPushed = c.getString(c.getColumnIndex("isPushed"));
 
-                    Log.e("isPushed", isPushed);
+                Log.e("isPushed", isPushed);
 
-                } while (c.moveToNext());
-            }
-            c.close();
+            } while (c.moveToNext());
+        }
+        c.close();
 
         return isPushed;
     }
@@ -2895,8 +2897,8 @@ public class SyncActivity extends ParentActivity {
                             HashMap<String, String> map = new HashMap<String, String>();
                             map.put("payment_temp_id", c1.getString(c1.getColumnIndex("payment_temp_id")));
                             map.put("outlet_id", c1.getString(c1.getColumnIndex("outlet_id")));
-                            String isPushedMemo=memoPushed(c1.getString(c1.getColumnIndex("memo_no")));
-                           // if (isPushedMemo.equals("1"))
+                            String isPushedMemo = memoPushed(c1.getString(c1.getColumnIndex("memo_no")));
+                            // if (isPushedMemo.equals("1"))
                             map.put("memo_no", c1.getString(c1.getColumnIndex("memo_no")));
 
                             Double memoValue = c1.getDouble(c1.getColumnIndex("memo_value"));
@@ -3076,9 +3078,9 @@ public class SyncActivity extends ParentActivity {
                             HashMap<String, String> map = new HashMap<String, String>();
                             map.put("outlet_id", c1.getString(c1.getColumnIndex("outlet_id")));
                             map.put("date", c1.getString(c1.getColumnIndex("date")));
-                            String isPushedMemo=memoPushed(c1.getString(c1.getColumnIndex("memo_no")));
+                            String isPushedMemo = memoPushed(c1.getString(c1.getColumnIndex("memo_no")));
                             if (isPushedMemo.equals("1"))
-                            map.put("memo_no", c1.getString(c1.getColumnIndex("memo_no")));
+                                map.put("memo_no", c1.getString(c1.getColumnIndex("memo_no")));
                             map.put("memo_value", c1.getDouble(c1.getColumnIndex("memo_value")) + "");
                             Log.e("memo_value", c1.getString(c1.getColumnIndex("memo_value")));
                             map.put("collect_date", c1.getString(c1.getColumnIndex("collect_date")));
@@ -3251,7 +3253,7 @@ public class SyncActivity extends ParentActivity {
                     }
 
                 } catch (Exception e) {
-                   e.printStackTrace();
+                    e.printStackTrace();
                 }
 
                 pDialog.dismiss();
@@ -3314,7 +3316,7 @@ public class SyncActivity extends ParentActivity {
             pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
             pDialog.setIndeterminate(false);
             pDialog.setCancelable(false);
-           // pDialog.show();
+            // pDialog.show();
         }
 
         @Override
@@ -3944,7 +3946,7 @@ public class SyncActivity extends ParentActivity {
             pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
             pDialog.setIndeterminate(false);
             pDialog.setCancelable(false);
-            pDialog.show();
+            //pDialog.show();
         }
 
         @Override

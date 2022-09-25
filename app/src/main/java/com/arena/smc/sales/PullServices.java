@@ -5167,7 +5167,7 @@ public class PullServices {
 
 
             try {
-                String url = URL. Get_Memo_List;
+                String url = URL.Get_Memo_List;
 
 
                 String Memo_updated_at = "2016-11-01";
@@ -5226,6 +5226,7 @@ public class PullServices {
                                 String isDist = data.getString("is_distributor");
                                 String updated_at = data.getString("updated_at");
                                 String from_app = data.getString("from_app");
+
                                 String total_discount="";
                                 if (data.has("total_discount"));
                                 total_discount  = data.getString("total_discount");
@@ -5304,6 +5305,7 @@ public class PullServices {
                                         String isBonus = D.getString("is_bonus");
                                         String vat = D.getString("vat");
                                         String selected_set="";
+                                        String virtual_product_id = D.getString("virtual_product_id");
                                         String provided_qty="";
 
                                        // Log.e("vatvalue", vat + "isbonus" + isBonus);
@@ -5374,6 +5376,7 @@ public class PullServices {
                                         map1.put("updated_at", updated_at);
                                         map1.put("selected_set", selected_set);
                                         map1.put("provided_qty", provided_qty);
+                                        map1.put("virtual_product_id", virtual_product_id);
                                         map1.put("policy_id", policy_id);
                                         db.InsertTable(map1, "memo_details_temp");
                                         Log.d("Unit_id", Unit_id);
@@ -5540,7 +5543,7 @@ public class PullServices {
                         } else {
                             Log.e("ServiceHandler", "Couldn't get any data from the url");
                         }
-                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+                    } catch (Exception e) { Log.e("ServiceHandler", e.getMessage());}
                 }
             });
 

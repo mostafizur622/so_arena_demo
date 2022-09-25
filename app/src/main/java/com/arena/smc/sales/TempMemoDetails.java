@@ -364,16 +364,19 @@ public class TempMemoDetails extends ParentActivity  {
 					String product_type=cursor.getString(4);
 					String quantity=cursor.getString(5);
 					String price=cursor.getString(6);
-					String vat = cursor.getString(7);
+					String vat=cursor.getString(7);
 					String bonus_id=cursor.getString(8);
 					String memo_date=cursor.getString(9);
 					String is_bonus=cursor.getString(10);
 					String discount_amount=cursor.getString(11);
 					String discount_type=cursor.getString(12);
 					String policy_type=cursor.getString(13);
-					String Unit_id=cursor.getString(17);
-					String updated_at=cursor.getString(18);
-
+					String selected_set=cursor.getString(14);
+					String provided_qty=cursor.getString(15);
+					String policy_id=cursor.getString(16);
+					String virtual_product_id=cursor.getString(17);
+					String Unit_id=cursor.getString(18);
+					String updated_at=cursor.getString(19);
 
 					HashMap<String,String> map1= new HashMap<String,String>();
 					map1.put("memo_no", memo_no);
@@ -382,26 +385,27 @@ public class TempMemoDetails extends ParentActivity  {
 					map1.put("product_type", product_type);
 					map1.put("quantity", quantity);
 					map1.put("price", price);
-					map1.put("vat",vat);
+					map1.put("vat", vat);
 					map1.put("bonus_id", bonus_id);
 					map1.put("memo_date",  memo_date);
 					map1.put("is_bonus",  is_bonus);
 					map1.put("discount_amount",  discount_amount);
 					map1.put("discount_type",  discount_type);
 					map1.put("policy_type",  policy_type);
+					map1.put("selected_set",  selected_set);
+					map1.put("provided_qty",  provided_qty);
+					map1.put("policy_id",  policy_id);
+					map1.put("virtual_product_id",  virtual_product_id);
 					map1.put("Unit_id",  Unit_id);
 					map1.put("updated_at",  updated_at);
 					db.InsertTable(map1, "memo_details");
 
-					if(product_type.equalsIgnoreCase("1"))
-					{
-
+					if(product_type.equalsIgnoreCase("1")) {
 						HashMap<String,String> map2=new HashMap<String,String>();
 						map2.put("gift_issue_id", ""+memo_no);
 						map2.put("product_id", product_id);
 						map2.put("quantity",quantity);
 						db.InsertTable(map2, "gift_issue_details");
-
 					}
 
 					/*if(price.equalsIgnoreCase(".00") && is_bonus.equalsIgnoreCase("0"))
@@ -523,7 +527,7 @@ public class TempMemoDetails extends ParentActivity  {
 	{
 
 		//String query="SELECT product_id,current_inventory_id,sales_qty FROM memo_details WHERE memo_id='"+momoID111+"'";
-		String query="SELECT product_id,current_inventory_id,quantity FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
+		String query="SELECT case when virtual_product_id=0 Then product_id ELSE virtual_product_id end as product_id,current_inventory_id,quantity FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
 		Log.e("Memos Query:", query);
 		Cursor cursor=  db.rawQuery(query);
 		if(cursor!=null)
@@ -574,7 +578,7 @@ public class TempMemoDetails extends ParentActivity  {
 	{
 		String Flag="1";
 		//String query="SELECT product_id,current_inventory_id,sales_qty FROM memo_details WHERE memo_id='"+momoID111+"'";
-		String query="SELECT product_id,quantity FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
+		String query="SELECT case when virtual_product_id=0 Then product_id ELSE virtual_product_id end as product_id,quantity FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
 		Log.e("Memos Query:", query);
 		Cursor cursor=  db.rawQuery(query);
 		if(cursor!=null)
@@ -628,7 +632,7 @@ public class TempMemoDetails extends ParentActivity  {
 				}while(cursor.moveToNext());
 			}
 		}
-		
+
 		
 		if(Flag.equals("1"))
 		{

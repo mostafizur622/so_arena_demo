@@ -104,7 +104,7 @@ public class SO_ProductReturnListDetailsActivity extends ParentActivity implemen
 				do{
 					HashMap<String,String> map=new HashMap<String,String>();
 					map.put("product_id", c.getString(0));
-					map.put("product_name", c.getString(1));
+					map.put("product_name",getProductNameWithPrice(c.getString(1), c.getString(0)));
 					map.put("challan_no", TempData.ReturnListChallanNO);
 					map.put("challan_date", c.getString(2));
 					map.put("batch_no", c.getString(3));
@@ -151,8 +151,17 @@ public class SO_ProductReturnListDetailsActivity extends ParentActivity implemen
 			}
 		});
 	}
-		
-		
+
+	private String getProductNameWithPrice(String product_name,String Product_id) {
+		Cursor c = db.rawQuery("select price from product_combinations where product_id ="+Product_id+" order by min_quantity ASC limit 1");
+		c.moveToFirst();
+		if (c!=null && c.getCount()>0){
+			product_name= product_name+"("+c.getString(0)+")";
+		}
+
+		return product_name;
+	}
+
 
 
 	public void AlertDialog()

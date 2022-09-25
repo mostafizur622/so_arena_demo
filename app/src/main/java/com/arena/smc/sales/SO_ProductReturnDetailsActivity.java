@@ -136,7 +136,7 @@ public class  SO_ProductReturnDetailsActivity extends ParentActivity implements 
 							 
 							 HashMap<String, String> product_list_map = new HashMap<String, String>();
 							 product_list_map.put("product_id",Product_id);
-							 product_list_map.put("product_name",Product_name);
+							 product_list_map.put("product_name",getProductNameWithPrice(product_Name,Product_id));
 							 product_list_map.put("batch_no",Batch);
 							 product_list_map.put("expire_date",ExpireDate);
 							 product_list_map.put("Stock_quantity",Quantity);
@@ -158,12 +158,16 @@ public class  SO_ProductReturnDetailsActivity extends ParentActivity implements 
 		  listView.setAdapter(adapter);
 
 	}
-		
-		
 
+	private String getProductNameWithPrice(String product_name,String Product_id) {
+		Cursor c = db.rawQuery("select price from product_combinations where product_id ="+Product_id+" order by min_quantity ASC limit 1");
+		c.moveToFirst();
+		if (c!=null && c.getCount()>0){
+			product_name= product_name+"("+c.getString(0)+")";
+		}
 
-	
-
+		return product_name;
+	}
 
 
 	@Override

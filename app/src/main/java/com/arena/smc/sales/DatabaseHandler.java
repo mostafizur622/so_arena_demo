@@ -1632,6 +1632,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "selected_set" + " INTEGER," +
                 "provided_qty" + " DOUBLE," +
                 "policy_id" + " INTEGER," +
+                "virtual_product_id" + " INTEGER," +
                 "Unit_id" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";

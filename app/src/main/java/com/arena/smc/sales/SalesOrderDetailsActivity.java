@@ -1756,9 +1756,10 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         Double val = calculateVat(price, vat, quantity);
         totalvat = totalvat + val;
         Log.e("totalvat", String.valueOf(totalvat));
+        Log.e("getProductName", MemoDetails.getProductName(product_id));
 
         HashMap<String, String> map = new HashMap<String, String>();
-        map.put("product_name", product_name);
+        map.put("product_name", MemoDetails.getProductName(product_id));
         map.put("quantity", quantity);
         map.put("price", price);
         map.put("vat", vat);

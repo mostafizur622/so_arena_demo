@@ -2179,51 +2179,6 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     }
 
-    private double chekVanstock(String product_id) {
-        double stockqty = 0.00;
-        String stockQtyquey = "SELECT SUM(quantity) as quantity FROM  van_stocks WHERE product_id='" + product_id + "'";
-        Log.e("STOCK_QUERY:", stockQtyquey);
-
-        Cursor cursor1 = db.rawQuery(stockQtyquey, "Bonus_product_Policy7");
-        if (cursor1 != null) {
-            if (cursor1.moveToFirst()) {
-                stockqty = cursor1.getDouble(0) - Double.parseDouble(getPreference(product_id));
-                return stockqty;
-            }
-        } else {
-            return stockqty;
-        }
-        return stockqty;
-    }
-
-    public ArrayList<String> SpecialGroup_ID_List() {
-        ArrayList<String> sgIDArrayList = new ArrayList<String>();
-
-        String Special_G_ID = "";
-        String query2 = "select sg.pid from special_group sg\n" +
-                "left join special_group_details sgdo on sg.pid=sgdo.special_group_id and sgdo.create_for=4\n" +
-                "left join Bonus_Eligible_Outlets eo on eo.Group_id=sgdo.reffrence_id and eo.outlet_id= '" + outlet_ID + "' \n" + "\n" +
-                "left join special_group_details sgdc on sg.pid=sgdc.special_group_id and sgdc.create_for=3 and" +
-                " sgdc.reffrence_id=" + TempData.OutletCatagoryID + "\n" + "\n" +
-                "where '" + memodate + "' between sg.start_date and sg.end_date\n" +
-                "and (eo._id is not null or sgdc._id is not null)\n" +
-                "group by sg.pid";
-
-        Log.e("SG_ID_QUERY__:", query2);
-        Cursor cursor = db.rawQuery(query2);
-
-        // looping through all rows and adding to list
-        if (cursor.moveToFirst()) {
-            do {
-                Special_G_ID = cursor.getString(0);
-                Log.e("SG_ID", cursor.getString(0));
-                // Adding SG_ID to list
-                sgIDArrayList.add(Special_G_ID);
-            } while (cursor.moveToNext());
-        }
-        // return contact list
-        return sgIDArrayList;
-    }
 
     public ArrayList<GSOPrice> GSOPriceList(String product_id, String minQty, String str) {
         if (Double.valueOf(minQty) < 1.0) {
@@ -2401,51 +2356,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     //----------Bonus policy------------------------------------------------------------------------
 
-    public ArrayList<PolicyID> getPolicy_ID_List(String specialGroupId, String rootProductId) {
 
-        ArrayList<PolicyID> policyIDSArrayList = new ArrayList<>();
-        String query2 = "select \n" +
-                " pt.policy_id,\n" +
-                " pt.policy_name,\n" +
-                " pt.start_date,\n" +
-                " pt.end_date \n" +
-                "from Policy_Table pt\n" +
-                "inner join policy_root_product prp on pt.policy_id=prp.policy_id\n" +
-                "left join Bonus_Eligible_Group beg on beg.policy_id=pt.policy_id\n" +
-                "left join Bonus_Eligible_Outlets beo on beo.group_id=beg.outle_group_id and beo.outlet_id= '" + outlet_ID + "' \n" + "\n" +
-                "left join Bonus_Eligible_Outlet_Categories beoc on beoc.policy_id=pt.policy_id and beoc.category_id=" + TempData.OutletCatagoryID + "\n" + "\n" +
-                "left join DiscountBonusPolicyToSpecialGroupSo spg on spg.discount_bonus_policy_id=pt.policy_id and spg.reffrence_id in (" + specialGroupId + ")\n" +
-                "where\n" +
-                "'" + memodate + "' between pt.start_date and pt.end_date\n" +
-                " and prp.root_product_id in (" + rootProductId + ")\n" +
-                " and (beo._id is not null or beoc._id is not null or spg.id is not null)\n" +
-                "group by \n" +
-                "pt.policy_id,\n" +
-                "pt.policy_name,\n" +
-                "pt.start_date,\n" +
-                "pt.end_date";
-
-        Log.e("POLICY_ID_QUERY:", query2);
-        Cursor cursor = db.rawQuery(query2);
-
-        // looping through all rows and adding to list
-        if (cursor.moveToFirst()) {
-            do {
-                PolicyID policyID = new PolicyID();
-                policyID.setPolicy_id(cursor.getString(0));
-                policyID.setPolicy_name(cursor.getString(1));
-                policyID.setStart_date(cursor.getString(2));
-                policyID.setEnd_date(cursor.getString(3));
-
-                Log.e("policy_id_from_cursor", policyID.getPolicy_id());
-
-                // Adding price to list
-                policyIDSArrayList.add(policyID);
-            } while (cursor.moveToNext());
-        }
-        // return policy Id list
-        return policyIDSArrayList;
-    }
 
     public ArrayList<PolicyProduct> getPolicy_Product_List(String policyIds) {
 
@@ -2521,36 +2432,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         return policyWiseSlabsArrayList;
     }
 
-    public ArrayList<ExclusionOutlet> getExclusion_Outlet_List(String policyId) {
 
-        ArrayList<ExclusionOutlet> exclusionOutletsArrayList = new ArrayList<ExclusionOutlet>();
-        String query2 = "select * from DiscountBonusPolicyToExcludingOutletGroupSo \n" +
-                "where \n" +
-                "discount_bonus_policy_id=" + policyId;
-
-        Log.e("Outlet_Exclusion_QUERY:", query2);
-        Cursor cursor = db.rawQuery(query2);
-
-        // looping through all rows and adding to list
-        if (cursor.moveToFirst()) {
-            do {
-                ExclusionOutlet exclusionOutlet = new ExclusionOutlet();
-                exclusionOutlet.setId(cursor.getString(0));
-                exclusionOutlet.setDis_bonus_policy_id(cursor.getString(1));
-                exclusionOutlet.setFor_so_Sr(cursor.getString(2));
-                exclusionOutlet.setCreate_for(cursor.getString(3));
-                exclusionOutlet.setReference_id(cursor.getString(4));
-                exclusionOutlet.setUpdated_at(cursor.getString(5));
-
-                Log.e("ex_outlet_id", exclusionOutlet.getDis_bonus_policy_id());
-
-                // Adding exclusion outlet to list
-                exclusionOutletsArrayList.add(exclusionOutlet);
-            } while (cursor.moveToNext());
-        }
-        // return exclusion product list
-        return exclusionOutletsArrayList;
-    }
 
 
     public ArrayList<ExclusionProduct> getExclusion_Product_List(String policyId) {
@@ -3356,17 +3238,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
 
-    int getIndex(String value) {
-        int pos = -1;
-        for (int i = 0; i < Bonus.size(); i++) {
-            HashMap<String, String> map = Bonus.get(i);
-            Log.e("PRODUCT_ID", map.get("product_id"));
-            if (map.get("product_id").equalsIgnoreCase(value))
-                pos = i;
-        }
 
-        return pos;
-    }
 
     public void savePreference(String key, String value) {
 

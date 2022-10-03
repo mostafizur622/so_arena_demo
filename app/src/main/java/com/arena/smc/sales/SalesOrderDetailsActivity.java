@@ -714,7 +714,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                             orderList.get(i).get("product_id"),
                             orderList.get(i).get("quantity"),
                             orderList.get(i).get("general_price"),
-                            orderList.get(i).get("product_price_id"),
+                            price_idMap.get(orderList.get(i).get("product_id")),
                             orderList.get(i).get("vat"),
                             orderList.get(i).get("combination_id")
                     );
@@ -1575,7 +1575,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         if (discountofferPolicyid.get(product_id) != null)
             map.put("policy_id", discountofferPolicyid.get(product_id));
 
-        map.put("price_id", TempData.PriceSlabID); // Added 21 April , 2021
+        map.put("price_id", product_price_id); // Added 21 April , 2021
         map.put("combination_id", TempData.PriceCombinationID); //Added 21 April , 2021
 
         db.InsertTable(map, "memo_details");

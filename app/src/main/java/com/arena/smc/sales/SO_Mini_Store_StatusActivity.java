@@ -249,9 +249,9 @@ public class SO_Mini_Store_StatusActivity extends ParentActivity implements OnCl
 		Cursor c1;
 		String StockQuery;
 		if(ProductCategoryId.equals("0"))
-			StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity, SS.unit FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where SS.product_type_id = "+"'"+ProductType_ID+"' AND SS.quantity>0 Group By SS.product_id";
+			StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity, SS.unit FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where SS.product_type_id = "+"'"+ProductType_ID+"' AND SS.quantity!=0 Group By SS.product_id";
 		else
-			StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity, SS.unit FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where P.product_category_id="+"'"+ProductCategoryId+"' AND SS.quantity>0  AND SS.product_type_id = "+"'"+ProductType_ID+"'"+" Group By SS.product_id";
+			StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity, SS.unit FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where P.product_category_id="+"'"+ProductCategoryId+"' AND SS.quantity!=0  AND SS.product_type_id = "+"'"+ProductType_ID+"'"+" Group By SS.product_id";
 
 		c1=db.rawQuery(StockQuery);
 		Log.e("SO STORE STOCK QUERY",""+StockQuery );

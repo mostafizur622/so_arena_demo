@@ -334,14 +334,14 @@ public class SO_AddVehicleStoctActivity extends ParentActivity implements OnClic
 		Cursor c=null;
 		if(CategoryID.equalsIgnoreCase("0"))
 		{
-			c = db.rawQuery("SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.so_id="+"'"+getPreference("SO")+"' AND SS.quantity>0 GROUP BY SS.product_id,SS.batch_no,SS.expire_date");
+			c = db.rawQuery("SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.so_id="+"'"+getPreference("SO")+"' AND SS.quantity!=0 GROUP BY SS.product_id,SS.batch_no,SS.expire_date");
 			Log.e("COUNT:",""+c.getCount());
 
 		}
 		else
 		{ 
-			c = db.rawQuery("SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_category_id="+"'"+CategoryID+"'"+"and SS.so_id="+"'"+getPreference("SO")+"'  AND SS.quantity>0 GROUP BY  SS.product_id,SS.batch_no,SS.expire_date");
-			Log.e("QUERY FROM JOIN:", "SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_category_id="+"'"+CategoryID+"'"+"and SS.so_id="+"'"+getPreference("SO")+"'  AND SS.quantity>0 GROUP BY SS.product_id,batch_no,expire_date");
+			c = db.rawQuery("SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_category_id="+"'"+CategoryID+"'"+"and SS.so_id="+"'"+getPreference("SO")+"'  AND SS.quantity!=0 GROUP BY  SS.product_id,SS.batch_no,SS.expire_date");
+			Log.e("QUERY FROM JOIN:", "SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_category_id="+"'"+CategoryID+"'"+"and SS.so_id="+"'"+getPreference("SO")+"'  AND SS.quantity!=0 GROUP BY SS.product_id,batch_no,expire_date");
 			Log.e("COUNT:",""+c.getCount());
 		}
 

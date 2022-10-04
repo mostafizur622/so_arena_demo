@@ -112,7 +112,7 @@ public class  SO_ProductReturnDetailsActivity extends ParentActivity implements 
 
 			 String query = "SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_id='"+productID+"'";
 			 Log.e("query",query);
-//				Cursor c = db.rawQuery("SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_id='"+productID+"' AND SS.quantity>0");
+//				Cursor c = db.rawQuery("SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_id='"+productID+"' AND SS.quantity!=0");
 				Cursor c = db.rawQuery("SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) where SS.product_id='"+productID+"'");
 				if (c != null) {
 					if (c.moveToFirst()) {

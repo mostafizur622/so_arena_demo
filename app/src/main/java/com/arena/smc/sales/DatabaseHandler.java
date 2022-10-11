@@ -704,6 +704,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "price" + " DOUBLE," +
                 "effective_date" + " DATE," +
                 "slab_id" + " INTEGER," +
+                "product_price_id" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" + ")";
         db.execSQL(CREATE_PRODUCT_COMBINATIONS_TABLE);
 

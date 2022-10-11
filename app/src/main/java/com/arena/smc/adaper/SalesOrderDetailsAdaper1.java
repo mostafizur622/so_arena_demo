@@ -2200,7 +2200,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 "left join product_price_other_for_slabs_v2  pc_for_special on pc_for_special.product_combination_id=pc.slab_id and pc_for_special.type=1 and pc_for_special.reference_id in (" + str + ")\n" +
                 "left join product_price_other_for_slabs_v2 pc_for_outlet_category on pc_for_outlet_category.product_combination_id=pc.slab_id and pc_for_outlet_category.type=2 and pc_for_outlet_category.reference_id=" + TempData.OutletCatagoryID + "\n" + "\n" +
                 "where pc.min_quantity <=" + minQty + " and pc.product_id=" + product_id + "\n" + "\n" +
-                "order by pc.effective_date desc,pc.min_quantity desc,pc_for_special.reference_id desc,pc_for_outlet_category.reference_id desc\n" +
+                "order by pc.effective_date desc, pc.product_price_id desc , pc.min_quantity desc,pc_for_special.reference_id desc,pc_for_outlet_category.reference_id desc\n" +
                 "limit 1";
 
         Log.e("SG_ID_QUERY:", query2);
@@ -3122,6 +3122,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         try {
             //discount_type 0 % and 1 amount
             Cursor cursor = db.rawQuery("select pc.price, pc.slab_id from product_combinations as pc inner join policy_option_price_slab as pops on pops.slab_id = pc.slab_id where pops.policy_product_option_id='" + option_id + "' and pops.option_product_id='" + option_product_id + "' and pc.product_id = '" + option_product_id + "'", "Bonus_product_Policy6");
+
             Log.d("discount", DatabaseUtils.dumpCursorToString(cursor) + " : " + discount_amount);
 
             cursor.moveToFirst();

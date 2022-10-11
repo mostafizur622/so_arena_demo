@@ -433,7 +433,7 @@ public class LoginActivity extends ParentActivity {
 
 
         Boolean permission_check = false;
-        String[] permission_list = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.BLUETOOTH_CONNECT,Manifest.permission.BLUETOOTH_SCAN};
+        String[] permission_list = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION};
 
         if ( Build.VERSION.SDK_INT>Build.VERSION_CODES.Q)
             permission_check = ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED ;
@@ -1805,7 +1805,7 @@ public class LoginActivity extends ParentActivity {
                                 String is_injectable = obj.getString("is_injectable");
                                 String qty_in_base = obj.getString("qty_in_base");
                                 String is_virtual = obj.getString("is_virtual");
-                                String parent_id = obj.getString("parent_id");
+                               String parent_id = obj.getString("parent_id");
                                 String sale_unit_id = obj.getString("sales_measurement_unit_id");// Added 21 April 2021
                                 String base_unit_id = obj.getString("base_measurement_unit_id");// Added 21 April 2021
 
@@ -5642,7 +5642,7 @@ public class LoginActivity extends ParentActivity {
                                         String product_type_id = D.getString("product_type_id");
                                         String isBonus = D.getString("is_bonus");
                                         String vat = D.getString("vat");
-                                        String discount_type = "", policy_type = "", discount_amount = "", Unit_id = "", policy_id = "", selected_set = "", provided_qty
+                                        String discount_type = "", policy_type = "", discount_amount = "", Unit_id = "", policy_id = "", selected_set = "", provided_qty="",virtual_product_id
                                                 = "";
                                         ;
                                         if (D.has("discount_type"))
@@ -5659,6 +5659,9 @@ public class LoginActivity extends ParentActivity {
                                             selected_set = D.getString("selected_set");
                                         if (D.has("provided_qty"))
                                             provided_qty = D.getString("provided_qty");
+
+                                        if (D.has("virtual_product_id"))
+                                            virtual_product_id = D.getString("virtual_product_id");
 //										Log.e("----iD---", iD);
 										/*Log.e("----memo_id---", memo_id);
 										Log.e("----product_id---", product_id);
@@ -5700,6 +5703,7 @@ public class LoginActivity extends ParentActivity {
                                         map1.put("Unit_id", Unit_id);
                                         map1.put("policy_id", policy_id);
                                         map1.put("discount_amount", discount_amount);
+                                        map1.put("virtual_product_id", virtual_product_id);
                                         map1.put("updated_at", updated_at);
                                         map1.put("selected_set", selected_set);
                                         map1.put("provided_qty", provided_qty);
@@ -5900,7 +5904,7 @@ public class LoginActivity extends ParentActivity {
                                         // String price_id=D.getString("price_id"); // added 21 April 2021
                                         // String combination_id=D.getString("combination_id"); //added 21 April 2021
 
-                                        String discount_type = "", policy_type = "", discount_amount = "", Unit_id = "", policy_id = "", selected_set = "", provided_qty = "";
+                                        String discount_type = "", policy_type = "", discount_amount = "", Unit_id = "", policy_id = "", selected_set = "", provided_qty = "",virtual_product_id = "";
                                         if (D.has("discount_type"))
                                             discount_type = D.getString("discount_type");
                                         if (D.has("measurement_unit_id"))
@@ -5916,6 +5920,9 @@ public class LoginActivity extends ParentActivity {
                                             selected_set = D.getString("selected_set");
                                         if (D.has("provided_qty"))
                                             provided_qty = D.getString("provided_qty");
+
+                                        if (D.has("virtual_product_id"))
+                                            virtual_product_id = D.getString("virtual_product_id");
 
 //										Log.e("----iD---", iD);
 										/*Log.e("----memo_id---", memo_id);
@@ -5959,7 +5966,7 @@ public class LoginActivity extends ParentActivity {
                                         map1.put("discount_amount", discount_amount);
                                         map1.put("policy_id", policy_id);
                                         map1.put("Unit_id", Unit_id);
-                                        // map1.put("price_id", price_id);
+                                        map1.put("virtual_product_id", virtual_product_id);
                                         // map1.put("combination_id", combination_id);
                                         map1.put("updated_at", updated_at);
 

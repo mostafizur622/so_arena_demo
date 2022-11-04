@@ -42,6 +42,7 @@ import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -476,6 +477,14 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         sum = 0.0;
         sumvat = 0.0;
 
+
+
+            Double SP_discount = 0.0;
+            Double totalPrice = 0.0;
+            String [] sp_products = {"135","136","137","138","142","143","144","145","146"};
+            List<String> sp_product_list = Arrays.asList(sp_products);
+
+
         try {
 
             for (int i = 0; i < itemListContent.size(); i++) {
@@ -493,7 +502,24 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
                 //Log.e("vatval",vatvalue);
                 sumvat = sumvat + Double.parseDouble(vatvalue);
+
+                if (sp_product_list.contains(map.get("product_id"))){
+                    totalPrice+=(Double.parseDouble(priceMap.get(productIDList.get(i)))*Double.parseDouble(map.get("quantity")));
+                }
             }
+
+            if (totalPrice>=1000){
+
+                SP_discount = (totalPrice*10)/100;
+
+            }
+
+            Double netdis = Double.parseDouble(discount.getText().toString().trim())+SP_discount;
+
+            discount.setText(netdis.toString());
+
+
+
 
             Log.e("sumvat", String.valueOf(sumvat));
             Log.e("sumv", String.valueOf(sum));
@@ -528,7 +554,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 sum = sum - Double.parseDouble(discount.getText().toString().trim());
             }
 
-            netpayable.setText(String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble("" + sum))));//;//String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble(""+sum))));
+            netpayable.setText(String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble("" + (sum-SP_discount)))));//;//String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble(""+sum))));
             txtTotalVat.setText(String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble("" + sumvat))));
 
             if (TempData.InstituteID.equalsIgnoreCase("0") || TempData.InstituteID.equalsIgnoreCase(""))
@@ -900,6 +926,11 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 }
             }
 
+
+
+
+
+
             if (Total_Discount > 0.0) {
                 discount.setText(roundTwoDecimal(Total_Discount) + "");
                 discount.setVisibility(View.VISIBLE);
@@ -914,6 +945,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         setBPProductBonus();
 
     }
+
+
 
     double ParseDouble(String strNumber) {
         if (strNumber != null && strNumber.length() > 0) {

@@ -248,7 +248,7 @@ public class ProductNameForAddVehicleAdaper extends BaseAdapter {
                         Log.e("ProductQuantity Index", "" + "" + "" + i);
                         if (ProductQuantity.get(i).get("quantity").trim().length() != 0) {
                           //  String query = "SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id=P.product_id) WHERE SS.product_id='" + ProductQuantity.get(i).get("product_id") + "' " + " GROUP BY SS.batch_no,SS.expire_date  ";
-                            String query = "SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id=P.product_id) WHERE SS.quantity>0 AND SS.product_id='" + ProductQuantity.get(i).get("product_id") + "' " + " order by SS.product_id,SS.expire_date ";
+                            String query = "SELECT SS.*,P.product_name FROM so_stocks SS LEFT JOIN products P ON(SS.product_id=P.product_id) WHERE SS.quantity!=0 AND SS.product_id='" + ProductQuantity.get(i).get("product_id") + "' " + " order by SS.product_id,SS.expire_date ";
                             Log.e("query", query);
                             Cursor cursor = db.rawQuery(query);
                             Log.e("COUNT:", "" + cursor.getCount());

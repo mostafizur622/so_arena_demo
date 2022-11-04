@@ -208,7 +208,7 @@ public class SingleProductRestoreVehicleActivity extends ParentActivity implemen
 
         TempData.VanStockPrint.clear();
 
-        String StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity , SS.batch_no, SS.expire_date FROM van_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where SS.quantity>0 Group By SS.product_id";
+        String StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity , SS.batch_no, SS.expire_date FROM van_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where SS.quantity!=0 Group By SS.product_id";
 
         Cursor c1 = db.rawQuery(StockQuery);
 

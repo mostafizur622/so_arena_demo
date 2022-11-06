@@ -30,8 +30,8 @@ public class TempData {
    /* public static String APP_VERSION = "VERSION(1.7.5)";// change on : 05/31/2021
     public static String APP_VERSION_FOR_PUSH = "1.7.5";*/
 
-	public static String APP_VERSION="VERSION(1.7.7)";// change on : 27/01/2022
-	public static String APP_VERSION_FOR_PUSH="1.7.7";
+	public static String APP_VERSION="VERSION(1.7.8)";// change on : 27/01/2022
+	public static String APP_VERSION_FOR_PUSH="1.7.8";
 
     public static String InstituteID = "";
     public static String TargetCustomer = "";
@@ -121,7 +121,7 @@ public class TempData {
     public static String editMemo = "";
     public static String isPushed = "";
 
-    public static String LastUpdateData = "2016-11-01";
+    public static String LastUpdateData = "2022-11-07";
     public static String editMarketID = "";
     public static String editOutletID = "";
     public static String SESSIONID = "";

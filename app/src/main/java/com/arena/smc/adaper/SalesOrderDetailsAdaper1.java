@@ -508,7 +508,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 }
             }
 
-            if (totalPrice>=1000){
+
+            if (totalPrice>=1000 && checkEligiblity()){
 
                 SP_discount = (totalPrice*10)/100;
 
@@ -554,7 +555,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 sum = sum - Double.parseDouble(discount.getText().toString().trim());
             }
 
-            netpayable.setText(String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble("" + (sum-SP_discount)))));//;//String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble(""+sum))));
+            netpayable.setText(String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble("" + (sum)))));//;//String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble(""+sum))));
             txtTotalVat.setText(String.valueOf(((ParentActivity) context).roundTwoDecimals(Double.parseDouble("" + sumvat))));
 
             if (TempData.InstituteID.equalsIgnoreCase("0") || TempData.InstituteID.equalsIgnoreCase(""))
@@ -585,6 +586,20 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
         //BonusCalculation(itemListContent);
         notifyDataSetChanged();
+    }
+
+    private boolean checkEligiblity() throws ParseException {
+        Boolean isEligible = false;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Date currentDate = sdf.parse("2022-11-07");
+                Date m_date = sdf.parse(memodate);
+                if (m_date.getTime()>=currentDate.getTime()){
+                    isEligible = true;
+                }
+
+        Log.e("checkEligiblity", "checkEligiblity: "+isEligible );
+      return isEligible;
+
     }
 
     @SuppressLint("SetTextI18n")

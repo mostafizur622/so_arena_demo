@@ -23,8 +23,8 @@ public class SplashActivity extends ParentActivity {
         setContentView(R.layout.splash);
         new advertizingId().execute();
 
-                 savePreference("get_url", "http://202.126.123.157/smc_test/api_data176_Retrives/");//  15 Nov, 21  smc arena test url -----
-                //savePreference("get_url", "http://182.160.103.236:8079/api_data176_retrives/"); //   smc arena live server url 27th January -2022
+                 //savePreference("get_url", "http://202.126.123.157/smc_test/api_data176_Retrives/");//  15 Nov, 21  smc arena test url -----
+                savePreference("get_url", "http://182.160.103.236:8079/api_data176_retrives/"); //   smc arena live server url 27th January -2022
                 // savePreference("get_url", "http://172.16.101.10:8079/api_data176_retrives/"); //   smc arena live server url 27th January -2022
 
         Handler handler = new Handler();

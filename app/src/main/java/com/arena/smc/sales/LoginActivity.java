@@ -433,15 +433,18 @@ public class LoginActivity extends ParentActivity {
 
 
         Boolean permission_check = false;
-        String[] permission_list = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION};
+        String[] permission_list = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.BLUETOOTH_SCAN,
+                Manifest.permission.BLUETOOTH_CONNECT,
+                Manifest.permission.BLUETOOTH_PRIVILEGED};
 
-        if ( Build.VERSION.SDK_INT>Build.VERSION_CODES.Q)
-            permission_check = ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED ;
+        if ( Build.VERSION.SDK_INT>=Build.VERSION_CODES.S)
+            permission_check = ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                    || ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED;
         else {
             permission_check = ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED ;
             permission_list = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE, Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION};
         }
-
+        Log.e("permission", permission_check+"" );
         if (permission_check) {
             // TODO: Consider calling
             //    ActivityCompat#requestPermissions
@@ -2714,6 +2717,195 @@ public class LoginActivity extends ParentActivity {
 
             }
 
+            try {
+
+                if (response_Bonus_Policy != null) {
+
+                    Log.e("response_Bonus_Policy ", response_Bonus_Policy);
+                    Log.e("policy_table", "policy_table.toString()");
+                    JSONObject jsonObj = null;
+                    try {
+                        jsonObj = new JSONObject(response_Bonus_Policy);
+                    } catch (JSONException e) {
+                        Log.e("policy_table", e.getMessage());
+                    }
+
+                    // Getting JSON Array node
+                    Log.e("policy_tablelength", jsonObj.getJSONArray("policy_list").length() + "");
+                    for (int i = 0; i < jsonObj.getJSONArray("policy_list").length(); i++) {
+                        Log.e("policy_table", "policy_table.toString()");
+
+                        JSONObject policy_table = null;
+                        JSONArray policy_group, excludingOutletGroupSo, policy_outlet_category, policy_root_product,
+                                policy_product_option, policy_option_price_slap, policy_bonus_product, policy_special_group, policy_option_exclusion, policy_option_inclusion;
+
+                        Bonus_policy_Main = jsonObj.getJSONArray("policy_list").getJSONObject(i);
+                        policy_table = Bonus_policy_Main.getJSONObject("DiscountBonusPolicy");//DiscountBonusPolicy
+                        policy_group = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToOutletGroupSo");//DiscountBonusPolicyToOutletGroupSo
+                        excludingOutletGroupSo = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToExcludingOutletGroupSo");//DiscountBonusPolicyToExcludingOutletGroupSo-Nov 15, 2021
+                        policy_outlet_category = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToOutletCategorySo");//DiscountBonusPolicyToOutletCategorySo
+                        policy_root_product = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyProduct");//DiscountBonusPolicyProduct
+                        policy_product_option = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyOptionSo");//DiscountBonusPolicyOptionSo
+
+                        //  try {
+                        policy_special_group = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToSpecialGroupSo");//DiscountBonusPolicyToSpecialGroupSo -new add
+                                /*} catch (JSONException e) {
+                                    e.printStackTrace();
+                                }*/
+
+                        // new added------------------------------------------------------------------------------------------
+                        try {
+                            Log.e("policy_table", policy_table.toString());
+                            HashMap<String, String> map = new HashMap<>();
+                            map.put("policy_id", policy_table.getString("id"));
+                            map.put("start_date", policy_table.getString("start_date"));
+                            map.put("policy_name", policy_table.getString("name"));
+                            map.put("end_date", policy_table.getString("end_date"));
+                            map.put("updated_at", policy_table.getString("updated_at"));
+                            db.InsertTable(map, "Policy_Table");
+                        } catch (Exception e) {
+                            Log.e("policy_tablex1", e.getMessage());
+                        }
+
+                        for (int t = 0; t < policy_group.length(); t++) {
+                            HashMap<String, String> map1 = new HashMap<>();
+                            try {
+                                map1.put("outlet_group_id", policy_group.getJSONObject(t).getString("reffrence_id")); //outlet_group_id
+                                map1.put("policy_id", policy_group.getJSONObject(t).getString("discount_bonus_policy_id"));
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                            db.InsertTable(map1, "Bonus_Eligible_Group");
+                        }
+
+                        for (int t = 0; t < policy_outlet_category.length(); t++) {
+                            HashMap<String, String> map1 = new HashMap<>();
+                            try {
+                                map1.put("category_id", policy_outlet_category.getJSONObject(t).getString("reffrence_id")); //outlet_category_id
+                                map1.put("policy_id", policy_outlet_category.getJSONObject(t).getString("discount_bonus_policy_id"));
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                            db.InsertTable(map1, "Bonus_Eligible_Outlet_Categories");
+                        }
+
+                        // Added 15 Nov 2021
+                        for (int exsp = 0; exsp < excludingOutletGroupSo.length(); exsp++) {
+                            HashMap<String, String> exspMap = new HashMap<>();
+                            exspMap.put("_id", excludingOutletGroupSo.getJSONObject(exsp).getString("id"));
+                            exspMap.put("discount_bonus_policy_id", excludingOutletGroupSo.getJSONObject(exsp).getString("discount_bonus_policy_id"));
+                            exspMap.put("for_so_sr", excludingOutletGroupSo.getJSONObject(exsp).getString("for_so_sr"));
+                            exspMap.put("create_for", excludingOutletGroupSo.getJSONObject(exsp).getString("create_for"));
+                            exspMap.put("reffrence_id", excludingOutletGroupSo.getJSONObject(exsp).getString("reffrence_id"));
+                            db.InsertTable(exspMap, "DiscountBonusPolicyToExcludingOutletGroupSo");
+                        }
+
+                        // Added 23 April 2021
+                        for (int sp = 0; sp < policy_special_group.length(); sp++) {
+                            HashMap<String, String> spMap = new HashMap<>();
+                            spMap.put("_id", policy_special_group.getJSONObject(sp).getString("id"));
+                            spMap.put("discount_bonus_policy_id", policy_special_group.getJSONObject(sp).getString("discount_bonus_policy_id"));
+                            spMap.put("create_for", policy_special_group.getJSONObject(sp).getString("create_for"));
+                            spMap.put("reffrence_id", policy_special_group.getJSONObject(sp).getString("reffrence_id"));
+                            db.InsertTable(spMap, "DiscountBonusPolicyToSpecialGroupSo");
+                        }
+
+                        for (int t = 0; t < policy_root_product.length(); t++) {
+                            HashMap<String, String> map1 = new HashMap<>();
+                            try {
+                                map1.put("root_product_id", policy_root_product.getJSONObject(t).getString("product_id"));
+                                map1.put("policy_id", policy_root_product.getJSONObject(t).getString("discount_bonus_policy_id"));
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                            db.InsertTable(map1, "policy_root_product");
+                        }
+
+                        for (int t = 0; t < policy_product_option.length(); t++) {
+
+                            HashMap<String, String> map1 = new HashMap<>();
+
+                            map1.put("policy_id", policy_product_option.getJSONObject(t).getString("discount_bonus_policy_id"));//group_wise_discount_bonus_policy_id
+                            map1.put("option_id", policy_product_option.getJSONObject(t).getString("id"));
+                            map1.put("main_min_qty", policy_product_option.getJSONObject(t).getString("min_qty")); // Added 12 January 2021
+                            map1.put("min_qty", policy_product_option.getJSONObject(t).getString("min_qty_sale_unit")); // Added 15 jan 2022
+                            map1.put("bonus_product_id", policy_product_option.getJSONObject(t).getString("bonus_product_id"));
+                            map1.put("bonus_qty", policy_product_option.getJSONObject(t).getString("bonus_qty"));
+                            map1.put("discount_type", policy_product_option.getJSONObject(t).getString("disccount_type"));
+                            map1.put("discount_amount", policy_product_option.getJSONObject(t).getString("discount_amount"));
+                            map1.put("policy_type", policy_product_option.getJSONObject(t).getString("policy_type"));
+                            map1.put("unit_id", policy_product_option.getJSONObject(t).has("measurement_unit_id") ? policy_product_option.getJSONObject(t).getString("measurement_unit_id") : "null");
+                            map1.put("min_memo_val", policy_product_option.getJSONObject(t).getString("min_memo_value")); //23 April2021 Added
+                            map1.put("formula", policy_product_option.getJSONObject(t).getString("bonus_formula_text_with_product_id"));//23 April2021 Added
+                            map1.put("formula_text", policy_product_option.getJSONObject(t).getString("bonus_formula_text"));//26 Jan 2021 Added
+
+                            db.InsertTable(map1, "policy_product_Option");
+
+                            policy_option_price_slap = policy_product_option.getJSONObject(t).
+                                    getJSONArray("DiscountBonusPolicyOptionPriceSlab");
+                            policy_bonus_product = policy_product_option.getJSONObject(t).
+                                    getJSONArray("DiscountBonusPolicyOptionBonusProduct");
+                            policy_option_exclusion = policy_product_option.getJSONObject(t).
+                                    getJSONArray("DiscountBonusPolicyOptionExclusionProduct");
+                            policy_option_inclusion = policy_product_option.getJSONObject(t).
+                                    getJSONArray("DiscountBonusPolicyOptionInclusionProduct");
+
+                            for (int b = 0; b < policy_option_price_slap.length(); b++) {
+                                HashMap<String, String> map2 = new HashMap<>();
+                                map2.put("policy_product_option_id", policy_option_price_slap.getJSONObject(b).getString("discount_bonus_policy_option_id"));// group_wise_discount_bonus_policy_option_id
+                                map2.put("option_product_id", policy_option_price_slap.getJSONObject(b).getString("discount_product_id"));
+                                map2.put("slab_id", policy_option_price_slap.getJSONObject(b).getString("so_slab_id")); //slab_id
+                                db.InsertTable(map2, "policy_option_price_slab");
+                            }
+
+                            for (int tt = 0; tt < policy_bonus_product.length(); tt++) {
+                                HashMap<String, String> map2 = new HashMap<>();
+                                try {
+                                    map2.put("policy_id", policy_bonus_product.getJSONObject(tt).getString("discount_bonus_policy_id"));  //group_wise_discount_bonus_policy_id
+                                    map2.put("option_id", policy_bonus_product.getJSONObject(tt).getString("discount_bonus_policy_option_id"));//group_wise_discount_bonus_policy_option_id
+                                    map2.put("bonus_product_id", policy_bonus_product.getJSONObject(tt).getString("bonus_product_id"));
+                                    Log.e("bonus_product_id898", policy_bonus_product.getJSONObject(tt).getString("bonus_product_id"));
+                                    map2.put("bonus_qty", policy_bonus_product.getJSONObject(tt).getString("bonus_qty"));
+                                    map2.put("relation", policy_bonus_product.getJSONObject(tt).getString("relation"));
+                                    map2.put("unit_id", policy_bonus_product.getJSONObject(tt).has("measurement_unit_id") ? policy_bonus_product.getJSONObject(tt).getString("measurement_unit_id") : "null");
+                                } catch (JSONException e) {
+                                    e.printStackTrace();
+                                }
+                                db.InsertTable(map2, "policy_bonus_product");
+
+                            }
+
+                            //  added to 23 April 2021
+                            for (int ex = 0; ex < policy_option_exclusion.length(); ex++) {
+                                HashMap<String, String> map2 = new HashMap<>();
+                                map2.put("discount_bonus_policy_id", policy_option_exclusion.getJSONObject(ex).getString("discount_bonus_policy_id"));
+                                map2.put("discount_bonus_policy_option_id", policy_option_exclusion.getJSONObject(ex).getString("discount_bonus_policy_option_id"));
+                                map2.put("product_id", policy_option_exclusion.getJSONObject(ex).getString("product_id"));
+                                map2.put("min_qty", policy_option_exclusion.getJSONObject(ex).getString("min_qty"));
+                                db.InsertTable(map2, "DiscountBonusPolicyOptionExclusionProduct");
+                            }
+
+                            //  added to 23 April 2021
+                            for (int in = 0; in < policy_option_inclusion.length(); in++) {
+                                HashMap<String, String> map2 = new HashMap<>();
+                                map2.put("discount_bonus_policy_id", policy_option_inclusion.getJSONObject(in).getString("discount_bonus_policy_id"));
+                                map2.put("discount_bonus_policy_option_id", policy_option_inclusion.getJSONObject(in).getString("discount_bonus_policy_option_id"));
+                                map2.put("product_id", policy_option_inclusion.getJSONObject(in).getString("product_id"));
+                                map2.put("min_qty", policy_option_inclusion.getJSONObject(in).getString("min_qty"));
+                                db.InsertTable(map2, "DiscountBonusPolicyOptionInclusionProduct");
+                            }
+
+                        }
+
+                    }
+
+                } else {
+                    Log.e("ServiceHandler", "Couldn't get any data from the url");
+                }
+            } catch (Exception e) {
+                Log.e("policy_tablex", e.getMessage());
+            }
+
             return null;
         }
 
@@ -2724,194 +2916,7 @@ public class LoginActivity extends ParentActivity {
                 @Override
                 public void run() {
 
-                    try {
 
-                        if (response_Bonus_Policy != null) {
-
-                            Log.e("response_Bonus_Policy ", response_Bonus_Policy);
-                            Log.e("policy_table", "policy_table.toString()");
-                            JSONObject jsonObj = null;
-                            try {
-                                jsonObj = new JSONObject(response_Bonus_Policy);
-                            } catch (JSONException e) {
-                                Log.e("policy_table", e.getMessage());
-                            }
-
-                            // Getting JSON Array node
-                            Log.e("policy_tablelength", jsonObj.getJSONArray("policy_list").length() + "");
-                            for (int i = 0; i < jsonObj.getJSONArray("policy_list").length(); i++) {
-                                Log.e("policy_table", "policy_table.toString()");
-
-                                JSONObject policy_table = null;
-                                JSONArray policy_group, excludingOutletGroupSo, policy_outlet_category, policy_root_product,
-                                        policy_product_option, policy_option_price_slap, policy_bonus_product, policy_special_group, policy_option_exclusion, policy_option_inclusion;
-
-                                Bonus_policy_Main = jsonObj.getJSONArray("policy_list").getJSONObject(i);
-                                policy_table = Bonus_policy_Main.getJSONObject("DiscountBonusPolicy");//DiscountBonusPolicy
-                                policy_group = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToOutletGroupSo");//DiscountBonusPolicyToOutletGroupSo
-                                excludingOutletGroupSo = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToExcludingOutletGroupSo");//DiscountBonusPolicyToExcludingOutletGroupSo-Nov 15, 2021
-                                policy_outlet_category = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToOutletCategorySo");//DiscountBonusPolicyToOutletCategorySo
-                                policy_root_product = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyProduct");//DiscountBonusPolicyProduct
-                                policy_product_option = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyOptionSo");//DiscountBonusPolicyOptionSo
-
-                                //  try {
-                                policy_special_group = Bonus_policy_Main.getJSONArray("DiscountBonusPolicyToSpecialGroupSo");//DiscountBonusPolicyToSpecialGroupSo -new add
-                                /*} catch (JSONException e) {
-                                    e.printStackTrace();
-                                }*/
-
-                                // new added------------------------------------------------------------------------------------------
-                                try {
-                                    Log.e("policy_table", policy_table.toString());
-                                    HashMap<String, String> map = new HashMap<>();
-                                    map.put("policy_id", policy_table.getString("id"));
-                                    map.put("start_date", policy_table.getString("start_date"));
-                                    map.put("policy_name", policy_table.getString("name"));
-                                    map.put("end_date", policy_table.getString("end_date"));
-                                    map.put("updated_at", policy_table.getString("updated_at"));
-                                    db.InsertTable(map, "Policy_Table");
-                                } catch (Exception e) {
-                                    Log.e("policy_tablex1", e.getMessage());
-                                }
-
-                                for (int t = 0; t < policy_group.length(); t++) {
-                                    HashMap<String, String> map1 = new HashMap<>();
-                                    try {
-                                        map1.put("outlet_group_id", policy_group.getJSONObject(t).getString("reffrence_id")); //outlet_group_id
-                                        map1.put("policy_id", policy_group.getJSONObject(t).getString("discount_bonus_policy_id"));
-                                    } catch (JSONException e) {
-                                        e.printStackTrace();
-                                    }
-                                    db.InsertTable(map1, "Bonus_Eligible_Group");
-                                }
-
-                                for (int t = 0; t < policy_outlet_category.length(); t++) {
-                                    HashMap<String, String> map1 = new HashMap<>();
-                                    try {
-                                        map1.put("category_id", policy_outlet_category.getJSONObject(t).getString("reffrence_id")); //outlet_category_id
-                                        map1.put("policy_id", policy_outlet_category.getJSONObject(t).getString("discount_bonus_policy_id"));
-                                    } catch (JSONException e) {
-                                        e.printStackTrace();
-                                    }
-                                    db.InsertTable(map1, "Bonus_Eligible_Outlet_Categories");
-                                }
-
-                                // Added 15 Nov 2021
-                                for (int exsp = 0; exsp < excludingOutletGroupSo.length(); exsp++) {
-                                    HashMap<String, String> exspMap = new HashMap<>();
-                                    exspMap.put("_id", excludingOutletGroupSo.getJSONObject(exsp).getString("id"));
-                                    exspMap.put("discount_bonus_policy_id", excludingOutletGroupSo.getJSONObject(exsp).getString("discount_bonus_policy_id"));
-                                    exspMap.put("for_so_sr", excludingOutletGroupSo.getJSONObject(exsp).getString("for_so_sr"));
-                                    exspMap.put("create_for", excludingOutletGroupSo.getJSONObject(exsp).getString("create_for"));
-                                    exspMap.put("reffrence_id", excludingOutletGroupSo.getJSONObject(exsp).getString("reffrence_id"));
-                                    db.InsertTable(exspMap, "DiscountBonusPolicyToExcludingOutletGroupSo");
-                                }
-
-                                // Added 23 April 2021
-                                for (int sp = 0; sp < policy_special_group.length(); sp++) {
-                                    HashMap<String, String> spMap = new HashMap<>();
-                                    spMap.put("_id", policy_special_group.getJSONObject(sp).getString("id"));
-                                    spMap.put("discount_bonus_policy_id", policy_special_group.getJSONObject(sp).getString("discount_bonus_policy_id"));
-                                    spMap.put("create_for", policy_special_group.getJSONObject(sp).getString("create_for"));
-                                    spMap.put("reffrence_id", policy_special_group.getJSONObject(sp).getString("reffrence_id"));
-                                    db.InsertTable(spMap, "DiscountBonusPolicyToSpecialGroupSo");
-                                }
-
-                                for (int t = 0; t < policy_root_product.length(); t++) {
-                                    HashMap<String, String> map1 = new HashMap<>();
-                                    try {
-                                        map1.put("root_product_id", policy_root_product.getJSONObject(t).getString("product_id"));
-                                        map1.put("policy_id", policy_root_product.getJSONObject(t).getString("discount_bonus_policy_id"));
-                                    } catch (JSONException e) {
-                                        e.printStackTrace();
-                                    }
-                                    db.InsertTable(map1, "policy_root_product");
-                                }
-
-                                for (int t = 0; t < policy_product_option.length(); t++) {
-
-                                    HashMap<String, String> map1 = new HashMap<>();
-
-                                    map1.put("policy_id", policy_product_option.getJSONObject(t).getString("discount_bonus_policy_id"));//group_wise_discount_bonus_policy_id
-                                    map1.put("option_id", policy_product_option.getJSONObject(t).getString("id"));
-                                    map1.put("main_min_qty", policy_product_option.getJSONObject(t).getString("min_qty")); // Added 12 January 2021
-                                    map1.put("min_qty", policy_product_option.getJSONObject(t).getString("min_qty_sale_unit")); // Added 15 jan 2022
-                                    map1.put("bonus_product_id", policy_product_option.getJSONObject(t).getString("bonus_product_id"));
-                                    map1.put("bonus_qty", policy_product_option.getJSONObject(t).getString("bonus_qty"));
-                                    map1.put("discount_type", policy_product_option.getJSONObject(t).getString("disccount_type"));
-                                    map1.put("discount_amount", policy_product_option.getJSONObject(t).getString("discount_amount"));
-                                    map1.put("policy_type", policy_product_option.getJSONObject(t).getString("policy_type"));
-                                    map1.put("unit_id", policy_product_option.getJSONObject(t).has("measurement_unit_id") ? policy_product_option.getJSONObject(t).getString("measurement_unit_id") : "null");
-                                    map1.put("min_memo_val", policy_product_option.getJSONObject(t).getString("min_memo_value")); //23 April2021 Added
-                                    map1.put("formula", policy_product_option.getJSONObject(t).getString("bonus_formula_text_with_product_id"));//23 April2021 Added
-                                    map1.put("formula_text", policy_product_option.getJSONObject(t).getString("bonus_formula_text"));//26 Jan 2021 Added
-
-                                    db.InsertTable(map1, "policy_product_Option");
-
-                                    policy_option_price_slap = policy_product_option.getJSONObject(t).
-                                            getJSONArray("DiscountBonusPolicyOptionPriceSlab");
-                                    policy_bonus_product = policy_product_option.getJSONObject(t).
-                                            getJSONArray("DiscountBonusPolicyOptionBonusProduct");
-                                    policy_option_exclusion = policy_product_option.getJSONObject(t).
-                                            getJSONArray("DiscountBonusPolicyOptionExclusionProduct");
-                                    policy_option_inclusion = policy_product_option.getJSONObject(t).
-                                            getJSONArray("DiscountBonusPolicyOptionInclusionProduct");
-
-                                    for (int b = 0; b < policy_option_price_slap.length(); b++) {
-                                        HashMap<String, String> map2 = new HashMap<>();
-                                        map2.put("policy_product_option_id", policy_option_price_slap.getJSONObject(b).getString("discount_bonus_policy_option_id"));// group_wise_discount_bonus_policy_option_id
-                                        map2.put("option_product_id", policy_option_price_slap.getJSONObject(b).getString("discount_product_id"));
-                                        map2.put("slab_id", policy_option_price_slap.getJSONObject(b).getString("so_slab_id")); //slab_id
-                                        db.InsertTable(map2, "policy_option_price_slab");
-                                    }
-
-                                    for (int tt = 0; tt < policy_bonus_product.length(); tt++) {
-                                        HashMap<String, String> map2 = new HashMap<>();
-                                        try {
-                                            map2.put("policy_id", policy_bonus_product.getJSONObject(tt).getString("discount_bonus_policy_id"));  //group_wise_discount_bonus_policy_id
-                                            map2.put("option_id", policy_bonus_product.getJSONObject(tt).getString("discount_bonus_policy_option_id"));//group_wise_discount_bonus_policy_option_id
-                                            map2.put("bonus_product_id", policy_bonus_product.getJSONObject(tt).getString("bonus_product_id"));
-                                            Log.e("bonus_product_id898", policy_bonus_product.getJSONObject(tt).getString("bonus_product_id"));
-                                            map2.put("bonus_qty", policy_bonus_product.getJSONObject(tt).getString("bonus_qty"));
-                                            map2.put("relation", policy_bonus_product.getJSONObject(tt).getString("relation"));
-                                            map2.put("unit_id", policy_bonus_product.getJSONObject(tt).has("measurement_unit_id") ? policy_bonus_product.getJSONObject(tt).getString("measurement_unit_id") : "null");
-                                        } catch (JSONException e) {
-                                            e.printStackTrace();
-                                        }
-                                        db.InsertTable(map2, "policy_bonus_product");
-
-                                    }
-
-                                    //  added to 23 April 2021
-                                    for (int ex = 0; ex < policy_option_exclusion.length(); ex++) {
-                                        HashMap<String, String> map2 = new HashMap<>();
-                                        map2.put("discount_bonus_policy_id", policy_option_exclusion.getJSONObject(ex).getString("discount_bonus_policy_id"));
-                                        map2.put("discount_bonus_policy_option_id", policy_option_exclusion.getJSONObject(ex).getString("discount_bonus_policy_option_id"));
-                                        map2.put("product_id", policy_option_exclusion.getJSONObject(ex).getString("product_id"));
-                                        map2.put("min_qty", policy_option_exclusion.getJSONObject(ex).getString("min_qty"));
-                                        db.InsertTable(map2, "DiscountBonusPolicyOptionExclusionProduct");
-                                    }
-
-                                    //  added to 23 April 2021
-                                    for (int in = 0; in < policy_option_inclusion.length(); in++) {
-                                        HashMap<String, String> map2 = new HashMap<>();
-                                        map2.put("discount_bonus_policy_id", policy_option_inclusion.getJSONObject(in).getString("discount_bonus_policy_id"));
-                                        map2.put("discount_bonus_policy_option_id", policy_option_inclusion.getJSONObject(in).getString("discount_bonus_policy_option_id"));
-                                        map2.put("product_id", policy_option_inclusion.getJSONObject(in).getString("product_id"));
-                                        map2.put("min_qty", policy_option_inclusion.getJSONObject(in).getString("min_qty"));
-                                        db.InsertTable(map2, "DiscountBonusPolicyOptionInclusionProduct");
-                                    }
-
-                                }
-
-                            }
-
-                        } else {
-                            Log.e("ServiceHandler", "Couldn't get any data from the url");
-                        }
-                    } catch (Exception e) {
-                        Log.e("policy_tablex", e.getMessage());
-                    }
                 }
             });
 
@@ -5523,151 +5528,138 @@ public class LoginActivity extends ParentActivity {
 
                 } catch (Exception e) {
                 }
-            }
+                try {
+
+                    Log.e("Memo PUll Responsefrom_app: ", RESPONSE);
 
 
-            return null;
-        }
+                    //db.deleteAllRow("doctor_qualification");
+                    if (RESPONSE != null) {
 
-        @Override
-        protected void onPostExecute(String file_url) {
-
-            runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
-
-                    try {
-
-                        Log.e("Memo PUll Responsefrom_app: ", RESPONSE);
+                        JSONObject jsonObj = new JSONObject(RESPONSE);
+                        JSONArray jsonArray = jsonObj.getJSONArray("memo_list");
 
 
-                        //db.deleteAllRow("doctor_qualification");
-                        if (RESPONSE != null) {
-
-                            JSONObject jsonObj = new JSONObject(RESPONSE);
-                            JSONArray jsonArray = jsonObj.getJSONArray("memo_list");
-
-
-                            for (int i = 0; i < jsonArray.length(); i++) {
-                                JSONObject c = jsonArray.getJSONObject(i);
-                                JSONObject data = c.getJSONObject("Memo");
+                        for (int i = 0; i < jsonArray.length(); i++) {
+                            JSONObject c = jsonArray.getJSONObject(i);
+                            JSONObject data = c.getJSONObject("Memo");
 
 //								String id = data.getString("id");
-                                String memo_no = data.getString("memo_no");
-                                String memo_date = data.getString("memo_date");
-                                String sales_person_id = data.getString("sales_person_id");
-                                String outlet_id = data.getString("outlet_id");
-                                String market_id = data.getString("market_id");
-                                String territory_id = data.getString("territory_id");
-                                String gross_value = data.getString("gross_value");
-                                String adjustment_amount = data.getString("adjustment_amount");
-                                String adjustment_note = data.getString("adjustment_note");
-                                String cash_recieved = data.getString("cash_recieved");
-                                String credit_amount = data.getString("credit_amount");
-                                String latitude = data.getString("latitude");
-                                String longitude = data.getString("longitude");
-                                String action = data.getString("action");
-                                String isDist = data.getString("is_distributor");
-                                String updated_at = data.getString("updated_at");
-                                String from_app = data.getString("from_app");
-                                String total_discount = "";
-                                if (data.has("total_discount")) ;
-                                total_discount = data.getString("total_discount");
+                            String memo_no = data.getString("memo_no");
+                            String memo_date = data.getString("memo_date");
+                            String sales_person_id = data.getString("sales_person_id");
+                            String outlet_id = data.getString("outlet_id");
+                            String market_id = data.getString("market_id");
+                            String territory_id = data.getString("territory_id");
+                            String gross_value = data.getString("gross_value");
+                            String adjustment_amount = data.getString("adjustment_amount");
+                            String adjustment_note = data.getString("adjustment_note");
+                            String cash_recieved = data.getString("cash_recieved");
+                            String credit_amount = data.getString("credit_amount");
+                            String latitude = data.getString("latitude");
+                            String longitude = data.getString("longitude");
+                            String action = data.getString("action");
+                            String isDist = data.getString("is_distributor");
+                            String updated_at = data.getString("updated_at");
+                            String from_app = data.getString("from_app");
+                            String total_discount = "";
+                            if (data.has("total_discount")) ;
+                            total_discount = data.getString("total_discount");
 
 
 //								Log.e("--id+++",id);
-                                Log.e("--memo_no+++", memo_no);
-                                Log.e("--memo_date+++", memo_date);
-                                Log.e("--sales_person_id+++", sales_person_id);
-                                Log.e("--outlet_id+++", outlet_id);
-                                Log.e("--market_id+++", market_id);
-                                Log.e("--territory_id+++", territory_id);
-                                Log.e("--gross_value+++", gross_value);
-                                Log.e("--adjustment_amount+++", adjustment_amount);
-                                Log.e("--adjustment_note+++", adjustment_note);
-                                Log.e("--cash_recieved+++", cash_recieved);
-                                Log.e("--credit_amount+++", credit_amount);
-                                Log.e("--latitude+++", latitude);
-                                Log.e("--longitude+++", longitude);
-                                Log.e("--action+++", action);
-                                Log.e("--updated_at+++", updated_at);
-                                Log.e("--from_app+++", from_app);
+                            Log.e("--memo_no+++", memo_no);
+                            Log.e("--memo_date+++", memo_date);
+                            Log.e("--sales_person_id+++", sales_person_id);
+                            Log.e("--outlet_id+++", outlet_id);
+                            Log.e("--market_id+++", market_id);
+                            Log.e("--territory_id+++", territory_id);
+                            Log.e("--gross_value+++", gross_value);
+                            Log.e("--adjustment_amount+++", adjustment_amount);
+                            Log.e("--adjustment_note+++", adjustment_note);
+                            Log.e("--cash_recieved+++", cash_recieved);
+                            Log.e("--credit_amount+++", credit_amount);
+                            Log.e("--latitude+++", latitude);
+                            Log.e("--longitude+++", longitude);
+                            Log.e("--action+++", action);
+                            Log.e("--updated_at+++", updated_at);
+                            Log.e("--from_app+++", from_app);
 
 
-                                String memoDetails2 = data.getString("memo_details");
-                                String memoDetails = memoDetails2.substring(1, memoDetails2.length() - 1);
-                                String memo_details = "{" + Q + "memo_list2" + Q + ":[" + memoDetails + "]}";
+                            String memoDetails2 = data.getString("memo_details");
+                            String memoDetails = memoDetails2.substring(1, memoDetails2.length() - 1);
+                            String memo_details = "{" + Q + "memo_list2" + Q + ":[" + memoDetails + "]}";
 
-                                Log.e("memo_details : ", memo_details);
+                            Log.e("memo_details : ", memo_details);
 
-                                JSONObject jsonObj_deatails = new JSONObject(memo_details);
-                                JSONArray jsonArray_deatails = jsonObj_deatails.getJSONArray("memo_list2");
+                            JSONObject jsonObj_deatails = new JSONObject(memo_details);
+                            JSONArray jsonArray_deatails = jsonObj_deatails.getJSONArray("memo_list2");
 
-                                if (!db.GetMemoNO_FromApp(memo_no).equalsIgnoreCase(memo_no)) {
-                                    HashMap<String, String> map = new HashMap<String, String>();
+                            if (!db.GetMemoNO_FromApp(memo_no).equalsIgnoreCase(memo_no)) {
+                                HashMap<String, String> map = new HashMap<String, String>();
 //									map.put("_id", id);
-                                    map.put("memo_no", memo_no);
-                                    map.put("memo_date", memo_date);
-                                    map.put("memo_date_time", updated_at);
-                                    map.put("sales_person_id", sales_person_id);
-                                    map.put("sales_to", "");
-                                    map.put("outlet_id", outlet_id);
-                                    map.put("market_id", market_id);
-                                    map.put("teritory_id", territory_id);
-                                    map.put("gross_value", gross_value);
-                                    map.put("cash_received", cash_recieved);
-                                    map.put("credit_amount", credit_amount);
-                                    map.put("is_active", "1");
-                                    map.put("Latitude", latitude);
-                                    map.put("Longitude", longitude);
-                                    map.put("from_app", from_app);
-                                    map.put("for_memo_delete", "1");
-                                    map.put("editable", "0");
-                                    map.put("isPushed", "1");
-                                    map.put("isDistibutor", isDist);
-                                    map.put("total_discount", total_discount);
-                                    map.put("updated_at", updated_at);
-                                    db.InsertTable(map, "memos");
+                                map.put("memo_no", memo_no);
+                                map.put("memo_date", memo_date);
+                                map.put("memo_date_time", updated_at);
+                                map.put("sales_person_id", sales_person_id);
+                                map.put("sales_to", "");
+                                map.put("outlet_id", outlet_id);
+                                map.put("market_id", market_id);
+                                map.put("teritory_id", territory_id);
+                                map.put("gross_value", gross_value);
+                                map.put("cash_received", cash_recieved);
+                                map.put("credit_amount", credit_amount);
+                                map.put("is_active", "1");
+                                map.put("Latitude", latitude);
+                                map.put("Longitude", longitude);
+                                map.put("from_app", from_app);
+                                map.put("for_memo_delete", "1");
+                                map.put("editable", "0");
+                                map.put("isPushed", "1");
+                                map.put("isDistibutor", isDist);
+                                map.put("total_discount", total_discount);
+                                map.put("updated_at", updated_at);
+                                db.InsertTable(map, "memos");
 
 
-                                    for (int j = 0; j < jsonArray_deatails.length(); j++) {
-                                        JSONObject D = jsonArray_deatails.getJSONObject(j);
+                                for (int j = 0; j < jsonArray_deatails.length(); j++) {
+                                    JSONObject D = jsonArray_deatails.getJSONObject(j);
 
 //										String iD = D.getString("id");
-                                        String memo_id = D.getString("memo_id");
-                                        String product_id = D.getString("product_id");
-                                        String measurement_unit_id = D.getString("measurement_unit_id");
-                                        String sales_qty = D.getString("sales_qty");
-                                        String price = D.getString("price");
-                                        String product_price_id = D.getString("product_price_id");
-                                        String bonus_qty = D.getString("bonus_qty");
-                                        String offer_id = D.getString("offer_id");
-                                        String bonus_product_id = D.getString("bonus_product_id");
-                                        String current_inventory_id = D.getString("current_inventory_id");
-                                        String bonus_inventory_id = D.getString("bonus_inventory_id");
-                                        String product_type_id = D.getString("product_type_id");
-                                        String isBonus = D.getString("is_bonus");
-                                        String vat = D.getString("vat");
-                                        String discount_type = "", policy_type = "", discount_amount = "", Unit_id = "", policy_id = "", selected_set = "", provided_qty="",virtual_product_id
-                                                = "";
-                                        ;
-                                        if (D.has("discount_type"))
-                                            discount_type = D.getString("discount_type");
-                                        if (D.has("measurement_unit_id"))
-                                            Unit_id = D.getString("measurement_unit_id");
-                                        if (D.has("policy_type"))
-                                            policy_type = D.getString("policy_type");
-                                        if (D.has("discount_amount"))
-                                            discount_amount = D.getString("discount_amount");
-                                        if (D.has("policy_id"))
-                                            policy_id = D.getString("policy_id");
-                                        if (D.has("selected_set"))
-                                            selected_set = D.getString("selected_set");
-                                        if (D.has("provided_qty"))
-                                            provided_qty = D.getString("provided_qty");
+                                    String memo_id = D.getString("memo_id");
+                                    String product_id = D.getString("product_id");
+                                    String measurement_unit_id = D.getString("measurement_unit_id");
+                                    String sales_qty = D.getString("sales_qty");
+                                    String price = D.getString("price");
+                                    String product_price_id = D.getString("product_price_id");
+                                    String bonus_qty = D.getString("bonus_qty");
+                                    String offer_id = D.getString("offer_id");
+                                    String bonus_product_id = D.getString("bonus_product_id");
+                                    String current_inventory_id = D.getString("current_inventory_id");
+                                    String bonus_inventory_id = D.getString("bonus_inventory_id");
+                                    String product_type_id = D.getString("product_type_id");
+                                    String isBonus = D.getString("is_bonus");
+                                    String vat = D.getString("vat");
+                                    String discount_type = "", policy_type = "", discount_amount = "", Unit_id = "", policy_id = "", selected_set = "", provided_qty="",virtual_product_id
+                                            = "";
+                                    ;
+                                    if (D.has("discount_type"))
+                                        discount_type = D.getString("discount_type");
+                                    if (D.has("measurement_unit_id"))
+                                        Unit_id = D.getString("measurement_unit_id");
+                                    if (D.has("policy_type"))
+                                        policy_type = D.getString("policy_type");
+                                    if (D.has("discount_amount"))
+                                        discount_amount = D.getString("discount_amount");
+                                    if (D.has("policy_id"))
+                                        policy_id = D.getString("policy_id");
+                                    if (D.has("selected_set"))
+                                        selected_set = D.getString("selected_set");
+                                    if (D.has("provided_qty"))
+                                        provided_qty = D.getString("provided_qty");
 
-                                        if (D.has("virtual_product_id"))
-                                            virtual_product_id = D.getString("virtual_product_id");
+                                    if (D.has("virtual_product_id"))
+                                        virtual_product_id = D.getString("virtual_product_id");
 //										Log.e("----iD---", iD);
 										/*Log.e("----memo_id---", memo_id);
 										Log.e("----product_id---", product_id);
@@ -5682,60 +5674,74 @@ public class LoginActivity extends ParentActivity {
 										Log.e("----bonus_inventory_id---", bonus_inventory_id);
 										Log.e("----product_type_id---", product_type_id);*/
 
-                                        String is_bonus = "";
-                                        if (price.equalsIgnoreCase(".00") && isBonus.equalsIgnoreCase("0"))
-                                            is_bonus = "1";
-                                        else
-                                            is_bonus = "0";
+                                    String is_bonus = "";
+                                    if (price.equalsIgnoreCase(".00") && isBonus.equalsIgnoreCase("0"))
+                                        is_bonus = "1";
+                                    else
+                                        is_bonus = "0";
 
-                                        if (D.getString("is_bonus").equalsIgnoreCase("3")) {
-                                            is_bonus = "3";
-                                        }
-
-                                        HashMap<String, String> map1 = new HashMap<String, String>();
-//										map1.put("_id", iD);
-                                        map1.put("memo_no", memo_no);
-                                        map1.put("current_inventory_id", current_inventory_id);
-                                        map1.put("product_id", product_id);
-                                        map1.put("product_type", product_type_id);
-                                        map1.put("quantity", sales_qty);
-                                        map1.put("price", price);
-                                        map1.put("bonus_id", "");
-                                        map1.put("memo_date", memo_date);
-                                        map1.put("vat", vat);
-                                        map1.put("is_bonus", is_bonus);
-                                        map1.put("discount_type", discount_type);
-                                        map1.put("policy_type", policy_type);
-                                        map1.put("Unit_id", Unit_id);
-                                        map1.put("policy_id", policy_id);
-                                        map1.put("discount_amount", discount_amount);
-                                        map1.put("virtual_product_id", virtual_product_id);
-                                        map1.put("updated_at", updated_at);
-                                        map1.put("selected_set", selected_set);
-                                        map1.put("provided_qty", provided_qty);
-                                        db.InsertTable(map1, "memo_details");
-
-
+                                    if (D.getString("is_bonus").equalsIgnoreCase("3")) {
+                                        is_bonus = "3";
                                     }
+
+                                    HashMap<String, String> map1 = new HashMap<String, String>();
+//										map1.put("_id", iD);
+                                    map1.put("memo_no", memo_no);
+                                    map1.put("current_inventory_id", current_inventory_id);
+                                    map1.put("product_id", product_id);
+                                    map1.put("product_type", product_type_id);
+                                    map1.put("quantity", sales_qty);
+                                    map1.put("price", price);
+                                    map1.put("bonus_id", "");
+                                    map1.put("memo_date", memo_date);
+                                    map1.put("vat", vat);
+                                    map1.put("is_bonus", is_bonus);
+                                    map1.put("discount_type", discount_type);
+                                    map1.put("policy_type", policy_type);
+                                    map1.put("Unit_id", Unit_id);
+                                    map1.put("policy_id", policy_id);
+                                    map1.put("discount_amount", discount_amount);
+                                    map1.put("virtual_product_id", virtual_product_id);
+                                    map1.put("updated_at", updated_at);
+                                    map1.put("selected_set", selected_set);
+                                    map1.put("provided_qty", provided_qty);
+                                    db.InsertTable(map1, "memo_details");
 
 
                                 }
 
 
                             }
-                            savePreference("MemoPullAllData", "1");
+
+
+                        }
+                        savePreference("MemoPullAllData", "1");
 //							UpdateSoStock(memo_no);
 
-                            if (getPreference("UpdateVanStockFromSoStock").equalsIgnoreCase("NO PREFERENCE")) {
-                                UpdateVanStockFromSoStock();
-                            }
-
-                        } else {
-                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        if (getPreference("UpdateVanStockFromSoStock").equalsIgnoreCase("NO PREFERENCE")) {
+                            UpdateVanStockFromSoStock();
                         }
-                    } catch (Exception e) {
-                        Log.e("jsonexp", e.getMessage());
+
+                    } else {
+                        Log.e("ServiceHandler", "Couldn't get any data from the url");
                     }
+                } catch (Exception e) {
+                    Log.e("jsonexp", e.getMessage());
+                }
+            }
+
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+
                 }
             });
 

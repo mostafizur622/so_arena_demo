@@ -556,8 +556,8 @@ public class MemoDetails extends ParentActivity {
 
     public static String swapProductID(String product_id, String virtual_product_id) {
 
-       // Log.e("swapProductID",   (virtual_product_id!=null && virtual_product_id!="0")+"");
-        if (virtual_product_id!=null && !virtual_product_id.equalsIgnoreCase("0")){
+        Log.e("swapProductID",   product_id+" "+ virtual_product_id);
+        if (virtual_product_id!=null && !virtual_product_id.equalsIgnoreCase("0") && !virtual_product_id.equalsIgnoreCase("") && !virtual_product_id.equalsIgnoreCase("null")){
             return virtual_product_id;
         }else {
             return product_id;

@@ -203,7 +203,14 @@ public class LoginActivity extends ParentActivity {
         txtUser.setVisibility(View.INVISIBLE);
         db = new DatabaseHandler(this);
         txtAppVersion = (TextView) findViewById(R.id.txtAppVersion);
-        txtAppVersion.setText(TempData.APP_VERSION);
+
+        if(URL.DOMAIN.contains("202")){
+            txtAppVersion.setText(TempData.APP_VERSION+" Local");
+        }else {
+            txtAppVersion.setText(TempData.APP_VERSION);
+        }
+
+
 
         Log.e("TIME AND DATE:", getCurrentDateTime());
         Log.e("TIME AND DATE:", checkAndSetQuantity(1.10) + "");

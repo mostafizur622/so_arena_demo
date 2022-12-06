@@ -66,6 +66,7 @@ import static com.arena.smc.util.TempData.OldBPSelected_set;
 import static com.arena.smc.util.TempData.PolicySetRelation;
 import static com.arena.smc.util.TempData.TempBonus;
 import static com.arena.smc.util.TempData.combination_idMap;
+import static com.arena.smc.util.TempData.discount10;
 import static com.arena.smc.util.TempData.discount_data;
 import static com.arena.smc.util.TempData.discountmap;
 import static com.arena.smc.util.TempData.discountmapview;
@@ -93,6 +94,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     //ArrayList<HashMap<String, String>> itemListData = new ArrayList<HashMap<String, String>>();
     //HomeProjectListAdapter featuredProjectsListAdapter;
     ArrayList<HashMap<String, String>> returnContent = new ArrayList<HashMap<String, String>>();
+
     ArrayList<HashMap<String, String>> Bonus = new ArrayList<HashMap<String, String>>();
     /*HashMap<String, String> priceMap = new HashMap<String, String>();
       HashMap<String, String> vatMap = new HashMap<String, String>();
@@ -481,6 +483,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             Double SP_discount = 0.0;
             Double totalPrice = 0.0;
+            Double discountval = 0.0;
+            discount10.clear();
             String [] sp_products = {"135","136","137","138","142","143","144","145","146"};
             List<String> sp_product_list = Arrays.asList(sp_products);
 
@@ -504,6 +508,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 sumvat = sumvat + Double.parseDouble(vatvalue);
 
                 if (sp_product_list.contains(map.get("product_id"))){
+
+
                     totalPrice+=(Double.parseDouble(priceMap.get(productIDList.get(i)))*Double.parseDouble(map.get("quantity")));
                 }
             }
@@ -511,7 +517,24 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             if (totalPrice>=1000 && checkEligiblity()){
 
-                SP_discount = (totalPrice*10)/100;
+                for (int i = 0; i < itemListContent.size(); i++) {
+                    HashMap<String, String> map = itemListContent.get(i);
+                    if (sp_product_list.contains(map.get("product_id"))){
+
+                        discountval=((Double.parseDouble(priceMap.get(productIDList.get(i))))*10)/100;
+                        Log.e("spdisc", "UpdatePrice1: "+discountval );
+                        SP_discount+=discountval*Double.parseDouble(map.get("quantity"));
+                        discount10.put(map.get("product_id"),discountval.toString());
+                        discountmap.put(map.get("product_id"),discountval.toString());
+                        discounttype.put(map.get("product_id"),"0");
+
+                        Discounttext = Discounttext + getDiscountText(map.get("product_id"), roundTwoDecimal(discountval*Double.parseDouble(map.get("quantity"))));
+                        discount_details.setText(Discounttext);
+                        discount_details.setVisibility(View.VISIBLE);
+                    }
+                }
+               // SP_discount = (totalPrice*10)/100;
+
 
             }
 
@@ -3013,9 +3036,9 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     }
 
-    private String getDiscountText(String s, String discount) {
+    private String getDiscountText(String product_id, String discount) {
         String line = "";
-        String productsquery = "SELECT product_id,product_name FROM  products WHERE product_id='" + s + "' limit 1";
+        String productsquery = "SELECT product_id,product_name FROM  products WHERE product_id='" + product_id + "' limit 1";
         Log.e("STOCK_QUERY:", productsquery + " " + discount);
         Cursor cursor = db.rawQuery(productsquery, "Bonus_product_Policy8");
         cursor.moveToFirst();

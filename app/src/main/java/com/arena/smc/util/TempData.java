@@ -30,8 +30,8 @@ public class TempData {
    /* public static String APP_VERSION = "VERSION(1.7.5)";// change on : 05/31/2021
     public static String APP_VERSION_FOR_PUSH = "1.7.5";*/
 
-	public static String APP_VERSION="VERSION(1.7.9)";// change on : 27/01/2022
-	public static String APP_VERSION_FOR_PUSH="1.7.9";
+	public static String APP_VERSION="VERSION(1.8.0)";// change on : 27/01/2022
+	public static String APP_VERSION_FOR_PUSH="1.8.0";
 
     public static String InstituteID = "";
     public static String TargetCustomer = "";
@@ -180,6 +180,7 @@ public class TempData {
 
     public static HashMap<String, String> priceMap = new HashMap<String, String>();
     public static HashMap<String, String> price_idMap = new HashMap<String, String>();
+    public static HashMap<String, String> discount10 = new HashMap<String, String>();
     public static HashMap<String, String> vatMap = new HashMap<String, String>();
     public static HashMap<String, String> combination_idMap = new HashMap<String, String>();
 

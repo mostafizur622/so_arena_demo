@@ -688,6 +688,7 @@ public class policy_set_for_dis_or_bonus extends ParentActivity {
     private String getProductName(String product_id, String product_name) {
 
         Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id="+product_id);
+        virtual_cursor.moveToFirst();
         if (virtual_cursor!=null && virtual_cursor.getCount()>0){
 
             if (virtual_cursor.getInt(0)==1){

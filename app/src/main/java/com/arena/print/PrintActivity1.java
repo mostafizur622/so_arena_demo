@@ -1346,7 +1346,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
             SpannableStringBuilder receiptHeadBufferTotal = new SpannableStringBuilder();
 
             if (!discount.equalsIgnoreCase("null") && !discount.equalsIgnoreCase("")) {
-                total_bill.setText("Total Bill :" + String.valueOf(Double.parseDouble(total) + Double.parseDouble(discount)));
+                total_bill.setText("Total Bill :" + String.valueOf(Double.parseDouble(total)));
                 discounttv.setText("(-) Discount:" + discount);
 
             } else

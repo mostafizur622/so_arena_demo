@@ -1379,8 +1379,8 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
         double dueAmount = 0.0;
 
-        double memo_value = Double.parseDouble(TotalPrice.getText().toString());
-        double paid_amount = Double.parseDouble(etPayment.getText().toString());
+        double memo_value = Double.parseDouble((Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"");
+        double paid_amount = (Double.parseDouble(etPayment.getText().toString())+Double.parseDouble(total_discount.getText().toString()));
 
         Log.e("payment amount:", etPayment.getText().toString());
 
@@ -1399,12 +1399,12 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 //		map.put("date",getCurrentDate() );
             map.put("date", MemosDate);
             map.put("memo_no", memoNo);
-            map.put("memo_value", TempData.InvoiceTotal);
+            map.put("memo_value", memo_value+"");
 //		map.put("collect_date", getCurrentDate());
             map.put("collect_date", MemosDate);
             map.put("inst_type", "1");
             map.put("due_amount", String.valueOf(dueAmount));
-            map.put("paid_amount", etPayment.getText().toString());
+            map.put("paid_amount", paid_amount+"");
             map.put("isPushed", "0");
             db.InsertTable(map, "credit_collections");
 
@@ -1436,7 +1436,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         Log.e("lng: ", "" + lng);
 
         Log.e("----FromApp Memo----", FromApp);
-
+        double paid_amount = (Double.parseDouble(etPayment.getText().toString())+Double.parseDouble(total_discount.getText().toString()));
         HashMap<String, String> map1 = new HashMap<String, String>();
         map1.put("memo_no", memoNo);
         map1.put("memo_date", MemosDate);
@@ -1447,8 +1447,9 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map1.put("outlet_id", TempData.OutletID);
         map1.put("market_id", TempData.MarketID);
         map1.put("teritory_id", db.SingleTerritoryId("1"));
-        map1.put("gross_value", TotalPrice.getText().toString());
-        map1.put("cash_received", etPayment.getText().toString());
+        Log.e("gross_valuettt", "Memo: "+(Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"");
+        map1.put("gross_value", (Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"");
+        map1.put("cash_received", paid_amount+"");
         map1.put("credit_amount", CreditTv.getText().toString());
         map1.put("is_active", "1");
         map1.put("Latitude", lat);
@@ -1475,8 +1476,8 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         Log.e("Outside Check!", "Checkede!");
         double paymentAmount = 0.0;
 
-        double memo_value = Double.parseDouble(TotalPrice.getText().toString());
-        double paid_amount = Double.parseDouble(etPayment.getText().toString());
+        double memo_value = Double.parseDouble((Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"");
+
 
         if (paid_amount != 0.0)
         //if(!etPayment.getText().toString().equalsIgnoreCase("")&&!etPayment.getText().toString().equalsIgnoreCase("0"))
@@ -1491,7 +1492,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             map2.put("payment_temp_id", paymentTempId);
             map2.put("outlet_id", TempData.OutletID);
             map2.put("memo_no", memoNo);
-            map2.put("memo_value", TotalPrice.getText().toString());
+            map2.put("memo_value", memo_value+"");
             map2.put("due_amount", "0");
 
 
@@ -1508,9 +1509,9 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             map2.put("paid_amount", String.valueOf(paymentAmount));
             map2.put("inst_type", "1");
             map2.put("bank_branch_id", "");
-//		map2.put("collect_date", getCurrentDate());
+//		  map2.put("collect_date", getCurrentDate());
             map2.put("collect_date", MemosDate);
-//		map2.put("memo_date",getCurrentDate() );
+//		  map2.put("memo_date",getCurrentDate() );
             map2.put("memo_date", MemosDate);
             map2.put("is_pushed", "0");
 

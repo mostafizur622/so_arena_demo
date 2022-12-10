@@ -3229,8 +3229,8 @@ public class SyncActivity extends ParentActivity {
                             map.put("outlet_id", c1.getString(c1.getColumnIndex("outlet_id")));
                             map.put("date", c1.getString(c1.getColumnIndex("date")));
                             String isPushedMemo = memoPushed(c1.getString(c1.getColumnIndex("memo_no")));
-                            if (isPushedMemo.equals("1"))
-                                map.put("memo_no", c1.getString(c1.getColumnIndex("memo_no")));
+                           // if (isPushedMemo.equals("1"))
+                            map.put("memo_no", c1.getString(c1.getColumnIndex("memo_no")));
                             map.put("memo_value", c1.getDouble(c1.getColumnIndex("memo_value")) + "");
                             Log.e("memo_value", c1.getString(c1.getColumnIndex("memo_value")));
                             map.put("collect_date", c1.getString(c1.getColumnIndex("collect_date")));

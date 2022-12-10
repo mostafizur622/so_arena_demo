@@ -1353,7 +1353,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
                 total_bill.setText("Total Bill:" + converttoBangla(total));
 
             try {
-                net_payable.setText("Net Payable:" + total);
+                net_payable.setText("Net Payable:" + (Double.parseDouble(total)-Double.parseDouble(discount)));
 
                 vatCal.setText("Total VAT: " + totalvat);
                 Recived.setText("Received: " + receivedAmt);

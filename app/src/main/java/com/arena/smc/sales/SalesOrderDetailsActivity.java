@@ -770,7 +770,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 db.deleteRowOFDraft("memos_draft", getPreference("FiscalYearID"));
 
 
-                TempData.InvoiceTotal = TotalPrice.getText().toString();
+                TempData.InvoiceTotal =(Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"";
                 TempData.InvoicePayment = etPayment.getText().toString();
                 TempData.InvoiceGrand = CreditTv.getText().toString();
                 TempData.TempBonus = txtBonus.getText().toString();
@@ -971,7 +971,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             InvoiceTemporaryDaftPrint(orderList.get(i).get("product_id"), orderList.get(i).get("product_name"), orderList.get(i).get("quantity"), orderList.get(i).get("general_price"), orderList.get(i).get("vat"));
         }
 
-        TempData.InvoiceTotal = TotalPrice.getText().toString();
+        TempData.InvoiceTotal = (Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"";
         TempData.InvoicePayment = etPayment.getText().toString();
         TempData.InvoiceGrand = CreditTv.getText().toString();
         TempData.TempBonus = txtBonus.getText().toString();
@@ -1252,7 +1252,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 db.deleteRowOFDraft("memos_draft", getPreference("FiscalYearID"));
 
                 if (!TotalPrice.getText().toString().isEmpty())
-                    TempData.InvoiceTotal = TotalPrice.getText().toString();
+                    TempData.InvoiceTotal = (Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"";
                 TempData.InvoicePayment = etPayment.getText().toString();
                 TempData.InvoiceGrand = CreditTv.getText().toString();
                 TempData.TempBonus = txtBonus.getText().toString();
@@ -1281,7 +1281,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 Intent idn = new Intent(SalesOrderDetailsActivity.this, PrintActivity1.class);
 
 
-                idn.putExtra("total_price", TotalPrice.getText().toString()); // send total price to print activity
+                idn.putExtra("total_price", (Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+""); // send total price to print activity
                 idn.putExtra("received_amt", etPayment.getText().toString()); // send total price to print activity
                 idn.putExtra("flag", TempData.Flag);
 

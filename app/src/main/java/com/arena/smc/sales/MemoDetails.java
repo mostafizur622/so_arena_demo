@@ -447,7 +447,7 @@ public class MemoDetails extends ParentActivity {
                 do {
                     txtTotal.setText(roundTwoDecimals(cursor.getDouble(0)));
                     totalPrice = String.valueOf(cursor.getDouble(0));
-                    txtPayment.setText(roundTwoDecimals(cursor.getDouble(1)));
+                    txtPayment.setText(roundTwoDecimals(cursor.getDouble(1)-cursor.getDouble(5)));
                     txtVat.setText(roundTwoDecimals(totalvat));
                     txtCredit.setText(roundTwoDecimals(cursor.getDouble(2)));
                     total_discount.setText(roundTwoDecimals(cursor.getDouble(5)));

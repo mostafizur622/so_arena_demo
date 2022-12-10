@@ -4865,7 +4865,7 @@ public class LoginActivity extends ParentActivity {
                             c.close();
                         }
 
-                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+                    } catch (Exception e) {Log.e("so_stockInven",e.getMessage());}
                 }
             });
             //pDialog.dismiss();

@@ -158,6 +158,19 @@ public class AdapterForSalesReport extends BaseAdapter {
 		
 //		sum2=(float) roundTwoDecimals(sum2);
 		TotalCredit.setText(String.format("%.2f", sum2));
+
+
+
+		TextView Totaldiscount=(TextView)((Activity) context).findViewById(R.id.Totaldiscount);
+		TotalCredit.setText("0.0");
+		Double sum3=0.0;
+		for(int i=0;i<itemListContent.size();i++)
+		{
+			sum3=sum3+Double.parseDouble(itemListContent.get(i).get("total_discount"));
+		}
+
+//		sum2=(float) roundTwoDecimals(sum2);
+		Totaldiscount.setText(String.format("%.2f", sum3));
 		
 		
 		TextView TotalCash=(TextView)((Activity) context).findViewById(R.id.TotalCash);

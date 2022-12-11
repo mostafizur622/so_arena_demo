@@ -340,8 +340,7 @@
 
 									 android:textStyle="bold" />
 							 </LinearLayout>
-            
-                             <LinearLayout 
+				<LinearLayout
 	            android:layout_width="match_parent"
 	            android:layout_height="20dp"
 	            android:orientation="horizontal" 
@@ -419,9 +418,47 @@
 	      
 	                android:layout_marginTop="1dp" />  
         	</LinearLayout>
-            
-            </LinearLayout>
-            
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="20dp"
+					android:orientation="horizontal"
+					android:weightSum="100"
+					>
+
+					<TextView
+						android:visibility="visible"
+						android:text="Total Discount: "
+						android:layout_width="0dp"
+						android:layout_height="match_parent"
+						android:gravity="center_vertical|center_horizontal"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:textColor="@color/title_text_color"
+						android:paddingLeft="3dp"
+
+						android:layout_weight="30"
+						android:layout_marginLeft="1dp"
+						android:layout_marginTop="1dp" />
+
+					<TextView
+						android:id="@+id/Totaldiscount"
+						android:visibility="visible"
+						android:text=""
+						android:layout_width="0dp"
+						android:layout_height="match_parent"
+						android:gravity="left"
+						android:textSize="12sp"
+						android:textStyle="bold"
+						android:textColor="@color/Black"
+
+						android:layout_weight="29"
+						android:layout_marginLeft="2dp"
+						android:layout_marginTop="1dp" />
+
+
+							</LinearLayout>
+				</LinearLayout>
+
    
         
     </LinearLayout>

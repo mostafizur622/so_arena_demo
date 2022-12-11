@@ -51,7 +51,7 @@ import android.widget.LinearLayout.LayoutParams;
 public class ReportSalesReport extends ParentActivity implements  OnClickListener{
 	
 	private Button btnBack, btnHome;
-	TextView HeaderTitleTv, CodeNoTv;
+	TextView HeaderTitleTv, CodeNoTv,Totaldiscount;
 	
 	Button FromDateEd,ToDateEd;
 	 private DatePickerDialog fromDatePickerDialog;
@@ -119,7 +119,7 @@ public class ReportSalesReport extends ParentActivity implements  OnClickListene
 		ToDateEd=(Button)findViewById(R.id.ToDateEd);
 		PrintBtn=(Button)findViewById(R.id.PrintBtn);
 		listView=(ListView)findViewById(R.id.list);
-		
+
 
 
 		LinearLayout llOutlet = (LinearLayout)findViewById(R.id.llOutlet);
@@ -251,6 +251,7 @@ public class ReportSalesReport extends ParentActivity implements  OnClickListene
 	        	    String date=DateFormatedConverter(c.getString(c.getColumnIndex("memo_date")));
 					product_list_map.put("date",date);
 					product_list_map.put("memo",c.getString(c.getColumnIndex("memo_no")));
+					product_list_map.put("total_discount",c.getString(c.getColumnIndex("total_discount")));
 					product_list_map.put("outlet",outletName);
 					product_list_map.put("amount",roundTwoDecimals(c.getDouble(c.getColumnIndex("gross_value"))));
 					product_list_map.put("cash_received",roundTwoDecimals(c.getDouble(c.getColumnIndex("cash_received"))));
@@ -316,6 +317,7 @@ public class ReportSalesReport extends ParentActivity implements  OnClickListene
 					product_list_map.put("date",date);
 					product_list_map.put("memo",c.getString(c.getColumnIndex("memo_no")));
 					product_list_map.put("outlet",outletName);
+					product_list_map.put("total_discount",c.getString(c.getColumnIndex("total_discount")));
 					product_list_map.put("amount",""+c.getDouble(c.getColumnIndex("gross_value")));
 					product_list_map.put("cash_received",""+c.getDouble(c.getColumnIndex("cash_received")));
 					product_list_map.put("credit_amount",""+c.getDouble(c.getColumnIndex("credit_amount")));

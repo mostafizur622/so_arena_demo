@@ -482,12 +482,10 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
 
             Double SP_discount = 0.0;
-            Double totalPrice = 0.0;
             Double discountval = 0.0;
             discount10.clear();
-            String [] sp_products = {"135","136","137","138","142","143","144","145","146"};
-            List<String> sp_product_list = Arrays.asList(sp_products);
 
+            List<HashMap<String,String>> products = getSelectedProduct();
 
         try {
 
@@ -506,41 +504,51 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
                 //Log.e("vatval",vatvalue);
                 sumvat = sumvat + Double.parseDouble(vatvalue);
+                for (int ini=0; ini<products.size() ; ini++) {
+                    if (Arrays.asList(products.get(ini).get("products").split(",")).contains(map.get("product_id"))) {
 
-                if (sp_product_list.contains(map.get("product_id"))){
-
-
-                    totalPrice+=(Double.parseDouble(priceMap.get(productIDList.get(i)))*Double.parseDouble(map.get("quantity")));
-                }
-            }
-
-
-            if (totalPrice>=1000 && checkEligiblity()){
-
-                for (int i = 0; i < itemListContent.size(); i++) {
-                    HashMap<String, String> map = itemListContent.get(i);
-                    if (sp_product_list.contains(map.get("product_id"))){
-
-                        discountval=((Double.parseDouble(priceMap.get(productIDList.get(i))))*10)/100;
-                        Log.e("spdisc", "UpdatePrice1: "+discountval );
-                        SP_discount+=discountval*Double.parseDouble(map.get("quantity"));
-                        discount10.put(map.get("product_id"),discountval.toString());
-                        discountmap.put(map.get("product_id"),discountval.toString());
-                        discounttype.put(map.get("product_id"),"0");
-
-                        Discounttext = Discounttext + getDiscountText(map.get("product_id"), roundTwoDecimal(discountval*Double.parseDouble(map.get("quantity"))));
-                        discount_details.setText(Discounttext);
-                        discount_details.setVisibility(View.VISIBLE);
+                        products.get(ini).put("total_price", String.valueOf(Double.parseDouble(products.get(ini).get("total_price"))+(Double.parseDouble(priceMap.get(productIDList.get(i))) * Double.parseDouble(map.get("quantity")))));
                     }
                 }
-               // SP_discount = (totalPrice*10)/100;
-
-
             }
+            Log.e("discount_policy_products", String.valueOf(products));
+
+            for (int t=0; t<products.size(); t++) {
+                HashMap<String,String> discountDetails = getDiscountDetails(products.get(t).get("id"),products.get(t).get("total_price"));
+
+                if (!discountDetails.containsKey("total_price")){
+                    continue;
+                }
+                Log.e("discountDetails",discountDetails.toString()+" "+products.get(t));
+                if (Double.parseDouble(products.get(t).get("total_price")) >=Double.parseDouble(discountDetails.get("total_price"))  && checkEligiblity(discountDetails.get("start_date"),discountDetails.get("end_date"))) {
+
+                    for (int i = 0; i < itemListContent.size(); i++) {
+                        HashMap<String, String> map = itemListContent.get(i);
+                        if (Arrays.asList(products.get(t).get("products").split(",")).contains(map.get("product_id"))) {
+
+                            discountval = ((Double.parseDouble(priceMap.get(productIDList.get(i)))) * Double.parseDouble(discountDetails.get("percentage"))) / 100;
+                            Log.e("spdisc", "UpdatePrice1: " + discountval);
+                            SP_discount += discountval * Double.parseDouble(map.get("quantity"));
+                            discount10.put(map.get("product_id"), discountval.toString());
+                            discountmap.put(map.get("product_id"), discountval.toString());
+                            discounttype.put(map.get("product_id"), "0");
+
+                            Discounttext = Discounttext + getDiscountText(map.get("product_id"), roundTwoDecimal(discountval * Double.parseDouble(map.get("quantity"))));
+
+                        }
+                    }
+                    // SP_discount = (totalPrice*10)/100;
+
+
+                }
+            }
+
+            discount_details.setText(Discounttext);
+            discount_details.setVisibility(View.VISIBLE);
 
             Double netdis = Double.parseDouble(discount.getText().toString().trim())+SP_discount;
 
-            discount.setText(netdis.toString());
+            discount.setText(((ParentActivity) context).roundTwoDecimals(Double.parseDouble(netdis.toString())));
 
 
 
@@ -611,11 +619,58 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         notifyDataSetChanged();
     }
 
-    private boolean checkEligiblity() throws ParseException {
+    private List<HashMap<String, String>> getSelectedProduct() {
+       Cursor c = db.rawQuery("select * from discount_policy_products");
+       ArrayList<HashMap<String, String>> list = new ArrayList();
+       c.moveToFirst();
+       if (c.getCount()>0 && c!=null){
+           do {
+               HashMap<String,String> map = new HashMap<>();
+               map.put("products",c.getString(1));
+               map.put("id",c.getString(0));
+               map.put("total_price","0");
+               list.add(map);
+           }while (c.moveToNext());
+
+
+       }
+
+        Log.e("discount_policy_products", list.toString() );
+
+       return list;
+
+    }
+
+    private HashMap<String, String> getDiscountDetails(String id,String total_price) {
+        Cursor c = db.rawQuery("select * from discount_policy where dis_policy='"+id+"' and total_price<="+total_price+"  ORDER by total_price DESC LIMIT 1");
+        HashMap<String,String> map = new HashMap();
+        c.moveToFirst();
+        if (c.getCount()>0 && c!=null){
+            do {
+
+                map.put("start_date",c.getString(2));
+                map.put("end_date",c.getString(3));
+                map.put("total_price",c.getString(4));
+                map.put("percentage",c.getString(5));
+                map.put("dis_policy",c.getString(1));
+
+
+            }while (c.moveToNext());
+
+
+        }
+
+        Log.e("discount_policy", map.toString() );
+
+        return map;
+
+    }
+
+    private boolean checkEligiblity(String start_date , String end_date) throws ParseException {
         Boolean isEligible = false;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-        Date from_date = sdf.parse("2022-12-06");
-        Date to_date = sdf.parse("2023-01-31");
+        Date from_date = sdf.parse(start_date);
+        Date to_date = sdf.parse(end_date);
         Date m_date = sdf.parse(memodate);
 
                 if (m_date.getTime()>=from_date.getTime() && m_date.getTime()<=to_date.getTime()){

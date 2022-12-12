@@ -197,6 +197,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 ")";
         db.execSQL(product_price_other_for_slabs_v2);
 
+
+
         //.................................Special_Group ...............................................
 
         String special_group  = "CREATE TABLE IF NOT EXISTS " + "special_group" + "("
@@ -1864,6 +1866,33 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 ")";
         db.execSQL(Policy_Bonus_product_temp);
 
+        //.................................discount Policy ...........................................
+        String discount_policy  = "CREATE TABLE IF NOT EXISTS " + "discount_policy" + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "dis_policy" + " INT," +
+                "start_date" + " DATETIME," +
+                "end_date" + " DATETIME," +
+                "total_price" + " DOUBLE," +
+                "percentage" + " DOUBLE," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(discount_policy);
+
+        db.execSQL("INSERT INTO discount_policy (dis_policy, start_date, end_date,percentage,total_price ) VALUES ( '1','2022-12-06','2023-01-31',10,1000 )");
+        db.execSQL("INSERT INTO discount_policy (dis_policy, start_date, end_date,percentage,total_price ) VALUES ( '2','2022-12-12','2022-12-31',12,500 )");
+        db.execSQL("INSERT INTO discount_policy (dis_policy, start_date, end_date,percentage,total_price ) VALUES ( '2','2022-12-12','2022-12-31',16,1500 )");
+
+
+        //.................................discount Policy Products...........................................
+        String discount_policy_products  = "CREATE TABLE IF NOT EXISTS " + "discount_policy_products" + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "product_list" + " VARCHAR," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(discount_policy_products);
+
+        db.execSQL("INSERT INTO discount_policy_products (  product_list ) VALUES ( '135,136,137,138,142,143,144,145,146')");
+        db.execSQL("INSERT INTO discount_policy_products (  product_list ) VALUES ( '51,52,451')");
 
 
     }

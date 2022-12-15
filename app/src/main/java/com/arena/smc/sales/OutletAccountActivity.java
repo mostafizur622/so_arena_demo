@@ -433,6 +433,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
                 savePreference("FIscalyearCode", _OutletName) ;
                 savePreference("FiscalYearID", _OutletID) ;
+                Log.e("FiscalYearID", _OutletID) ;
                 setLastMemoDate(_OutletID);
                 savePreference("BonusPartyType", BonusPartyType.get(arg2));
                 savePreference("Is_WithinGroup", is_withinGroup);

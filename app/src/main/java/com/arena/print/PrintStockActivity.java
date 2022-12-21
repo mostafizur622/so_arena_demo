@@ -447,6 +447,7 @@ public class PrintStockActivity extends ParentActivity implements PrinterObserve
 			}
 		} catch (P25ConnectionException e) {
 			e.printStackTrace();
+			Log.e("error",e.getMessage());
 		}
 	}
 	

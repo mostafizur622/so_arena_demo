@@ -18,6 +18,7 @@ import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
@@ -161,6 +162,20 @@ public class PrintStockActivity extends ParentActivity implements PrinterObserve
 		mPrintTextBtn		= (Button) findViewById(R.id.btn_print_text);*/
 		mDeviceSp 			= (Spinner) findViewById(R.id.sp_device);
 
+
+		mDeviceSp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+			@Override
+			public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+				mmDevice = mDeviceList.get(i);
+			}
+
+			@Override
+			public void onNothingSelected(AdapterView<?> adapterView) {
+
+			}
+		});
+
 		mBluetoothAdapter	= BluetoothAdapter.getDefaultAdapter();
 
 		if (mBluetoothAdapter == null) {
@@ -177,7 +192,7 @@ public class PrintStockActivity extends ParentActivity implements PrinterObserve
 
 				if (pairedDevices != null) {
 					mDeviceList.addAll(pairedDevices);
-
+					mmDevice =mDeviceList.get(0);
 					updateDeviceLis();
 				}
 			}

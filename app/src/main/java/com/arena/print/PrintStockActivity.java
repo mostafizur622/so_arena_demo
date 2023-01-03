@@ -439,7 +439,7 @@ public class PrintStockActivity extends ParentActivity implements PrinterObserve
            }
         }
 		//mmDevice = mBluetoothAdapter.getRemoteDevice("00:19:5D:25:3A:2A");
-		mmDevice = mBluetoothAdapter.getRemoteDevice(device1.toString()); 
+		//mmDevice = mBluetoothAdapter.getRemoteDevice(device1.toString());
 	  //Log.e("Device", mmDevice.toString());
 		
 		if (mmDevice.getBondState() == BluetoothDevice.BOND_NONE) {

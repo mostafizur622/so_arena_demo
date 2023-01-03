@@ -22,10 +22,10 @@ public class SplashActivity extends ParentActivity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.splash);
         new advertizingId().execute();
-
+        //savePreference("get_url", "test");
              // savePreference("get_url", "http://202.126.123.157/smc_test/api_data176_Retrives/");//  15 Nov, 21  smc arena test url -----
-        savePreference("get_url", "http://202.126.123.157/smc_test/api_data177_Retrives/");// virtual_product -----
-            // savePreference("get_url", "http://182.160.103.236:8079/api_data177_Retrives/");// virtual_product -----
+        //savePreference("get_url", "http://202.126.123.157/smc_test/api_data177_Retrives/");// virtual_product -----
+             savePreference("get_url", "http://182.160.103.236:8079/api_data177_Retrives/");// virtual_product -----
             //    savePreference("get_url", "http://52.148.73.105/api_data176_retrives/"); //   smc arena live server url 27th January -2022
               //  savePreference("get_url", "http://182.160.103.236:8079/api_data176_retrives/"); //   smc arena live server url 27th January -2022
                 // savePreference("get_url", "http://172.16.101.10:8079/api_data176_retrives/"); //   smc arena live server url 27th January -2022

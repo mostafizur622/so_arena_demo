@@ -4,7 +4,7 @@
     package="com.arena.smc.sales"
     android:installLocation="auto"
     android:versionCode="13"
-    android:versionName="1.7.9">
+    android:versionName="1.8.2">
     <!--
        <uses-sdk
            android:minSdkVersion="9"

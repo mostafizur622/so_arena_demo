@@ -69,15 +69,15 @@
 				        android:layout_alignParentRight="true"
 				        android:layout_alignParentTop="true"     
 				        android:text="Connect" />
-				    
-				        <Spinner
-				        android:id="@+id/sp_device"
-				        android:layout_toLeftOf="@+id/btn_connect"
-				        android:layout_alignBottom="@+id/btn_connect"
-				        android:layout_width="wrap_content"
-				        android:layout_height="40dp"
-				        android:layout_alignParentLeft="true"
-				        android:layout_alignParentTop="true"/>
+
+						<Spinner
+							android:id="@+id/sp_device"
+							android:layout_width="wrap_content"
+							android:layout_height="40dp"
+							android:layout_alignBottom="@+id/btn_connect"
+							android:layout_alignParentLeft="true"
+							android:layout_alignParentTop="true"
+							android:layout_toLeftOf="@+id/btn_connect" />
 			
 				</RelativeLayout>
 				

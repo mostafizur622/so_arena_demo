@@ -24,6 +24,7 @@ public class URL {
     public String Login_Table = DOMAIN + "user_login.json";
     public String ChangePassword = DOMAIN + "change_password.json";
     public String Thana_Table = DOMAIN + "get_thana.json";
+    public String Product_Group = DOMAIN + "get_product_by_product_group.json";
     public String Outlate_visit_info = DOMAIN + "get_outlet_visit_information_report.json";
     public String Market_Table = DOMAIN + "get_market_list.json";
     public String Outlet_Categories_Table_URL = DOMAIN + "get_outlet_category.json";

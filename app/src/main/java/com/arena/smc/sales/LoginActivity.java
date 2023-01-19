@@ -605,9 +605,35 @@ public class LoginActivity extends ParentActivity {
                                     savePreference("Name", name);
                                     savePreference("Office_Id", office_id);
                                     savePreference("Territory_Id", territory_id);
+
+
                                     savePreference("Store_Id", Store_id);
                                     savePreference("Group_Id", group_id);
                                     savePreference("Group_Name", group_name);
+
+                                    JSONObject teritory = c.getJSONObject("Territory");
+
+                                    if (!teritory.getString("parent_id").equalsIgnoreCase("0")) {
+                                        savePreference("Child_Territory_Id", teritory.getString("id"));
+                                        savePreference("Parent_Territory_Id", teritory.getString("parent_id"));
+                                    } else {
+                                        savePreference("Child_Territory_Id", "0");
+                                        savePreference("Parent_Territory_Id", teritory.getString("id"));
+                                    }
+
+
+                                    JSONArray tarray = new JSONArray();
+                                    for (int t = 0 ; t<c.getJSONArray("territory_wise_data").length() ; t++){
+
+                                        tarray.put(c.getJSONArray("territory_wise_data").getJSONObject(t).getString("id"));
+                                    }
+
+                                    savePreference("product_group", tarray.toString());
+
+                                   Log.e( "product_group",new JSONArray(getPreference("product_group")).getString(0));
+
+
+
 
 
                                     JSONObject ob4 = c.getJSONObject("head_office");
@@ -1075,9 +1101,13 @@ public class LoginActivity extends ParentActivity {
 
                 //new AsyncMarket_Table().execute();
                 new Get_Day_Close_Info().execute();
+                //new AsyncProduct_group_Table().execute();
         }
 
     }
+
+
+
 
     class Get_Day_Close_Info extends AsyncTask<String, String, String> {
         @Override
@@ -1837,6 +1867,7 @@ public class LoginActivity extends ParentActivity {
                                 map.put("price_bonus_end", price_bonus_end);
                                 map.put("is_injectable", is_injectable);
                                 map.put("qty_in_base", qty_in_base);
+                                map.put("is_useable", "0");
                                 if (obj.has("is_virtual")){
                                     String is_virtual = obj.getString("is_virtual");
                                     map.put("is_virtual", is_virtual);
@@ -1867,7 +1898,76 @@ public class LoginActivity extends ParentActivity {
                 progressBar1.setVisibility(View.GONE);
                 loadingName.setText("Data is not available in Product Data Table");
             } else
+                new AsyncProduct_group_Table().execute();
+        }
+
+    }
+
+    class AsyncProduct_group_Table extends AsyncTask<String, String, String> {
+
+        String Product_group;
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Product Group Loading.......");
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.Product_Group;
+
+                String requestJson = "";
+
+                requestJson = db.MultiTerritoryId("1", Thana_updated_at, getPreference("Child_Territory_Id"), getPreference("SO"), "2", MAC_Number);
+                requestJson= new JSONObject(requestJson).put("group_id",new JSONArray(getPreference("product_group"))).toString();
+                Product_group = JsonParse.makeServiceCall(url, requestJson);
+
+
+//				String requestJson = db.MultiTerritoryId("1","2016-11-01",db.SingleTerritoryId("1"),getPreference("SO"),"2");
+//				responseThana = JsonParse.makeServiceCall(url, requestJson);
+                Log.e("Product_group_requestJson", requestJson);
+                Log.e("Product_group_url", url);
+                Log.e("Product_group_RESPONSE JSON", Product_group);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+                        if (Product_group != null) {
+                            JSONArray group_array = new JSONObject(Product_group).getJSONArray("product_group_list");
+                            for (int i = 0 ; i<group_array.length() ; i++){
+                                HashMap<String, String> map = new HashMap<String, String>();
+                                map.put("is_useable", "1");
+                                db.UpdateTable(map, "products", "product_id", group_array.getInt(i)+"");
+                            }
+
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any thana data from the url");
+                        }
+                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+                }
+            });
+
+
+//			pDialog.dismiss();
+
                 new AsyncMeasurement_Unit_able().execute();
+            //new AsyncMarket_Table().execute();
+
         }
 
     }

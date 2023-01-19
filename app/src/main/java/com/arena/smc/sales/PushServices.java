@@ -1061,7 +1061,7 @@ public class PushServices {
 						}
 					}
 
-					MemosJsonValue = memos_Json(MAC_Number,memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, total_discount, ItemListFromDB);
+					MemosJsonValue = memos_Json(MAC_Number,memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, total_discount, ItemListFromDB,getPreference("Child_Territory_Id"));
 					jsonWhole.add(MemosJsonValue);
 					ItemListFromDB.clear();
 				} while (c6.moveToNext());
@@ -1074,7 +1074,7 @@ public class PushServices {
 
 		return jsonWhole;
 	}
-	public static String memos_Json(String mac,String memo_no, String memo_date,String sales_person_id,String outlet_id,String market_id,String territory_id,String gross_value,String cash_recieved,String latitude,String longitude,String totalDiscount, ArrayList<HashMap<String, String>> arraylistContent)
+	public static String memos_Json(String mac,String memo_no, String memo_date,String sales_person_id,String outlet_id,String market_id,String territory_id,String gross_value,String cash_recieved,String latitude,String longitude,String totalDiscount, ArrayList<HashMap<String, String>> arraylistContent,String Child_Territory_Id)
 	{
 		try
 		{
@@ -1092,6 +1092,7 @@ public class PushServices {
 			ob.put("outlet_id", outlet_id);
 			ob.put("market_id", market_id);
 			ob.put("territory_id",territory_id);
+			ob.put("Child_Territory_Id",Child_Territory_Id);
 			ob.put("gross_value", gross_value);
 			ob.put("cash_recieved",cash_recieved);
 			ob.put("latitude",latitude);
@@ -1230,7 +1231,7 @@ public class PushServices {
 						}
 					}
 
-					MemosJsonValue = memos_Json_LOG(MAC_Number,memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, ItemListFromDB);
+					MemosJsonValue = memos_Json_LOG(MAC_Number,memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, ItemListFromDB,getPreference("Child_Territory_Id"));
 					jsonWhole.add(MemosJsonValue);
 					ItemListFromDB.clear();
 				} while (c6.moveToNext());
@@ -1243,7 +1244,7 @@ public class PushServices {
 
 		return jsonWhole;
 	}
-	public static String memos_Json_LOG(String mac,String memo_no, String memo_date,String sales_person_id,String outlet_id,String market_id,String territory_id,String gross_value,String cash_recieved,String latitude,String longitude, ArrayList<HashMap<String, String>> arraylistContent)
+	public static String memos_Json_LOG(String mac,String memo_no, String memo_date,String sales_person_id,String outlet_id,String market_id,String territory_id,String gross_value,String cash_recieved,String latitude,String longitude, ArrayList<HashMap<String, String>> arraylistContent,String Child_Territory_Id)
 	{
 		try
 		{
@@ -1261,6 +1262,7 @@ public class PushServices {
 			ob.put("outlet_id", outlet_id);
 			ob.put("market_id", market_id);
 			ob.put("territory_id",territory_id);
+			ob.put("Child_Territory_Id",Child_Territory_Id);
 			ob.put("gross_value", gross_value);
 			ob.put("cash_recieved",cash_recieved);
 			ob.put("latitude",latitude);

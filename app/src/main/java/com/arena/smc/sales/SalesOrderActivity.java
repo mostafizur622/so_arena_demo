@@ -476,7 +476,7 @@ public class SalesOrderActivity extends ParentActivity implements OnClickListene
 
 
         Log.e("Van Stock Quantity > 0", " " + "SELECT DISTINCT * FROM van_stocks VS INNER JOIN products P ON(VS.product_id = P.product_id) where VS.so_id=" + "'" + getPreference("SO") + "' AND VS.quantity >0 AND P.product_type_id IN (1,3)");
-        Cursor c1 = db.rawQuery("SELECT DISTINCT * FROM van_stocks VS INNER JOIN products P ON(VS.product_id = P.product_id) where VS.so_id=" + "'" + getPreference("SO") + "' AND VS.quantity >0 AND P.product_type_id IN (1,3)");
+        Cursor c1 = db.rawQuery("SELECT DISTINCT * FROM van_stocks VS INNER JOIN products P ON(VS.product_id = P.product_id) where VS.so_id=" + "'" + getPreference("SO") + "' AND VS.quantity >0 AND P.product_type_id IN (1,3) AND p.is_useable=1");
 
         if (c1 != null) {
             if (c1.moveToFirst()) {

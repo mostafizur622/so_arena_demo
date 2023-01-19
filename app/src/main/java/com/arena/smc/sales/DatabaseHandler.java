@@ -1064,6 +1064,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "base_unit_id" + " INTEGER," +
                 "is_virtual" + " INTEGER," +
                 "parent_id" + " INTEGER," +
+                "is_useable" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_PRODUCT_TABLE);
@@ -1877,6 +1878,9 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(discount_policy);
+
+
+
 
      //   db.execSQL("INSERT INTO discount_policy (dis_policy, start_date, end_date,percentage,total_price ) VALUES ( '1','2022-11-08','2022-11-29',10,1000 )");
         db.execSQL("INSERT INTO discount_policy (dis_policy, start_date, end_date,percentage,total_price ) VALUES ( '1','2022-12-06','2023-01-31',10,1000 )");

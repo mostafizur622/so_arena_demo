@@ -2396,6 +2396,7 @@ public class PullServices {
             db.excQuery("delete from Bonus_Eligible_Outlet_Categories");
             db.excQuery("delete from policy_root_product");
             db.excQuery("delete from policy_product_Option");
+            db.excQuery("delete from policy_default_product");
             db.excQuery("delete from policy_option_price_slab");
 
         }
@@ -2478,15 +2479,35 @@ public class PullServices {
 
                         for (int t = 0; t < policy_product_option.length(); t++) {
                             HashMap<String, String> map1 = new HashMap<>();
-                            map1.put("policy_id", policy_product_option.getJSONObject(t).getString("group_wise_discount_bonus_policy_id"));
+                            map1.put("policy_id", policy_product_option.getJSONObject(t).getString("discount_bonus_policy_id"));//group_wise_discount_bonus_policy_id
                             map1.put("option_id", policy_product_option.getJSONObject(t).getString("id"));
-                            map1.put("min_qty", policy_product_option.getJSONObject(t).getString("min_qty"));
+                            map1.put("main_min_qty", policy_product_option.getJSONObject(t).getString("min_qty")); // Added 12 January 2021
+                            map1.put("min_qty", policy_product_option.getJSONObject(t).getString("min_qty_sale_unit")); // Added 15 jan 2022
                             map1.put("bonus_product_id", policy_product_option.getJSONObject(t).getString("bonus_product_id"));
                             map1.put("bonus_qty", policy_product_option.getJSONObject(t).getString("bonus_qty"));
                             map1.put("discount_type", policy_product_option.getJSONObject(t).getString("disccount_type"));
                             map1.put("discount_amount", policy_product_option.getJSONObject(t).getString("discount_amount"));
                             map1.put("policy_type", policy_product_option.getJSONObject(t).getString("policy_type"));
+                            map1.put("unit_id", policy_product_option.getJSONObject(t).has("measurement_unit_id") ? policy_product_option.getJSONObject(t).getString("measurement_unit_id") : "null");
+                            map1.put("min_memo_val", policy_product_option.getJSONObject(t).getString("min_memo_value")); //23 April2021 Added
+                            map1.put("formula", policy_product_option.getJSONObject(t).getString("bonus_formula_text_with_product_id"));//23 April2021 Added
+                            map1.put("formula_text", policy_product_option.getJSONObject(t).getString("bonus_formula_text"));//26 Jan 2021 Added
+                            map1.put("qty_value_flag", policy_product_option.getJSONObject(t).getString("qty_value_flag"));//26 Jan 2021 Added
+                            map1.put("deduct_from_value", policy_product_option.getJSONObject(t).getString("deduct_from_value"));//26 Jan 2021 Added
+                            map1.put("min_value", policy_product_option.getJSONObject(t).getString("min_value"));//26 Jan 2021 Added
                             db.InsertTable(map1, "policy_product_Option");
+
+                            JSONArray policy_deafult_product = policy_product_option.getJSONObject(t).
+                                    getJSONArray("DiscountBonusPolicyDefaultBonusProductSelection");
+
+                            for (int b = 0; b < policy_deafult_product.length(); b++) {
+                                HashMap<String, String> map2 = new HashMap<>();
+                                map2.put("policy_id", policy_deafult_product.getJSONObject(b).getString("discount_bonus_policy_id"));// group_wise_discount_bonus_policy_option_id
+                                map2.put("discount_bonus_policy_option_id", policy_deafult_product.getJSONObject(b).getString("discount_bonus_policy_option_id"));
+                                map2.put("product_id", policy_deafult_product.getJSONObject(b).getString("product_id")); //slab_id
+                                db.InsertTable(map2, "policy_default_product");
+
+                            }
 
                             policy_option_price_slap = policy_product_option.getJSONObject(t).getJSONArray("GroupWiseDiscountBonusPolicyOptionPriceSlab");
                             for (int b = 0; b < policy_option_price_slap.length(); b++) {

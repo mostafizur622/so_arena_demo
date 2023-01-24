@@ -616,6 +616,7 @@ public class LoginActivity extends ParentActivity {
                                     if (!teritory.getString("parent_id").equalsIgnoreCase("0")) {
                                         savePreference("Child_Territory_Id", teritory.getString("id"));
                                         savePreference("Parent_Territory_Id", teritory.getString("parent_id"));
+                                        savePreference("Territory_Id",teritory.getString("parent_id"));
                                     } else {
                                         savePreference("Child_Territory_Id", "0");
                                         savePreference("Parent_Territory_Id", teritory.getString("id"));
@@ -2945,6 +2946,10 @@ public class LoginActivity extends ParentActivity {
                             map1.put("min_memo_val", policy_product_option.getJSONObject(t).getString("min_memo_value")); //23 April2021 Added
                             map1.put("formula", policy_product_option.getJSONObject(t).getString("bonus_formula_text_with_product_id"));//23 April2021 Added
                             map1.put("formula_text", policy_product_option.getJSONObject(t).getString("bonus_formula_text"));//26 Jan 2021 Added
+                            map1.put("qty_value_flag", policy_product_option.getJSONObject(t).getString("qty_value_flag"));//26 Jan 2021 Added
+                            map1.put("deduct_from_value", policy_product_option.getJSONObject(t).getString("deduct_from_value"));//26 Jan 2021 Added
+                            map1.put("min_value", policy_product_option.getJSONObject(t).getString("min_value"));//26 Jan 2021 Added
+
 
                             db.InsertTable(map1, "policy_product_Option");
 
@@ -2956,6 +2961,27 @@ public class LoginActivity extends ParentActivity {
                                     getJSONArray("DiscountBonusPolicyOptionExclusionProduct");
                             policy_option_inclusion = policy_product_option.getJSONObject(t).
                                     getJSONArray("DiscountBonusPolicyOptionInclusionProduct");
+
+
+                            JSONArray policy_deafult_product = policy_product_option.getJSONObject(t).
+                                    getJSONArray("DiscountBonusPolicyDefaultBonusProductSelection");
+
+                            for (int b = 0; b < policy_deafult_product.length(); b++) {
+                                HashMap<String, String> map2 = new HashMap<>();
+                                map2.put("policy_id", policy_deafult_product.getJSONObject(b).getString("discount_bonus_policy_id"));// group_wise_discount_bonus_policy_option_id
+                                map2.put("discount_bonus_policy_option_id", policy_deafult_product.getJSONObject(b).getString("discount_bonus_policy_option_id"));
+                                map2.put("product_id", policy_deafult_product.getJSONObject(b).getString("product_id")); //slab_id
+                                db.InsertTable(map2, "policy_default_product");
+
+                            }
+
+                            for (int b = 0; b < policy_option_price_slap.length(); b++) {
+                                HashMap<String, String> map2 = new HashMap<>();
+                                map2.put("policy_product_option_id", policy_option_price_slap.getJSONObject(b).getString("discount_bonus_policy_option_id"));// group_wise_discount_bonus_policy_option_id
+                                map2.put("option_product_id", policy_option_price_slap.getJSONObject(b).getString("discount_product_id"));
+                                map2.put("slab_id", policy_option_price_slap.getJSONObject(b).getString("so_slab_id")); //slab_id
+                                db.InsertTable(map2, "policy_option_price_slab");
+                            }
 
                             for (int b = 0; b < policy_option_price_slap.length(); b++) {
                                 HashMap<String, String> map2 = new HashMap<>();

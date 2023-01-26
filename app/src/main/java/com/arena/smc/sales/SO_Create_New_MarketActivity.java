@@ -283,6 +283,8 @@ DatabaseHandler db;
 					map.put("isDeactivated", "0");
 					map.put("market_id", market_id);
 					map.put("isPushed", "0");
+
+					//Log.e("markets",map.toString());
 					db.InsertTable(map, "markets");
 					
 					

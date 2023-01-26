@@ -617,6 +617,7 @@ public class LoginActivity extends ParentActivity {
                                         savePreference("Child_Territory_Id", teritory.getString("id"));
                                         savePreference("Parent_Territory_Id", teritory.getString("parent_id"));
                                         savePreference("Territory_Id",teritory.getString("parent_id"));
+                                        savePreference("territoryId",teritory.getString("parent_id"));
                                     } else {
                                         savePreference("Child_Territory_Id", "0");
                                         savePreference("Parent_Territory_Id", teritory.getString("id"));
@@ -2797,6 +2798,7 @@ public class LoginActivity extends ParentActivity {
             db.excQuery("delete from policy_product_Option");
             db.excQuery("delete from policy_option_price_slab");
             db.excQuery("delete from policy_bonus_product");
+            db.excQuery("delete from policy_default_product");
             db.excQuery("delete from DiscountBonusPolicyToSpecialGroupSo");
             db.excQuery("delete from DiscountBonusPolicyOptionExclusionProduct");
             db.excQuery("delete from DiscountBonusPolicyOptionInclusionProduct");
@@ -2812,7 +2814,8 @@ public class LoginActivity extends ParentActivity {
                 bonus_policy_update = db.GetUpdatedDate("Policy_Table", "updated_at");
                 if (bonus_policy_update.equals("")) {
                     bonus_policy_update = "2016-11-01";
-                    String MyJson = Json_Value.Bonus_Discount_policy(getPreference("Territory_Id"), bonus_policy_update, "1", MAC_Number, getPreference("SO"));
+                    String t_id =  !getPreference("Child_Territory_Id").equalsIgnoreCase("0")?  getPreference("Child_Territory_Id") : getPreference("Territory_Id");
+                    String MyJson = Json_Value.Bonus_Discount_policy(t_id, bonus_policy_update, "1", MAC_Number, getPreference("SO"));
                     response_Bonus_Policy = JsonParse.makeServiceCall(url, MyJson);
                     Log.e("Bonus_Policy:", MyJson + " Responce " + response_Bonus_Policy);
                 } else {

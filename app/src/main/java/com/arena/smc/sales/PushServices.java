@@ -89,7 +89,9 @@ public class PushServices {
 		db.deleteAllRow("product_prices");*/
 
 		userId=getPreference("UserId");
+
 		TerritoryId = getPreference("Territory_Id");
+		Log.e("pteritory",getPreference("Territory_Id"));
 		StoreId = getPreference("Store_Id");
 		SO = getPreference("SO");
 		OfficeID = getPreference("Office_Id");

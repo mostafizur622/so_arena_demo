@@ -74,7 +74,7 @@ class BonusCampaignActivity : AppCompatActivity() {
 
         spProductName = findViewById<View>(R.id.spProduct) as Spinner
         searchBtn = findViewById<View>(R.id.SearchBtn) as Button
-
+      //  Log.e("TestMyJson", MyJson.toString())
         searchBtn?.setOnClickListener {
             dataViewModel.getBonusCampaignData(fromDate?.text.toString(), toDate?.text.toString(), TempData.MAC, productId!!, TempData.so_id!!)
         }

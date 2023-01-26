@@ -68,7 +68,7 @@ class CurrentOfferProductActivity : AppCompatActivity() {
         val cursorProduct = db!!.rawQuery("SELECT policy_name, start_date, end_date, policy_id FROM  Policy_Table where end_date>='"+getCurrentDate()+"' and start_date<='"+getCurrentDate()+"'")
 
         Log.i(TAG, cursorProduct.toString())
-        Log.e("Current_product:", cursorProduct.toString())
+        Log.e("Current_product:", "SELECT policy_name, start_date, end_date, policy_id FROM  Policy_Table where end_date>='"+getCurrentDate()+"' and start_date<='"+getCurrentDate()+"'")
 
         if (cursorProduct != null) {
             if (cursorProduct.moveToFirst()) {

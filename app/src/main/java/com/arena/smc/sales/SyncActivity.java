@@ -990,7 +990,7 @@ public class SyncActivity extends ParentActivity {
                             ob1.put("location_type_id", location_id);
                             ob1.put("thana_id", thana_id);
                             ob1.put("territory_id", territory_id);
-                            ob1.put("territory_id", getPreference("Child_Territory_Id"));
+                            //ob1.put("territory_id", getPreference("Child_Territory_Id"));
                             ob1.put("user_id", userId);
                             ob1.put("name", market_name);
                             ob1.put("is_active", is_deactivated);

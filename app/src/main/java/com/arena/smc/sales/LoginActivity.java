@@ -5658,7 +5658,7 @@ public class LoginActivity extends ParentActivity {
                     String memo_type = "from_app";
 
                     String requestJson = Json_Value.memo_list_Json(getPreference("SO"), Memo_updated_at, "0", memo_type, MAC_Number);
-                    Log.e("Memo_requestJson", requestJson);
+                    Log.e("Memo_memo_editable_requestJson1", requestJson);
                     RESPONSE = JsonParse.makeServiceCall(url, requestJson);
 
 
@@ -5899,7 +5899,7 @@ public class LoginActivity extends ParentActivity {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            loadingName.setText("Memo Loading.......");
+            loadingName.setText("Editable Memo Loading.......");
         }
 
 
@@ -5918,7 +5918,7 @@ public class LoginActivity extends ParentActivity {
                     String memo_type = "memo_editable";
 
                     String requestJson = Json_Value.memo_list_Json(getPreference("SO"), Memo_updated_at, "0", memo_type, MAC_Number);
-                    Log.e("Memo requestJson", requestJson);
+                    Log.e("Memo_memo_editable_requestJson", requestJson);
                     RESPONSE = JsonParse.makeServiceCall(url, requestJson);
 
 

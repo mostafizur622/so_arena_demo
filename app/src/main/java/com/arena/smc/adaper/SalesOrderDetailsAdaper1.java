@@ -2642,6 +2642,9 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 policyWiseSlab.setDiscount_type(cursor.getString(5));
                 policyWiseSlab.setMin_memo_val(cursor.getString(6));
                 policyWiseSlab.setFormula(cursor.getString(7));
+                policyWiseSlab.setMin_value(cursor.getString(8));
+                policyWiseSlab.setDeduct_from_value(cursor.getString(9));
+                policyWiseSlab.setQty_value_flag(cursor.getString(10));
 
                 Log.e("root_product_slab_cur", policyWiseSlab.getPolicy_id());
 

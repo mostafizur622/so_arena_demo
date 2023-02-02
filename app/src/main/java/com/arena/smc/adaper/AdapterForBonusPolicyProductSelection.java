@@ -45,7 +45,6 @@ public class AdapterForBonusPolicyProductSelection extends BaseAdapter {
         this.context = context;
         bonus_product = arraylistContent;
         providedQty=0.00;
-        this.qty = 0.00;
         this.qty = qty;
         Log.e("qtytt", qty + "");
         Log.e("qtyttestttt", qty + "");

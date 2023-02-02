@@ -120,7 +120,7 @@ public class policy_set extends ParentActivity {
             ArrayList<HashMap<String, String>> BPBonusProductView_policy_id = new ArrayList<HashMap<String, String>>();
             BPBonusProductView_policy_id=BPBonusProductView.get(policy_id);
             if(BPBonusProductView_policy_id.size()>0 && !BPBonusProductView_policy_id.get(0).get("relation").equals("AND"))
-            {
+            {   Log.e("Debug_T1", "Set1: " + new Gson().toJson(BPBonusProductView_policy_id));
                 adapterForBonusPolicyProductSelection = new AdapterForBonusPolicyProductSelection(this, BPBonusProductView_policy_id, Double.parseDouble(BPBonusProductView_policy_id.get(0).get("provided_qty")));
                 listView.setAdapter(adapterForBonusPolicyProductSelection);
             }
@@ -143,7 +143,7 @@ public class policy_set extends ParentActivity {
             ArrayList<HashMap<String, String>> BPBonusProductView_policy_id = new ArrayList<HashMap<String, String>>();
             BPBonusProductView_policy_id=BPBonusProductView.get(policy_id);
             if(BPBonusProductView_policy_id.size()>0 && !BPBonusProductView_policy_id.get(0).get("relation").equals("AND") )
-            {
+            { Log.e("Debug_T2", "Set1: " + new Gson().toJson(BPBonusProductView_policy_id));
                 adapterForBonusPolicyProductSelection = new AdapterForBonusPolicyProductSelection(this, BPBonusProductView_policy_id, Double.parseDouble(BPBonusProductView_policy_id.get(0).get("provided_qty")));
                 listView.setAdapter(adapterForBonusPolicyProductSelection);
             }
@@ -175,18 +175,32 @@ public class policy_set extends ParentActivity {
 
             Log.e(TAG, "Set1: " + new Gson().toJson(set1));
             Log.e(TAG, "Set2: " + new Gson().toJson(set2));
-            if(set1.size()>0 && !set1.get(0).get("relation").equals("AND")) {
+            if(set1.size()>0 && set1.get(0).get("relation").equals("OR")) {
+
                 adapterForBonusPolicyProductSelection = new AdapterForBonusPolicyProductSelection(this, set1, Double.parseDouble(set1.get(0).get("provided_qty")));
                 listView.setAdapter(adapterForBonusPolicyProductSelection);
             }
-            else
+            else if(set2.size()>0 && set2.get(0).get("relation").equals("OR"))
             {
-                listView.setVisibility(View.GONE);
-                devider.setVisibility(View.GONE);
-            }
-            if(set2.size()>0 && !set2.get(0).get("relation").equals("AND"))
-            {
+                Log.e("Debug_T8", "Set1: " + new Gson().toJson(set2));
                 adapterForBonusPolicyProductSelection1 = new AdapterForBonusPolicyProductSelection1(this, set2, Double.parseDouble(set2.get(0).get("provided_qty")));
+                ListViewSetRelation.setAdapter(adapterForBonusPolicyProductSelection1);
+            }
+            else if(set1.size()>0 && set1.get(0).get("relation").equals("AND")) {
+                Double eligeble_qty=0.0;
+                for (int t=0; t<set1.size();t++){
+                    eligeble_qty+=Double.parseDouble(set1.get(t).get("provided_qty"));
+                }
+                adapterForBonusPolicyProductSelection = new AdapterForBonusPolicyProductSelection(this, set1, eligeble_qty);
+                listView.setAdapter(adapterForBonusPolicyProductSelection);
+            }
+            else if(set2.size()>0 && set2.get(0).get("relation").equals("AND"))
+            { Double eligeble_qty=0.0;
+                for (int t=0; t<set2.size();t++){
+                    eligeble_qty+=Double.parseDouble(set2.get(t).get("provided_qty"));
+                }
+                Log.e("Debug_T8", "Set1: " + new Gson().toJson(set2));
+                adapterForBonusPolicyProductSelection1 = new AdapterForBonusPolicyProductSelection1(this, set2, eligeble_qty);
                 ListViewSetRelation.setAdapter(adapterForBonusPolicyProductSelection1);
             }
             else
@@ -217,6 +231,7 @@ public class policy_set extends ParentActivity {
                 set1.setTextColor(Color.parseColor("#666666"));
             }
             if(BPBonusProductView_policy_id.size()>0 && !BPBonusProductView_policy_id.get(0).get("relation").equals("AND")) {
+                Log.e("Debug_T4", "Set1: " + new Gson().toJson(BPBonusProductView_policy_id));
                 adapterForBonusPolicyProductSelection = new AdapterForBonusPolicyProductSelection(this, BPBonusProductView_policy_id, Double.parseDouble(BPBonusProductView_policy_id.get(0).get("provided_qty")));
                 listView.setAdapter(adapterForBonusPolicyProductSelection);
                 ListViewSetRelation.setVisibility(View.GONE);
@@ -479,6 +494,7 @@ public class policy_set extends ParentActivity {
             bonus_product.close();
         }
         if (list.size() >= 1) {
+            Log.e("Debug_T5", "Set1: " + new Gson().toJson(list));
             adapterForBonusPolicyProductSelection = new AdapterForBonusPolicyProductSelection(this, list, totalqty);
             listView.setAdapter(adapterForBonusPolicyProductSelection);
             Log.i(TAG, "list_data: " + new Gson().toJson(list));

@@ -276,6 +276,10 @@ public class policy_set_for_dis_or_bonus extends ParentActivity {
                 }
             });
 
+
+
+
+
             ArrayList<HashMap<String, String>> BPBonusProductView_policy_id = new ArrayList<HashMap<String, String>>();
             BPBonusProductView_policy_id=BPBonusProductView.get(policy_id);
             Log.e(TAG, "BPBonusProductView_policy_id: " + new Gson().toJson(BPBonusProductView_policy_id));

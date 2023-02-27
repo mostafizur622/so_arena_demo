@@ -538,7 +538,7 @@ public class LoginActivity extends ParentActivity {
                 String MyJson = Json_Value.Login_Json(UserCodeEd.getEditableText().toString(), PasswordEd.getEditableText().toString(), TempData.APP_VERSION_FOR_PUSH, MAC_Number);
                 responseLogin = JsonParse.makeServiceCall(url, MyJson);
 
-                Log.e("LOGIN_JSON:", MyJson);
+                Log.e("LOGIN_JSON:", MyJson+"  URL = "+url);
                 Log.e("LOGIN_RESPONSE:", responseLogin);
 
 

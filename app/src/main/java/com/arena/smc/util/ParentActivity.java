@@ -1159,7 +1159,25 @@ public class ParentActivity extends AppCompatActivity {
 		Log.e("DATE AFTER CONVERT:", formattedDate);
 		return formattedDate;
 		
-	}  
+	}
+
+	public String DateFormatedConverter1Ncp(String oldDateString)
+	{
+		DateFormat originalFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH);
+		DateFormat targetFormat = new SimpleDateFormat("dd-MMM-yyyy");
+		Date date;
+		String formattedDate="";
+		try {
+			date = originalFormat.parse(oldDateString);
+			formattedDate = targetFormat.format(date);
+		} catch (ParseException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		Log.e("DATE AFTER CONVERT:", formattedDate);
+		return formattedDate;
+
+	}
 	public String GetUpdatedDate(String tableName, String tableFieldId)
 	{
 		String getDate = "";

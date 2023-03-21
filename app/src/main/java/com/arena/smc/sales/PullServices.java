@@ -4143,7 +4143,7 @@ public class PullServices {
                                 String challan_date = c.getString("challan_date");
                                 String received_date = c.getString("received_date");
                                 String updated_at = c.getString("updated_at");
-                                //String action = c.getString("action");
+                                String status = c.getString("status");
 
 
                                 HashMap<String, String> map = new HashMap<String, String>();
@@ -4153,17 +4153,24 @@ public class PullServices {
                                 map.put("chalan_date", challan_date);
                                 map.put("received_date", received_date);
                                 map.put("updated_at", updated_at);
-                                map.put("status", "pending");
-                                map.put("isProccesed", "0");
-                                map.put("isAck", "0");
+                                map.put("status", status);
+                                if (status.equalsIgnoreCase("2")){
+                                    map.put("isProccesed", "1");
+                                    map.put("isAck", "1");
+                                }else {
+                                    map.put("isProccesed", "0");
+                                    map.put("isAck", "0");
+                                }
 
 
                                 String UpdateFlag = "";
                                 if (!db.checkDuplicate("ncp_challan", "chalan_id", id)) {
                                     db.InsertTable(map, "ncp_challan");
+                                    Log.e("ncpin",map.toString());
                                 } else {
                                     UpdateFlag = "YES";
                                     db.UpdateTable(map, "ncp_challan", "chalan_id", id);
+                                    Log.e("ncpup",map.toString());
                                 }
 
 

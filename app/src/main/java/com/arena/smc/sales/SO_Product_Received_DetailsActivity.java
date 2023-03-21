@@ -374,13 +374,13 @@ public class SO_Product_Received_DetailsActivity extends ParentActivity implemen
 								if(!from.equalsIgnoreCase("NCP"))	
 								{
 								db.excQuery("UPDATE so_stocks SET quantity = "+"'"+total_quantity+"'"+" WHERE product_id = "+"'"+_product_id+"'"+"and so_id="+"'"+getPreference("SO")+"' AND  batch_no='"+_batch_no+"' AND expire_date='"+_expire_date+"'");
-								db.excQuery("UPDATE challan SET received_date = "+"'"+DateBtn.getText().toString()+"'"+", status = '1' WHERE chalan_id = "+"'"+chalan_id+"'"+"and so_id="+"'"+getPreference("SO")+"'");
+								db.excQuery("UPDATE challan SET received_date = "+"'"+getCurrentDate()+"'"+", status = '1' WHERE chalan_id = "+"'"+chalan_id+"'"+"and so_id="+"'"+getPreference("SO")+"'");
 								}
 								
 								else
 								{
 									db.excQuery("UPDATE ncp_stocks SET quantity = "+"'"+total_quantity+"', isStored='0' WHERE product_id = "+"'"+_product_id+"'"+"and so_id="+"'"+getPreference("SO")+"'");
-									db.excQuery("UPDATE ncp_challan SET received_date = "+"'"+DateBtn.getText().toString()+"'"+", status = "+"'"+"1"+"'"+" WHERE chalan_id = "+"'"+chalan_id+"'"+"and so_id="+"'"+getPreference("SO")+"'");
+									db.excQuery("UPDATE ncp_challan SET received_date = "+"'"+getCurrentDate()+"'"+", status = "+"'"+"1"+"'"+" WHERE chalan_id = "+"'"+chalan_id+"'"+"and so_id="+"'"+getPreference("SO")+"'");
 	
 								}
 							}while (c1.moveToNext());

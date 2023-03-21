@@ -4571,6 +4571,7 @@ public class LoginActivity extends ParentActivity {
                                 String received_date = c.getString("received_date");
                                 String updated_at = c.getString("updated_at");
                                 //String action = c.getString("action");
+                                String status = c.getString("status");
 
 
                                 HashMap<String, String> map = new HashMap<String, String>();

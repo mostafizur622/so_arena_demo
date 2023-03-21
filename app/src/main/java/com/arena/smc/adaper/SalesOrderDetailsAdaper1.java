@@ -783,11 +783,17 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             for (int po = 0; po < policyWiseSlabArrayList.size(); po++) {
                 String minMemoVal = policyWiseSlabArrayList.get(po).getMin_memo_val();
+                String qty_value_flag = policyWiseSlabArrayList.get(po).getQty_value_flag();
                 Log.e("minMemoVal", String.valueOf(minMemoVal));
                 Log.e("minMemoVal_", String.valueOf(memoTotal));
 
                 if (!minMemoVal.equals("null") && !minMemoVal.equals("0") && Double.valueOf(minMemoVal) > memoTotal) {
                     Log.e("minMemoVal__", String.valueOf(memoTotal));
+                    continue;
+                }
+                if (!qty_value_flag.equals("1") &&   (Double.valueOf(policyWiseSlabArrayList.get(po).getMin_qty()) > CartProductQtysum || Double.valueOf(policyWiseSlabArrayList.get(po).getMin_value()) > cart_policy_value)) {
+                    Log.e("policyWiseSlabArrayListT1", new Gson().toJson(policyWiseSlabArrayList.get(po)));
+
                     continue;
                 }
 
@@ -987,7 +993,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 policyMap.put("setSelection", "1");
                 policyMap.put("disSelection", selected_policy_type);
 
-                policyArrayList.add(policyMap);
+                    policyArrayList.add(policyMap);
                 Log.e("PolicyArrayList_3", new Gson().toJson(policyArrayList));
                 if (selected_policy_type.equals("1")) {
                     Double price_ad = 0.0, price = 0.0, discount = 0.0;
@@ -2099,6 +2105,15 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     map1.put("relation", "AND");
                     bonus_list_view.add(map1);
                     Log.e("Debug_T#4",map1.toString());
+
+                    HashMap<String, String> policyMap = new HashMap<String, String>();
+                    policyMap.put("policy_type", policyType);
+                    policyMap.put("option_id", option_id);
+                    policyMap.put("policy_id", policyId);
+                    policyMap.put("policy_name", policyName);
+                    if (!policyType.equals("3")) {
+                        policyArrayList.add(policyMap);
+                    }
                 }
             } else if (formulaArrayMap.get(0).get("relation").equals("OR")) {
                 double provide_qty = 0.0;

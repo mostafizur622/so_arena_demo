@@ -181,14 +181,14 @@ public class AdapterForProductReturnDetails extends BaseAdapter {
 		if(!mapContent.get("expire_date").equals("null"))
 		{
 
-			String ExpireDate = DateFormatedYearFirst(mapContent.get("expire_date"));
+			String ExpireDate = DateFormatedYearFirstForReturn(mapContent.get("expire_date"));
 
-			String[] parts = ExpireDate.split("-");
+			/*String[] parts = ExpireDate.split("-");
 			String day = parts[0];
 			String month = parts[1];
 			String year = parts[2]; // 004
-			expire_date = month+"-"+year.substring(2, 4);
-			txtExpDate.setText(expire_date);
+			expire_date = month+"-"+year.substring(2, 4);*/
+			txtExpDate.setText(ExpireDate);
 		}
 
 
@@ -759,6 +759,31 @@ public class AdapterForProductReturnDetails extends BaseAdapter {
 	{
 		final String OLD_FORMAT = "yyyy-mm-dd";
 		final String NEW_FORMAT = "dd-MMM-yyyy";
+		Date d = null;
+
+		// August 12, 2010
+//		String oldDateString = "12/08/2010";
+		String newDateString;
+
+		SimpleDateFormat sdf = new SimpleDateFormat(OLD_FORMAT);
+
+		try {
+			d = sdf.parse(oldDateString);
+		} catch (ParseException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		sdf.applyPattern(NEW_FORMAT);
+		newDateString = sdf.format(d);
+
+		return newDateString;
+
+	}
+
+	public String DateFormatedYearFirstForReturn(String oldDateString)
+	{
+		final String OLD_FORMAT = "yyyy-MM-dd";
+		final String NEW_FORMAT = "MMM-yy";
 		Date d = null;
 
 		// August 12, 2010

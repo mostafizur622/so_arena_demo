@@ -198,13 +198,13 @@ public class Difference_Between_Web_And_Stock extends ParentActivity implements 
                                         Log.e("Listsize", String.valueOf(List.size()));
 
 
-                                        pDialog112.dismiss();
+
                                     } while (c.moveToNext());
 
 
                                 }
                             }
-
+                            pDialog112.dismiss();
                             adapter1=new AdapterForStockDifference(Difference_Between_Web_And_Stock.this, List);
                             listViewStoreDifference.setAdapter(adapter1);
                                 //for(int i=0;i<arrJson.length();i++)

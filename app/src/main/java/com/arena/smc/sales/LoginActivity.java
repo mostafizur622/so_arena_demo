@@ -6816,7 +6816,89 @@ public class LoginActivity extends ParentActivity {
                 } catch (Exception e) {
                 }
             }
+            try {
 
+                Log.e("Gift Issues PUll: ", "Gift Issues PUll: " + RESPONSE);
+
+
+                if (RESPONSE != null) {
+
+
+                    JSONObject jsonObj = new JSONObject(RESPONSE);
+                    JSONArray jsonArray = jsonObj.getJSONArray("gift_issue");
+
+                    for (int i = 0; i < jsonArray.length(); i++) {
+                        JSONObject data = jsonArray.getJSONObject(i);
+
+                        String gift_issue_id = data.getString("id");
+                        String memo_no = data.getString("memo_no");
+                        String so_id = data.getString("so_id");
+                        String gift_for = data.getString("gift_for");
+                        String outlet_id = data.getString("outlet_id");
+                        String date = data.getString("date");
+                        String created_at = data.getString("created_at");
+                        String created_by = data.getString("created_by");
+
+
+                        Log.e("---gift_issue_id--", gift_issue_id);
+                        Log.e("--memo_no---", memo_no);
+                        Log.e("--outlet_id---", outlet_id);
+                        Log.e("--date---", date);
+                        Log.e("---created_by--", created_by);
+                        Log.e("---so_id--", so_id);
+
+                        if (gift_for.equals("1")) {
+                            HashMap<String, String> map1 = new HashMap<String, String>();
+                            map1.put("so_id", so_id);
+                            map1.put("outlet_id", outlet_id);
+                            map1.put("gift_issue_id", gift_issue_id);
+                            map1.put("gift_issued_by", created_by);
+                            map1.put("gift_issue_date", date);
+                            map1.put("memo_no", memo_no);
+                            map1.put("isPushed", "1");
+                            db.InsertTable(map1, "gift_issue");
+
+
+                            String Details2 = data.getString("gift_issue_detail");
+                            String Details = Details2.substring(1, Details2.length() - 1);
+                            String details = "{" + Q + "gift_issue_details" + Q + ":[" + Details + "]}";
+
+                            Log.e("details: ", details);
+
+                            JSONObject jsonObj_deatails = new JSONObject(details);
+                            JSONArray jsonArray_deatails = jsonObj_deatails.getJSONArray("gift_issue_details");
+
+                            for (int j = 0; j < jsonArray_deatails.length(); j++) {
+                                JSONObject D = jsonArray_deatails.getJSONObject(j);
+
+
+                                String product_id = D.getString("product_id");
+//											String product_type = D.getString("product_type");
+                                String quantity = D.getString("quantity");
+
+                                Log.e("--product_id---", product_id);
+                                Log.e("---quantity--", quantity);
+
+                                HashMap<String, String> map = new HashMap<String, String>();
+                                map.put("gift_issue_id", gift_issue_id);
+                                map.put("product_id", product_id);
+//											map.put("product_type", product_type);
+                                map.put("quantity", quantity);
+                                db.InsertTable(map, "gift_issue_details");
+
+                            }
+
+//										savePreference("PullGiftIssues", "1");
+                        }
+
+
+                    }
+                } else {
+                    Log.e("ServiceHandler", "Couldn't get any data from the url");
+                }
+                savePreference("PullGiftIssues", "1");
+            } catch (Exception e) {
+            }
 
             return null;
         }
@@ -6828,89 +6910,7 @@ public class LoginActivity extends ParentActivity {
                 @Override
                 public void run() {
 
-                    try {
 
-                        Log.e("Gift Issues PUll: ", "Gift Issues PUll: " + RESPONSE);
-
-
-                        if (RESPONSE != null) {
-
-
-                            JSONObject jsonObj = new JSONObject(RESPONSE);
-                            JSONArray jsonArray = jsonObj.getJSONArray("gift_issue");
-
-                            for (int i = 0; i < jsonArray.length(); i++) {
-                                JSONObject data = jsonArray.getJSONObject(i);
-
-                                String gift_issue_id = data.getString("id");
-                                String memo_no = data.getString("memo_no");
-                                String so_id = data.getString("so_id");
-                                String gift_for = data.getString("gift_for");
-                                String outlet_id = data.getString("outlet_id");
-                                String date = data.getString("date");
-                                String created_at = data.getString("created_at");
-                                String created_by = data.getString("created_by");
-
-
-                                Log.e("---gift_issue_id--", gift_issue_id);
-                                Log.e("--memo_no---", memo_no);
-                                Log.e("--outlet_id---", outlet_id);
-                                Log.e("--date---", date);
-                                Log.e("---created_by--", created_by);
-                                Log.e("---so_id--", so_id);
-
-                                if (gift_for.equals("1")) {
-                                    HashMap<String, String> map1 = new HashMap<String, String>();
-                                    map1.put("so_id", so_id);
-                                    map1.put("outlet_id", outlet_id);
-                                    map1.put("gift_issue_id", gift_issue_id);
-                                    map1.put("gift_issued_by", created_by);
-                                    map1.put("gift_issue_date", date);
-                                    map1.put("memo_no", memo_no);
-                                    map1.put("isPushed", "1");
-                                    db.InsertTable(map1, "gift_issue");
-
-
-                                    String Details2 = data.getString("gift_issue_detail");
-                                    String Details = Details2.substring(1, Details2.length() - 1);
-                                    String details = "{" + Q + "gift_issue_details" + Q + ":[" + Details + "]}";
-
-                                    Log.e("details: ", details);
-
-                                    JSONObject jsonObj_deatails = new JSONObject(details);
-                                    JSONArray jsonArray_deatails = jsonObj_deatails.getJSONArray("gift_issue_details");
-
-                                    for (int j = 0; j < jsonArray_deatails.length(); j++) {
-                                        JSONObject D = jsonArray_deatails.getJSONObject(j);
-
-
-                                        String product_id = D.getString("product_id");
-//											String product_type = D.getString("product_type");
-                                        String quantity = D.getString("quantity");
-
-                                        Log.e("--product_id---", product_id);
-                                        Log.e("---quantity--", quantity);
-
-                                        HashMap<String, String> map = new HashMap<String, String>();
-                                        map.put("gift_issue_id", gift_issue_id);
-                                        map.put("product_id", product_id);
-//											map.put("product_type", product_type);
-                                        map.put("quantity", quantity);
-                                        db.InsertTable(map, "gift_issue_details");
-
-                                    }
-
-//										savePreference("PullGiftIssues", "1");
-                                }
-
-
-                            }
-                        } else {
-                            Log.e("ServiceHandler", "Couldn't get any data from the url");
-                        }
-                        savePreference("PullGiftIssues", "1");
-                    } catch (Exception e) {
-                    }
                 }
             });
 

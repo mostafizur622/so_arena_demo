@@ -2480,6 +2480,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
             }
             c.close();
         }
+        db.close();
         return Territory_ID;
     }
 

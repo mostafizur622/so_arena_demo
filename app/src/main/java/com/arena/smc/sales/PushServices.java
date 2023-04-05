@@ -1577,6 +1577,7 @@ public class PushServices {
 		@Override
 		protected String doInBackground(String... args) {
 
+			Log.e("requestCollection","Try this" );
 
 			try {
 				String url=URL.Payment;
@@ -1590,8 +1591,11 @@ public class PushServices {
 					savePreference("PushUnPushed", "Pushed");
 				}
 
+
 				Cursor c1 = db.rawQuery("SELECT * FROM payments WHERE is_pushed=0");
+
 				if (c1 != null) {
+					Log.e("requestCollection",c1.getCount()+"" );
 					if (c1.moveToFirst()) {
 						do {						
 							HashMap<String,String> map=new HashMap<String,String>();
@@ -1609,12 +1613,14 @@ public class PushServices {
 							VALUE.add(map);
 						} while (c1.moveToNext());
 					}}
-
+				Log.e("requestCollection", VALUE.toString() );
 					responsPayment=GetJson.fetchPaymentJSON(url, VALUE,MAC_Number,getPreference("SO"));
 				    Log.e("responsPayment", responsPayment)	;
 
 
 			} catch (Exception e) {
+
+				Log.e("requestCollection", e.getMessage() );
 			}
 
 			return null;

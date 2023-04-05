@@ -2,8 +2,13 @@ package com.arena.smc.sales;
 
 import static com.arena.smc.util.TempData.OldBPSelected_bonus;
 
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -3043,6 +3048,7 @@ public class SyncActivity extends ParentActivity {
                 String tax_amount = "", tax_no = "", instrument_no = "", payment_id = "";
                 Cursor c1 = db.rawQuery("SELECT * FROM payments WHERE is_pushed=0", "payment_check");
                 if (c1 != null) {
+                    Log.e("requestCollection", c1.getCount()+"" );
                     if (c1.moveToFirst()) {
                         do {
 
@@ -3102,6 +3108,22 @@ public class SyncActivity extends ParentActivity {
                             map.put("memo_date", c1.getString(c1.getColumnIndex("memo_date")));
                             map.put("so_id", getPreference("SO"));
                             map.put("is_credit_collection", c1.getString(c1.getColumnIndex("is_credit_collection")));
+
+                            String collect_date = c1.getString(c1.getColumnIndex("collect_date"));
+                            String memo_date = c1.getString(c1.getColumnIndex("memo_date"));
+                            int is_credit_collection = c1.getInt(c1.getColumnIndex("is_credit_collection"));
+                           if (collect_date.equalsIgnoreCase(memo_date) && is_credit_collection==1){
+                                    isPushedMemo="1";
+                           }
+
+                            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.ENGLISH);
+                            LocalDate c_date = LocalDate.parse(collect_date, formatter);
+                            LocalDate m_date = LocalDate.parse(memo_date, formatter);
+
+                            if (c_date.isAfter(m_date) && is_credit_collection==1){
+                                isPushedMemo="1";
+                            }
+
                             if (isPushedMemo.equals("1"))
                             VALUE.add(map);
 
@@ -3110,11 +3132,14 @@ public class SyncActivity extends ParentActivity {
                     }
                 }
 
+                Log.e("requestCollection", VALUE.toString() );
+
                 responsPayment = GetJson.fetchPaymentJSON(url, VALUE, MAC_Number, getPreference("SO"));
-                Log.e("responsPayments", responsPayment);
+                Log.e("requestCollection", responsPayment);
 
 
             } catch (Exception e) {
+                Log.e("requestCollection", e.getMessage());
             }
 
             return null;

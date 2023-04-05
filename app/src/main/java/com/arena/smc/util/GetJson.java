@@ -276,7 +276,7 @@ public static String fetchPaymentJSON(String url, ArrayList<HashMap<String,Strin
 			obj.put("payment_list", arrJSon);
 			obj.put("mac", mac);
 			obj.put("so_id", so_id);
-			Log.e("Json", obj.toString());
+			Log.e("requestCollection", obj.toString());
 			StringEntity entity1 = new StringEntity(obj.toString(), HTTP.UTF_8);
 			entity1.setContentType("application/json");
 			httppost.setEntity(entity1);

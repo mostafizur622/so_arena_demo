@@ -7195,7 +7195,7 @@ public class LoginActivity extends ParentActivity {
         protected String doInBackground(String... args) {
 
             RESPONSE = "";
-            if (getPreference("CreditCollectionCheck").equalsIgnoreCase("NO PREFERENCE")) {
+
                 try {
                     String url = URL.GET_CreditCollection;
 
@@ -7205,7 +7205,7 @@ public class LoginActivity extends ParentActivity {
 
                 } catch (Exception e) {
                 }
-            }
+
 
 
             return null;
@@ -7220,11 +7220,11 @@ public class LoginActivity extends ParentActivity {
 
                     try {
 
-                        Log.e("Credit Collection: ", "Credit Collection: " + RESPONSE);
+                        Log.e("Credit_Collection: ", "Credit Collection: " + RESPONSE);
 
 
                         if (RESPONSE != null) {
-
+                            db.excQuery("delete from credit_collections where is_pushed='1'");
 
                             JSONObject jsonObj = new JSONObject(RESPONSE);
                             JSONArray jsonArray = jsonObj.getJSONArray("credit_collection_list");

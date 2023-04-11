@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -313,14 +314,19 @@ public class SyncActivity extends ParentActivity {
             @Override
             public void onClick(View v) {
                 btnPush.setEnabled(false);
-                if (isInternetOn()) {
-                    new UpdatePushTime().execute("");
-                    // new AsyncMemo_Table_LOG().execute(""); // 6/16/2021
-                    // new AsyncPost_Deposit_Table().execute();
+                if (checkTime()) {
+                    if (isInternetOn()) {
+                        savePreference("lastSyncTime",(System.currentTimeMillis()+(5*60*1000))+"");
+                        new UpdatePushTime().execute("");
+                        // new AsyncMemo_Table_LOG().execute(""); // 6/16/2021
+                        // new AsyncPost_Deposit_Table().execute();
 
-                } else
-                    Toast.makeText(getApplicationContext(), "Your device have no internet connectivity!", Toast.LENGTH_LONG).show();
+
+                    } else
+                        Toast.makeText(getApplicationContext(), "Your device have no internet connectivity!", Toast.LENGTH_LONG).show();
+                }
             }
+
         });
 
         Button btnbackup = (Button) findViewById(R.id.btnbackup);
@@ -362,6 +368,29 @@ public class SyncActivity extends ParentActivity {
                 alert.show();
             }
         });
+    }
+
+
+    private boolean checkTime() {
+
+        if (getPreference("lastSyncTime").equalsIgnoreCase("NO PREFERENCE")){
+            return true;
+        }
+
+        long lastSyncTime = Long.parseLong(getPreference("lastSyncTime"));
+        long timeRem = lastSyncTime-System.currentTimeMillis();
+        Log.e("exception",timeRem+"");
+        if (timeRem<1){
+            return true;
+        }
+
+        if (timeRem<(60*1000)){
+            Toast.makeText(this, "Please Wait less than a Minute TO Sync Again", Toast.LENGTH_SHORT).show();
+        }else {
+            Toast.makeText(this, "Please Wait "+ TimeUnit.MILLISECONDS.toMinutes(timeRem)+" Minute TO Sync Again", Toast.LENGTH_SHORT).show();
+        }
+
+        return false;
     }
 
 //.........................................................DAY CLOSE.................................................
@@ -3000,7 +3029,7 @@ public class SyncActivity extends ParentActivity {
     }
 
     public String memoPushed(String memo_no) {
-        String isPushed = "";
+        String isPushed = "1";
         Cursor c;
         c = db.rawQuery("SELECT isPushed FROM memos WHERE memo_no=" + memo_no);
         if (c.moveToFirst()) {
@@ -3112,19 +3141,9 @@ public class SyncActivity extends ParentActivity {
                             String collect_date = c1.getString(c1.getColumnIndex("collect_date"));
                             String memo_date = c1.getString(c1.getColumnIndex("memo_date"));
                             int is_credit_collection = c1.getInt(c1.getColumnIndex("is_credit_collection"));
-                           if (collect_date.equalsIgnoreCase(memo_date) && is_credit_collection==1){
-                                    isPushedMemo="1";
-                           }
 
-                            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd", Locale.ENGLISH);
-                            LocalDate c_date = LocalDate.parse(collect_date, formatter);
-                            LocalDate m_date = LocalDate.parse(memo_date, formatter);
 
-                            if (c_date.isAfter(m_date) && is_credit_collection==1){
-                                isPushedMemo="1";
-                            }
-
-                            if (isPushedMemo.equals("1"))
+                            if (isPushedMemo.equals("1") && is_credit_collection==1)
                             VALUE.add(map);
 
 

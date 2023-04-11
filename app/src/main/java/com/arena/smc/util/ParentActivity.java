@@ -1162,8 +1162,8 @@ public class ParentActivity extends AppCompatActivity {
 	}
 
 	public String DateFormatedConverter1Ncp(String oldDateString)
-	{
-		DateFormat originalFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH);
+	{ //4/04/2023
+		DateFormat originalFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ENGLISH);
 		DateFormat targetFormat = new SimpleDateFormat("dd-MMM-yyyy");
 		Date date;
 		String formattedDate="";

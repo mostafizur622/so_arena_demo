@@ -353,7 +353,7 @@ public class SO_Receive_ProductActivity extends ParentActivity implements OnClic
             //viewHolder.received_dateTv.setText(received_date);
 
 			if(!received_date.equalsIgnoreCase("null"))
-			viewHolder.received_dateTv.setText(DateFormatedConverter1Ncp(received_date.replace("/", "-")));
+			viewHolder.received_dateTv.setText(DateFormatedConverter1Ncp(received_date));
 			else
 				viewHolder.received_dateTv.setText("");
 

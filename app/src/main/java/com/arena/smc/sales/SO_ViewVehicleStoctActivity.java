@@ -128,7 +128,7 @@ public class SO_ViewVehicleStoctActivity extends ParentActivity implements OnCli
 
                 if (!_ProductID.equals("0")) {
 
-                    String StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity FROM van_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where SS.product_id = " + "'" + _ProductID + "'" + " Group By SS.product_id";
+                    String StockQuery = "SELECT SS.product_id,P.product_name,U.unit_name,SUM(SS.quantity) as stock_quantity FROM van_stocks SS LEFT JOIN products P ON(SS.product_id = P.product_id) LEFT JOIN unit U ON(SS.unit=U.unit_id) where SS.product_id = " + "'" + _ProductID + "'" + " Group By SS.product_id order by p.product_order ASC";
 
                     Cursor c1 = db.rawQuery(StockQuery);
                     Log.e("ROW Count..........", "" + c1.getCount());
@@ -964,7 +964,7 @@ public class SO_ViewVehicleStoctActivity extends ParentActivity implements OnCli
         ProductName.add("All");
 
 
-        Cursor c = db.rawQuery("SELECT VS.product_id as product_id,P.product_name as product_name  FROM van_stocks VS LEFT JOIN products P ON(VS.product_id = P.product_id) where VS.quantity>0 group by vs.product_id");
+        Cursor c = db.rawQuery("SELECT VS.product_id as product_id,P.product_name as product_name  FROM van_stocks VS LEFT JOIN products P ON(VS.product_id = P.product_id) where VS.quantity>0 group by vs.product_id order by p.product_order ASC");
 
         ArrayList<HashMap<String, String>> ListProductInfo = new ArrayList<HashMap<String, String>>();
 

@@ -7070,7 +7070,7 @@ public class LoginActivity extends ParentActivity {
                     String url = URL.GET_PAYMENTS;
 
                     String requestJson = Json_Value.NCP_Collection(getPreference("SO"), MAC_Number);
-                    Log.e("Payment requestJson", requestJson);
+                    Log.e("Payment_requestJson", requestJson);
                     RESPONSE = JsonParse.makeServiceCall(url, requestJson);
 
                 } catch (Exception e) {
@@ -7090,7 +7090,7 @@ public class LoginActivity extends ParentActivity {
 
                     try {
 
-                        Log.e("Payment PUll Response: ", "Payment PUll" + RESPONSE);
+                        Log.e("Payment_requestJson_Response: ", "Payment PUll" + RESPONSE);
 
 
                         if (RESPONSE != null) {
@@ -7224,7 +7224,7 @@ public class LoginActivity extends ParentActivity {
 
 
                         if (RESPONSE != null) {
-                            db.excQuery("delete from credit_collections where is_pushed='1'");
+                            db.excQuery("delete from credit_collections where isPushed='1'");
 
                             JSONObject jsonObj = new JSONObject(RESPONSE);
                             JSONArray jsonArray = jsonObj.getJSONArray("credit_collection_list");

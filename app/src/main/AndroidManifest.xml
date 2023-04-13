@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.arena.smc.sales"
     android:installLocation="auto"
-    android:versionCode="14"
-    android:versionName="1.8.4">
+    android:versionCode="15"
+    android:versionName="1.8.5">
     <!--
        <uses-sdk
            android:minSdkVersion="9"

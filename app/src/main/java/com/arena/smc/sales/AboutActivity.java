@@ -82,7 +82,7 @@ public class AboutActivity extends ParentActivity implements  OnClickListener{
 
 		
 		TextView APPReleaseDate=(TextView)findViewById(R.id.APPReleaseDate);
-		APPReleaseDate.setText("20-04-2022");
+		APPReleaseDate.setText(TempData.LastUpdateData);
 
 	}
 

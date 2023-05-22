@@ -4146,6 +4146,7 @@ public class PullServices {
                                 String status = c.getString("status");
 
 
+
                                 HashMap<String, String> map = new HashMap<String, String>();
                                 map.put("so_id", getPreference("SO"));
                                 map.put("chalan_id", id);
@@ -4168,8 +4169,9 @@ public class PullServices {
                                     db.InsertTable(map, "ncp_challan");
                                     Log.e("ncpin",map.toString());
                                 } else {
-                                    UpdateFlag = "YES";
-                                    db.UpdateTable(map, "ncp_challan", "chalan_id", id);
+                                 //   UpdateFlag = "YES";
+                                  //  HashMap<String,String> ncpmap = db.getncpdata(id);
+                                   // db.UpdateTable(map, "ncp_challan", "chalan_id", id);
                                     Log.e("ncpup",map.toString());
                                 }
 

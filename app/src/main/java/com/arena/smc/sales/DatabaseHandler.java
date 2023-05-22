@@ -2769,4 +2769,5 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         return policyWiseSlabsArrayList;
     }
 
+
 }

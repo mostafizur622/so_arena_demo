@@ -31,7 +31,7 @@ public class TempData {
     public static String APP_VERSION_FOR_PUSH = "1.7.5";*/
 
 	// change on : 27/01/2022
-	public static String APP_VERSION_FOR_PUSH="1.8.5";
+	public static String APP_VERSION_FOR_PUSH="1.7.7";
     public static String APP_VERSION="VERSION("+APP_VERSION_FOR_PUSH+")";
     public static String InstituteID = "";
     public static String TargetCustomer = "";

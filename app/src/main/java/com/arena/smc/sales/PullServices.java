@@ -4169,7 +4169,7 @@ public class PullServices {
                                     db.InsertTable(map, "ncp_challan");
                                     Log.e("ncpin",map.toString());
                                 } else {
-                                 //   UpdateFlag = "YES";
+                                    UpdateFlag = "YES";
                                   //  HashMap<String,String> ncpmap = db.getncpdata(id);
                                    // db.UpdateTable(map, "ncp_challan", "chalan_id", id);
                                     Log.e("ncpup",map.toString());
@@ -4180,6 +4180,7 @@ public class PullServices {
 
                                 JSONArray obj2 = c.getJSONArray("ChallanDetail");
                                 Log.e("LENGTH ChallanDetails", "" + obj2.length());
+                                if (!UpdateFlag.equalsIgnoreCase("YES"))
                                 for (int j = 0; j < obj2.length(); j++) {
                                     JSONObject s = obj2.getJSONObject(j);
                                     String challan_id = s.getString("challan_id");
@@ -4210,8 +4211,8 @@ public class PullServices {
                                         }
                                     }
 
-                                    if (UpdateFlag.equalsIgnoreCase("YES"))
-                                        db.delete_table_with_id("ncp_challan_details", "chalan_id", challan_id);
+                                   /* if (UpdateFlag.equalsIgnoreCase("YES"))
+                                        db.delete_table_with_id("ncp_challan_details", "chalan_id", challan_id);*/
 
 
                                     if (expire_date.equals("") || expire_date.equals("null") || expire_date.equals(" "))

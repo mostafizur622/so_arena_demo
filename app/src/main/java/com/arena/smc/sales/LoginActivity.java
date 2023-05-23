@@ -4595,8 +4595,8 @@ public class LoginActivity extends ParentActivity {
                                 if (!db.checkDuplicate("ncp_challan", "chalan_id", id)) {
                                     db.InsertTable(map, "ncp_challan");
                                 } else {
-                                    UpdateFlag = "YES";
-                                    db.UpdateTable(map, "ncp_challan", "chalan_id", id);
+                                   UpdateFlag = "YES";
+                                   // db.UpdateTable(map, "ncp_challan", "chalan_id", id);
                                 }
 
 
@@ -4604,6 +4604,7 @@ public class LoginActivity extends ParentActivity {
 
                                 JSONArray obj2 = c.getJSONArray("ChallanDetail");
                                 Log.e("LENGTH ChallanDetails", "" + obj2.length());
+                                if (!UpdateFlag.equalsIgnoreCase("YES"))
                                 for (int j = 0; j < obj2.length(); j++) {
                                     JSONObject s = obj2.getJSONObject(j);
                                     String challan_id = s.getString("challan_id");
@@ -4643,8 +4644,8 @@ public class LoginActivity extends ParentActivity {
                                     Log.e("NCP_ExpireDate: ", NCP_ExpireDate);
 
 
-                                    if (UpdateFlag.equalsIgnoreCase("YES"))
-                                        db.delete_table_with_id("ncp_challan_details", "chalan_id", challan_id);
+                                  /*  if (UpdateFlag.equalsIgnoreCase("YES"))
+                                        db.delete_table_with_id("ncp_challan_details", "chalan_id", challan_id);*/
 
 
                                     HashMap<String, String> map1 = new HashMap<String, String>();

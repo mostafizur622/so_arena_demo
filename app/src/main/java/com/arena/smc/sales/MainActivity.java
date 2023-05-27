@@ -276,7 +276,7 @@ public class MainActivity extends ParentActivity {
         //----------------------------GPS Tracker End---------------------------
 
 
-        startService(new Intent(this, TimerService.class));
+        //startService(new Intent(this, TimerService.class));
 
         final LocationManager manager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         if (!manager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {

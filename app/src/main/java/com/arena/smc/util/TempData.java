@@ -20,7 +20,7 @@ public class TempData {
     public static String getSoId = "";
 
 	/* public static String APP_VERSION="VERSION(1.7.1)";
-	 public static String APP_VERSION_FOR_PUSH="1.7.1";
+	 public static String APP_VERSION_FOR_PUSH="1.7.1";|
 	 public static String APP_VERSION="VERSION(1.7.2)";//
 	 public static String APP_VERSION_FOR_PUSH="1.7.2";
 	 public static String APP_VERSION="VERSION(1.7.3)";//

@@ -53,10 +53,11 @@ public class SO_AccountActivity extends ParentActivity implements  OnClickListen
 			"Current Promotions","Visit Plan","SO Target","SO Store Status",
 			"Vehicle Stock Status","Single Product Restore","Add Vehicle Stock","Product Receive",
 			"Product Return","Product Return List","Create New Market","Create New Outlet","Bonus Party Affiliation",
-			"Day Close","Database Backup","Change Password","Stock Comparison Report","About","FAQ"
+			"Day Close","Database Backup","Change Password","Stock Comparison Report","Attendance","About","FAQ"
 	};
 
 	public static final Integer[] images = { R.drawable.ic_launcher, 
+		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
@@ -329,16 +330,22 @@ public class SO_AccountActivity extends ParentActivity implements  OnClickListen
              break;
 
 			case 18:
-				intent = new Intent(SO_AccountActivity.this, AboutActivity.class);
+				intent = new Intent(SO_AccountActivity.this, Attendance.class);
 				startActivity(intent);
 				finish();
 				break;
 
 			case 19:
-			intent = new Intent(SO_AccountActivity.this, FAQ.class);
-			startActivity(intent);
-			finish();  
+				intent = new Intent(SO_AccountActivity.this, AboutActivity.class);
+				startActivity(intent);
+				finish();
 			break;
+
+			case 20:
+				intent = new Intent(SO_AccountActivity.this, FAQ.class);
+				startActivity(intent);
+				finish();
+				break;
 			
 			
 			

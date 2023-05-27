@@ -41,7 +41,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final int DATABASE_VERSION = 2;
 
     // Database Name
-    public static final String DATABASE_NAME = "sales_db_v_" + TempData.APP_VERSION_FOR_PUSH;
+    public static final String DATABASE_NAME = "sales_db_v_" + TempData.APP_VERSION_FOR_PUSH+".db";
 
     // Contacts table name
 
@@ -109,6 +109,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final String TABLE_MONTHLY_EFFECTIVE_CALL = "monthly_effective_call";
     private static final String TABLE_MONTHLY_OUTLET_COVERAGE = "monthly_outlet_coverage";
     private static final String TABLE_UNIT = "unit";
+    private static final String TABLE_ATTENDANCE = "attendance";
 
     private static final String TABLE_GENERAL_NOTICE = "general_notice";
     private static final String TABLE_INSTRUMENT_TYPE = "instrument_type";
@@ -1054,7 +1055,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "qty_in_base" + " DOUBLE," +
                 "product_category_id" + " INTEGER," +
                 "product_type_id" + " INTEGER," +
-                "product_order" + " INTEGER," +
+                "product_order" + " DOUBLE," +
                 "price_open_start" + " DATETIME," +
                 "price_open_end" + " DATETIME," +
                 "price_bonus_start" + " DATETIME," +
@@ -1283,6 +1284,19 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_TABLE_UNIT);
+
+
+        //.................................Attendance...........................................
+        String CREATE_TABLE_ATTENDANCE = "CREATE TABLE IF NOT EXISTS " + TABLE_ATTENDANCE + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "date" + " DATE," +
+                "time" + " TIME," +
+                "in_out" + " INTEGER," +
+                "lat" + " DOUBLE," +
+                "lan" + " DOUBLE," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(CREATE_TABLE_ATTENDANCE);
 
 
         //.................................UNIT_Details...........................................

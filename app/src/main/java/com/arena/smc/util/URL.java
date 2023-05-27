@@ -101,6 +101,8 @@ public class URL {
     public String SessionProductPull = DOMAIN + "get_session_product_history.json";
     public String TargetPull = DOMAIN + "get_target_list.json";
     public String OutOfVisitPlan = DOMAIN + "create_out_of_plan.json";
+
+    public String Attendance_push = DOMAIN + "so_check_in_out.json";
     public String UpdatePushTime = DOMAIN + "update_data_push_time.json";
     public String TotalMemoPush = DOMAIN + "create_total_memo.json";
     public String DayClose = DOMAIN + "create_day_close.json";
@@ -132,6 +134,7 @@ public class URL {
     public String OUTLET_Visit = DOMAIN + "create_outlet_visit.json";
     public String CreateInstrumentNo = DOMAIN + "create_installment_no";
     public String CurrentStockwithoutBatch = DOMAIN + "get_current_stock_without_batch.json";
+    public String Attendance_history = DOMAIN + "so_check_in_out_history.json";
     public String PRODUCT_HISTORY_Table = DOMAIN + "get_product_wise_open_bonus_and_price_combination.json";
     public String GET_SO_STOCK_CHECK_DATA_FROM_APPS = DOMAIN + "get_so_stock_check_data_from_apps.json";
 

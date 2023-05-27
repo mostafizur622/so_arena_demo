@@ -1292,8 +1292,9 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "date" + " DATE," +
                 "time" + " TIME," +
                 "in_out" + " INTEGER," +
-                "lat" + " DOUBLE," +
-                "lan" + " DOUBLE," +
+                "is_push" + " INTEGER," +
+                "lat" + " VARCHAR," +
+                "lan" + " VARCHAR," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_TABLE_ATTENDANCE);

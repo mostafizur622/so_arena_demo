@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -28,6 +29,8 @@ public class Attendance extends ParentActivity implements View.OnClickListener {
     TextView HeaderTitleTv, CodeNoTv;
     HashMap<String,String> map = new HashMap<>();
     DatabaseHandler db;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -51,6 +54,15 @@ public class Attendance extends ParentActivity implements View.OnClickListener {
 
         CheckAttendanceState();
 
+        history.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Attendance
+                        .this,Attendance_History.class));
+                finish();
+            }
+        });
+
     }
 
     private void CheckAttendanceState() {
@@ -61,15 +73,16 @@ public class Attendance extends ParentActivity implements View.OnClickListener {
             if (map.get("in_out").equalsIgnoreCase("0")){
                 attendance = 1;
                 checkIntime.setText(map.get("time"));
-
-                HashMap<String,String> out = getTodayAttendance("1");
-
-                if (out.size()>0){
-                    attendance = 2;
-                    checkouttime.setText(out.get("time"));
-                }
+                attendance_btn.setText("Check Out");
 
             }
+
+        HashMap<String,String> out = getTodayAttendance("1");
+
+        if (out.size()>0){
+            attendance = 2;
+            checkouttime.setText(out.get("time"));
+        }
 
         if (attendance==2){
             attendance_btn.setEnabled(false);
@@ -93,6 +106,20 @@ public class Attendance extends ParentActivity implements View.OnClickListener {
        }
 
        return map;
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        // TODO Auto-generated method stub
+        if(keyCode==KeyEvent.KEYCODE_BACK)
+        {
+            Intent idd = new Intent(Attendance.this, SO_AccountActivity.class);
+            startActivity(idd);
+            finish();
+            //return true;
+        }
+        return super.onKeyDown(keyCode, event);
+
     }
 
     @Override
@@ -125,17 +152,19 @@ public class Attendance extends ParentActivity implements View.OnClickListener {
         HashMap<String,String> map = new HashMap<>();
 
         map.put("date",getCurrentDate());
-        map.put("time",getCurrentTime());
+        map.put("time",getCurrentTimeAMPM());
         map.put("in_out",attendance+"");
         map.put("lat",lat);
         map.put("lan",lng);
+        map.put("is_push","0");
 
         db.InsertTable(map,"attendance");
-        CheckAttendanceState();
+
         if (attendance==0)
         Toast.makeText(this,"Successfully Checked IN",Toast.LENGTH_LONG).show();
         else
         Toast.makeText(this,"Successfully Checked Out",Toast.LENGTH_LONG).show();
+        CheckAttendanceState();
 
 
 

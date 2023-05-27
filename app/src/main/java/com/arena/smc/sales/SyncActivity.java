@@ -667,6 +667,10 @@ public class SyncActivity extends ParentActivity {
     String challanResponse = "";
     String ExpireDate = "";
 
+
+
+
+
     class RecevingAcknowledgment extends AsyncTask<String, String, String> {
         @Override
         protected void onPreExecute() {
@@ -1541,6 +1545,106 @@ public class SyncActivity extends ParentActivity {
                             if (objson.getString("status").equalsIgnoreCase("1")) {
                                 String query = "";
                                 query = "UPDATE visit_plans SET  isPushed='1' WHERE isPushed='0'";
+                                db.excQuery(query);
+
+                            }
+
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                        Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, Toast.LENGTH_LONG).show();
+                    }
+
+                    pDialog.dismiss();
+                }
+            });
+
+//						new  AsyncMemo_Table().execute("");
+            new AttdencePush().execute("");
+
+
+        }
+
+    }
+
+
+    //.........................................................ATTENDANCE.................................................
+    class AttdencePush extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(SyncActivity.this);
+            pDialog.setMessage("Attendance Push. Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.Attendance_push;
+
+                JSONArray arrOb = new JSONArray();
+
+                String query = "SELECT * FROM attendance WHERE is_push=0";
+                Cursor c = db.rawQuery(query);
+                if (c != null) {
+                    if (c.moveToFirst()) {
+                        do {
+                            JSONObject ob = new JSONObject();
+                            ob.put("in_out", c.getString(c.getColumnIndex("in_out")));
+                            ob.put("time", c.getString(c.getColumnIndex("time")));
+                            ob.put("date", c.getString(c.getColumnIndex("date")));
+                            ob.put("lat", c.getString(c.getColumnIndex("lat")));
+                            ob.put("lan", c.getString(c.getColumnIndex("lan")));
+                            arrOb.put(ob);
+
+                        } while (c.moveToNext());
+                    }
+
+                }
+
+
+                JSONObject obJson = new JSONObject();
+                obJson.put("attendance_data", arrOb);
+                obJson.put("mac", MAC_Number);
+                obJson.put("office_id",OfficeID);
+                obJson.put("territory_id", getPreference("Territory_Id"));
+                obJson.put("so_id", getPreference("SO"));
+                Log.e("atteandaceRequest", obJson.toString());
+                response = JsonParse.makeServiceCall(url, obJson.toString());
+                Log.e("VISIT PLAN RESPONSE:", response);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+
+                    try {
+
+                        if (response != null) {
+                            Log.e("atteandaceRequest",response);
+                            //JSONObject jsonObj = new JSONObject(response);
+                            JSONObject objson =new JSONObject(response);
+
+                            if (objson.getString("status").equalsIgnoreCase("1")) {
+                                String query = "";
+                                query = "UPDATE attendance SET  is_push='1' WHERE is_push='0'";
                                 db.excQuery(query);
 
                             }

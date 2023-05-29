@@ -55,6 +55,7 @@ public class URL {
     public String Visit_Plan_Table = DOMAIN + "get_visit_list.json";
     public String Territory_Table = DOMAIN + "get_territory.json";
     public String Child_Territory_Table = DOMAIN + "get_child_territories.json";
+    public String Get_LAST_ATTENDANCE = DOMAIN + "so_check_in_out_last_row.json";
     public String DoctorName_Table = DOMAIN + "get_doctor_list.json";
     public String product_combination_Table = DOMAIN + "get_product_combination_list.json";
     public String product_Distibutor_combination_Table = DOMAIN + "get_dist_product_combination_list.json";

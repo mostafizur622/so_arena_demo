@@ -1617,9 +1617,9 @@ public class SyncActivity extends ParentActivity {
                 obJson.put("office_id",OfficeID);
                 obJson.put("territory_id", getPreference("Territory_Id"));
                 obJson.put("so_id", getPreference("SO"));
-                Log.e("atteandaceRequest", obJson.toString());
+                Log.e("atteandaceRequestPush", obJson.toString());
                 response = JsonParse.makeServiceCall(url, obJson.toString());
-                Log.e("VISIT PLAN RESPONSE:", response);
+                Log.e("atteandaceRequestPushR:", response);
 
             } catch (Exception e) {
             }
@@ -1640,7 +1640,7 @@ public class SyncActivity extends ParentActivity {
                         if (response != null) {
                             Log.e("atteandaceRequest",response);
                             //JSONObject jsonObj = new JSONObject(response);
-                            JSONObject objson =new JSONObject(response);
+                            JSONObject objson =new JSONObject(response).getJSONObject("res");
 
                             if (objson.getString("status").equalsIgnoreCase("1")) {
                                 String query = "";

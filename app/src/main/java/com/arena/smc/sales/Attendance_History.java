@@ -4,8 +4,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.DatePickerDialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
@@ -14,17 +17,21 @@ import android.view.View;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.DatePicker;
+import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.arena.smc.adaper.AdapterForAttendanceHistory;
 import com.arena.smc.adaper.AdapterForStockDifference;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.URL;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -39,6 +46,7 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
     private DatePickerDialog fromDatePickerDialog;
     private DatePickerDialog toDatePickerDialog;
     DatabaseHandler db;
+    ListView listView;
     private SimpleDateFormat dateFormatter;
     URL url = new URL(this);
     @Override
@@ -48,6 +56,7 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
         db=new DatabaseHandler(this);
         FromDateEd=(Button)findViewById(R.id.FromDateEd);
         ToDateEd=(Button)findViewById(R.id.ToDateEd);
+        listView=findViewById(R.id.list);
         HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
         CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
         HeaderTitleTv.setText("SO Store Status");
@@ -57,8 +66,11 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
         initiateButtons(btnHome, R.id.btn_home);
 
         setDateTimeField();
+        DataView();
     }
     private void setDateTimeField() {
+        FromDateEd.setText(getCurrentDate());
+        ToDateEd.setText(getCurrentDate());
         FromDateEd.setOnClickListener(this);
         ToDateEd.setOnClickListener(this);
 
@@ -98,7 +110,26 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
 
     private void DataView() {
 
-        new getAttdanceHistory(FromDateEd.getText().toString(),ToDateEd.getText().toString()).execute();
+        if (isInternetOn()) {
+            new getAttdanceHistory(FromDateEd.getText().toString(),ToDateEd.getText().toString()).execute();
+
+        } else {
+            Toast.makeText(Attendance_History.this, "Please Turn on Internet", Toast.LENGTH_LONG).show();
+        }
+
+    }
+
+    public final boolean isInternetOn() {
+        ConnectivityManager connec = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connec.getNetworkInfo(0).getState() == NetworkInfo.State.CONNECTED ||
+                connec.getNetworkInfo(0).getState() == NetworkInfo.State.CONNECTING ||
+                connec.getNetworkInfo(1).getState() == NetworkInfo.State.CONNECTING ||
+                connec.getNetworkInfo(1).getState() == NetworkInfo.State.CONNECTED) {
+            return true;
+        } else if (connec.getNetworkInfo(0).getState() == NetworkInfo.State.DISCONNECTED || connec.getNetworkInfo(1).getState() == NetworkInfo.State.DISCONNECTED) {
+            return false;
+        }
+        return false;
     }
 
     @Override
@@ -153,6 +184,7 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
        String  StoreResponse ="";
        String  start_date ="";
        String  end_date ="";
+        ProgressDialog  pDialog112;
 
         public getAttdanceHistory(String start_date, String end_date) {
             this.start_date = start_date;
@@ -163,7 +195,7 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
             super.onPreExecute();
 
 
-          ProgressDialog  pDialog112 = new ProgressDialog(Attendance_History.this);
+            pDialog112 = new ProgressDialog(Attendance_History.this);
             pDialog112.setMessage("Data Loading Please wait.....");
             pDialog112.requestWindowFeature(Window.FEATURE_NO_TITLE);
             pDialog112.setIndeterminate(false);
@@ -208,12 +240,38 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
 
 
                     try{
-                        JSONObject ob= new JSONObject(StoreResponse);
+                        JSONArray ob= new JSONObject(StoreResponse).getJSONArray("res");
 
+                        ArrayList<HashMap<String ,String>> list = new ArrayList<>();
+
+                        for (int i=0 ; i<ob.length() ; i++){
+                            JSONObject obj = ob.getJSONObject(i);
+                            HashMap<String ,String> map = new HashMap<>();
+
+                            map.put("date",obj.getString("date"));
+                            if (!obj.getString("check_in_time").equalsIgnoreCase("null") )
+                            map.put("check_in",obj.getString("check_in_time").split(" ")[1]);
+                            else {
+                                map.put("check_in","Not Checked IN");
+                            }
+
+                            if (!obj.getString("check_out_time").equalsIgnoreCase("null") )
+                            map.put("check_out",obj.getString("check_out_time").split(" ")[1]);
+                            else {
+                                map.put("check_out","Not Checked OUT");
+                            }
+                            map.put("sl",i+1+"");
+                            list.add(map);
+                        }
+
+                        AdapterForAttendanceHistory adapterForAttendanceHistory = new AdapterForAttendanceHistory(Attendance_History.this,list);
+                        listView.setAdapter(adapterForAttendanceHistory);
 
                     }catch(Exception e){
                         Log.e("except",e.getMessage());
                         Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();}
+
+                    pDialog112.dismiss();
                 }
             });
             //pDialog.dismiss();

@@ -1,0 +1,58 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@color/table_broader_color"
+        android:weightSum="100"
+        android:orientation="horizontal"
+        >
+
+        <TextView
+            android:id="@+id/sl"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/table_bg_color"
+            android:layout_weight="10"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:gravity="center"
+            android:text="TextView" />
+        <TextView
+            android:id="@+id/date"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/table_bg_color"
+            android:layout_weight="30"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:gravity="center"
+            android:text="TextView" />
+        <TextView
+            android:id="@+id/in_time"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/table_bg_color"
+            android:layout_weight="30"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:gravity="center"
+            android:text="TextView" />
+        <TextView
+            android:id="@+id/outtime"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/table_bg_color"
+            android:layout_weight="30"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:gravity="center"
+            android:text="TextView" />
+
+
+    </LinearLayout>
+
+</LinearLayout>

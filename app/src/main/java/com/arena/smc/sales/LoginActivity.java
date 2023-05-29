@@ -990,6 +990,99 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 //				pDialog.dismiss();
+            new getAttdance().execute();
+
+        }
+
+    }
+
+
+
+    //----------------------------------Territory_Table-----------------------------------------------
+    class getAttdance extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Attendance Loading.......");
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.Get_LAST_ATTENDANCE;
+                String requestJson = "";
+
+                JSONObject jsonObject = new JSONObject();
+                try {
+
+                    jsonObject.put("so_id", getPreference("SO"));
+
+                    jsonObject.put("mac", MAC_Number);
+
+                } catch (JSONException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+                requestJson = jsonObject.toString();
+                response_Territory = JsonParse.makeServiceCall(url, requestJson);
+
+                Log.e("Child_requestJson: ", requestJson);
+                Log.e("Child_Territory: ", response_Territory);
+
+            } catch (Exception e) {
+
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+
+                    try {
+                        Log.e("atteandaceRequestLogin", response_Territory);
+                        if (response_Territory != null) {
+
+                            Log.e("response_Territory ", response_Territory);
+                            JSONObject jsonObj = new JSONObject(response_Territory).getJSONObject("res");
+                            int in_out = jsonObj.getInt("in_out");
+                            if (in_out!=3) {
+                                HashMap<String, String> map = new HashMap<>();
+                                map.put("in_out",in_out+"" );
+                                map.put("date",jsonObj.getString("date"));
+                                map.put("time",jsonObj.getString("time"));
+                                map.put("lat","Tanvir");
+                                map.put("lan","Tanvir");
+                                map.put("is_push","1");
+                                db.InsertTable(map,"attendance");
+
+                                if (in_out==1){
+                                     map = new HashMap<>();
+                                    map.put("in_out","0" );
+                                    map.put("date",jsonObj.getString("check_in_time").split(" ")[0]);
+                                    map.put("time",jsonObj.getString("check_in_time").split(" ")[1]);
+                                    map.put("lat","Tanvir");
+                                    map.put("lan","Tanvir");
+                                    map.put("is_push","1");
+                                    db.InsertTable(map,"attendance");
+                                }
+                            }
+
+
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+                }
+            });
+//				pDialog.dismiss();
             new AsyncThana_Table().execute();
 
         }

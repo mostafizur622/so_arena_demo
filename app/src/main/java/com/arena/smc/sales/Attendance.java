@@ -84,9 +84,9 @@ public class Attendance extends ParentActivity implements View.OnClickListener {
             checkouttime.setText(out.get("time"));
         }
 
-        if (attendance==2){
+       /* if (attendance==2){
             attendance_btn.setEnabled(false);
-        }
+        }*/
     }
 
     private HashMap<String,String> getTodayAttendance(String in_out) {
@@ -151,13 +151,21 @@ public class Attendance extends ParentActivity implements View.OnClickListener {
 
         HashMap<String,String> map = new HashMap<>();
 
-        map.put("date",getCurrentDate());
+        String attend = attendance+"";
+        String date = getCurrentDate();
+        if (attendance==2)
+            attend = "1";
+        map.put("date",date);
         map.put("time",getCurrentTimeAMPM());
-        map.put("in_out",attendance+"");
+        map.put("in_out",attend);
         map.put("lat",lat);
         map.put("lan",lng);
         map.put("is_push","0");
 
+        db.deleteattendaceData(date);
+        if (attendance==2){
+            db.UpdateTableAttdance(map,"attendance","in_out","1",date);
+        }else
         db.InsertTable(map,"attendance");
 
         if (attendance==0)

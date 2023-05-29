@@ -2186,6 +2186,18 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     }
 
 
+    public void UpdateTableAttdance(HashMap<String, String> map, String tableName, String updateCullumn, String UpdateCullumnValue,String date) {
+        String Query = "UPDATE " + tableName + " SET ";
+        for (Entry<String, String> entry : map.entrySet()) {
+            Query = Query + entry.getKey() + "= '" + entry.getValue() + "',";
+        }
+        Query = Query.substring(0, Query.length() - 1) + " WHERE " + updateCullumn + "= " + UpdateCullumnValue +" and date='"+date+"'";
+        Log.e("Query", Query);
+        SQLiteDatabase db = this.getReadableDatabase();
+        db.execSQL(Query);
+
+    }
+
     public void UpdateClaim(HashMap<String, String> map, String tableName, String updateCullumn, String UpdateCullumnValue) {
         String Query = "UPDATE " + tableName + " SET ";
         for (Entry<String, String> entry : map.entrySet()) {
@@ -2785,4 +2797,9 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     }
 
 
+    public void deleteattendaceData(String date) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("delete from attendance  where date!='"+date+"' and is_push='1'", null);
+
+    }
 }

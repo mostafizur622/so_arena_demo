@@ -378,7 +378,7 @@ public class ParentActivity extends AppCompatActivity {
 		
 		db=new DatabaseHandler(this);
 		Log.e("hashArray", hashArray.toString());
-		ArrayList<Integer> order= new ArrayList<Integer>();
+		ArrayList<Double> order= new ArrayList<Double>();
 		ArrayList<String> orderWithID= new ArrayList<String>();
 		ArrayList<HashMap<String,String>> reOrderList=new ArrayList<HashMap<String,String>>();
 		reOrderList.clear();
@@ -391,7 +391,7 @@ public class ParentActivity extends AppCompatActivity {
 				if(c.moveToFirst())
 				{
 					do{
-						order.add(Integer.parseInt(c.getString(0)));
+						order.add(Double.parseDouble(c.getString(0)));
 						Log.e(".....ORDER CODE........", c.getString(0));
 						orderWithID.add(c.getString(0));
 						
@@ -401,7 +401,7 @@ public class ParentActivity extends AppCompatActivity {
 			c.close();
 		}
 
-		int[] orderArray = new int[order.size()];
+		double[] orderArray = new double[order.size()];
 		for (int i = 0; i < order.size(); i++) {
 			orderArray[i] = order.get(i);
 		}

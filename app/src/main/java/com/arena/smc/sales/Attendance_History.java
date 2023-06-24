@@ -261,6 +261,12 @@ public class Attendance_History extends ParentActivity implements View.OnClickLi
                                 map.put("check_out","Not Checked OUT");
                             }
                             map.put("sl",i+1+"");
+                            if (obj.has("status")){
+                                map.put("status",obj.getString("status"));
+                            }else {
+                                map.put("status","1");
+                            }
+
                             list.add(map);
                         }
 

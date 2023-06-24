@@ -27,6 +27,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.telephony.TelephonyManager;
 import android.text.Editable;
@@ -36,6 +37,7 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.View.OnClickListener;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -44,6 +46,8 @@ import android.widget.SimpleCursorAdapter;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
 
 import com.arena.smc.adaper.Market_Name_Adapter;
 import com.arena.smc.util.DatabaseBackManager;
@@ -222,6 +226,8 @@ public class SyncActivity extends ParentActivity {
         HeaderTitleTv = (TextView) findViewById(R.id.txtTitleName);
         HeaderTitleTv.setText("SYNC");
 
+        getNotPushablememos();
+
         Button btn_home = (Button) findViewById(R.id.btn_home);
         Button btn_back = (Button) findViewById(R.id.btn_back);
         Button btnResetPref = (Button) findViewById(R.id.btnResetPref);
@@ -368,6 +374,45 @@ public class SyncActivity extends ParentActivity {
                 alert.show();
             }
         });
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.N)
+    private void getNotPushablememos() {
+
+        ArrayList<String> memos = db.getunPushableMemo();
+       ArrayAdapter memos_adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, memos);
+
+       String memosst="";
+        for (int i =0; i<memos.size() ; i++) {
+            if (i==memos.size()-1){
+                memosst+=memos.get(i);
+            }else
+            memosst+=memos.get(i)+",\n";
+        }
+
+       if (memos.size()>0) {
+           android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(SyncActivity.this);
+           builder.setTitle("Bonus Exceptions Memos:")
+                   .setMessage("This memo won't push:\n"+memosst)
+                   .setCancelable(false)
+                   .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                       public void onClick(DialogInterface dialog, int id) {
+                           dialog.cancel();
+
+                       }
+
+
+                   })
+                   .setSingleChoiceItems(memos_adapter, 0, new DialogInterface.OnClickListener() {
+                       public void onClick(DialogInterface dialog, int which) {
+
+                       }
+                   });
+           ;
+
+           android.app.AlertDialog alert = builder.create();
+           alert.show();
+       }
     }
 
 
@@ -1826,7 +1871,7 @@ public class SyncActivity extends ParentActivity {
         c10.close();
 
         Log.e("loopexecute", "loop executed");
-        Cursor c6 = db.rawQuery("SELECT * FROM memos WHERE isPushed=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'");
+        Cursor c6 = db.rawQuery("SELECT * FROM memos WHERE isPushed=0 AND provided_bonus=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'");
         Log.e("MemoCount:", "............." + c6.getCount());
         if (c6 != null) {
             if (c6.moveToFirst()) {

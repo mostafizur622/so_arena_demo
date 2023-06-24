@@ -3,6 +3,8 @@ package com.arena.smc.adaper;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.database.Cursor;
@@ -32,7 +34,9 @@ import com.arena.pricing.CombinationProductDetails;
 import com.arena.pricing.GSOPrice;
 import com.arena.smc.Bonus_policy;
 import com.arena.smc.sales.DatabaseHandler;
+import com.arena.smc.sales.MainActivity;
 import com.arena.smc.sales.R;
+import com.arena.smc.sales.SyncActivity;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 import com.google.gson.Gson;
@@ -82,6 +86,7 @@ import static com.arena.smc.util.TempData.vatMap;
 public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     public static Bonus_policy bonus_policylistener;
+    public static int not_bonus = 0;
     //Declare Variables
     boolean memoeditable = true;
     Context context;
@@ -89,7 +94,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     int bonusPolicy = 0;
     ArrayList<String> inPolicyProductlist = new ArrayList<>();
     int policy_offer = 1;
-
+    android.app.AlertDialog alert;
     ArrayList<HashMap<String, String>> itemListContent = new ArrayList<HashMap<String, String>>();
     //ArrayList<HashMap<String, String>> itemListData = new ArrayList<HashMap<String, String>>();
     //HomeProjectListAdapter featuredProjectsListAdapter;
@@ -147,7 +152,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     //16 Nov, 2021
     ArrayList<ExclusionOutlet> exclusionOutletArrayList;
-
+    android.app.AlertDialog.Builder builder ;
 
     public SalesOrderDetailsAdaper1(Context context, ArrayList<HashMap<String, String>> arraylistContent, String _SO_ID, String outlet_ID) {
         this.context = context;
@@ -159,7 +164,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             db.excQuery("delete from policy_product_Option_temp");
             TempData.policyClear = true;
         }
-
+        builder = new android.app.AlertDialog.Builder(context);
         SO_ID = _SO_ID;
 
         TargetCustomer = TempData.TargetCustomer;
@@ -212,7 +217,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
     public void UpdatePrice1() {
-
+        not_bonus = 0;
         sgidArrayList = db.SpecialGroup_ID_List(memodate, outlet_ID);
 
         String specialGroupIds = TextUtils.join(", ", sgidArrayList);// Convert Special group id arrayList to string
@@ -1229,7 +1234,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                         String.valueOf(stockQty), mesurement_unit_id));
                                 provide_qty += stockQty;
 
-
+                                noBonusDailog();
 
                             } else if (stockQty > (bonusqty - provide_qty)) {
                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
@@ -1240,6 +1245,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             }
                             if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
                                 selected = "true";
+                        }else {
+                            noBonusDailog();
                         }
                     }
 
@@ -1579,6 +1586,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
                                                         String.valueOf(stockQty), mesurement_unit_id));
                                                 provide_qty += stockQty;
+                                                noBonusDailog();
                                             } else if (stockQty > (bonusqty - provide_qty)) {
                                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
@@ -1586,6 +1594,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                 provide_qty += (bonusqty - provide_qty);
                                             }
                                             selected = "true";
+                                        }else {
+                                            noBonusDailog();
                                         }
                                     }
 
@@ -1737,6 +1747,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
 
                                     if (stockQty <= 0.0) {
+                                        noBonusDailog();
                                         continue;
                                     } else {
 
@@ -1900,6 +1911,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
                                                         String.valueOf(stockQty), mesurement_unit_id));
                                                 provide_qty += stockQty;
+                                                noBonusDailog();
                                             } else if (stockQty > (bonusqty - provide_qty)) {
                                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
@@ -1908,6 +1920,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                             }
                                             if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
                                                 selected = "true";
+                                        }else {
+                                            noBonusDailog();
                                         }
                                     }
 
@@ -2225,6 +2239,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                 policyBonusProductArrList.get(0).getBonus_product_id(),
                                                 String.valueOf(stockQty), mesurement_unit_id));
                                         provide_qty += stockQty;
+                                        noBonusDailog();
                                     } else if (stockQty > (bonusqty - provide_qty)) {
                                         bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
                                                 policyBonusProductArrList.get(0).getBonus_product_id(),
@@ -2233,6 +2248,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     }
                                     if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
                                         selected = "true";
+                                }else {
+                                    noBonusDailog();
                                 }
                             }
 
@@ -2283,6 +2300,35 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         }
 
         BPBonusProductView.put(policyId, bonus_list_view);
+    }
+
+    private void noBonusDailog() {
+
+        Log.e("show","not_data");
+        not_bonus = 1;
+        if (alert!=null){
+            if (alert.isShowing()){
+                return;
+            }
+        }
+
+
+
+
+        builder.setTitle("Waring")
+        .setMessage("Not enough Bonus Quantity For this memo")
+                .setCancelable(false)
+                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        dialog.cancel();
+
+                    }
+
+
+                });
+
+        alert = builder.create();
+        alert.show();
     }
 
     public ArrayList<HashMap<String, String>> parseFormula(String str, String policy_id) {

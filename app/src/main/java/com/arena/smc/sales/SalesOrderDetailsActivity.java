@@ -1465,6 +1465,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map1.put("for_memo_delete", for_memo_delete);
         map1.put("editable", editableAllow);
         map1.put("isPushed", "0");
+        map1.put("provided_bonus", SalesOrderDetailsAdaper1.not_bonus+"");
         map1.put("total_discount", total_discount.getText().toString().trim());
 
         db.InsertTable(map1, "memos");

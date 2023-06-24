@@ -1519,6 +1519,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "isPushed" + " INTEGER," +
                 "isDistibutor" + " INTEGER," +
                 "total_discount" + " DOUBLE," +
+                "provided_bonus" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_MEMOS);
@@ -2801,5 +2802,27 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("delete from attendance  where date!='"+date+"' and is_push='1'", null);
 
+    }
+
+    public ArrayList<String> getunPushableMemo() {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        ArrayList<String> memos = new ArrayList<>();
+
+        String query2 = "select memo_no from memos where provided_bonus =1";
+
+        Log.e("POLICY_SLAB_QUERY:", query2);
+        Cursor cursor = db.rawQuery(query2, null);
+
+        // looping through all rows and adding to list
+        if (cursor.moveToFirst()) {
+            do {
+
+                memos.add(cursor.getString(0));
+            } while (cursor.moveToNext());
+        }
+        // return policy product list
+        return memos;
     }
 }

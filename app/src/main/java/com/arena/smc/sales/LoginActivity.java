@@ -6268,7 +6268,7 @@ public class LoginActivity extends ParentActivity {
                 String url = URL.BonusParty;
 
                 String requestJson = Json_Value.Bonus_Json(db.SingleTerritoryId("1"), "2016-11-01", "1", MAC_Number, getPreference("SO"));
-                Log.e("Bonus requestJson", requestJson);
+                Log.e("Bonus requestJson", requestJson+" "+url);
                 RESPONSE = JsonParse.makeServiceCall(url, requestJson);
                 Log.e("BonusRESPONSE", RESPONSE);
             } catch (Exception e) {

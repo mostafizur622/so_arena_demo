@@ -12,7 +12,9 @@ import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 import com.google.gson.Gson;
 
+import android.app.ProgressDialog;
 import android.content.Context;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.app.Activity;
 import android.content.Intent;
@@ -55,6 +57,8 @@ import static com.arena.smc.util.TempData.BPSelected_set;
 import static com.arena.smc.util.TempData.OldBPSelected_bonus;
 import static com.arena.smc.util.TempData.PolicySetRelation;
 import static com.arena.smc.util.TempData.policyArrayList;
+
+import org.json.JSONObject;
 
 public class OutletAccountActivity extends ParentActivity implements OnClickListener,OnItemClickListener{
 
@@ -563,124 +567,8 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
                     if(itemName.equals("Sales Memo"))
                     {
-                        BPSelected_bonus.clear();
-                        BPSelected_product.clear();
-                        BPSelected_set.clear();
-                        BPSelected_policy_type.clear();
-                        BPSelected_option_id.clear();
-                        policyArrayList.clear();
-                        PolicySetRelation.clear();
 
-                        Log.e("Selected_bonus_old",new Gson().toJson(OldBPSelected_bonus));
-                        Log.e("Selected_bonus",new Gson().toJson(BPSelected_bonus));
-
-                        savePreference("Market", MarketSp.getSelectedItem().toString());
-                        savePreference("Thana", ThanaSp.getSelectedItem().toString());
-
-                        TempData.tempThana=ThanaSp.getSelectedItem().toString();
-                        TempData.tempMarket=MarketSp.getSelectedItem().toString();
-
-
-                        Log.e("TempData.tempMarket", ".................."+MarketSp.getSelectedItem().toString());
-                        Log.e("TempData.tempThana", ".............."+ThanaSp.getSelectedItem().toString());
-
-                        /* This below code is not needed
-                        String outletId = "";
-                        Cursor c = db.rawQuery("SELECT * FROM product_boolean_table where outlet_id = "+"'"+_OutletID+"'");
-                        if (c != null) {
-                            if (c.moveToFirst()) {
-                                do {
-                                    outletId = c.getString(c.getColumnIndex("outlet_id"));
-                                    Log.e("EEEEEEEEEEEEEEEEEE", "---------------------- outletId" +outletId);
-                                    if(outletId.equals(_OutletID))
-                                        OUTLET_ID = outletId;
-
-                                    } while (c.moveToNext());
-                            }
-                        }
-
-
-                        Log.e("EEEEEEEEEEEEEEEEEE", "KKKKKKKKKKKKKKKKKKKKK OUTLET_ID" +OUTLET_ID);
-
-                        Log.e("EEEEEEEEEEEEEEEEEE", "KKKKKKKKKKKKKKKKKKKKK OUTLET_ID" +_OutletID);
-
-                    */
-                        //OUTLET_ID = _OutletID;
-					/*if(OUTLET_ID.equals(_OutletID))
-					{
-						//db.excQuery("UPDATE product_boolean_table SET  boolean='false'  WHERE  outlet_id='"+ TempData.FiscalYearID +"'");
-						TempData.editMemo="false";
-
-						Log.e("EEEEEEEEEEEEEEEEEE", "UUUUUUUUUUUUUUUUUUU+++ OUTLET_ID" +OUTLET_ID);
-						Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
-						idn.putExtra("FiscalYearID", _OutletID);
-						startActivity(idn);
-						finish();
-					}
-					else
-					{*/
-
-					    //Cursor c2 = db.rawQuery("SELECT * FROM products ORDER BY product_order ASC");
-                        Cursor c2 = db.rawQuery("SELECT P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id FROM products P INNER JOIN so_stocks SS ON P.product_id=SS.product_id group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC");
-                        if (c2 != null) {
-                            if (c2.moveToFirst()) {
-                                do {
-
-                                    Log.e("EEEEEEEEEEEEEEEEEE", "-----------***********----------");
-
-
-                                    String so_id = c2.getString(c2.getColumnIndex("so_id"));
-                                    String product_id = c2.getString(c2.getColumnIndex("product_id"));
-                                    String product_name = c2.getString(c2.getColumnIndex("product_name"));
-                                    String product_quantity = c2.getString(c2.getColumnIndex("quantity"));
-                                    String product_category_id = c2.getString(c2.getColumnIndex("product_category_id"));
-                                    String product_type_id = c2.getString(c2.getColumnIndex("product_type_id"));
-
-
-                                    savePreference(product_id, "0.0");
-
-                                    String query="SELECT * FROM product_boolean_table WHERE product_id='"+product_id+"' AND outlet_id='"+ _OutletID+"'";
-                                    Log.e("ProductInsertCheckQuery", query);
-                                    Log.e("productcheck","SELECT * FROM product_boolean_table WHERE product_id='"+product_id+"' AND outlet_id='"+ _OutletID+"'");
-                                    Cursor c1=db.rawQuery(query);
-                                    if(c1.getCount()==0)
-                                    {
-                                        HashMap<String,String> map=new HashMap<String,String>();
-                                        map.put("so_id", so_id);
-                                        map.put("outlet_id", _OutletID);
-                                        map.put("product_id", product_id);
-                                        map.put("quantity", product_quantity);
-                                        map.put("boolean","false" );
-                                        map.put("product_category_id", product_category_id);
-                                        map.put("product_type_id", product_type_id);
-
-                                        db.InsertTable(map, "product_boolean_table");
-                                    }
-                                } while (c2.moveToNext());
-                            }
-                        }
-
-                        //Log.e("EEEEEEEEEEEEEEEEEE", "UUUUUUUUUUUUUUUUUUU*** OUTLET_ID" +OUTLET_ID);
-
-                        savePreference("Market", MarketSp.getSelectedItem().toString());
-                        savePreference("Thana", ThanaSp.getSelectedItem().toString());
-
-                        TempData.tempThana=ThanaSp.getSelectedItem().toString();
-                        TempData.tempMarket=MarketSp.getSelectedItem().toString();
-                        savePreference("BonusPartyType", BonusPartyType.get(autoPos));
-
-                        Log.e("TempData.tempMarket", ".................."+MarketSp.getSelectedItem().toString());
-                        Log.e("TempData.tempThana", ".............."+ThanaSp.getSelectedItem().toString());
-                        Log.e("BonusPartyType", ".............."+ BonusPartyType.get(autoPos));
-
-                        TempData.editMemo="false";
-                        Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
-                        idn.putExtra("FiscalYearID", _OutletID);
-                        startActivity(idn);
-                        finish();
-
-//					}
-
+                        new GettingReadyForSales().execute();
 
                     }
                     if(itemName.equalsIgnoreCase("Credit Collection"))
@@ -1202,6 +1090,123 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 		default:
 			break;*/
 //		}
+    }
+
+    class GettingReadyForSales extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(OutletAccountActivity.this);
+            pDialog.setMessage("Getting Ready Your Products");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            BPSelected_bonus.clear();
+            BPSelected_product.clear();
+            BPSelected_set.clear();
+            BPSelected_policy_type.clear();
+            BPSelected_option_id.clear();
+            policyArrayList.clear();
+            PolicySetRelation.clear();
+
+            Log.e("Selected_bonus_old",new Gson().toJson(OldBPSelected_bonus));
+            Log.e("Selected_bonus",new Gson().toJson(BPSelected_bonus));
+
+            savePreference("Market", MarketSp.getSelectedItem().toString());
+            savePreference("Thana", ThanaSp.getSelectedItem().toString());
+
+            TempData.tempThana=ThanaSp.getSelectedItem().toString();
+            TempData.tempMarket=MarketSp.getSelectedItem().toString();
+
+
+            Log.e("TempData.tempMarket", ".................."+MarketSp.getSelectedItem().toString());
+            Log.e("TempData.tempThana", ".............."+ThanaSp.getSelectedItem().toString());
+
+            Cursor c2 = db.rawQuery("SELECT P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id FROM products P INNER JOIN so_stocks SS ON P.product_id=SS.product_id group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC");
+            if (c2 != null) {
+                if (c2.moveToFirst()) {
+                    do {
+
+                        Log.e("EEEEEEEEEEEEEEEEEE", "-----------***********----------");
+
+
+                        String so_id = c2.getString(c2.getColumnIndex("so_id"));
+                        String product_id = c2.getString(c2.getColumnIndex("product_id"));
+                        String product_name = c2.getString(c2.getColumnIndex("product_name"));
+                        String product_quantity = c2.getString(c2.getColumnIndex("quantity"));
+                        String product_category_id = c2.getString(c2.getColumnIndex("product_category_id"));
+                        String product_type_id = c2.getString(c2.getColumnIndex("product_type_id"));
+
+
+                        savePreference(product_id, "0.0");
+
+                        String query="SELECT * FROM product_boolean_table WHERE product_id='"+product_id+"' AND outlet_id='"+ _OutletID+"'";
+                        Log.e("ProductInsertCheckQuery", query);
+                        Log.e("productcheck","SELECT * FROM product_boolean_table WHERE product_id='"+product_id+"' AND outlet_id='"+ _OutletID+"'");
+                        Cursor c1=db.rawQuery(query);
+                        if(c1.getCount()==0)
+                        {
+                            HashMap<String,String> map=new HashMap<String,String>();
+                            map.put("so_id", so_id);
+                            map.put("outlet_id", _OutletID);
+                            map.put("product_id", product_id);
+                            map.put("quantity", product_quantity);
+                            map.put("boolean","false" );
+                            map.put("product_category_id", product_category_id);
+                            map.put("product_type_id", product_type_id);
+
+                            db.InsertTable(map, "product_boolean_table");
+                        }
+                    } while (c2.moveToNext());
+                }
+            }
+
+            //Log.e("EEEEEEEEEEEEEEEEEE", "UUUUUUUUUUUUUUUUUUU*** OUTLET_ID" +OUTLET_ID);
+
+            savePreference("Market", MarketSp.getSelectedItem().toString());
+            savePreference("Thana", ThanaSp.getSelectedItem().toString());
+
+            TempData.tempThana=ThanaSp.getSelectedItem().toString();
+            TempData.tempMarket=MarketSp.getSelectedItem().toString();
+            savePreference("BonusPartyType", BonusPartyType.get(autoPos));
+
+            Log.e("TempData.tempMarket", ".................."+MarketSp.getSelectedItem().toString());
+            Log.e("TempData.tempThana", ".............."+ThanaSp.getSelectedItem().toString());
+            Log.e("BonusPartyType", ".............."+ BonusPartyType.get(autoPos));
+
+
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    TempData.editMemo="false";
+                    Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
+                    idn.putExtra("FiscalYearID", _OutletID);
+                    startActivity(idn);
+                    finish();
+
+                    pDialog.dismiss();
+                }
+            });
+
+
+        }
+
     }
 
 }

@@ -4984,8 +4984,9 @@ public class LoginActivity extends ParentActivity {
 
                 String url = URL.GetCurrentStock;
                 String MyJson = Json_Value.storeJson("2016-11-01", getPreference("Store_Id"), MAC_Number, getPreference("SO"));
-                Log.e("so_Store", "so Store" + MyJson);
+
                 StoreResponse = JsonParse.makeServiceCall(url, MyJson);
+                Log.e("so_Store", "so Store" + MyJson+" "+StoreResponse);
             } catch (Exception e) {
             }
 

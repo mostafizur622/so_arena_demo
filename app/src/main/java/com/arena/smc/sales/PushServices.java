@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.AsyncTask;
 import android.preference.PreferenceManager;
 import android.telephony.TelephonyManager;
@@ -989,8 +990,10 @@ public class PushServices {
 			db.excQuery("UPDATE memos SET isPushed=0 WHERE isPushed=1");
 		}
 
-		Cursor c6 = db.rawQuery("SELECT * FROM memos WHERE isPushed=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'");
-		Log.e("MemoCount:", "............."+c6.getCount());
+		SQLiteDatabase db1 = db.getReadableDatabase();
+
+		Cursor c6 = db1.rawQuery("SELECT * FROM memos WHERE isPushed=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'",null);
+		Log.e("MemoCount:", "............."+c6.getCount()+" "+"SELECT * FROM memos WHERE isPushed=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'");
 		if (c6 != null) {
 			if (c6.moveToFirst()) {
 				do {						
@@ -1331,7 +1334,7 @@ public class PushServices {
 			//Log.e("HHHHHHHHHHHHHHHHHHH","*************MEMOS()**===***" +Memos());
 			try {
 				String url=URL.Memos;
-
+				Log.e("request_push_Service_memo", "inMemo");
 				ArrayList requestJson= Memos();
 				for(int i=0;i<requestJson.size();i++)
 				{

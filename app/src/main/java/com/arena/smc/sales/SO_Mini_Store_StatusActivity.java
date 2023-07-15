@@ -282,7 +282,7 @@ public class SO_Mini_Store_StatusActivity extends ParentActivity implements OnCl
 	    	}
 	    }
 		
-	    adapter1=new AdapterForSOStatus(getApplicationContext(), reOrder(productList));
+	    adapter1=new AdapterForSOStatus(getApplicationContext(), productList);
 		listViewMiniStore.setAdapter(adapter1);
 
 

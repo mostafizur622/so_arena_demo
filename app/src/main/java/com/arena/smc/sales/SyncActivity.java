@@ -417,8 +417,8 @@ public class SyncActivity extends ParentActivity {
 
 
     private boolean checkTime() {
-
-        if (getPreference("lastSyncTime").equalsIgnoreCase("NO PREFERENCE")){
+        return true;
+       /* if (getPreference("lastSyncTime").equalsIgnoreCase("NO PREFERENCE")){
             return true;
         }
 
@@ -433,9 +433,9 @@ public class SyncActivity extends ParentActivity {
             Toast.makeText(this, "Please Wait less than a Minute TO Sync Again", Toast.LENGTH_SHORT).show();
         }else {
             Toast.makeText(this, "Please Wait "+ TimeUnit.MILLISECONDS.toMinutes(timeRem)+" Minute TO Sync Again", Toast.LENGTH_SHORT).show();
-        }
+        }*/
 
-        return false;
+        //return false;
     }
 
 //.........................................................DAY CLOSE.................................................

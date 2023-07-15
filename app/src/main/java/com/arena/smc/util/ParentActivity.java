@@ -67,8 +67,8 @@ public class ParentActivity extends AppCompatActivity {
 			if (c != null) {
 				if (c.moveToFirst()) {
 					do {
-						order.add(Double.parseDouble(c.getString(0)));
-						Log.e(".....ORDER CODE........", c.getString(0));
+						order.add(c.getDouble(0));
+						Log.e(".....ORDER CODE........", " "+c.getDouble(0));
 						orderWithID.add(c.getString(0));
 
 					} while (c.moveToNext());
@@ -81,6 +81,7 @@ public class ParentActivity extends AppCompatActivity {
 		double[] orderArray = new double[order.size()];
 		for (int i = 0; i < order.size(); i++) {
 			orderArray[i] = order.get(i);
+			Log.e("orderWithID orderARRAY:", "" + orderArray[i]);
 		}
 		Arrays.sort(orderArray);
 
@@ -92,14 +93,15 @@ public class ParentActivity extends AppCompatActivity {
 		Log.e("orderWithID Length:", "" + orderWithID.size());
 		Log.e("orderWithID ARRAY:", "" + orderWithID.toString());
 
+
 		for (int i = 0; i < orderWithID.size(); i++) {
-			int pos = orderWithID.indexOf(String.valueOf(orderArray[i]));
+			int pos = orderWithID.indexOf(orderArray[i]);
 			Log.e("OrderArray", "" + orderArray[i]);
 			Log.e("POSITION", "" + pos);
 			reOrderList.add(hashArray.get(pos));
 		}
 
-		Log.e("RETURN LIST:", reOrderList.toString());
+		Log.e("RETURN_LIST:", reOrderList.toString());
 		return reOrderList;
 
 		//return hashArray;	

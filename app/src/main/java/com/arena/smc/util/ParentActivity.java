@@ -54,10 +54,12 @@ public class ParentActivity extends AppCompatActivity {
 
 	public ArrayList<HashMap<String, String>> reOrder(ArrayList<HashMap<String, String>> hashArray) {
 
+
+
 		db = new DatabaseHandler(this);
 		Log.e("hashArray", hashArray.toString());
 		ArrayList<Double> order = new ArrayList<Double>();
-		ArrayList<String> orderWithID = new ArrayList<String>();
+		ArrayList<Double> orderWithID = new ArrayList<Double>();
 		ArrayList<HashMap<String, String>> reOrderList = new ArrayList<HashMap<String, String>>();
 		reOrderList.clear();
 		for (int i = 0; i < hashArray.size(); i++) {
@@ -69,7 +71,7 @@ public class ParentActivity extends AppCompatActivity {
 					do {
 						order.add(c.getDouble(0));
 						Log.e(".....ORDER CODE........", " "+c.getDouble(0));
-						orderWithID.add(c.getString(0));
+						orderWithID.add(c.getDouble(0));
 
 					} while (c.moveToNext());
 				}

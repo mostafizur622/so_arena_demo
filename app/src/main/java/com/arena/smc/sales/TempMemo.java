@@ -509,6 +509,27 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 	}
 	private String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id) {
 
+		String queryFirstRow="SELECT unit FROM so_stocks WHERE product_id='"+product_id+"'";
+		Log.e("queryFirstRow", queryFirstRow);
+		Cursor c=db.rawQuery(queryFirstRow);
+		c.moveToFirst();
+		if (c !=null && c.getCount()>0){
+			if (c.getDouble(0)==Double.parseDouble(measurement_unit_id)){
+				return quantity;
+			}
+		}
+
+
+		String convert_to_unit="7";
+		String product_unit_query="SELECT sale_unit_id FROM products WHERE product_id='"+product_id+"'";
+		Log.e("queryFirstRow", queryFirstRow);
+		Cursor sell_unit=db.rawQuery(queryFirstRow);
+		sell_unit.moveToFirst();
+		if (sell_unit !=null && sell_unit.getCount()>0){
+			convert_to_unit = sell_unit.getString(0);
+		}
+
+
 		Double measurement_unit_idd=0.0;
 		Double quantityd=0.0;
 		try {
@@ -538,7 +559,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 
 				quantityd = quantityd * cursor.getDouble(0);
 
-				Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='7'");
+				Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+convert_to_unit+"'");
 
 				cursor1.moveToFirst();
 
@@ -549,7 +570,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 
 			} else {
 
-				Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='7'");
+				Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+convert_to_unit+"'");
 
 				cursor1.moveToFirst();
 

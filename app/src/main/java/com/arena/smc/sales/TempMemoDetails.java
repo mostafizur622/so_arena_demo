@@ -527,7 +527,7 @@ public class TempMemoDetails extends ParentActivity  {
 	{
 
 		//String query="SELECT product_id,current_inventory_id,sales_qty FROM memo_details WHERE memo_id='"+momoID111+"'";
-		String query="SELECT case when virtual_product_id=0 Then product_id ELSE virtual_product_id end as product_id,current_inventory_id,quantity FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
+		String query="SELECT case when virtual_product_id=0 Then product_id ELSE virtual_product_id end as product_id,current_inventory_id,quantity,unit_id FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
 		Log.e("Memos Query:", query);
 		Cursor cursor=  db.rawQuery(query);
 		if(cursor!=null)
@@ -536,9 +536,21 @@ public class TempMemoDetails extends ParentActivity  {
 			{
 				do{
 
+					double SalesQty=0.0;
 					String productID=cursor.getString(0);
 					String currentInventoryID=cursor.getString(1);
-					double SalesQty=Double.parseDouble(cursor.getString(2));
+					if(
+							cursor.getString(3).equalsIgnoreCase("null")
+									|| cursor.getString(3).equalsIgnoreCase("0")
+									|| cursor.getString(3)==null
+					) {
+						SalesQty = Double.parseDouble(cursor.getString(2));
+					}
+					else
+					{
+						SalesQty = Double.parseDouble(ConvertToDispencer(productID,cursor.getString(2),cursor.getString(3)));;
+
+					}
 					double SoStockQty = 0;
 					Log.e("SalesQty", " "+SalesQty);
 					UpdateSo_Stock(productID,SalesQty+"");
@@ -569,6 +581,96 @@ public class TempMemoDetails extends ParentActivity  {
 				}while(cursor.moveToNext());
 			}
 		}
+
+
+	}
+
+	private String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id) {
+
+		String queryFirstRow="SELECT unit FROM so_stocks WHERE product_id='"+product_id+"'";
+		Log.e("queryFirstRow", queryFirstRow);
+		Cursor c=db.rawQuery(queryFirstRow);
+		c.moveToFirst();
+		if (c !=null && c.getCount()>0){
+			if (c.getDouble(0)==Double.parseDouble(measurement_unit_id)){
+				return quantity;
+			}
+		}
+
+
+		String convert_to_unit="7";
+		String product_unit_query="SELECT sale_unit_id FROM products WHERE product_id='"+product_id+"'";
+		Log.e("queryFirstRow", queryFirstRow);
+		Cursor sell_unit=db.rawQuery(queryFirstRow);
+		sell_unit.moveToFirst();
+		if (sell_unit !=null && sell_unit.getCount()>0){
+			convert_to_unit = sell_unit.getString(0);
+		}
+
+
+		Double measurement_unit_idd=0.0;
+		Double quantityd=0.0;
+		try {
+
+			quantityd = Double.parseDouble(quantity);
+
+			measurement_unit_idd = Double.parseDouble(measurement_unit_id);
+		}
+		catch (Exception e){
+			e.printStackTrace();
+		}
+
+		Log.e("ConvertToDispencer", product_id + " " + quantity + " " + measurement_unit_id);
+
+
+		if (measurement_unit_idd == 7) {
+			return quantity;
+		}
+
+		else {
+
+			Cursor cursor = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='" + measurement_unit_id + "'");
+
+			cursor.moveToFirst();
+
+			if (cursor.getCount() > 0 && cursor != null) {
+
+				quantityd = quantityd * cursor.getDouble(0);
+
+				Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+convert_to_unit+"'");
+
+				cursor1.moveToFirst();
+
+				if (cursor1.getCount() > 0 && cursor1 != null) {
+
+					quantityd = quantityd / cursor1.getDouble(0);
+				}
+
+			} else {
+
+				Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+convert_to_unit+"'");
+
+				cursor1.moveToFirst();
+
+				if (cursor1.getCount() > 0 && cursor1 != null) {
+
+					quantityd = quantityd / cursor1.getDouble(0);
+					quantityd = Double.parseDouble(ParentActivity.SpecialroundTwoDecimals(quantityd + ""));
+					Log.e("quantityd/", quantityd + "");
+
+				}
+				cursor1.close();
+			}
+
+			cursor.close();
+
+			Log.e("ConvertToDispencer", product_id + " " + quantityd + " " + measurement_unit_id);
+
+			return quantityd + "";
+
+		}
+
+
 
 
 	}

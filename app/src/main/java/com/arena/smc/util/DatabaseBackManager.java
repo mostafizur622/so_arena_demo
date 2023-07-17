@@ -24,7 +24,7 @@ public class DatabaseBackManager {
 		    File data = Environment.getDataDirectory();
 		    //File file = new File(context.getFilesDir(), filename);
 //		    if (sd.mkdirs()) {
-		        String currentDBPath = "//data//"+ context.getPackageName() +"//databases//"+"sales_db_v_"+ TempData.APP_VERSION_FOR_PUSH;
+		        String currentDBPath = "//data//"+ context.getPackageName() +"//databases//"+"sales_db_v_"+ TempData.APP_VERSION_FOR_PUSH+".db";
 		        String backupDBPath = "sales_db_v_"+ TempData.APP_VERSION_FOR_PUSH;
 		        File currentDB = new File(data, currentDBPath);
 		        File backupDB = new File(context.getCacheDir().getPath(), backupDBPath);

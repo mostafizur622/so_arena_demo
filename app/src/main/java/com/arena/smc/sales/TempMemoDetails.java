@@ -249,6 +249,7 @@ public class TempMemoDetails extends ParentActivity  {
 					map.put("isPushed", "0");
 					map.put("isDistibutor",isDistributor);
 					map.put("total_discount",total_discount);
+					map.put("provided_bonus", "0");
 					map.put("updated_at", updated_at);
 					db.InsertTable(map, "memos");
 

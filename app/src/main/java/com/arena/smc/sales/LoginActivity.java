@@ -2454,7 +2454,7 @@ public class LoginActivity extends ParentActivity {
 
 
             if (db.GetUpdatedDate("so_stocks", "updated_at").equalsIgnoreCase(""))
-                new GetCurrentStock().execute();
+                new WebMemoPull().execute();
             else
                 new AsyncNGO_Institutes_Table().execute();
 
@@ -4968,8 +4968,273 @@ public class LoginActivity extends ParentActivity {
     }
 
 
+    HashMap<String,Double> webmemostocks = new HashMap<>();
+
+    class WebMemoPull extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Memo Loading.......");
+            webmemostocks.clear();
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            char Q = '"';
+
+
+            try {
+                String url = URL.Get_Memo_List;
+
+
+                String Memo_updated_at = "2016-11-01";
+
+                String memo_type = "from_web";
+
+                String requestJson = Json_Value.memo_list_Json(getPreference("SO"), Memo_updated_at, "0", memo_type, MAC_Number);
+                Log.e("Memo requestJson", requestJson);
+                RESPONSE = JsonParse.makeServiceCall(url, requestJson);
+
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+                        Log.e("Memo PUll Response: ", RESPONSE);
+
+
+                        //db.deleteAllRow("doctor_qualification");
+                        if (RESPONSE != null) {
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("memo_list");
+
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject c = jsonArray.getJSONObject(i);
+                                JSONObject data = c.getJSONObject("Memo");
+
+                                String id = data.getString("id");
+                                String memo_no = data.getString("memo_no");
+                                String memo_date = data.getString("memo_date");
+                                String sales_person_id = data.getString("sales_person_id");
+                                String outlet_id = data.getString("outlet_id");
+                                String market_id = data.getString("market_id");
+                                String territory_id = data.getString("territory_id");
+                                String gross_value = data.getString("gross_value");
+                                String adjustment_amount = data.getString("adjustment_amount");
+                                String adjustment_note = data.getString("adjustment_note");
+                                String cash_recieved = data.getString("cash_recieved");
+                                String credit_amount = data.getString("credit_amount");
+                                String latitude = data.getString("latitude");
+                                String longitude = data.getString("longitude");
+                                String action = data.getString("action");
+                                String isDist = data.getString("is_distributor");
+                                String updated_at = data.getString("updated_at");
+                                String from_app = data.getString("from_app");
+
+                                String total_discount="";
+                                if (data.has("total_discount"));
+                                total_discount  = data.getString("total_discount");
+
+                                Log.e("--id+++", id);
+                                Log.e("--memo_no+++", memo_no);
+                                Log.e("--memo_date+++", memo_date);
+                                Log.e("--sales_person_id+++", sales_person_id);
+                                Log.e("--outlet_id+++", outlet_id);
+                                Log.e("--market_id+++", market_id);
+                                Log.e("--territory_id+++", territory_id);
+                                Log.e("--gross_value+++", gross_value);
+                                Log.e("--adjustment_amount+++", adjustment_amount);
+                                Log.e("--adjustment_note+++", adjustment_note);
+                                Log.e("--cash_recieved+++", cash_recieved);
+                                Log.e("--credit_amount+++", credit_amount);
+                                Log.e("--latitude+++", latitude);
+                                Log.e("--longitude+++", longitude);
+                                Log.e("--action+++", action);
+                                Log.e("--updated_at+++", updated_at);
+                                Log.e("--from_app+++", from_app);
+
+
+                                String memoDetails2 = data.getString("memo_details");
+                                String memoDetails = memoDetails2.substring(1, memoDetails2.length() - 1);
+                                String memo_details = "{" + Q + "memo_list2" + Q + ":[" + memoDetails + "]}";
+
+                                Log.e("memo_details : ", memo_details);
+
+                                JSONObject jsonObj_deatails = new JSONObject(memo_details);
+                                JSONArray jsonArray_deatails = jsonObj_deatails.getJSONArray("memo_list2");
+
+                                if (!db.GetMemoNO(memo_no).equalsIgnoreCase(memo_no)) {
+                                    HashMap<String, String> map = new HashMap<String, String>();
+                                    map.put("_id", id);
+                                    map.put("memo_no", memo_no);
+                                    map.put("memo_date", memo_date);
+                                    map.put("memo_date_time", updated_at);
+                                    map.put("sales_person_id", sales_person_id);
+                                    map.put("sales_to", "");
+                                    map.put("outlet_id", outlet_id);
+                                    map.put("market_id", market_id);
+                                    map.put("teritory_id", territory_id);
+                                    map.put("gross_value", gross_value);
+                                    map.put("cash_received", cash_recieved);
+                                    map.put("credit_amount", credit_amount);
+                                    map.put("is_active", "1");
+                                    map.put("Latitude", latitude);
+                                    map.put("Longitude", longitude);
+                                    map.put("from_app", from_app);
+                                    map.put("editable", "0");
+                                    map.put("isPushed", "1");
+                                    map.put("isDistibutor", isDist);
+                                    map.put("total_discount",total_discount);
+                                    map.put("updated_at", updated_at);
+                                    db.InsertTable(map, "memos_temp");
+
+
+                                    for (int j = 0; j < jsonArray_deatails.length(); j++) {
+                                        JSONObject D = jsonArray_deatails.getJSONObject(j);
+
+                                        String iD = D.getString("id");
+                                        String memo_id = D.getString("memo_id");
+                                        String product_id = D.getString("product_id");
+                                        String measurement_unit_id = D.getString("measurement_unit_id");
+                                        String sales_qty = D.getString("sales_qty");
+                                        String price = D.getString("price");
+                                        String product_price_id = D.getString("product_price_id");
+                                        String bonus_qty = D.getString("bonus_qty");
+                                        String offer_id = D.getString("offer_id");
+                                        String bonus_product_id = D.getString("bonus_product_id");
+                                        String current_inventory_id = D.getString("current_inventory_id");
+                                        String bonus_inventory_id = D.getString("bonus_inventory_id");
+                                        String product_type_id = D.getString("product_type_id");
+                                        String bonus_id = D.getString("bonus_id");
+                                        String isBonus = D.getString("is_bonus");
+                                        String vat = D.getString("vat");
+                                        String selected_set="";
+                                        String virtual_product_id = D.getString("virtual_product_id");
+                                        String provided_qty="";
+
+                                        // Log.e("vatvalue", vat + "isbonus" + isBonus);
+                                        String is_bonus = "";
+                                        if (price.equalsIgnoreCase(".00") && isBonus.equalsIgnoreCase("0"))
+                                            is_bonus = "1";
+                                        else
+                                            is_bonus = "0";
+
+                                        if(!isBonus.equalsIgnoreCase("3")){
+                                            isBonus = is_bonus;
+                                        }
+
+                                        String discount_type="",policy_type="",discount_amount = "",Unit_id="",policy_id="";
+
+                                        if (D.has("discount_type") && !D.getString("discount_type").equalsIgnoreCase("null"))
+                                            discount_type = D.getString("discount_type");
+
+                                        if (D.has("measurement_unit_id") && !D.getString("measurement_unit_id").equalsIgnoreCase("null"))
+                                            Unit_id = D.getString("measurement_unit_id");
+
+                                        if (D.has("policy_type") && !D.getString("policy_type").equalsIgnoreCase("null"))
+                                            policy_type = D.getString("policy_type");
+
+                                        if (D.has("discount_amount") && !D.getString("discount_amount").equalsIgnoreCase("null"))
+                                            discount_amount = D.getString("discount_amount");
+
+                                        if (D.has("policy_id") && !D.getString("policy_id").equalsIgnoreCase("null"))
+                                            policy_id = D.getString("policy_id");
+
+                                        if (D.has("selected_set"))
+                                            selected_set = D.getString("selected_set");
+                                        if (D.has("provided_qty"))
+                                            provided_qty = D.getString("provided_qty");
+
+                                        Log.e("----iD---", iD);
+                                        Log.e("----memo_id---", memo_id);
+                                        Log.e("----product_id---", product_id);
+                                        Log.e("measurement_unit_id:", measurement_unit_id);
+                                        Log.e("----sales_qty---", sales_qty);
+                                        Log.e("----price---", price);
+                                        Log.e("----product_price_id---", product_price_id);
+                                        Log.e("----bonus_qty---", bonus_qty);
+                                        Log.e("----offer_id---", offer_id);
+                                        Log.e("----bonus_product_id---", bonus_product_id);
+                                        Log.e("current_inventory_id:", current_inventory_id);
+                                        Log.e("bonus_inventory_id:", bonus_inventory_id);
+                                        Log.e(":product_type_id:", product_type_id);
+                                        Log.e(":is_bonus:", is_bonus);
+
+
+                                        if (webmemostocks.containsKey(product_id)){
+                                          Double qty =  webmemostocks.get(product_id)+Double.parseDouble(sales_qty);
+                                          webmemostocks.put(product_id,qty);
+                                        }else {
+                                            webmemostocks.put(product_id,Double.parseDouble(sales_qty));
+                                        }
+                                        HashMap<String, String> map1 = new HashMap<String, String>();
+                                        map1.put("_id", iD);
+                                        map1.put("memo_no", memo_no);
+                                        map1.put("current_inventory_id", current_inventory_id);
+                                        map1.put("product_id", product_id);
+                                        map1.put("product_type", product_type_id);
+                                        map1.put("quantity", sales_qty);
+                                        map1.put("price", price);
+                                        map1.put("vat", vat);
+                                        map1.put("bonus_id", bonus_id);
+                                        map1.put("memo_date", memo_date);
+                                        map1.put("is_bonus", isBonus);
+                                        map1.put("discount_type", discount_type);
+                                        map1.put("policy_type", policy_type);
+                                        map1.put("discount_amount", discount_amount);
+                                        map1.put("Unit_id", Unit_id);
+                                        map1.put("updated_at", updated_at);
+                                        map1.put("selected_set", selected_set);
+                                        map1.put("provided_qty", provided_qty);
+                                        map1.put("virtual_product_id", virtual_product_id);
+                                        map1.put("policy_id", policy_id);
+                                        db.InsertTable(map1, "memo_details_temp");
+                                        Log.d("Unit_id", Unit_id);
+
+                                    }
+
+//											UpdateSoStock(memo_no);
+                                }
+
+
+                            }
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) { Log.e("ServiceHandler", e.getMessage());}
+                }
+            });
+
+					/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
+					startActivity(idn);
+					finish();*/
+
+            new GetCurrentStock().execute();
+
+
+        }
+
+    }
+
+
     //----------------------------------Bonus-----------------------------------------------
-    class GetCurrentStock extends AsyncTask<String, String, String> {
+    class 
+    GetCurrentStock extends AsyncTask<String, String, String> {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
@@ -5022,7 +5287,14 @@ public class LoginActivity extends ParentActivity {
                                     HashMap<String, String> map = new HashMap<String, String>();
                                     map.put("so_id", getPreference("SO"));
                                     map.put("product_id", data.getString("product_id"));
-                                    map.put("quantity", data.getString("qty"));
+                                    Double qty = data.getDouble("qty");
+                                    if (webmemostocks.containsKey(data.getString("product_id"))){
+
+                                        qty+= webmemostocks.get(data.getString("product_id"));
+                                        webmemostocks.remove(data.getString("product_id"));
+                                    }
+                                    map.put("quantity", qty+"");
+
 
 
                                     map.put("unit", data.getString("m_unit"));

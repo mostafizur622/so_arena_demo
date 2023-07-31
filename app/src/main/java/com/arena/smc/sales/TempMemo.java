@@ -241,6 +241,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					map.put("for_memo_delete", "1");
 					map.put("editable", editable);
 					map.put("isPushed", "0");
+					map.put("provided_bonus", "0");
 					map.put("isDistibutor",isDistributor);
 					map.put("total_discount",total_discount);
 					map.put("updated_at", updated_at);

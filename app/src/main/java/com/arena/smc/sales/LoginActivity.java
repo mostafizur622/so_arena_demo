@@ -1272,8 +1272,9 @@ public class LoginActivity extends ParentActivity {
 
                 responseMarket = JsonParse.makeServiceCall(url, requestJson);
 
-                Log.e("Market requestJson:", requestJson);
+                Log.e("Market_requestJson:", requestJson);
                 Log.e("MARKET_RESPONSE:", responseMarket);
+                Log.e("bank_branch_json ", requestJson+" url"+ url);
 
             } catch (Exception e) {
             }
@@ -1564,6 +1565,104 @@ public class LoginActivity extends ParentActivity {
                 e.printStackTrace();
             }
 
+            try {
+
+                if (responseOutlet != null) {
+                    ackList.clear();
+                    Log.e("responseOutlet ", "responseOutlet " + responseOutlet);
+                    JSONObject jsonObj = new JSONObject(responseOutlet);
+
+                    // Getting JSON Array node
+                    OutletList = jsonObj.getJSONArray("outlet_list");
+
+                    for (int i = 0; i < OutletList.length(); i++) {
+                        JSONObject c = OutletList.getJSONObject(i);
+
+                        JSONObject obj = c.getJSONObject("Outlet");
+                        String id = obj.getString("id");
+                        String code = obj.getString("code");
+                        String name = obj.getString("name");
+                        String category_id = obj.getString("category_id");
+                        String is_pharma_type = obj.getString("is_pharma_type");
+                        String in_charge = obj.getString("in_charge");
+                        String owner_name = obj.getString("ownar_name");
+                        String address = obj.getString("address");
+                        String mobile = obj.getString("mobile");
+                        String is_ngo = obj.getString("is_ngo");
+                        String updated_at = obj.getString("updated_at");
+                        String market_id = obj.getString("market_id");
+                        String thana_id = obj.getString("thana_id");
+                        String territory_id = obj.getString("territory_id");
+                        String instituteID = obj.getString("institute_id");
+                        String project_id = obj.getString("project_id");
+                        String latitude = obj.getString("latitude");
+                        String longitude = obj.getString("longitude");
+                        String isDeactivated = obj.getString("is_active");//
+                        String action = obj.getString("action");
+                        String bonus_type_id2 = obj.getString("bonus_type_id");
+                        String is_within_group = obj.getString("is_within_group");
+
+                        String bonus_type_id = "";
+
+                        if (bonus_type_id2.equalsIgnoreCase("null"))
+                            bonus_type_id = "0";
+                        else if (bonus_type_id2.trim().equalsIgnoreCase(""))
+                            bonus_type_id = "0";
+                        else
+                            bonus_type_id = bonus_type_id2;
+
+                        String is_deactivated = "";
+                        if (isDeactivated.equalsIgnoreCase("1"))
+                            is_deactivated = "0";
+                        else
+                            is_deactivated = "1";
+
+
+                        HashMap<String, String> map = new HashMap<String, String>();
+                        map.put("outlet_id", id);
+                        map.put("so_id", getPreference("SO"));
+                        map.put("territory_id", territory_id);
+                        map.put("thana_id", thana_id);
+                        map.put("market_id", market_id);
+                        map.put("outlet_category_id", category_id);
+                        map.put("ngo_ins_id", instituteID);
+                        map.put("project_id", project_id);
+                        map.put("outlet_name", name);
+                        map.put("incharge_name", in_charge);
+                        map.put("owner_name", owner_name);
+                        map.put("mobile", mobile);
+                        map.put("address", address);
+                        map.put("outlet_code", code);
+                        map.put("pharma_type", is_pharma_type);
+                        map.put("latitude", latitude);
+                        map.put("langitude", longitude);
+                        map.put("isNgo", is_ngo);
+                        map.put("isPushed", "1");
+                        map.put("isDeactivated", is_deactivated);
+                        map.put("bonus_party_type", bonus_type_id);
+                        map.put("isUpdated", "0");
+                        map.put("is_within_group", is_within_group);
+                        map.put("updated_at", updated_at);
+
+                        if (action.equalsIgnoreCase("1") && !db.checkDuplicate("outlets", "outlet_id", id))
+                            db.InsertTable(map, "outlets");
+                        else
+                            db.UpdateTable(map, "outlets", "outlet_id", id);
+                        ackList.add(id);
+                    }
+
+                    if (ackList.size() >= 1)
+                        new AckJson("callback_outlet_list", ackList).execute();
+
+                    savePreference("OUTLET_PULL", "1");
+                } else {
+                    Log.e("ServiceHandler_outlets", "Couldn't get any data from the url");
+                }
+            } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/
+                e.printStackTrace();
+                Log.e("ServiceHandlerOutlets", e.getMessage());
+            }
+
             return null;
         }
 
@@ -1574,103 +1673,7 @@ public class LoginActivity extends ParentActivity {
                 @Override
                 public void run() {
 
-                    try {
 
-                        if (responseOutlet != null) {
-                            ackList.clear();
-                            Log.e("responseOutlet ", "responseOutlet " + responseOutlet);
-                            JSONObject jsonObj = new JSONObject(responseOutlet);
-
-                            // Getting JSON Array node
-                            OutletList = jsonObj.getJSONArray("outlet_list");
-
-                            for (int i = 0; i < OutletList.length(); i++) {
-                                JSONObject c = OutletList.getJSONObject(i);
-
-                                JSONObject obj = c.getJSONObject("Outlet");
-                                String id = obj.getString("id");
-                                String code = obj.getString("code");
-                                String name = obj.getString("name");
-                                String category_id = obj.getString("category_id");
-                                String is_pharma_type = obj.getString("is_pharma_type");
-                                String in_charge = obj.getString("in_charge");
-                                String owner_name = obj.getString("ownar_name");
-                                String address = obj.getString("address");
-                                String mobile = obj.getString("mobile");
-                                String is_ngo = obj.getString("is_ngo");
-                                String updated_at = obj.getString("updated_at");
-                                String market_id = obj.getString("market_id");
-                                String thana_id = obj.getString("thana_id");
-                                String territory_id = obj.getString("territory_id");
-                                String instituteID = obj.getString("institute_id");
-                                String project_id = obj.getString("project_id");
-                                String latitude = obj.getString("latitude");
-                                String longitude = obj.getString("longitude");
-                                String isDeactivated = obj.getString("is_active");//
-                                String action = obj.getString("action");
-                                String bonus_type_id2 = obj.getString("bonus_type_id");
-								String is_within_group = obj.getString("is_within_group");
-
-                                String bonus_type_id = "";
-
-                                if (bonus_type_id2.equalsIgnoreCase("null"))
-                                    bonus_type_id = "0";
-                                else if (bonus_type_id2.trim().equalsIgnoreCase(""))
-                                    bonus_type_id = "0";
-                                else
-                                    bonus_type_id = bonus_type_id2;
-
-                                String is_deactivated = "";
-                                if (isDeactivated.equalsIgnoreCase("1"))
-                                    is_deactivated = "0";
-                                else
-                                    is_deactivated = "1";
-
-
-                                HashMap<String, String> map = new HashMap<String, String>();
-                                map.put("outlet_id", id);
-                                map.put("so_id", getPreference("SO"));
-                                map.put("territory_id", territory_id);
-                                map.put("thana_id", thana_id);
-                                map.put("market_id", market_id);
-                                map.put("outlet_category_id", category_id);
-                                map.put("ngo_ins_id", instituteID);
-                                map.put("project_id", project_id);
-                                map.put("outlet_name", name);
-                                map.put("incharge_name", in_charge);
-                                map.put("owner_name", owner_name);
-                                map.put("mobile", mobile);
-                                map.put("address", address);
-                                map.put("outlet_code", code);
-                                map.put("pharma_type", is_pharma_type);
-                                map.put("latitude", latitude);
-                                map.put("langitude", longitude);
-                                map.put("isNgo", is_ngo);
-                                map.put("isPushed", "1");
-                                map.put("isDeactivated", is_deactivated);
-                                map.put("bonus_party_type", bonus_type_id);
-                                map.put("isUpdated", "0");
-                                map.put("is_within_group", is_within_group);
-                                map.put("updated_at", updated_at);
-
-                                if (action.equalsIgnoreCase("1") && !db.checkDuplicate("outlets", "outlet_id", id))
-                                    db.InsertTable(map, "outlets");
-                                else
-                                    db.UpdateTable(map, "outlets", "outlet_id", id);
-                                ackList.add(id);
-                            }
-
-                            if (ackList.size() >= 1)
-                                new AckJson("callback_outlet_list", ackList).execute();
-
-                            savePreference("OUTLET_PULL", "1");
-                        } else {
-                            Log.e("ServiceHandler_outlets", "Couldn't get any data from the url");
-                        }
-                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/
-                        e.printStackTrace();
-                        Log.e("ServiceHandlerOutlets", e.getMessage());
-                    }
 
                 }
             });
@@ -2670,14 +2673,17 @@ public class LoginActivity extends ParentActivity {
                 }
 
                 Bank_Branch_update = db.GetUpdatedDate("bank_banch", "updated_at");
+                String MyJson ="";
                 if (Bank_Branch_update.equals("")) {
                     Bank_Branch_update = "2016-11-01";
-                    String MyJson = Json_Value.bank_Json(Bank_Branch_update, "1", db.SingleTerritoryId("1"), MAC_Number, getPreference("SO"));
+                    MyJson = Json_Value.bank_Json(Bank_Branch_update, "1", db.SingleTerritoryId("1"), MAC_Number, getPreference("SO"));
                     responseBank_Branch = JsonParse.makeServiceCall(url, MyJson);
                 } else {
-                    String MyJson = Json_Value.bank_Json(Bank_Branch_update, "0", db.SingleTerritoryId("1"), MAC_Number, getPreference("SO"));
+                     MyJson = Json_Value.bank_Json(Bank_Branch_update, "0", db.SingleTerritoryId("1"), MAC_Number, getPreference("SO"));
                     responseBank_Branch = JsonParse.makeServiceCall(url, MyJson);
                 }
+
+                Log.e("bank_branch_json ", MyJson+" url"+ url);
 
             } catch (Exception e) {
 

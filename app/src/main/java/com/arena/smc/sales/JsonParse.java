@@ -56,6 +56,7 @@ public class JsonParse {
 			Log.d("InputStream", e.getLocalizedMessage());
 		}
 
+		Log.e("ApiDetails","url"+url+"\n Json="+MyJson+"\n response="+JSONResponse);
 		return JSONResponse;
 
 	}

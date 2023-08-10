@@ -226,7 +226,9 @@ public class SyncActivity extends ParentActivity {
         HeaderTitleTv = (TextView) findViewById(R.id.txtTitleName);
         HeaderTitleTv.setText("SYNC");
 
-        getNotPushablememos();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            getNotPushablememos();
+        }
 
         Button btn_home = (Button) findViewById(R.id.btn_home);
         Button btn_back = (Button) findViewById(R.id.btn_back);
@@ -417,8 +419,8 @@ public class SyncActivity extends ParentActivity {
 
 
     private boolean checkTime() {
-        return true;
-       /* if (getPreference("lastSyncTime").equalsIgnoreCase("NO PREFERENCE")){
+        //return true;
+        if (getPreference("lastSyncTime").equalsIgnoreCase("NO PREFERENCE")){
             return true;
         }
 
@@ -433,9 +435,9 @@ public class SyncActivity extends ParentActivity {
             Toast.makeText(this, "Please Wait less than a Minute TO Sync Again", Toast.LENGTH_SHORT).show();
         }else {
             Toast.makeText(this, "Please Wait "+ TimeUnit.MILLISECONDS.toMinutes(timeRem)+" Minute TO Sync Again", Toast.LENGTH_SHORT).show();
-        }*/
+        }
 
-        //return false;
+        return false;
     }
 
 //.........................................................DAY CLOSE.................................................

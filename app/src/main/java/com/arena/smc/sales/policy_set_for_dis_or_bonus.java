@@ -715,12 +715,16 @@ public class policy_set_for_dis_or_bonus extends ParentActivity {
         if (virtual_cursor!=null && virtual_cursor.getCount()>0){
 
             if (virtual_cursor.getInt(0)==1){
+
                 Cursor cname = db.rawQuery("select quantity from van_stocks where product_id="+virtual_cursor.getString(1));
                 if (cname!=null && cname.getCount()>0){
+                    cname.moveToFirst();
                     if (cname.getDouble(0)==0){
                         Cursor childCount = db.rawQuery("SELECT count(p._id) from Products as p INNER JOIN van_stocks as vs on p.product_id=vs.product_id WHERE vs.quantity>0 and p.parent_id="+virtual_cursor.getString(1));
+                            childCount.moveToFirst();
                         if (childCount.getInt(0)==1){
                             Cursor pro_name = db.rawQuery("select product_name from products where product_id="+virtual_cursor.getString(1));
+                            pro_name.moveToFirst();
                             product_name= pro_name.getString(0);
                         }
                     }

@@ -722,7 +722,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         if (policyIdsArrayList.size() == 0)
             return;
         for (int i = 0; i < policyIdsArrayList.size(); i++) {
-            policyIds.add(policyIdsArrayList.get(i).getPolicy_id());
+                policyIds.add(policyIdsArrayList.get(i).getPolicy_id());
         }
 
         String policyIdsString = TextUtils.join(", ", policyIds);// Convert policy ids arrayList to string
@@ -1192,6 +1192,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             " memo Qty:" + getmemoqty(bonus_product_id)
                     );
                     if (stockQty <= 0) {
+                        noBonusDailog();
                         continue;
                     }
                     if (
@@ -1384,6 +1385,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     );
 
                                     if (stockQty <= 0.0) {
+                                        noBonusDailog();
                                         continue;
                                     } else {
                                         if (
@@ -1545,6 +1547,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     );
 
                                     if (stockQty <= 0.0) {
+                                        noBonusDailog();
                                         continue;
                                     }
                                     if (
@@ -1870,6 +1873,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                             " memo Qty:" + getmemoqty(bonus_product_id)
                                     );
                                     if (stockQty <= 0.0) {
+                                        noBonusDailog();
                                         continue;
                                     }
                                     if (
@@ -2035,6 +2039,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     " memo Qty:" + getmemoqty(bonus_product_id)
                             );
                             if (stockQty <= 0.0) {
+                                noBonusDailog();
                                 continue;
                             }
                             if (
@@ -2196,6 +2201,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             Log.d("", " ");
 
                             if (stockQty <= 0.0) {
+                                noBonusDailog();
                                 continue;
                             }
                             if (

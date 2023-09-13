@@ -529,7 +529,7 @@ public class TempMemoDetails extends ParentActivity  {
 
 		//String query="SELECT product_id,current_inventory_id,sales_qty FROM memo_details WHERE memo_id='"+momoID111+"'";
 		String query="SELECT case when virtual_product_id=0 Then product_id ELSE virtual_product_id end as product_id,current_inventory_id,quantity,unit_id FROM memo_details_temp WHERE memo_no='"+SelectedMemoID+"'";
-		Log.e("Memos Query:", query);
+		Log.e("webmemos:", query);
 		Cursor cursor=  db.rawQuery(query);
 		if(cursor!=null)
 		{

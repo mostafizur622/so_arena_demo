@@ -211,9 +211,10 @@
                                     android:layout_height="wrap_content"
                                     android:orientation="horizontal">
 
-                                    <RelativeLayout
+                                    <LinearLayout
                                         android:id="@+id/r1"
                                         android:layout_width="wrap_content"
+                                        android:gravity="center"
                                         android:layout_height="wrap_content"
                                         android:orientation="horizontal">
 
@@ -227,11 +228,12 @@
 
                                         <ImageView
                                             android:id="@+id/addBonusBtn"
+                                            android:layout_marginLeft="@dimen/_5sdp"
                                             android:layout_width="14dp"
                                             android:layout_height="16dp"
                                             android:src="@drawable/plus" />
 
-                                    </RelativeLayout>
+                                    </LinearLayout>
 
                                     <RelativeLayout
                                         android:layout_width="wrap_content"

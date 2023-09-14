@@ -5183,7 +5183,7 @@ public class LoginActivity extends ParentActivity {
 
                                         String pid = product_id;
 
-                                        if (virtual_product_id!="0"){
+                                        if (!virtual_product_id.equalsIgnoreCase("0")){
                                             pid=virtual_product_id;
                                         }
 
@@ -5195,6 +5195,9 @@ public class LoginActivity extends ParentActivity {
                                         }else {
                                             webmemostocks.put(pid,Double.parseDouble(cqty));
                                         }
+
+                                        Log.e("Webmemo_details",cqty+" "+pid);
+
                                         HashMap<String, String> map1 = new HashMap<String, String>();
                                         map1.put("_id", iD);
                                         map1.put("memo_no", memo_no);

@@ -2804,7 +2804,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 //            c2 = db.rawQuery("SELECT product_id, product_name, product_type_id FROM products WHERE price_bonus_start<="+"'2017-11-17'"+" and price_bonus_end >="+"'2017-11-17' and product_type_id='1'");
         c2 = db.rawQuery("SELECT product_id FROM product_history WHERE start_date<=" + "'" + memodate + "'" + " and end_date>=" + "'" + memodate + "' AND is_bonus=1");
         //String query = "SELECT product_id FROM product_history WHERE start_date<="+"'"+memodate+"'"+" and end_date>="+"'"+memodate+"' AND is_bonus=1";
-        //Log.e("queryoutput",query);
+        Log.e("queryoutput","SELECT product_id FROM product_history WHERE start_date<=" + "'" + memodate + "'" + " and end_date>=" + "'" + memodate + "' AND is_bonus=1");
         if (c2 != null) {
             if (c2.moveToFirst()) {
                 do {

@@ -9,6 +9,7 @@
         android:id="@+id/prodcutName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/black"
         android:layout_marginLeft="4dp"
         android:layout_marginTop="5dp"
         android:text="prodcut Name" />
@@ -29,6 +30,7 @@
         android:layout_toLeftOf="@+id/checkBox1"
         android:background="@drawable/bg_et_rounded_orange"
         android:cursorVisible="true"
+        android:textColor="@color/black"
         android:descendantFocusability="afterDescendants"
         android:inputType="number"
         android:digits=".0123456789"

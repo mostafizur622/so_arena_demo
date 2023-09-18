@@ -77,6 +77,7 @@ import static com.arena.smc.util.TempData.discountmapview;
 import static com.arena.smc.util.TempData.discountoffer;
 import static com.arena.smc.util.TempData.discountofferPolicyid;
 import static com.arena.smc.util.TempData.discounttype;
+import static com.arena.smc.util.TempData.open_bonus;
 import static com.arena.smc.util.TempData.policyArrayList;
 import static com.arena.smc.util.TempData.policyBonusProductArrList;
 import static com.arena.smc.util.TempData.priceMap;
@@ -251,11 +252,12 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 if (!pricesArrayList.get(0).getSpecial_group_id().equals("0")) {
 
                     Log.e("startLog", "specialLog");
-
-                    priceMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSpecial_price());
-                    vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
-                    price_idMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSlab_id());
-                    TempData.PriceSlabID = pricesArrayList.get(0).getSlab_id();
+                    if (!open_bonus.contains(itemListContent.get(i).get("product_id"))) {
+                        priceMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSpecial_price());
+                        vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
+                        price_idMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSlab_id());
+                        TempData.PriceSlabID = pricesArrayList.get(0).getSlab_id();
+                    }
 
                     combinationPricesArrayList = CombinationPriceList(
                             itemListContent.get(i).get("product_id"),
@@ -297,12 +299,14 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                 Log.e("combinedQty_price:", combinationProductDetailsArrayList.get(k).getSpecial_price());
 
                                 if (CartProductQtysum >= combinedQty) {
-                                    priceMap.put(itemListContent.get(i).get("product_id"), String.valueOf(price));
-                                    vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
-                                    combination_idMap.put(itemListContent.get(i).get("product_id"), combinationId);
-                                    price_idMap.put(itemListContent.get(i).get("product_id"), String.valueOf(priceId));
-                                    TempData.PriceCombinationID = String.valueOf(priceId);
+                                    if (!open_bonus.contains(itemListContent.get(i).get("product_id"))) {
+                                        priceMap.put(itemListContent.get(i).get("product_id"), String.valueOf(price));
+                                        vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
+                                        combination_idMap.put(itemListContent.get(i).get("product_id"), combinationId);
+                                        price_idMap.put(itemListContent.get(i).get("product_id"), String.valueOf(priceId));
+                                        TempData.PriceCombinationID = String.valueOf(priceId);
 
+                                    }
                                     //  break;
                                 }
                             }
@@ -311,11 +315,12 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
                 } else if (!pricesArrayList.get(0).getOutlet_category_id().equals("0")) {
                     Log.e("startLog", "outletcategory");
-
-                    priceMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getOutlet_category_price());
-                    vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
-                    price_idMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSlab_id());
-                    TempData.PriceSlabID = pricesArrayList.get(0).getSlab_id();
+                    if (!open_bonus.contains(itemListContent.get(i).get("product_id"))) {
+                        priceMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getOutlet_category_price());
+                        vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
+                        price_idMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSlab_id());
+                        TempData.PriceSlabID = pricesArrayList.get(0).getSlab_id();
+                    }
 
                     Log.e("outlet_price:", pricesArrayList.get(0).getOutlet_category_price());
                     Log.e("OutletCatagoryID:", TempData.OutletCatagoryID);
@@ -354,11 +359,13 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                 Log.e("combinedQty_price:", combinationProductDetailsArrayList.get(k).getCategory_price());
 
                                 if (CartProductQtysum >= combinedQty) {
-                                    priceMap.put(itemListContent.get(i).get("product_id"), String.valueOf(price));
-                                    vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
-                                    combination_idMap.put(itemListContent.get(i).get("product_id"), combinationPricesArrayList.get(j).get_id());
-                                    price_idMap.put(itemListContent.get(i).get("product_id"), String.valueOf(priceId));
-                                    TempData.PriceCombinationID = String.valueOf(priceId);
+                                    if (!open_bonus.contains(itemListContent.get(i).get("product_id"))) {
+                                        priceMap.put(itemListContent.get(i).get("product_id"), String.valueOf(price));
+                                        vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
+                                        combination_idMap.put(itemListContent.get(i).get("product_id"), combinationPricesArrayList.get(j).get_id());
+                                        price_idMap.put(itemListContent.get(i).get("product_id"), String.valueOf(priceId));
+                                        TempData.PriceCombinationID = String.valueOf(priceId);
+                                    }
                                     // break;
                                 }
                             }
@@ -366,11 +373,13 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     }
                 } else {
                     Log.e("startLog", "general");
-                    priceMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getPrice());
-                    Log.e("tradePrice", pricesArrayList.get(0).getPrice());
-                    vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
-                    price_idMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSlab_id());
-                    TempData.PriceSlabID = pricesArrayList.get(0).getSlab_id();
+                    if (!open_bonus.contains(itemListContent.get(i).get("product_id"))) {
+                        priceMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getPrice());
+                        Log.e("tradePrice", pricesArrayList.get(0).getPrice());
+                        vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
+                        price_idMap.put(itemListContent.get(i).get("product_id"), pricesArrayList.get(0).getSlab_id());
+                        TempData.PriceSlabID = pricesArrayList.get(0).getSlab_id();
+                    }
 
                     combinationPricesArrayList = CombinationPriceList(
                             itemListContent.get(i).get("product_id"),
@@ -407,15 +416,17 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                 Log.e("combinedQty_price:", combinationProductDetailsArrayList.get(k).getPrice());
 
                                 if (CartProductQtysum >= combinedQty) { // If total cart product greater/equal than combined quantity
-                                    priceMap.put(itemListContent.get(i).get("product_id"), String.valueOf(price));
-                                    Log.e("combined_price", String.valueOf(price));
-                                    Log.e("sum", String.valueOf(CartProductQtysum));
-                                    Log.e("combinedqty", String.valueOf(combinedQty) + CartProductQtysum);
-                                    vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
+                                    if (!open_bonus.contains(itemListContent.get(i).get("product_id"))) {
+                                        priceMap.put(itemListContent.get(i).get("product_id"), String.valueOf(price));
+                                        Log.e("combined_price", String.valueOf(price));
+                                        Log.e("sum", String.valueOf(CartProductQtysum));
+                                        Log.e("combinedqty", String.valueOf(combinedQty) + CartProductQtysum);
+                                        vatMap.put(itemListContent.get(i).get("product_id"), CheckVat(itemListContent.get(i).get("product_id")));
 
-                                    combination_idMap.put(itemListContent.get(i).get("product_id"), combinationPricesArrayList.get(j).get_id());
-                                    price_idMap.put(itemListContent.get(i).get("product_id"), String.valueOf(priceId));
-                                    TempData.PriceCombinationID = String.valueOf(priceId);
+                                        combination_idMap.put(itemListContent.get(i).get("product_id"), combinationPricesArrayList.get(j).get_id());
+                                        price_idMap.put(itemListContent.get(i).get("product_id"), String.valueOf(priceId));
+                                        TempData.PriceCombinationID = String.valueOf(priceId);
+                                    }
 
                                     // break;
                                 }
@@ -3081,6 +3092,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                         double stockqty = 0;
                         String QUANTITY = "";
                         QUANTITY = "" + giventQty;
+                        priceMap.put(mapContent.get("product_id"),s.toString());
+                        open_bonus.add(mapContent.get("product_id"));
                         Log.e("quantity..........", "" + QUANTITY);
                         policyArrayList.clear();
 
@@ -3434,13 +3447,15 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             Log.e("discountmap", discount + "temp+ price =" + price + " discount_amount" + discount_amount);
             savePreference("up" + option_product_id, "0");
-            priceMap.put(option_product_id, price + ""); //51482
-            discountmap.put(option_product_id, roundTwoDecimal(discount) + "");
-            discountmapview.put(option_product_id, roundTwoDecimal(discount) + "");
-            vatMap.put(option_product_id, String.valueOf(CheckVat(option_product_id)));
-            ; //51482
-            discountoffer.put(option_product_id, policy_type);
-            discountofferPolicyid.put(option_product_id, policy_id);
+            if (!open_bonus.contains(option_product_id)) {
+                priceMap.put(option_product_id, price + ""); //51482
+                discountmap.put(option_product_id, roundTwoDecimal(discount) + "");
+                discountmapview.put(option_product_id, roundTwoDecimal(discount) + "");
+                vatMap.put(option_product_id, String.valueOf(CheckVat(option_product_id)));
+                ; //51482
+                discountoffer.put(option_product_id, policy_type);
+                discountofferPolicyid.put(option_product_id, policy_id);
+            }
 
             Log.d("discountmapview", new Gson().toJson(discountmapview));
               /*  if(Double.parseDouble(recall_Qty)>0)

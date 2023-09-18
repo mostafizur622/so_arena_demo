@@ -179,6 +179,7 @@ public class TempData {
     public static String SetSelection = "1";
 
     public static HashMap<String, String> priceMap = new HashMap<String, String>();
+    public static ArrayList<String> open_bonus = new ArrayList<>();
     public static HashMap<String, String> price_idMap = new HashMap<String, String>();
     public static HashMap<String, String> discount10 = new HashMap<String, String>();
     public static HashMap<String, String> vatMap = new HashMap<String, String>();

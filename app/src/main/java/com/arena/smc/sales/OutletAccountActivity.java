@@ -1194,6 +1194,8 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 @Override
                 public void run() {
 
+                   // TempData.priceMap.clear();
+                    TempData.open_bonus.clear();
                     TempData.editMemo="false";
                     Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
                     idn.putExtra("FiscalYearID", _OutletID);

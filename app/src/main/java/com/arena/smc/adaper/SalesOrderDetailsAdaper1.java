@@ -789,6 +789,17 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             policyWiseSlabArrayList = getPolicy_Wise_Slab_List(policyIdsArrayList.get(i).getPolicy_id(), String.valueOf(CartProductQtysum), cart_policy_value + "");
             Log.i(TAG, "policyWiseSlabArrayList: " + new Gson().toJson(policyWiseSlabArrayList));
 
+            for (int ar = 0; ar < policyProductsIdArray.length; ar++) {
+                Double productTotal = 0.0;
+                Integer product_id = Integer.valueOf(policyProductsIdArray[ar]);
+                String quentity = getPreference(String.valueOf(product_id));
+                Log.e("quentiry_product_id", quentity + "---" + product_id+"  "+priceMap.toString());
+                CartProductQtysum += ParseDouble(quentity);
+                if (priceMap.get(product_id + "")!=null)
+                    productTotal += (Double.parseDouble(quentity) * Double.parseDouble(priceMap.get(product_id + "")));
+                policyWiseSlabArrayList.addAll(getPolicy_Wise_Slab_ListForproductWiseMin(policyIdsArrayList.get(i).getPolicy_id(), productTotal + ""));
+
+            }
               /*
                   Po ==policy slab
              */
@@ -2711,6 +2722,58 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 "order by min_qty desc";
 
         Log.e("POLICY_SLAB_QUERY:", query2);
+        Cursor cursor = db.rawQuery(query2);
+
+        // looping through all rows and adding to list
+        if (cursor.moveToFirst()) {
+            do {
+                PolicyWiseSlab policyWiseSlab = new PolicyWiseSlab();
+                policyWiseSlab.setPolicy_id(cursor.getString(0));
+                policyWiseSlab.setOption_id(cursor.getString(1));
+                policyWiseSlab.setMin_qty(cursor.getString(2));
+                policyWiseSlab.setPolicy_type(cursor.getString(3));
+                policyWiseSlab.setDiscount_amt(cursor.getString(4));
+                policyWiseSlab.setDiscount_type(cursor.getString(5));
+                policyWiseSlab.setMin_memo_val(cursor.getString(6));
+                policyWiseSlab.setFormula(cursor.getString(7));
+                policyWiseSlab.setMin_value(cursor.getString(8));
+                policyWiseSlab.setDeduct_from_value(cursor.getString(9));
+                policyWiseSlab.setQty_value_flag(cursor.getString(10));
+
+                Log.e("root_product_slab_cur", policyWiseSlab.getPolicy_id());
+
+                // Adding policy wise slab to list
+                policyWiseSlabsArrayList.add(policyWiseSlab);
+            } while (cursor.moveToNext());
+        }
+        // return policy product list
+        return policyWiseSlabsArrayList;
+    }
+
+
+    public ArrayList<PolicyWiseSlab> getPolicy_Wise_Slab_ListForproductWiseMin(String policyId, String minvalue) {
+
+        ArrayList<PolicyWiseSlab> policyWiseSlabsArrayList = new ArrayList<PolicyWiseSlab>();
+        String query2 = "select \n" +
+                "policy_id,\n" +
+                "option_id,\n" +
+                "min_qty,\n" +
+                "policy_type,\n" +
+                "discount_amount,\n" +
+                "discount_type,\n" +
+                "min_memo_val,\n" +
+                "formula,\n" +
+                "min_value,\n" +
+                "deduct_from_value,\n" +
+                "qty_value_flag\n" +
+                "from policy_product_Option\n" +
+                "where \n" +
+                "policy_id=" + policyId + "\n" + "\n" +
+                "and " +
+                " min_value <=" + minvalue + "\n" + "\n" +
+                "order by min_value desc";
+
+        Log.e("getPolicy_Wise_Slab_ListForproductWiseMin:", query2);
         Cursor cursor = db.rawQuery(query2);
 
         // looping through all rows and adding to list

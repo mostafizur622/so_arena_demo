@@ -63,7 +63,8 @@ public class SplashActivity extends ParentActivity {
             try {
                 advertId = idInfo.getId();
                 Log.e("advertId", advertId);
-                savePreference("mac", advertId);
+                savePreference("mac", "cba37a35-5410-4e2e-9aa1-75db1626f9b2");
+               // savePreference("mac", advertId);
             } catch (NullPointerException e) {
                 e.printStackTrace();
                 Log.e("advertId", e.getMessage());

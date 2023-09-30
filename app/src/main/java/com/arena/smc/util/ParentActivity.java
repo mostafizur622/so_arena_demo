@@ -397,7 +397,7 @@ public class ParentActivity extends AppCompatActivity {
 					do{
 						order.add(Double.parseDouble(c.getString(0)));
 						Log.e(".....ORDER CODE........", c.getString(0));
-						orderWithID.add(c.getString(0));
+						orderWithID.add(c.getDouble(0)+"");
 						
 					}while(c.moveToNext());
 				}
@@ -424,6 +424,8 @@ public class ParentActivity extends AppCompatActivity {
 			int pos=orderWithID.indexOf(String.valueOf(orderArray[i]));
 			Log.e("OrderArray", ""+orderArray[i]);
 			Log.e("POSITION", ""+pos);
+
+			if (pos>0)
 			reOrderList.add(hashArray.get(pos));
 			
 		}

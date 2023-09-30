@@ -1150,13 +1150,6 @@ public class PullUpdatePrice extends ParentActivity {
             } catch (Exception e) {
             }
 
-            return null;
-        }
-
-        @Override
-        protected void onPostExecute(String file_url) {
-
-
             try {
 
                 if (response_Bonus_Policy != null) {
@@ -1365,6 +1358,15 @@ public class PullUpdatePrice extends ParentActivity {
             } catch (Exception e) {
                 Log.e("policy_tablex", e.getMessage());
             }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+
+
 
             new AsyncProduct_Outlet_group().execute();
 

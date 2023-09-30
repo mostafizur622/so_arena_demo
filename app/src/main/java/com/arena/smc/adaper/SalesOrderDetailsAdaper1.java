@@ -789,7 +789,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             policyWiseSlabArrayList = getPolicy_Wise_Slab_List(policyIdsArrayList.get(i).getPolicy_id(), String.valueOf(CartProductQtysum), cart_policy_value + "");
             Log.i(TAG, "policyWiseSlabArrayList: " + new Gson().toJson(policyWiseSlabArrayList));
 
-            for (int ar = 0; ar < policyProductsIdArray.length; ar++) {
+          /*  for (int ar = 0; ar < policyProductsIdArray.length; ar++) {
                 Double productTotal = 0.0;
                 Integer product_id = Integer.valueOf(policyProductsIdArray[ar]);
                 String quentity = getPreference(String.valueOf(product_id));
@@ -799,7 +799,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     productTotal += (Double.parseDouble(quentity) * Double.parseDouble(priceMap.get(product_id + "")));
                 policyWiseSlabArrayList.addAll(getPolicy_Wise_Slab_ListForproductWiseMin(policyIdsArrayList.get(i).getPolicy_id(), productTotal + ""));
 
-            }
+            }*/
               /*
                   Po ==policy slab
              */

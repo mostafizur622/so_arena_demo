@@ -5358,6 +5358,90 @@ public class LoginActivity extends ParentActivity {
 
                 StoreResponse = JsonParse.makeServiceCall(url, MyJson);
                 Log.e("so_Store", "so Store" + MyJson+" "+StoreResponse);
+
+
+
+
+                Cursor c = db.rawQuery("SELECT * FROM so_stocks");
+                try {
+                    JSONObject ob = new JSONObject(StoreResponse);
+                    if (StoreResponse.contains("CurrentInventory")) {
+                        Log.e("STOCK_STATUS", "STOCK AVAILABLE!!");
+                        if (c.getCount() <= 0) {
+                            Log.e("mini stock table", "insert data from service");
+                            JSONObject ob1 = ob.getJSONObject("stock_info");
+                            JSONArray arrJson = ob1.getJSONArray("CurrentInventory");
+
+                            for (int i = 0; i < arrJson.length(); i++) {
+                                JSONObject data = arrJson.getJSONObject(i);
+                                ArrayList<String> miniData = new ArrayList<String>();
+
+                                Log.e("product_id:", "product_id " + data.getString("product_id"));
+                                Log.e("quantity:", "quantity " + data.getString("qty"));
+
+                                HashMap<String, String> map = new HashMap<String, String>();
+                                map.put("so_id", getPreference("SO"));
+                                map.put("product_id", data.getString("product_id"));
+                                Double qty = data.getDouble("qty");
+                                if (webmemostocks.containsKey(data.getString("product_id"))){
+
+                                    qty+= webmemostocks.get(data.getString("product_id"));
+                                    webmemostocks.remove(data.getString("product_id"));
+                                }
+                                map.put("quantity", qty+"");
+
+
+
+                                map.put("unit", data.getString("m_unit"));
+
+                                String category_id = "";
+                                String query1 = "SELECT product_category_id from products WHERE product_id='" + data.getString("product_id") + "'";
+                                Cursor c1 = db.rawQuery(query1);
+                                if (c1 != null && c1.getCount() >= 1) {
+                                    if (c1.moveToFirst()) {
+                                        do {
+                                            Log.e("BONUS_PRODUCT_NAME:", c1.getString(0));
+                                            category_id = c1.getString(0);
+                                        } while (c1.moveToNext());
+                                    }
+                                }
+
+                                c1.close();
+
+                                String expire_date = data.getString("expire_date");
+
+                                if (expire_date.trim().equals("") || expire_date.equalsIgnoreCase("null") || expire_date.equals(" "))
+                                    ExpireDate = "null";
+                                else
+                                    ExpireDate = expire_date;
+
+
+                                Log.e("ExpireDate: ", ExpireDate);
+
+
+                                map.put("product_category_id", category_id);
+                                map.put("batch_no", data.getString("batch_number"));
+                                map.put("expire_date", ExpireDate);
+                                map.put("current_inventory_id", "");
+                                map.put("product_type_id", data.getString("product_type_id"));
+
+                                Log.e("Map: ", map.toString());
+
+                                //as product has multiple entry of multiple batch it will be inserted one times without duplicate checking
+                                db.InsertTable(map, "so_stocks");
+
+                            }
+
+                        }
+
+
+
+                    }
+
+                } catch (Exception e) {Log.e("so_stockInven",e.getMessage());}
+
+
+
             } catch (Exception e) {
             }
 
@@ -5370,105 +5454,30 @@ public class LoginActivity extends ParentActivity {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-
-                    Log.e("StoreResponse:", "StoreResponse " + StoreResponse);
-
                     Cursor c = db.rawQuery("SELECT * FROM so_stocks");
-                    try {
-                        JSONObject ob = new JSONObject(StoreResponse);
-                        if (StoreResponse.contains("CurrentInventory")) {
-                            Log.e("STOCK_STATUS", "STOCK AVAILABLE!!");
-                            if (c.getCount() <= 0) {
-                                Log.e("mini stock table", "insert data from service");
-                                JSONObject ob1 = ob.getJSONObject("stock_info");
-                                JSONArray arrJson = ob1.getJSONArray("CurrentInventory");
+                    if (StoreResponse.contains("CurrentInventory")) {
+                        new AsyncNGO_Institutes_Table().execute();
 
-                                for (int i = 0; i < arrJson.length(); i++) {
-                                    JSONObject data = arrJson.getJSONObject(i);
-                                    ArrayList<String> miniData = new ArrayList<String>();
+                    }else if (StoreResponse.contains("is_return_challan_pending")) {
+                        progressBar1.setVisibility(View.GONE);
+                        loadingName.setText("You have a pending return challan on web.");
+                    } else {
+                        Log.e("STOCK_STATUS", "STOCK not AVAILABLE from service!!");
+                        Log.e("ChallanSize", "" + ChallanSize);
+                        Log.e("c.getCount()", c.getCount() + "");
 
-                                    Log.e("product_id:", "product_id " + data.getString("product_id"));
-                                    Log.e("quantity:", "quantity " + data.getString("qty"));
+                        Cursor challan = db.rawQuery("SELECT * FROM challan");
 
-                                    HashMap<String, String> map = new HashMap<String, String>();
-                                    map.put("so_id", getPreference("SO"));
-                                    map.put("product_id", data.getString("product_id"));
-                                    Double qty = data.getDouble("qty");
-                                    if (webmemostocks.containsKey(data.getString("product_id"))){
-
-                                        qty+= webmemostocks.get(data.getString("product_id"));
-                                        webmemostocks.remove(data.getString("product_id"));
-                                    }
-                                    map.put("quantity", qty+"");
-
-
-
-                                    map.put("unit", data.getString("m_unit"));
-
-                                    String category_id = "";
-                                    String query1 = "SELECT product_category_id from products WHERE product_id='" + data.getString("product_id") + "'";
-                                    Cursor c1 = db.rawQuery(query1);
-                                    if (c1 != null && c1.getCount() >= 1) {
-                                        if (c1.moveToFirst()) {
-                                            do {
-                                                Log.e("BONUS_PRODUCT_NAME:", c1.getString(0));
-                                                category_id = c1.getString(0);
-                                            } while (c1.moveToNext());
-                                        }
-                                    }
-
-                                    c1.close();
-
-                                    String expire_date = data.getString("expire_date");
-
-                                    if (expire_date.trim().equals("") || expire_date.equalsIgnoreCase("null") || expire_date.equals(" "))
-                                        ExpireDate = "null";
-                                    else
-                                        ExpireDate = expire_date;
-
-
-                                    Log.e("ExpireDate: ", ExpireDate);
-
-
-                                    map.put("product_category_id", category_id);
-                                    map.put("batch_no", data.getString("batch_number"));
-                                    map.put("expire_date", ExpireDate);
-                                    map.put("current_inventory_id", "");
-                                    map.put("product_type_id", data.getString("product_type_id"));
-
-                                    Log.e("Map: ", map.toString());
-
-                                    //as product has multiple entry of multiple batch it will be inserted one times without duplicate checking
-                                    db.InsertTable(map, "so_stocks");
-
-                                }
-
-                            }
-
+                        if (c.getCount() >= 1 || challan.getCount() >= 1) {
                             new AsyncNGO_Institutes_Table().execute();
-
-                        } else if (StoreResponse.contains("is_return_challan_pending")) {
-                            progressBar1.setVisibility(View.GONE);
-                            loadingName.setText("You have a pending return challan on web.");
-                        } else {
-                            Log.e("STOCK_STATUS", "STOCK not AVAILABLE from service!!");
-                            Log.e("ChallanSize", "" + ChallanSize);
-                            Log.e("c.getCount()", c.getCount() + "");
-
-                            Cursor challan = db.rawQuery("SELECT * FROM challan");
-
-                            if (c.getCount() >= 1 || challan.getCount() >= 1) {
-                                new AsyncNGO_Institutes_Table().execute();
-                            }
-
-                            if (c.getCount() <= 0 && challan.getCount() <= 0) {
-                                loadingName.setText("You have no challan or current stock.");
-                            }
-                            challan.close();
-                            c.close();
                         }
 
-                    } catch (Exception e) {Log.e("so_stockInven",e.getMessage());}
+                        if (c.getCount() <= 0 && challan.getCount() <= 0) {
+                            loadingName.setText("You have no challan or current stock.");
+                        }
+                        challan.close();
+                        c.close();
+                    }
                 }
             });
             //pDialog.dismiss();

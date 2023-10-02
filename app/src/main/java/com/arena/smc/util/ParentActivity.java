@@ -425,7 +425,7 @@ public class ParentActivity extends AppCompatActivity {
 			Log.e("OrderArray", ""+orderArray[i]);
 			Log.e("POSITION", ""+pos);
 
-			if (pos>0)
+			if (pos>-1)
 			reOrderList.add(hashArray.get(pos));
 			
 		}

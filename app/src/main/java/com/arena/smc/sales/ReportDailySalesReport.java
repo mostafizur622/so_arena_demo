@@ -190,7 +190,7 @@ public class ReportDailySalesReport extends ParentActivity implements OnClickLis
 					c5.close();
 
 					HashMap<String, String> map = new HashMap<String, String>();
-
+					Log.e("index"+c.getString(2),getIndex(product_name)+"");
 					if (getIndex(product_name) >= 0) {
 
 						double LIST_QUANTITY = Double.parseDouble(ItemListFromDB.get(getIndex(product_name)).get("qty"));

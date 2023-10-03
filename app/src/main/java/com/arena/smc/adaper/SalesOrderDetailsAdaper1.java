@@ -1257,7 +1257,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                         policyBonusProductArrayList.get(vs).getBonus_product_id(),
                                         String.valueOf(stockQty), mesurement_unit_id));
                                 provide_qty += stockQty;
-
+                                if(stockQty<(bonusqty - provide_qty) )
                                 noBonusDailog(3,policyBonusProductArrayList.get(vs).getBonus_product_id());
 
                             } else if (stockQty > (bonusqty - provide_qty)) {
@@ -1610,6 +1610,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
                                                         String.valueOf(stockQty), mesurement_unit_id));
                                                 provide_qty += stockQty;
+                                                if(stockQty<(bonusqty - provide_qty))
                                                 noBonusDailog(7, policyBonusProductArrList.get(0).getBonus_product_id());
                                             } else if (stockQty > (bonusqty - provide_qty)) {
                                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
@@ -1934,6 +1935,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
                                                         String.valueOf(stockQty), mesurement_unit_id));
                                                 provide_qty += stockQty;
+                                                if(stockQty<(bonusqty - provide_qty) )
                                                 noBonusDailog(11,policyBonusProductArrList.get(0).getBonus_product_id());
                                             } else if (stockQty > (bonusqty - provide_qty)) {
                                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
@@ -2262,6 +2264,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                 policyBonusProductArrList.get(0).getBonus_product_id(),
                                                 String.valueOf(stockQty), mesurement_unit_id));
                                         provide_qty += stockQty;
+                                        if(stockQty<(bonusqty - provide_qty) )
                                         noBonusDailog(15, policyBonusProductArrList.get(0).getBonus_product_id());
                                     } else if (stockQty > (bonusqty - provide_qty)) {
                                         bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(

@@ -112,6 +112,7 @@ public class URL {
     public String Get_Memo_List = DOMAIN + "get_memo_list.json";
     public String CallBack_Memo_List = DOMAIN + "callback_memo_list.json";
     public String GetInstrumentNo = DOMAIN + "get_installment_no.json";
+    public String NCP_REMARKS_LIST = DOMAIN + "get_ncp_type.json";
 
     //push data
     public String Create_Market = DOMAIN + "create_market.json";

@@ -62,9 +62,11 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 	ArrayList<String> ProductCategoryID=new ArrayList<String>();
 	ArrayList<String> ProductCategoryName=new ArrayList<String>();
 	String _ProductCategoryID;
-	Spinner spProductCategory;
+	Spinner spProductCategory,remarkssp;
 
 	DatabaseHandler db;
+
+	EditText etRemarks;
 	NCPAdapterForProductReturnDetails adapter;
 
 	@Override
@@ -79,6 +81,8 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 		db=new DatabaseHandler(this);
 		
 		HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
+		etRemarks = (EditText) findViewById(R.id.etRemarks);
+		remarkssp = (Spinner) findViewById(R.id.remarks);
 		CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
 		HeaderTitleTv.setText("NCP Collections");
 		CodeNoTv.setText(getPreference("SO"));
@@ -100,13 +104,40 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 		  ListView listView = (ListView) findViewById(R.id.list);
 		  listView.setAdapter(adapter);
 
+		  getremarksList();
+
 	}
-		
-		
 
+	private void getremarksList() {
 
-	
- 
+		ArrayList<String> remarks = new ArrayList<>();
+		Cursor c = db.rawQuery("select * from ncp_remarks_list");
+		c.moveToFirst();
+		if (c.getCount()>0 && c!=null)
+		{
+			for (int i=0 ; i<c.getCount() ; i++){
+
+				remarks.add(c.getString(1));
+				c.moveToNext();
+			}
+		}
+		ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(this,R.layout.spinner_text, remarks);
+		dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		remarkssp.setAdapter(dataAdapter);
+
+		remarkssp.setOnItemSelectedListener(new OnItemSelectedListener() {
+			@Override
+			public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+				etRemarks.setText(remarks.get(i));
+			}
+
+			@Override
+			public void onNothingSelected(AdapterView<?> adapterView) {
+
+			}
+		});
+
+	}
 
 
 	@Override

@@ -130,6 +130,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final String TABLE_DELETE_MEMO_DETAILS = "delete_memo_details";
 
     private static final String TABLE_MEMO_DETAILS_BATCH_EXP = "memo_details_batch_exp";
+    private static final String TABLE_NCP_REMARKS = "ncp_remarks_list";
 
     private static final String TABLE_SO = "soTable";
     private static final String TABLE_BANK_BANCH = "bank_banch";
@@ -1720,6 +1721,13 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "expire_date" + " DATE" +
                 ")";
         db.execSQL(CREATE_MEMO_DETAILS_BATCH_EXP);
+
+    String CREATE_NCP_REMARKS_LIST = "CREATE TABLE IF NOT EXISTS " + TABLE_NCP_REMARKS + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "name" + " VARCHAR," +
+                "remarks_id" + " INTEGER" +
+                ")";
+        db.execSQL(CREATE_NCP_REMARKS_LIST);
 
         //.................................SO ...........................................
         String CREATE_SO = "CREATE TABLE IF NOT EXISTS " + TABLE_SO + "("

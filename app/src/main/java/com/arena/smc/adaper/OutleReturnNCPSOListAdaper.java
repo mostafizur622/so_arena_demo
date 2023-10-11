@@ -133,6 +133,7 @@ public class OutleReturnNCPSOListAdaper extends BaseAdapter {
 	    final String expire_date= mapContent.get("expire_date");
 	    final String challan_date= mapContent.get("challan_date");
 	    final String id= mapContent.get("id");
+	    final String remarks= mapContent.get("remarks");
 
 	    Log.e("isPushed..........", "..."+mapContent.get("ispush"));
 	    
@@ -214,6 +215,7 @@ public class OutleReturnNCPSOListAdaper extends BaseAdapter {
 				idn.putExtra("batch_no", batch_no);
 				idn.putExtra("expire_date", expire_date);
 				idn.putExtra("challan_date", challan_date);
+				idn.putExtra("remarks", remarks);
 				idn.putExtra("id", id);
 
 				context.startActivity(idn);

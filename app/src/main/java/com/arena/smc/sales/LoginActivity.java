@@ -8237,6 +8237,84 @@ public class LoginActivity extends ParentActivity {
 			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
 			startActivity(idn);
 			finish();*/
+            new getRemarksList().execute();
+
+        }
+
+    }
+
+
+
+    //...............................Get_Ncp_remarks........................................
+
+    class getRemarksList extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("  Remarks List Loading.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.NCP_REMARKS_LIST;
+
+
+                String requestJson = Json_Value.NCP_Collection(getPreference("SO"), MAC_Number);
+                Log.e("Json", "get_Outlet: " + requestJson);
+                RESPONSE = JsonParse.makeServiceCall(url, requestJson);
+
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "get_outlet: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray b = jsonObj.getJSONArray("ncp_type");
+//							JSONArray	jsonArray = jsonObj.getJSONArray("thana_list");
+                            db.excQuery("delete  from ncp_remarks_list");
+                            for (int i = 0; i < b.length(); i++) {
+                                HashMap<String, String> map1 = new HashMap<String, String>();
+                                map1.put("remarks_id", b.getJSONObject(i).getString("id"));
+                                map1.put("name", b.getJSONObject(i).getString("name"));
+
+                                db.InsertTable(map1, "ncp_remarks_list");
+
+                            }
+
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
+			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
+			startActivity(idn);
+			finish();*/
             new Get_Instrument().execute();
 
         }

@@ -377,6 +377,7 @@ public class OutleReturnNCPSOListActivity extends ParentActivity implements  OnC
 						String ispush = c.getString(c.getColumnIndex("isPushed"));
 						String challan_date = c.getString(c.getColumnIndex("challan_date"));
 						String id = c.getString(c.getColumnIndex("_id"));
+						String remarks = c.getString(c.getColumnIndex("remarks"));
 
 						
 						if(!quantity.equalsIgnoreCase(""))
@@ -395,6 +396,7 @@ public class OutleReturnNCPSOListActivity extends ParentActivity implements  OnC
 							product_list_map.put("expire_date",expire_date);
 							product_list_map.put("ispush",ispush);
 							product_list_map.put("challan_date",challan_date);
+							product_list_map.put("remarks",remarks);
 							product_list_map.put("id",id);
 							ItemListFromDB.add(product_list_map);
 							}

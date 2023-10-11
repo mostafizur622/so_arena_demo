@@ -18,11 +18,14 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.View.OnClickListener;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.LinearLayout.LayoutParams;
 import android.widget.Toast;
@@ -46,17 +49,17 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 	
 	ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
 	
-	String expireDate,batchNo="",OutletName = "", Quantity = "", ProductName="", ProvideQuantity, OutletId,ProductId="",challan_date="",id="";
+	String expireDate,batchNo="",OutletName = "", Quantity = "", ProductName="", ProvideQuantity, OutletId,ProductId="",challan_date="",id="",remarks="";
 	EditText etBatch,etQuantity,etRemarks;
 	Button etExpire,btnCurrentDate;
 	TextView txtOutlet,txtDate,txtProductName;
 	private DatePickerDialog CurrentDatePickerDialog;
 	Button btnDelete;
-	
 	 private int year1;
 	 private int month1;
 	 private int day1;
 	 int pos=0;
+	 Spinner remarkssp;
 	 static final int DATE_PICKER_ID1 = 1111; 
 	 
 	DatabaseHandler db;
@@ -79,6 +82,7 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 		expireDate = b.getString("expire_date");
 		challan_date = b.getString("challan_date");
 		id = b.getString("id");
+		remarks = b.getString("remarks");
 
 		DisplayMetrics dm = new DisplayMetrics();
 		getWindowManager().getDefaultDisplay().getMetrics(dm);
@@ -91,6 +95,7 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 		list_add_vehicle_details = (ListView)findViewById(R.id.list_add_vehicle_details);
 		HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
 		CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
+		remarkssp = (Spinner)findViewById(R.id.remarks);
 		HeaderTitleTv.setText("NCP Collection");
 		CodeNoTv.setText(getPreference("SO"));
 		
@@ -202,7 +207,8 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 				
 			}
 		});
-		
+
+		getremarksList();
 	}
 	
 	
@@ -305,6 +311,45 @@ protected Dialog onCreateDialog(int id){
     return null;
 
 }
+
+
+	private void getremarksList() {
+
+		ArrayList<String> remark_list = new ArrayList<>();
+		Cursor c = db.rawQuery("select * from ncp_remarks_list");
+		c.moveToFirst();
+		if (c.getCount()>0 && c!=null)
+		{
+			for (int i=0 ; i<c.getCount() ; i++){
+
+				remark_list.add(c.getString(1));
+				c.moveToNext();
+			}
+		}
+		ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(this,R.layout.spinner_text, remark_list);
+		dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		remarkssp.setAdapter(dataAdapter);
+
+		remarkssp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+			@Override
+			public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+				etRemarks.setText(remark_list.get(i));
+			}
+
+			@Override
+			public void onNothingSelected(AdapterView<?> adapterView) {
+
+			}
+		});
+
+		Log.e("remarks",remark_list.indexOf(remarks)+" "+remarks);
+
+		if (remark_list.indexOf(remarks)>-1)
+		remarkssp.setSelection(remark_list.indexOf(remarks));
+		else
+			remarkssp.setSelection(0);
+
+	}
 	
 	@Override
 	public boolean onKeyDown(int keyCode, KeyEvent event) {

@@ -26,6 +26,8 @@
         android:orientation="vertical"
       	>
 
+
+
 			<TextView
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
@@ -37,6 +39,29 @@
 				android:textColor="@color/Black"
 				android:textSize="14sp"
 				android:textStyle="bold" />
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_marginLeft="@dimen/_10sdp"
+				android:layout_marginRight="@dimen/_10sdp"
+				android:gravity="center_vertical"
+				android:layout_height="wrap_content">
+
+
+				<TextView
+					android:layout_width="wrap_content"
+					android:text="NCP Type:"
+					android:layout_marginLeft="@dimen/_5sdp"
+					android:layout_height="wrap_content"/>
+
+				<Spinner
+					android:id="@+id/remarks"
+					android:layout_width="match_parent"
+					android:layout_margin="10dp"
+					android:layout_height="wrap_content"
+					/>
+
+			</LinearLayout>
 
      		     <LinearLayout
     		    android:layout_width="match_parent"
@@ -140,15 +165,19 @@
     		    android:layout_height="match_parent"
     		    android:layout_marginLeft="10dp"
     		    android:layout_marginRight="10dp"
-    		    android:layout_weight="2"
+    		    android:layout_weight="1.5"
     		    android:gravity="center"
     		    android:orientation="vertical" >
 
+
+
+
      		             <LinearLayout
      		             android:layout_width="match_parent"
-     		             android:layout_height="wrap_content"
+     		             android:layout_height="0dp"
      		              android:descendantFocusability="beforeDescendants"
      		              android:focusableInTouchMode="true"
+							 android:layout_weight="1.5"
      		             android:orientation="horizontal" >
 
      		                     <TextView
@@ -161,18 +190,12 @@
      		                     android:text="Remarks:" />
 
 
-							 <Spinner
-								 android:id="@+id/remarks"
-								 android:layout_width="match_parent"
-								 android:layout_marginRight="10dp"
-								 android:layout_height="35dp"
-								 android:layout_weight="1" />
 
      		                         <EditText
      		                         android:id="@+id/etRemarks"
      		                         android:layout_width="match_parent"
      		                         android:layout_height="50dp"
-									 android:visibility="gone"
+									 android:visibility="visible"
      		                         android:background="@drawable/bg_et_rounded_orange"
      		                         android:layout_weight="1"
      		                         android:paddingLeft="5dp"

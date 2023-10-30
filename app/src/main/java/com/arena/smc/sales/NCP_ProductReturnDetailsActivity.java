@@ -56,7 +56,7 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 
 	Button buttonAdd, SaveBtn;
 	ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
-
+	ArrayList<String> remark_id_list = new ArrayList<>();
 	
 
 	ArrayList<String> ProductCategoryID=new ArrayList<String>();
@@ -89,9 +89,9 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 
 		spProductCategory = (Spinner)findViewById(R.id.spProductCategory);
 		initiateButtons(btnBack, R.id.btn_back);
-		initiateButtons(btnHome, R.id.btn_home); 
+		initiateButtons(btnHome, R.id.btn_home);
 
-
+		getremarksList();
 		DisplayMetrics dm = new DisplayMetrics();
 		getWindowManager().getDefaultDisplay().getMetrics(dm);
 		int width=dm.widthPixels/20;
@@ -100,35 +100,37 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 		Log.e("NCP PRODUCT RETRUN DEATILS",TempData.RerurnProductDetails.toString());
 
 		Log.e("OUtlet ID from memo!!", "..."+TempData.OutletID);
-		adapter = new NCPAdapterForProductReturnDetails(this, TempData.RerurnProductDetails);
+		adapter = new NCPAdapterForProductReturnDetails(this, TempData.RerurnProductDetails,remark_id_list);
 		  ListView listView = (ListView) findViewById(R.id.list);
 		  listView.setAdapter(adapter);
 
-		  getremarksList();
+
 
 	}
 
 	private void getremarksList() {
 
-		ArrayList<String> remarks = new ArrayList<>();
+		ArrayList<String> remark_list = new ArrayList<>();
+
 		Cursor c = db.rawQuery("select * from ncp_remarks_list");
 		c.moveToFirst();
 		if (c.getCount()>0 && c!=null)
 		{
 			for (int i=0 ; i<c.getCount() ; i++){
 
-				remarks.add(c.getString(1));
+				remark_list.add(c.getString(1));
+				remark_id_list.add(c.getString(c.getColumnIndex("remarks_id")));
 				c.moveToNext();
 			}
 		}
-		ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(this,R.layout.spinner_text, remarks);
+		ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(this,R.layout.spinner_text, remark_list);
 		dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 		remarkssp.setAdapter(dataAdapter);
 
-		remarkssp.setOnItemSelectedListener(new OnItemSelectedListener() {
+		remarkssp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
 			@Override
 			public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-				etRemarks.setText(remarks.get(i));
+				//etRemarks.setText(remark_list.get(i));
 			}
 
 			@Override
@@ -136,6 +138,8 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 
 			}
 		});
+
+
 
 	}
 

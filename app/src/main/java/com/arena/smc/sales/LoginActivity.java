@@ -6813,6 +6813,7 @@ public class LoginActivity extends ParentActivity {
                                 double collected_qty = data.getDouble("collected_qty");
                                 double return_qty = data.getDouble("return_qty");
                                 String remarks = data.getString("remarks");
+                                String remarks_type = data.has("remarks_type")?data.getString("remarks_type"):"";
                                 String isPushed = data.getString("isPushed");
                                 String updated_at = data.getString("updated_at");
 
@@ -6873,6 +6874,7 @@ public class LoginActivity extends ParentActivity {
                                     map1.put("expire_date", exp_date);
                                     map1.put("product_category_id", product_category_id);
                                     map1.put("remarks", remarks);
+                                    map1.put("remarks_type", remarks_type);
                                     map1.put("isPushed", isPushed);
                                     map1.put("isStored", "1");
                                     map1.put("updated_at", updated_at);

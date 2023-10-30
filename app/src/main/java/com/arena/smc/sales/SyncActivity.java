@@ -4700,7 +4700,7 @@ public class SyncActivity extends ParentActivity {
 
     public String NCPProductReturnList() {
 
-        Cursor c2 = db.rawQuery("SELECT *FROM ncp_returns WHERE isPushed=0");
+        Cursor c2 = db.rawQuery("SELECT * FROM ncp_returns WHERE isPushed=0");
         JSONObject parrentObject = new JSONObject();
         JSONObject parrentData = new JSONObject();
 
@@ -4714,10 +4714,12 @@ public class SyncActivity extends ParentActivity {
             String challan_no = "";
             Log.e("NCP", "Get return Challan Count:" + c2.getCount());
             String remarks = "";
+            String remarks_type = "";
             if (c2 != null) {
                 if (c2.moveToFirst()) {
                     do {
                         remarks = c2.getString(c2.getColumnIndex("remarks"));
+                        remarks_type = c2.getString(c2.getColumnIndex("remarks_type"));
                         Log.e("product_id......", c2.getString(c2.getColumnIndex("product_id")));
                         JSONObject obChallanDetails = new JSONObject();
 
@@ -4726,6 +4728,9 @@ public class SyncActivity extends ParentActivity {
                         obChallanDetails.put("measurement_unit", c2.getString(c2.getColumnIndex("unit")));
                         obChallanDetails.put("batch_no", c2.getString(c2.getColumnIndex("batch_no")));
                         obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
+                        obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
+                        obChallanDetails.put("remarks", remarks);
+                        obChallanDetails.put("remarks_type", remarks_type);
 
                         challan_date = c2.getString(c2.getColumnIndex("challan_date"));
                         challan_no = c2.getString(c2.getColumnIndex("challan_no"));
@@ -4748,6 +4753,7 @@ public class SyncActivity extends ParentActivity {
                 parrentData.put("so_id", getPreference("SO"));
                 parrentData.put("office_id", getPreference("Office_Id"));
                 parrentData.put("remarks", remarks);
+                parrentData.put("remarks_type", remarks_type);
                 parrentData.put("mac", MAC_Number);
                 JSONArray list = new JSONArray();
                 list.put(parrentData);
@@ -4820,6 +4826,7 @@ public class SyncActivity extends ParentActivity {
                             String remarks = c2.getString(13);
                             String isPushed = c2.getString(14);
                             String updated_at = c2.getString(16);
+                            String remarks_type = c2.getString(c2.getColumnIndex("remarks_type"));
 
                             try {
                                 ob1.put("so_id", getPreference("SO"));
@@ -4835,6 +4842,7 @@ public class SyncActivity extends ParentActivity {
                                 ob1.put("collected_qty", quantity);
                                 ob1.put("return_qty", provide_quantity);
                                 ob1.put("remarks", remarks);
+                                ob1.put("remarks_type", remarks_type);
                                 ob1.put("isPushed", isPushed);
                                 ob1.put("updated_at", updated_at);
 

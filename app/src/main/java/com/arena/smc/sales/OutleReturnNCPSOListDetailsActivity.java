@@ -49,7 +49,7 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 	
 	ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
 	
-	String expireDate,batchNo="",OutletName = "", Quantity = "", ProductName="", ProvideQuantity, OutletId,ProductId="",challan_date="",id="",remarks="";
+	String expireDate,batchNo="",OutletName = "", Quantity = "", ProductName="", ProvideQuantity, OutletId,ProductId="",challan_date="",id="",remarks="",remarks_type="";
 	EditText etBatch,etQuantity,etRemarks;
 	Button etExpire,btnCurrentDate;
 	TextView txtOutlet,txtDate,txtProductName;
@@ -64,6 +64,8 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 	 
 	DatabaseHandler db;
 	private SimpleDateFormat dateFormatter;
+
+	ArrayList<String> remark_id_list = new ArrayList<>();
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -83,6 +85,7 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 		challan_date = b.getString("challan_date");
 		id = b.getString("id");
 		remarks = b.getString("remarks");
+		remarks_type = b.getString("remarks_type");
 
 		DisplayMetrics dm = new DisplayMetrics();
 		getWindowManager().getDefaultDisplay().getMetrics(dm);
@@ -209,6 +212,8 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 		});
 
 		getremarksList();
+
+		etRemarks.setText(remarks);
 	}
 	
 	
@@ -316,6 +321,7 @@ protected Dialog onCreateDialog(int id){
 	private void getremarksList() {
 
 		ArrayList<String> remark_list = new ArrayList<>();
+
 		Cursor c = db.rawQuery("select * from ncp_remarks_list");
 		c.moveToFirst();
 		if (c.getCount()>0 && c!=null)
@@ -323,6 +329,7 @@ protected Dialog onCreateDialog(int id){
 			for (int i=0 ; i<c.getCount() ; i++){
 
 				remark_list.add(c.getString(1));
+				remark_id_list.add(c.getString(c.getColumnIndex("remarks_id")));
 				c.moveToNext();
 			}
 		}
@@ -333,7 +340,7 @@ protected Dialog onCreateDialog(int id){
 		remarkssp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
 			@Override
 			public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-				etRemarks.setText(remark_list.get(i));
+				//etRemarks.setText(remark_list.get(i));
 			}
 
 			@Override
@@ -344,8 +351,8 @@ protected Dialog onCreateDialog(int id){
 
 		Log.e("remarks",remark_list.indexOf(remarks)+" "+remarks);
 
-		if (remark_list.indexOf(remarks)>-1)
-		remarkssp.setSelection(remark_list.indexOf(remarks));
+		if (remark_list.indexOf(remarks_type)>-1)
+		remarkssp.setSelection(remark_id_list.indexOf(remarks_type));
 		else
 			remarkssp.setSelection(0);
 

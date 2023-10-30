@@ -994,6 +994,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "product_category_id" + " INTEGER," +
                 "remarks" + " VARCHAR," +
                 "isPushed" + " INTEGER," +
+                "remarks_type" + " VARCHAR," +
                 "isStored" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" + ")";
         db.execSQL(CREATE_PRODUCT_RETURNS_NCB);

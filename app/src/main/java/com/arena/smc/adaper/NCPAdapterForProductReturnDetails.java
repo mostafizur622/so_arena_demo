@@ -84,15 +84,18 @@ public class NCPAdapterForProductReturnDetails extends BaseAdapter {
 	 private int month1;
 	 private int day1;
 	 int pos=0;
+
+	ArrayList<String> remark_id_list;
 	
 	ArrayList<HashMap<String, String>> itemListContent = new ArrayList<HashMap<String, String>>();
 	public Button etExpDate;
-	public NCPAdapterForProductReturnDetails(Context context,ArrayList<HashMap<String, String>> arraylistContent) {
+	public NCPAdapterForProductReturnDetails(Context context,ArrayList<HashMap<String, String>> arraylistContent,ArrayList<String> remark_id_list) {
 		this.context = context;
 		itemListContent = arraylistContent;
 		db=new DatabaseHandler(context);
 		stockmap = new HashMap<>();
 		product_id = new ArrayList<>();
+		this.remark_id_list = remark_id_list;
 		getStock();
 
 
@@ -158,7 +161,8 @@ public class NCPAdapterForProductReturnDetails extends BaseAdapter {
 		EditText etBatch=(EditText)view2.findViewById(R.id.etBatch);
 
 		final EditText etRemarks=(EditText)((Activity) context).findViewById(R.id.etRemarks);
-	
+		final Spinner remarkstype=(Spinner)((Activity) context).findViewById(R.id.remarks);
+
 	
 		
 		
@@ -360,6 +364,7 @@ public class NCPAdapterForProductReturnDetails extends BaseAdapter {
 					map.put("expire_date", dataMap.get("expire_date"));
 					map.put("product_category_id", dataMap.get("product_category_id"));
 					map.put("remarks", etRemarks.getText().toString());
+					map.put("remarks_type", remark_id_list.get(remarkstype.getSelectedItemPosition()));
 					map.put("isPushed", "0");
 					map.put("isStored", "0");
 					

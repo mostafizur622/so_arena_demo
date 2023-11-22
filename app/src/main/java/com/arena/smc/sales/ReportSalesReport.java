@@ -55,14 +55,15 @@ public class ReportSalesReport extends ParentActivity implements  OnClickListene
 	
 	Button FromDateEd,ToDateEd;
 	 private DatePickerDialog fromDatePickerDialog;
-	    private DatePickerDialog toDatePickerDialog;
+	 private DatePickerDialog toDatePickerDialog;
 	    
-	    private SimpleDateFormat dateFormatter;
-	    ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
+	 private SimpleDateFormat dateFormatter;
+	 ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
 	    
 	ListView listView;
 
 	Button PrintBtn;
+
 	 static final int DATE_PICKER_ID1 = 1111; 
 	 static final int DATE_PICKER_ID2 = 2222; 
 

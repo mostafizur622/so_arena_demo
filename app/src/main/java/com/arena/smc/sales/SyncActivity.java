@@ -4817,14 +4817,14 @@ public class SyncActivity extends ParentActivity {
                             String challan_no = c2.getString(4);
                             String challan_date = c2.getString(5);
                             String product_id = c2.getString(6);
-                            String quantity = c2.getString(7);
-                            String provide_quantity = c2.getString(8);
-                            String unit = c2.getString(9);
-                            String batch_no = c2.getString(10);
-                            String expire_date = c2.getString(11);
-                            String product_category_id = c2.getString(12);
-                            String remarks = c2.getString(13);
-                            String isPushed = c2.getString(14);
+                            String quantity = c2.getString(8);
+                            String provide_quantity = c2.getString(9);
+                            String unit = c2.getString(10);
+                            String batch_no = c2.getString(11);
+                            String expire_date = c2.getString(12);
+                            String product_category_id = c2.getString(13);
+                            String remarks = c2.getString(14);
+                            String isPushed = c2.getString(15);
                             String updated_at = c2.getString(16);
                             String remarks_type = c2.getString(c2.getColumnIndex("remarks_type"));
 

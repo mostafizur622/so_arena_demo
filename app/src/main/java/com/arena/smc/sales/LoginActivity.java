@@ -7924,6 +7924,11 @@ public class LoginActivity extends ParentActivity {
         }
 
     }
+
+
+
+
+
     //...............................Get_SO_Tracking_Time........................................
 
     class Get_SO_Tracking_Time extends AsyncTask<String, String, String> {
@@ -8317,6 +8322,97 @@ public class LoginActivity extends ParentActivity {
 			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
 			startActivity(idn);
 			finish();*/
+            new getOfferType().execute();
+
+        }
+
+    }
+
+    //...............................Offer_Type........................................
+    class getOfferType extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Get Offer type No Loading.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+
+                try {
+                    String url = URL.Offer_Type;
+
+                    String requestJson = Json_Value.NCP_Collection(getPreference("SO"), MAC_Number);
+                    Log.e("InstrumentNo Json", "" + requestJson);
+                    RESPONSE = JsonParse.makeServiceCall(url, requestJson);
+
+                } catch (Exception e) {
+                }
+
+
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+                        Log.e("offer_tyoe: ", "offer_tyoe: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+                            db.excQuery("delete from offer_type");
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("offer_type");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data = jsonArray.getJSONObject(i);
+
+                                Log.e("InstrumentNo data: ", "InstrumentNo data: " + data.toString());
+
+                                String id = data.getString("id");
+                                String name = data.getString("name");
+                                String status = data.getString("status");
+                                String start_date = data.getString("start_dae");
+                                String end_date = data.getString("end_date");
+                                String updated_at = data.getString("updated_at");
+
+
+
+
+                                HashMap<String, String> map1 = new HashMap<String, String>();
+                                map1.put("offer_id", id);
+                                map1.put("offer_name", name);
+                                map1.put("start_date", start_date);
+                                map1.put("end_date", end_date);
+                                map1.put("status", status);
+                                map1.put("updated_at", updated_at);
+
+
+                                db.InsertTable(map1, "offer_type");
+
+
+                            }
+//								savePreference("CreditCollectionCheck", "1");
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
             new Get_Instrument().execute();
 
         }
@@ -8324,6 +8420,8 @@ public class LoginActivity extends ParentActivity {
     }
 
     //...............................Get_Deposit_balance........................................
+
+
 
     class Get_Instrument extends AsyncTask<String, String, String> {
         @Override

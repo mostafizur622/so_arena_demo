@@ -121,9 +121,8 @@ class OfferDetailsActivity1 : AppCompatActivity() {
             if (cursorProducts.moveToFirst()) {
                 do {
                     productName +=cursorProducts.getString(0)+ "\n"
-                    val disPriceAmt=cursorProducts.getString(1).toDouble() * disPrice.toDouble()/100
-                    Log.e("disPriceAmt__", disPriceAmt.toString()+cursorProducts.getString(1))
-                    val disProductPrice=cursorProducts.getString(1).toDouble()-disPriceAmt
+
+
                     productPrice +=cursorProducts.getString(1)+ "\n"
 
                 } while (cursorProducts.moveToNext())

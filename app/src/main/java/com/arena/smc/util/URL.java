@@ -41,6 +41,8 @@ public class URL {
     public String Bonus_Policy = DOMAIN + "get_policy_list_v2.json";
     public String Bonus_Policy_Outlet = DOMAIN + "get_outlet_group.json";
 
+    public String Offer_Type = DOMAIN + "get_offer_type.json";
+
     public String Measurement_Unit_Table = DOMAIN + "get_measurement_units.json";
     public String Measurement_Unit__Details_Table = DOMAIN + "get_product_units.json";
     public String Current_Stock_Table = DOMAIN + "get_current_stock.json";
@@ -113,6 +115,7 @@ public class URL {
     public String CallBack_Memo_List = DOMAIN + "callback_memo_list.json";
     public String GetInstrumentNo = DOMAIN + "get_installment_no.json";
     public String NCP_REMARKS_LIST = DOMAIN + "get_ncp_type.json";
+    public String get_token = DOMAIN + "get_ncp_type.json";
 
     //push data
     public String Create_Market = DOMAIN + "create_market.json";

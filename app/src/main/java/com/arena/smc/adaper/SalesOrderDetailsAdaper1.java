@@ -1171,6 +1171,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         HashMap<String, HashMap<String, HashMap<String, String>>> set_map = new HashMap<>();
         HashMap<String, HashMap<String, String>> product_map = new HashMap<>();
         String set = "1";
+        double dispenser_bonus_qty=0.00;
         for (int vs = 0; vs < policyBonusProductArrayList.size(); vs++) {
 
             String bonus_qty = policyBonusProductArrayList.get(vs).getBonus_qty();
@@ -1211,6 +1212,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
                     double bonusqty = Double.parseDouble(ConvertToDispencer(bonus_product_id, bonus_qty, mesurement_unit_id));
 
+                    dispenser_bonus_qty = bonusqty;
                     Log.e("bonusqty__check", String.valueOf(bonusqty));
 
                     if (TempData.editMemo.equalsIgnoreCase("true")) {
@@ -1227,12 +1229,16 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             " provide_qty:" + provide_qty +
                             " CartQty:" + getPreference(bonus_product_id) +
                             " bonus_product_id:" + bonus_product_id +
+                            " bonusqty:" + bonusqty +
                             " Inb Qty:" + getInBPqty(bonus_product_id, policyId) +
                             " memo Qty:" + getmemoqty(bonus_product_id)
                     );
 
+
+
                     if (stockQty <= 0) {
-                        if (vs==policyBonusProductArrayList.size()-1 && provide_qty ==0 )
+
+                        if (vs==policyBonusProductArrayList.size()-1 && provide_qty <bonusqty )
                             noBonusDailog(1,bonus_product_id);
                         continue;
                     }
@@ -1265,14 +1271,15 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                         && Double.valueOf(OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty")) > 0.0
                         ) {
                             bonus_value = Double.valueOf(OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty"));
-                            provide_qty =bonus_value;
+                            provide_qty +=bonus_value;
                             if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
                                 selected = "true";
                         } else {
                             bonus_value = 0.0;
                             selected = "false";
                         }
-                    } else {
+                    }
+                    else {
                         Log.e("bonus_value_eif001", stockQty+" "+bonusqty+" "+bonus_value + " " + mesurement_unit_id+"  "+provide_qty);
 
 
@@ -1283,8 +1290,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                         policyBonusProductArrayList.get(vs).getBonus_product_id(),
                                         String.valueOf(stockQty), mesurement_unit_id));
                                 provide_qty += stockQty;
-                                if(stockQty<(bonusqty - provide_qty) )
-                                noBonusDailog(3,policyBonusProductArrayList.get(vs).getBonus_product_id());
+//                                if(stockQty<(bonusqty - provide_qty) )
+//                                noBonusDailog(3,policyBonusProductArrayList.get(vs).getBonus_product_id());
 
                             } else if (stockQty > (bonusqty - provide_qty)) {
                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
@@ -1296,11 +1303,21 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
                                 selected = "true";
                         }
+                        Log.e("bonus_value_eif001", bonus_value+" "+provide_qty);
+//                        if (vs==policyBonusProductArrayList.size()-1 && provide_qty !=bonus_value )
+//                            noBonusDailog(16,bonus_product_id);
                     }
 
                     cursor1.close();
+
                 }
+
+
             }
+
+            if (vs==policyBonusProductArrayList.size()-1 && provide_qty <dispenser_bonus_qty )
+                noBonusDailog(1,bonus_product_id);
+
             Log.e("bonus_value", bonus_value + "");
             HashMap<String, String> map = new HashMap<>();
             map.put("product_id", policyBonusProductArrList.get(vs).getBonus_product_id());

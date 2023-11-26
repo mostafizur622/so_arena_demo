@@ -57,6 +57,9 @@
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".WebView"
+            android:exported="false" />
+        <activity
             android:name=".Attendance_History"
             android:exported="false" />
         <activity

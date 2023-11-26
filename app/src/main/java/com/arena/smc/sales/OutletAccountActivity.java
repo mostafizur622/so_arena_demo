@@ -10,10 +10,13 @@ import java.util.List;
 import com.arena.smc.sales.updateoutletlocation.OutletLocationUpdateActivity;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
+import com.arena.smc.util.URL;
 import com.google.gson.Gson;
 
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.app.Activity;
@@ -42,6 +45,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.RadioButton;
+import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -58,24 +62,28 @@ import static com.arena.smc.util.TempData.OldBPSelected_bonus;
 import static com.arena.smc.util.TempData.PolicySetRelation;
 import static com.arena.smc.util.TempData.policyArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 public class OutletAccountActivity extends ParentActivity implements OnClickListener,OnItemClickListener{
 
     Button buttonLogin;
-    Spinner ThanaSp, MarketSp, OutletCategorySp,OutletSp;
+    Spinner ThanaSp, MarketSp, OutletCategorySp,OutletSp , offerSp;
     int autoPos;
     ArrayAdapter<String> dataAdapter;
 
     ArrayList<String> ThanaID=new ArrayList<String>();
     ArrayList<String> ThanaName=new ArrayList<String>();
+    ArrayList<String> offerid=new ArrayList<String>();
+    ArrayList<String> offerName=new ArrayList<String>();
     String _ThanaID;
 
 
     ArrayList<String> MarketID=new ArrayList<String>();
     ArrayList<String> MarketName=new ArrayList<String>();
     String _MarketID;
-
+    com.arena.smc.util.URL URL;
 
     ArrayList<String> OutletCategoryID=new ArrayList<String>();
     ArrayList<String> OutletCategoryName=new ArrayList<String>();
@@ -93,7 +101,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
 //	ArrayList<String> InstituteID=new ArrayList<String>();
 
-    String _OutletID, _InstituteID, _ProjectID, OUTLET_ID="",_Is_Pharma_Type="",_is_group_within_group;
+    String _OutletID, _InstituteID, _ProjectID, OUTLET_ID="",_Is_Pharma_Type="",_is_group_within_group,offer_id;
 
 	/*private Button btnBack, btnHome;
 	TextView HeaderTitleTv, CodeNoTv;
@@ -125,8 +133,9 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
     ImageView OuletlinkBtn,MarketLinkBtn;
 
-    RadioButton radio_GPSUpdate,radio_ViewLastMemo,radio_SalesMemo,radio_CreditCollection,radio_CollectedList,radio_ProductReturn;
+    RadioButton radio_GPSUpdate,radio_ViewLastMemo,radio_SalesMemo,radio_CreditCollection,radio_CollectedList,radio_ProductReturn,radio_offer;
 
+    RelativeLayout offer_lay;
     DatabaseHandler db;
 
     @Override
@@ -134,7 +143,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         super.onCreate(savedInstanceState);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.outlet_account111222);
-
+        URL = new URL(this);
         /*
         StrictMode.VmPolicy policy = new StrictMode.VmPolicy.Builder()
                 .detectLeakedClosableObjects()
@@ -167,12 +176,15 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         radio_CreditCollection = (RadioButton)findViewById(R.id.radio_CreditCollection);
         radio_CollectedList = (RadioButton)findViewById(R.id.radio_CollectedList);
         radio_ProductReturn = (RadioButton)findViewById(R.id.radio_ProductReturn);
+        radio_offer = (RadioButton)findViewById(R.id.radio_offer);
+        offer_lay = (RelativeLayout) findViewById(R.id.offer_lay);
 
 
         buttonLogin = (Button)findViewById(R.id.buttonLogin);
 
         ThanaSp = (Spinner)findViewById(R.id.spThana);
         MarketSp = (Spinner)findViewById(R.id.spMarket);
+        offerSp = (Spinner)findViewById(R.id.offer_sp);
         OutletCategorySp = (Spinner)findViewById(R.id.spOutletType);
         OutletSp = (Spinner)findViewById(R.id.spOutlet);
 
@@ -189,6 +201,8 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         OuletlinkBtn = (ImageView)findViewById(R.id.OuletlinkBtn);
 
         itemName = radio_SalesMemo.getText().toString();
+
+
         radio_GPSUpdate.setOnClickListener(new OnClickListener() {
 
             @Override
@@ -197,6 +211,8 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 buttonLogin.setEnabled(true);
                 Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_GPSUpdate.getText().toString());
                 itemName = radio_GPSUpdate.getText().toString();
+                offer_lay.setVisibility(View.GONE);
+
             }
         });
         radio_ViewLastMemo.setOnClickListener(new OnClickListener() {
@@ -207,6 +223,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 buttonLogin.setEnabled(true);
                 Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_ViewLastMemo.getText().toString());
                 itemName = radio_ViewLastMemo.getText().toString();
+                offer_lay.setVisibility(View.GONE);
             }
         });
         radio_SalesMemo.setOnClickListener(new OnClickListener() {
@@ -217,6 +234,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 buttonLogin.setEnabled(true);
                 Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_SalesMemo.getText().toString());
                 itemName = radio_SalesMemo.getText().toString();
+                offer_lay.setVisibility(View.GONE);
             }
         });
         radio_CreditCollection.setOnClickListener(new OnClickListener() {
@@ -227,6 +245,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 buttonLogin.setEnabled(true);
                 Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_CreditCollection.getText().toString());
                 itemName = radio_CreditCollection.getText().toString();
+                offer_lay.setVisibility(View.GONE);
             }
         });
         radio_CollectedList.setOnClickListener(new OnClickListener() {
@@ -237,6 +256,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 buttonLogin.setEnabled(true);
                 Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_CollectedList.getText().toString());
                 itemName = radio_CollectedList.getText().toString();
+                offer_lay.setVisibility(View.GONE);
             }
         });
 
@@ -248,6 +268,20 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 buttonLogin.setEnabled(true);
                 Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_ProductReturn.getText().toString());
                 itemName = radio_ProductReturn.getText().toString();
+                offer_lay.setVisibility(View.GONE);
+            }
+        });
+
+        radio_offer.setOnClickListener(new OnClickListener() {
+
+            @Override
+            public void onClick(View v) {
+                // TODO Auto-generated method stub
+                buttonLogin.setEnabled(true);
+                Log.e("GGGGGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGGG"+radio_offer.getText().toString());
+                itemName = radio_offer.getText().toString();
+                offer_lay.setVisibility(View.VISIBLE);
+
             }
         });
 
@@ -282,6 +316,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
 
         ThanaParse();
+        OfferType();
         OutletCategoriesTableParse();
 
         //.................spinnner selecton................................
@@ -312,6 +347,28 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 {
 
                 }
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> arg0) {
+                // TODO Auto-generated method stub
+
+            }
+        });
+
+  offerSp.setOnItemSelectedListener(new OnItemSelectedListener() {
+
+            @Override
+            public void onItemSelected(AdapterView<?> arg0, View arg1,
+                                       int arg2, long arg3) {
+                // TODO Auto-generated method stub
+
+                buttonLogin.setEnabled(true);
+                offer_id = offerid.get(arg2);
+
+                savePreference("offer_id", offer_id);
+
 
             }
 
@@ -583,6 +640,14 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                         startActivity(idn);
                         finish();
                     }
+                    if(itemName.equalsIgnoreCase("offer"))
+                    {
+
+                        if (isInternetOn())
+                       new getToken().execute();
+                        else
+                            Toast.makeText(OutletAccountActivity.this,"No Internet Connection",Toast.LENGTH_LONG).show();
+                    }
 
 //                    if(itemName.equalsIgnoreCase("Outlet Return NCP to SO"))
 //                    {
@@ -716,6 +781,37 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 Log.e("MARKET POS:", ".........."+SelectedPos);
                 ThanaSp.setSelection(SelectedPos);
             }
+
+
+        }
+
+    }
+
+
+    private void OfferType()
+    {
+        buttonLogin.setEnabled(true);
+        offerid.clear();
+        offerName.clear();
+        Cursor c = db.rawQuery("SELECT * FROM offer_type where status=1 and start_date>="+getCurrentDate()+" and "+getCurrentDate()+"<= end_date  ORDER BY offer_name ASC");
+        if (c != null) {
+            if (c.moveToFirst()) {
+                do {
+
+                    String offer_id = c.getString(c.getColumnIndex("offer_id"));
+                    String offer_name = c.getString(c.getColumnIndex("offer_name"));
+
+                    offerid.add(offer_id);
+                    offerName.add(offer_name);
+
+                } while (c.moveToNext());
+            }
+
+            ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(OutletAccountActivity.this,R.layout.spinner_text, offerName);
+            dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            offerSp.setAdapter(dataAdapter);
+
+
 
 
         }
@@ -1211,4 +1307,106 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
     }
 
+
+    class getToken extends AsyncTask<String, String, String> {
+        String RESPONSE;
+        ProgressDialog progressDialog;
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            progressDialog = new ProgressDialog(OutletAccountActivity.this);
+            progressDialog.setTitle("Getting Token.......");
+            progressDialog.setCancelable(false);
+            progressDialog.show();
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+
+            try {
+                String url = "http://202.126.123.157/smc_test/api_data_webtoapp_retrives/get_so_token.json";
+
+                String requestJson = generateTokenJson();
+                Log.e("InstrumentNo Json", "" + requestJson);
+                RESPONSE = JsonParse.makeServiceCall(url, requestJson);
+
+            } catch (Exception e) {
+            }
+
+
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+                        progressDialog.dismiss();
+                        Log.e("token: ", "token: " + RESPONSE);
+
+                        JSONObject jsonObject = new JSONObject(RESPONSE);
+                        if (RESPONSE != null) {
+
+                            Intent intent = new Intent(OutletAccountActivity.this,WebView.class);
+                            intent.putExtra("url",jsonObject.getString("form_url"));
+                            startActivity(intent);
+
+//								savePreference("CreditCollectionCheck", "1");
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
+
+
+        }
+
+    }
+
+    private String generateTokenJson() {
+
+
+
+        JSONObject jsonObject = new JSONObject();
+        try {
+
+            jsonObject.put("office_id",  getPreference("Office_Id"));
+            jsonObject.put("mac",  getPreference("mac"));
+            jsonObject.put("so_id",getPreference("SO"));
+            jsonObject.put("offer_type_id",getPreference("offer_id"));
+            jsonObject.put("outlet_id",TempData.OutletID);
+
+
+        } catch (JSONException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
+        return jsonObject.toString();
+    }
+
+    public final boolean isInternetOn() {
+        ConnectivityManager connec = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connec.getNetworkInfo(0).getState() == NetworkInfo.State.CONNECTED ||
+                connec.getNetworkInfo(0).getState() == NetworkInfo.State.CONNECTING ||
+                connec.getNetworkInfo(1).getState() == NetworkInfo.State.CONNECTING ||
+                connec.getNetworkInfo(1).getState() == NetworkInfo.State.CONNECTED) {
+            return true;
+        } else if (connec.getNetworkInfo(0).getState() == NetworkInfo.State.DISCONNECTED || connec.getNetworkInfo(1).getState() == NetworkInfo.State.DISCONNECTED) {
+            return false;
+        }
+        return false;
+    }
 }

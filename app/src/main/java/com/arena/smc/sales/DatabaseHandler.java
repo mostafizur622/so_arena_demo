@@ -106,6 +106,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
 
     private static final String TABLE_CLINIC = "clinic";
     private static final String TABLE_PRODUCTS_TARGET = "products_target";
+    private static final String TABLE_OFFER = "offer_type";
     private static final String TABLE_MONTHLY_EFFECTIVE_CALL = "monthly_effective_call";
     private static final String TABLE_MONTHLY_OUTLET_COVERAGE = "monthly_outlet_coverage";
     private static final String TABLE_UNIT = "unit";
@@ -1338,6 +1339,18 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_PRODUCTS_TARGET);
+
+ //.................................PRODCUT'S TARGET...........................................
+        String CREATE_OFFER_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_OFFER + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "offer_id" + " INTEGER," +
+                "offer_name" + " VARCHAR," +
+                "status" + " INTEGER," +
+                "start_date" + " DATE," +
+                "end_date" + " DATE," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(CREATE_OFFER_TABLE);
 
 
         //.................................MONTHLY EFFECTIVE CALL...........................................

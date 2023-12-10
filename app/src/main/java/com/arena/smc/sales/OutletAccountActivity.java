@@ -203,6 +203,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         itemName = radio_SalesMemo.getText().toString();
 
 
+        savePreference("offer_id","0");
         radio_GPSUpdate.setOnClickListener(new OnClickListener() {
 
             @Override
@@ -643,10 +644,17 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                     if(itemName.equalsIgnoreCase("offer"))
                     {
 
-                        if (isInternetOn())
-                       new getToken().execute();
-                        else
-                            Toast.makeText(OutletAccountActivity.this,"No Internet Connection",Toast.LENGTH_LONG).show();
+                        if (isInternetOn()) {
+                            if (!getPreference("offer_id").equalsIgnoreCase("0"))
+                            new getToken().execute();
+                            else {
+                                Toast.makeText(OutletAccountActivity.this, "Please Select a Offer Type", Toast.LENGTH_LONG).show();
+                                buttonLogin.setEnabled(true);
+                            }
+                        } else {
+                            Toast.makeText(OutletAccountActivity.this, "No Internet Connection", Toast.LENGTH_LONG).show();
+                            buttonLogin.setEnabled(true);
+                        }
                     }
 
 //                    if(itemName.equalsIgnoreCase("Outlet Return NCP to SO"))
@@ -793,6 +801,8 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         buttonLogin.setEnabled(true);
         offerid.clear();
         offerName.clear();
+        offerid.add("0");
+        offerName.add("Please Select a Offer Type");
         Cursor c = db.rawQuery("SELECT * FROM offer_type where status=1 and start_date>="+getCurrentDate()+" and "+getCurrentDate()+"<= end_date  ORDER BY offer_name ASC");
         if (c != null) {
             if (c.moveToFirst()) {
@@ -1351,7 +1361,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                     try {
                         progressDialog.dismiss();
                         Log.e("token: ", "token: " + RESPONSE);
-
+                        buttonLogin.setEnabled(true);
                         JSONObject jsonObject = new JSONObject(RESPONSE);
                         if (RESPONSE != null) {
 

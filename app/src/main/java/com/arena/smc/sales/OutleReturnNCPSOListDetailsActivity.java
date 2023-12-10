@@ -351,7 +351,7 @@ protected Dialog onCreateDialog(int id){
 
 		Log.e("remarks",remark_list.indexOf(remarks)+" "+remarks);
 
-		if (remark_list.indexOf(remarks_type)>-1)
+		if (remark_id_list.indexOf(remarks_type)>-1)
 		remarkssp.setSelection(remark_id_list.indexOf(remarks_type));
 		else
 			remarkssp.setSelection(0);

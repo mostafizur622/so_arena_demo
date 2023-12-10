@@ -363,7 +363,7 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 
 			do{
 
-
+			String remarks_type="0";
 			JSONObject parrentData = new JSONObject();
 
 			Cursor c2 = db.rawQuery("SELECT * FROM ncp_returns WHERE temp_id='"+cursort.getString(0) +"'");
@@ -395,6 +395,7 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 							obChallanDetails.put("batch_no", c2.getString(c2.getColumnIndex("batch_no")));
 							obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
 							obChallanDetails.put("remarks", c2.getString(c2.getColumnIndex("remarks")));
+							remarks_type= c2.getString(c2.getColumnIndex("remarks_type"));
 
 							challan_date = c2.getString(c2.getColumnIndex("challan_date"));
 							challan_no = c2.getString(c2.getColumnIndex("challan_no"));
@@ -411,6 +412,7 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 
 				if (c2.getCount() >= 1) {
 					parrentData.put("challan_details", challanDetails);
+					parrentData.put("remarks_type", remarks_type);
 					parrentData.put("challan_date", getCurrentDate());
 					parrentData.put("temp_id", cursort.getString(0));
 					parrentData.put("challan_no", challan_no);

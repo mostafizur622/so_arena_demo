@@ -389,7 +389,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                         SaveBtn.setEnabled(false);
                         if (!currentDate.after(date)) {
                             Log.e("date", c1.getString(c1.getColumnIndex("memo_date")));
-                            Toast.makeText(SalesOrderDetailsActivity.this, "Invalide Date", Toast.LENGTH_LONG).show();
+                            Toast.makeText(SalesOrderDetailsActivity.this, "Invalid Date", Toast.LENGTH_LONG).show();
                             return;
                         }
 

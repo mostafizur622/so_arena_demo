@@ -274,25 +274,16 @@ public class MemoDetails extends ParentActivity {
             btnDelete.setVisibility(View.INVISIBLE);
         }
 
-        if (!getPreference("DayClose").equals("NO PREFERENCE")) {
-            String DayClose2 = getPreference("DayClose");
-            String DayClose = DayClose2.substring(0, 10);
-            Log.e("DayClose: ", DayClose);
+            if (TempData.MemoDate.compareTo(getCurrentDate()) <= 0) {
 
-            Log.e("test: ", "DayClose: " + DayClose);
-            if (TempData.MemoDate.compareTo(DayClose) <= 0) {
-                if (TempData.DayCloseMemoEditable.equalsIgnoreCase("1")) {
-                    btnEdit.setVisibility(View.VISIBLE);
-                    btnDelete.setVisibility(View.VISIBLE);
-                } else {
                     if (TempData.From_App.equals("0")) {
 
                         if (TempData.isPushed.equalsIgnoreCase("1")) {
                             btnEdit.setVisibility(View.INVISIBLE);
                             btnDelete.setVisibility(View.INVISIBLE);
                         } else if (TempData.From_App.equals("0") && TempData.isPushed.equalsIgnoreCase("0")) {
-                            btnEdit.setVisibility(View.VISIBLE);
-                            btnDelete.setVisibility(View.INVISIBLE);
+                            btnEdit.setVisibility(View.INVISIBLE);
+                            btnDelete.setVisibility(View.VISIBLE);
                         }
                     } else {
                         if (TempData.isPushed.equalsIgnoreCase("1")) {
@@ -301,9 +292,14 @@ public class MemoDetails extends ParentActivity {
                         }
                     }
 
-                }
+
             }
+
+        if (TempData.DayCloseMemoEditable.equalsIgnoreCase("1")) {
+            btnEdit.setVisibility(View.VISIBLE);
+            btnDelete.setVisibility(View.VISIBLE);
         }
+
 
 		
 		/*if(TempData.From_App.equals("0"))

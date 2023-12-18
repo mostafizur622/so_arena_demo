@@ -1,7 +1,8 @@
 package com.arena.smc.sales;
   
-public class Constants { 
-	 
+public class Constants {
+	final  public static  String MEMO_START_TIME = "memo_create_start_time";
+	final public static  String MEMO_END_TIME = "memo_create_end_time";
 	public static String PREF_NOT_SAVED = "pref_not_saved";
 	public static String STATUS = "status";
 	public static String MESSAGE = "message";

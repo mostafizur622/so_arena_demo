@@ -6181,6 +6181,8 @@ public class LoginActivity extends ParentActivity {
                             String isDist = data.getString("is_distributor");
                             String updated_at = data.getString("updated_at");
                             String from_app = data.getString("from_app");
+                            String start_time =  data.has(Constants.MEMO_START_TIME)? data.getString(Constants.MEMO_START_TIME) : "";
+                            String end_time =data.has(Constants.MEMO_END_TIME)? data.getString(Constants.MEMO_END_TIME) : "";
                             String total_discount = "";
                             if (data.has("total_discount")) ;
                             total_discount = data.getString("total_discount");
@@ -6232,8 +6234,11 @@ public class LoginActivity extends ParentActivity {
                                 map.put("Latitude", latitude);
                                 map.put("Longitude", longitude);
                                 map.put("from_app", from_app);
+                                map.put(Constants.MEMO_START_TIME, start_time);
+                                map.put(Constants.MEMO_END_TIME, end_time);
                                 map.put("for_memo_delete", "1");
                                 map.put("editable", "0");
+
                                 map.put("isPushed", "1");
                                 map.put("isDistibutor", isDist);
                                 map.put("total_discount", total_discount);
@@ -6454,6 +6459,8 @@ public class LoginActivity extends ParentActivity {
                                 String isDist = data.getString("is_distributor");
                                 String updated_at = data.getString("updated_at");
                                 String from_app = data.getString("from_app");
+                                String start_time =  data.has(Constants.MEMO_START_TIME)? data.getString(Constants.MEMO_START_TIME) : "";
+                                String end_time =data.has(Constants.MEMO_END_TIME)? data.getString(Constants.MEMO_END_TIME) : "";
                                 String total_discount = "";
                                 if (data.has("total_discount")) ;
                                 total_discount = data.getString("total_discount");
@@ -6506,6 +6513,8 @@ public class LoginActivity extends ParentActivity {
                                     map.put("Longitude", longitude);
                                     map.put("from_app", from_app);
                                     map.put("for_memo_delete", "1");
+                                    map.put(Constants.MEMO_START_TIME, start_time);
+                                    map.put(Constants.MEMO_END_TIME, end_time);
                                     map.put("editable", "1");
                                     map.put("isPushed", "1");
                                     map.put("isDistibutor", isDist);

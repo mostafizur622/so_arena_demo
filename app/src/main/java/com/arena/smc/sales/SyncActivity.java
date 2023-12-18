@@ -1893,6 +1893,8 @@ public class SyncActivity extends ParentActivity {
                     String from_app = c6.getString(c6.getColumnIndex("from_app"));
                     String isDistibutor = c6.getString(c6.getColumnIndex("isDistibutor"));
                     String total_discount = c6.getString(c6.getColumnIndex("total_discount"));
+                    String start_time= c6.getString(c6.getColumnIndex(Constants.MEMO_START_TIME));
+                    String end_time =c6.getString(c6.getColumnIndex(Constants.MEMO_END_TIME));
                     Cursor c7 = db.rawQuery("SELECT * FROM memo_details WHERE memo_no='" + memo_no + "'");
                     if (c7 != null) {
                         if (c7.moveToFirst()) {
@@ -2166,7 +2168,7 @@ public class SyncActivity extends ParentActivity {
                         }
                     }
 
-                    MemosJsonValue = memos_Json(MAC_Number, memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, from_app, isDistibutor, ItemListFromDB, ItemListFromDBExpire, VALUE, CREDITCOLLECTIONPUSH, INSTALLMENTPUSH, DEPOSITPUSH, db, total_discount);
+                    MemosJsonValue = memos_Json(MAC_Number, memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, from_app, isDistibutor, ItemListFromDB, ItemListFromDBExpire, VALUE, CREDITCOLLECTIONPUSH, INSTALLMENTPUSH, DEPOSITPUSH, db, total_discount,start_time,end_time);
                     jsonWhole.add(MemosJsonValue);
                     ItemListFromDB.clear();
                 } while (c6.moveToNext());
@@ -2252,7 +2254,7 @@ public class SyncActivity extends ParentActivity {
                              ArrayList<HashMap<String, String>> arraylistPayment, ArrayList<HashMap<String,
             String>> arraylistCollection, ArrayList<HashMap<String, String>> arraylistInstrument,
                              ArrayList<HashMap<String, String>> arraylistDeposit, DatabaseHandler db,
-                             String total_discount) {
+                             String total_discount,String start_time ,String endTime) {
 
         try {
             String Json = "";
@@ -2284,6 +2286,8 @@ public class SyncActivity extends ParentActivity {
             ob.put("from_app", from_app);
             ob.put("isDistibutor", isDistibutor);
             ob.put("total_discount", total_discount);
+            ob.put(Constants.MEMO_START_TIME, start_time);
+            ob.put(Constants.MEMO_END_TIME, endTime);
             ob.put("store_id", StoreId);
 
             Log.e("MEMO SIZE:", "" + arraylistContent.size());

@@ -1,13 +1,10 @@
 package com.arena.smc.sales;
 
-import java.lang.reflect.Member;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 
-
-import com.arena.smc.sales.updateoutletlocation.OutletLocationUpdateActivity;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 import com.arena.smc.util.URL;
@@ -23,27 +20,21 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
-import android.os.Handler;
-import android.os.StrictMode;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.KeyEvent;
-import android.view.Menu;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.Window;
-import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
@@ -62,7 +53,6 @@ import static com.arena.smc.util.TempData.OldBPSelected_bonus;
 import static com.arena.smc.util.TempData.PolicySetRelation;
 import static com.arena.smc.util.TempData.policyArrayList;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -1302,6 +1292,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
                    // TempData.priceMap.clear();
                     TempData.open_bonus.clear();
+                    savePreference(Constants.MEMO_START_TIME,getCurrentDateTime());
                     TempData.editMemo="false";
                     Intent idn = new Intent(OutletAccountActivity.this, SalesOrderActivity.class);
                     idn.putExtra("FiscalYearID", _OutletID);

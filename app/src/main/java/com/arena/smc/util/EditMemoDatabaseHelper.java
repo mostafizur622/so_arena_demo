@@ -1,5 +1,6 @@
 package com.arena.smc.util;
 
+import com.arena.smc.sales.Constants;
 import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.MemoDetails;
 import com.arena.smc.sales.ReportSalesReport;
@@ -272,6 +273,8 @@ public class EditMemoDatabaseHelper {
             map.put("from_app", c.getString(c.getColumnIndex("from_app")));
             map.put("for_memo_delete", c.getString(c.getColumnIndex("for_memo_delete")));
             map.put("editable", c.getString(c.getColumnIndex("editable")));
+            map.put(Constants.MEMO_START_TIME, c.getString(c.getColumnIndex(Constants.MEMO_START_TIME)));
+            map.put(Constants.MEMO_END_TIME, c.getString(c.getColumnIndex(Constants.MEMO_END_TIME)));
             map.put("delete_time", ParentActivity.getCurrentDateTime24());
             map.put("isPushed", "0");
             map.put("updated_at", ParentActivity.getCurrentDateTime24());

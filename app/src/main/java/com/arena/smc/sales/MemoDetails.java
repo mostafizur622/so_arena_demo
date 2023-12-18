@@ -803,7 +803,7 @@ public class MemoDetails extends ParentActivity {
 				} while (c2.moveToNext());
 			}
 		}*/
-
+        savePreference(Constants.MEMO_START_TIME,getCurrentDateTime());
         Intent idn = new Intent(MemoDetails.this, SalesOrderActivity.class);
         startActivity(idn);
         finish();

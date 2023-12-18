@@ -94,6 +94,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
     ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
     ArrayList<HashMap<String, String>> GiftItem = new ArrayList<HashMap<String, String>>();
+    ArrayList<HashMap<String, String>> SampleItem = new ArrayList<HashMap<String, String>>();
     ArrayList<HashMap<String, String>> Bonus = new ArrayList<HashMap<String, String>>();
     ArrayList<HashMap<String, String>> orderList = new ArrayList<HashMap<String, String>>();
 
@@ -755,6 +756,11 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     MemoDetails("1", GiftItem.get(i).get("product_id"), GiftItem.get(i).get("quantity"), "", "", "", "");
                     UpdateVan(GiftItem.get(i).get("product_id"), GiftItem.get(i).get("quantity"));
                     db.excQuery("UPDATE product_boolean_table SET quantity ='', boolean = 'false' WHERE product_id = " + "'" + GiftItem.get(i).get("product_id") + "'" + "and so_id=" + "'" + getPreference("SO") + "'" + " and outlet_id=" + "'" + getPreference("FiscalYearID") + "'");
+                }
+                for (int i = 0; i < SampleItem.size(); i++) {
+                    MemoDetails("2", SampleItem.get(i).get("product_id"), SampleItem.get(i).get("quantity"), "", "", "", "");
+                    UpdateVan(SampleItem.get(i).get("product_id"), SampleItem.get(i).get("quantity"));
+                    db.excQuery("UPDATE product_boolean_table SET quantity ='', boolean = 'false' WHERE product_id = " + "'" + SampleItem.get(i).get("product_id") + "'" + "and so_id=" + "'" + getPreference("SO") + "'" + " and outlet_id=" + "'" + getPreference("FiscalYearID") + "'");
                 }
 
 
@@ -2229,7 +2235,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     String product_type_id = c.getString(c.getColumnIndex("product_type_id"));
 
 //					if(!product_category_id.equalsIgnoreCase("32"))
-                    if (!product_type_id.equalsIgnoreCase("3")) {
+                    if (product_type_id.equalsIgnoreCase("1")) {
                         Log.e("valusess", product_id + "isbonus" + is_bonus);
                         HashMap<String, String> product_list_map = new HashMap<String, String>();
                         product_list_map.put("product_id", product_id);
@@ -2241,13 +2247,20 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                         //product_list_map.put("has_combination", has_combination);
                         product_list_map.put("product_category_id", product_category_id);
                         ItemListFromDB.add(product_list_map);
-                    } else {
+                    } else if(product_type_id.equalsIgnoreCase("3")) {
                         HashMap<String, String> map = new HashMap<String, String>();
                         map.put("Name", product_name);
                         map.put("quantity", quantity);
                         map.put("product_id", product_id);
 
                         GiftItem.add(map);
+                    }else if(product_type_id.equalsIgnoreCase("2")) {
+                        HashMap<String, String> map = new HashMap<String, String>();
+                        map.put("Name", product_name);
+                        map.put("quantity", quantity);
+                        map.put("product_id", product_id);
+
+                        SampleItem.add(map);
                     }
 
 
@@ -2269,6 +2282,13 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 HashMap<String, String> map = GiftItem.get(i);
                 gift = gift + map.get("Name") + "(" + map.get("quantity") + ")";
                 if (i != GiftItem.size() - 1)
+                    gift = gift + ", ";
+            }
+
+            for (int i = 0; i < SampleItem.size(); i++) {
+                HashMap<String, String> map = SampleItem.get(i);
+                gift = gift + map.get("Name") + "(" + map.get("quantity") + ")";
+                if (i != SampleItem.size() - 1)
                     gift = gift + ", ";
             }
             if (gift.length() > 0)
@@ -2342,24 +2362,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map.put("expire_date", expire_date);
         db.InsertTable(map, "memo_details_batch_exp");
 
-//	        if(type.equalsIgnoreCase("1"))
-//	        {
-//
-//
-//
-//
-//					HashMap<String,String> map2=new HashMap<String,String>();
-//					map2.put("gift_issue_id", ""+memoNo);
-//					map2.put("product_id", product_id);
-//					map2.put("quantity",qunatity);
-//					db.InsertTable(map2, "gift_issue_details");
-//
-//
-//
-//
-        //
-//
-//	        }
+
 
     }
 

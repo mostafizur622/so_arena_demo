@@ -417,7 +417,7 @@ public class SalesOrderActivity extends ParentActivity implements OnClickListene
 //		Cursor c = LoginActivity.myDB.rawQuery("SELECT * FROM product_categories_table where so_id="+"'"+getPreference("SO")+"'"+" and outlet_id="+"'"+getPreference("FiscalYearID")+"'", null);
 
         String proIn = "IN(";
-        Cursor c1 = db.rawQuery("SELECT  VS.product_category_id FROM van_stocks VS INNER JOIN products P ON(P.product_id = VS.product_id) where VS.so_id=" + "'" + getPreference("SO") + "' AND VS.quantity >0 and P.product_type_id IN (1,3)");
+        Cursor c1 = db.rawQuery("SELECT  VS.product_category_id FROM van_stocks VS INNER JOIN products P ON(P.product_id = VS.product_id) where VS.so_id=" + "'" + getPreference("SO") + "' AND VS.quantity >0 and P.product_type_id IN (1,2,3)");
         Log.e("VanSizeRow", "count..........." + c1.getCount());
 
         if (c1 != null) {

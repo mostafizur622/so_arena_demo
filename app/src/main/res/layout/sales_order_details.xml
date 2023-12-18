@@ -175,7 +175,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Gift Items:"
+                                    android:text="Gift &amp; Sample Items:"
                                     android:textSize="14dp"
                                     android:textStyle="bold" />
 
@@ -197,7 +197,7 @@
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:gravity="center_vertical"
-                                            android:text="Gift Items:"
+                                            android:text="Gift &amp; Sample Items:"
                                             android:textSize="11dp" />
 
                                     </LinearLayout>

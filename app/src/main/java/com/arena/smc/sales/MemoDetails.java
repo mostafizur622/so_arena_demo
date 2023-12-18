@@ -278,10 +278,7 @@ public class MemoDetails extends ParentActivity {
 
                     if (TempData.From_App.equals("0")) {
 
-                        if (TempData.isPushed.equalsIgnoreCase("1")) {
-                            btnEdit.setVisibility(View.INVISIBLE);
-                            btnDelete.setVisibility(View.INVISIBLE);
-                        } else if (TempData.From_App.equals("0") && TempData.isPushed.equalsIgnoreCase("0")) {
+                       if (TempData.From_App.equals("0") && TempData.isPushed.equalsIgnoreCase("0")) {
                             btnEdit.setVisibility(View.INVISIBLE);
                             btnDelete.setVisibility(View.VISIBLE);
                         }

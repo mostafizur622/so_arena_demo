@@ -274,22 +274,25 @@ public class MemoDetails extends ParentActivity {
             btnDelete.setVisibility(View.INVISIBLE);
         }
 
-            if (TempData.MemoDate.compareTo(getCurrentDate()) <= 0) {
 
-                    if (TempData.From_App.equals("0")) {
+        Log.e("datecompare","Memo_Date"+TempData.MemoDate+" value"+convertoDate(TempData.MemoDate).equals(convertoDate(getCurrentDate())));
+            if (convertoDate(TempData.MemoDate).equals(convertoDate(getCurrentDate()))) {
+                btnEdit.setVisibility(View.VISIBLE);
+                btnDelete.setVisibility(View.VISIBLE);
 
-                       if (TempData.From_App.equals("0") && TempData.isPushed.equalsIgnoreCase("0")) {
-                            btnEdit.setVisibility(View.INVISIBLE);
-                            btnDelete.setVisibility(View.VISIBLE);
-                        }
-                    } else {
-                        if (TempData.isPushed.equalsIgnoreCase("1")) {
-                            btnEdit.setVisibility(View.INVISIBLE);
-                            btnDelete.setVisibility(View.INVISIBLE);
-                        }
+            }else {
+                if (TempData.From_App.equals("0")) {
+
+                    if (TempData.From_App.equals("0") && TempData.isPushed.equalsIgnoreCase("0")) {
+                        btnEdit.setVisibility(View.INVISIBLE);
+                        btnDelete.setVisibility(View.VISIBLE);
                     }
-
-
+                } else {
+                    if (TempData.isPushed.equalsIgnoreCase("1")) {
+                        btnEdit.setVisibility(View.INVISIBLE);
+                        btnDelete.setVisibility(View.INVISIBLE);
+                    }
+                }
             }
 
         if (TempData.DayCloseMemoEditable.equalsIgnoreCase("1")) {

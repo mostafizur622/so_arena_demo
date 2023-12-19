@@ -34,6 +34,8 @@ import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -562,6 +564,19 @@ public class ParentActivity extends AppCompatActivity {
 	}
 
 
+	public Date convertoDate(String datestr){
+
+
+
+		DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+		Date date = null;
+		try {
+			date = dateFormat.parse(datestr);
+		} catch (ParseException e) {
+			throw new RuntimeException(e);
+		}
+		return date;
+	}
 
 
 	public  String roundTwoDecimals(double d)

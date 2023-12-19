@@ -2770,7 +2770,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 "policy_id=" + policyId + "\n" + "\n" +
                 "and (min_qty!=0 and min_qty <=" + minQty + "\n" + "\n" +
                 " or min_value <=" + minvalue + ")\n" + "\n" +
-                "order by min_qty desc";
+                "order by min_qty,min_value desc";
 
         Log.e("POLICY_SLAB_QUERY:", query2);
         Cursor cursor = db.rawQuery(query2);

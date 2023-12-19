@@ -2882,6 +2882,8 @@ public class SyncActivity extends ParentActivity {
                     String Latitude = "" + c6.getDouble(c6.getColumnIndex("Latitude"));
                     String Longitude = "" + c6.getDouble(c6.getColumnIndex("Longitude"));
                     String delete_time = "" + c6.getString(c6.getColumnIndex("delete_time"));
+                    String start_time= c6.getString(c6.getColumnIndex(Constants.MEMO_START_TIME));
+                    String end_time = c6.getString(c6.getColumnIndex(Constants.MEMO_END_TIME));
                     String isDeleted = "" + c6.getString(c6.getColumnIndex("isDeleted"));
                     String temp_id = "" + c6.getString(c6.getColumnIndex("temp_id"));
                     Cursor c7 = db.rawQuery("SELECT * FROM memo_details_LOG WHERE memo_no='" + memo_no + "' and memo_pid='" + c6.getString(0) + "'");
@@ -2929,7 +2931,7 @@ public class SyncActivity extends ParentActivity {
                     }
 
 
-                    jsonWhole.put(memos_Json_LOG(MAC_Number, memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, isDeleted, delete_time, temp_id, ItemListFromDB));
+                    jsonWhole.put(memos_Json_LOG(MAC_Number, memo_no, memo_date, SO, outlet_id, market_id, TerritoryId, gross_value, cash_received, Latitude, Longitude, isDeleted, delete_time, temp_id, ItemListFromDB,start_time,end_time));
 
 
                     ItemListFromDB.clear();
@@ -2954,7 +2956,7 @@ public class SyncActivity extends ParentActivity {
         return mainobj;
     }
 
-    public static JSONObject memos_Json_LOG(String mac, String memo_no, String memo_date, String sales_person_id, String outlet_id, String market_id, String territory_id, String gross_value, String cash_recieved, String latitude, String longitude, String isDeleted, String delete_time, String temp_id, ArrayList<HashMap<String, String>> arraylistContent) {
+    public static JSONObject memos_Json_LOG(String mac, String memo_no, String memo_date, String sales_person_id, String outlet_id, String market_id, String territory_id, String gross_value, String cash_recieved, String latitude, String longitude, String isDeleted, String delete_time, String temp_id, ArrayList<HashMap<String, String>> arraylistContent,String start_time ,String endTime) {
         JSONObject ob1222 = new JSONObject();
         try {
             String Json = "";
@@ -2978,6 +2980,8 @@ public class SyncActivity extends ParentActivity {
             ob.put("isDeleted", isDeleted);
             ob.put("delete_time", delete_time);
             ob.put("temp_id", temp_id);
+            ob.put(Constants.MEMO_START_TIME, start_time);
+            ob.put(Constants.MEMO_END_TIME, endTime);
             ob.put("store_id", StoreId);
 
             Log.e("MEMO SIZE:", "" + arraylistContent.size());

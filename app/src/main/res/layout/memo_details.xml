@@ -212,9 +212,15 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Gift Items:"
+                        android:text="Gift &amp; Sample Items:"
                         android:textSize="14dp"
                         android:textStyle="bold" />
+
+                    <ScrollView
+                        android:layout_width="match_parent"
+                        android:nestedScrollingEnabled="true"
+                        android:layout_height="30dp">
+
 
                     <TextView
                         android:id="@+id/txtGift"
@@ -222,7 +228,7 @@
                         android:layout_height="wrap_content"
                         android:text="Gift Items:"
                         android:textSize="11dp" />
-
+                    </ScrollView>
                 </LinearLayout>
 
                 <LinearLayout

@@ -36,6 +36,7 @@ class OfferProductAdapter1(
         var txtDisPriceTitle: TextView
         var txtBonusProductNameTitle: TextView
         var txtBonusQtyTitle: TextView
+        var lebel: TextView
 
         init {
             txtViewMinQty = view.findViewById<View>(R.id.txtMinQty) as TextView
@@ -53,6 +54,7 @@ class OfferProductAdapter1(
             txtDisPriceTitle = view.findViewById<View>(R.id.txtDisPriceTitle) as TextView
             txtBonusProductNameTitle = view.findViewById<View>(R.id.txtBonusProductNameTitle) as TextView
             txtBonusQtyTitle = view.findViewById<View>(R.id.txtBonusQtyTitle) as TextView
+            lebel = view.findViewById<View>(R.id.lebel) as TextView
         }
     }
 
@@ -74,6 +76,10 @@ class OfferProductAdapter1(
         val bonusCam = filteredOfferProductList?.get(position)
 
         holder.txtViewMinQty.text = bonusCam?.get("minQtyUnit")
+        if (bonusCam?.get("minQtyUnit")!!.split(" ")[0].toInt()==0){
+            holder.lebel.text = "Min Value:"
+            holder.txtViewMinQty.text ="${bonusCam?.get("min_value")} BDT"
+        }
         holder.txtViewPolicyType.text = bonusCam?.get("policyType")
         if (bonusCam?.get("disAmount").equals(null)){
             holder.txtViewDisAmt.visibility=View.GONE

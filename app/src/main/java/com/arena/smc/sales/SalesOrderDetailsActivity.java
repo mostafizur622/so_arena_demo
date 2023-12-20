@@ -758,7 +758,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     db.excQuery("UPDATE product_boolean_table SET quantity ='', boolean = 'false' WHERE product_id = " + "'" + GiftItem.get(i).get("product_id") + "'" + "and so_id=" + "'" + getPreference("SO") + "'" + " and outlet_id=" + "'" + getPreference("FiscalYearID") + "'");
                 }
                 for (int i = 0; i < SampleItem.size(); i++) {
-                    MemoDetails("2", SampleItem.get(i).get("product_id"), SampleItem.get(i).get("quantity"), "", "", "", "");
+                    MemoDetails("1", SampleItem.get(i).get("product_id"), SampleItem.get(i).get("quantity"), "", "", "", "");
                     UpdateVan(SampleItem.get(i).get("product_id"), SampleItem.get(i).get("quantity"));
                     db.excQuery("UPDATE product_boolean_table SET quantity ='', boolean = 'false' WHERE product_id = " + "'" + SampleItem.get(i).get("product_id") + "'" + "and so_id=" + "'" + getPreference("SO") + "'" + " and outlet_id=" + "'" + getPreference("FiscalYearID") + "'");
                 }
@@ -1247,6 +1247,11 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     MemoDetails("1", GiftItem.get(i).get("product_id"), GiftItem.get(i).get("quantity"), "", "", "", "");
                     UpdateVan(GiftItem.get(i).get("product_id"), GiftItem.get(i).get("quantity"));
                     db.excQuery("UPDATE product_boolean_table SET quantity ='', boolean = 'false' WHERE product_id = " + "'" + GiftItem.get(i).get("product_id") + "'" + "and so_id=" + "'" + getPreference("SO") + "'" + " and outlet_id=" + "'" + getPreference("FiscalYearID") + "'");
+                }
+                for (int i = 0; i < SampleItem.size(); i++) {
+                    MemoDetails("1", SampleItem.get(i).get("product_id"), SampleItem.get(i).get("quantity"), "", "", "", "");
+                    UpdateVan(SampleItem.get(i).get("product_id"), SampleItem.get(i).get("quantity"));
+                    db.excQuery("UPDATE product_boolean_table SET quantity ='', boolean = 'false' WHERE product_id = " + "'" + SampleItem.get(i).get("product_id") + "'" + "and so_id=" + "'" + getPreference("SO") + "'" + " and outlet_id=" + "'" + getPreference("FiscalYearID") + "'");
                 }
 
                 for (int i = 0; i < TempData.TotalBonusProductList.size(); i++) {

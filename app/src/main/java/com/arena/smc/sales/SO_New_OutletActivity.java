@@ -508,7 +508,9 @@ public class SO_New_OutletActivity extends ParentActivity implements OnClickList
 					map.put("is_within_group", "0");
 
 
-					db1.InsertTable(map, "outlets");
+					db1.InsertTable(map, "temp_outlets");
+
+					db1.updatePermission(getCurrentDateTime());
 					
 		
 					if(selectedRadioButtonID1==R.id.rbPharma)

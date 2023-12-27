@@ -572,6 +572,7 @@ public class PushServices {
 									db.UpdateTable(mapMarket, "markets","market_id",newID);
 									db.update_table_with_id("memos","market_id",newID,previous_id);
 									db.update_table_with_id("outlets","market_id",newID,previous_id);
+									db.update_table_with_id("temp_outlets","market_id",newID,previous_id);
 									db.update_table_with_id("doctor_visit", "market_id", newID, previous_id);
 									db.update_table_with_id("ncp_returns", "market_id", newID, previous_id);
 
@@ -619,7 +620,7 @@ public class PushServices {
 		if(getPreference("PushUnPushed").equalsIgnoreCase("NO PREFERENCE"))
 		{
 
-			Cursor c3 = db.rawQuery("SELECT * FROM outlets");
+			Cursor c3 = db.rawQuery("SELECT * FROM temp_outlets");
 			if (c3 != null) {
 				if (c3.moveToFirst()) {
 					do {						
@@ -684,7 +685,7 @@ public class PushServices {
 
 		else
 		{
-			Cursor c3 = db.rawQuery("SELECT * FROM outlets WHERE isPushed=0");
+			Cursor c3 = db.rawQuery("SELECT * FROM temp_outlets WHERE isPushed=0");
 			if (c3 != null) {
 				if (c3.moveToFirst()) {
 					do {						
@@ -796,7 +797,7 @@ public class PushServices {
 
 			Log.e("AsyncCreateOutlet_Table","*************Create_Outlet()**===***" +CreateNewOutlet());
 			try {
-				String url=URL.Create_Outlet;
+				String url=URL.Create_temp_Outlet;
 				Log.e("AsyncCreateOutlet_Table","*************Create_Outlet()*********" +CreateNewOutlet());
 				responseCreateNewOutlet= JsonParse.makeServiceCall(url, CreateNewOutlet());
 
@@ -838,19 +839,19 @@ public class PushServices {
 									Log.e("newID", newID);
 									Log.e("previous_id", previous_id);
 
-									db.update_table_with_id("outlets", "outlet_id", newID, previous_id);
+									db.update_table_with_id("temp_outlets", "outlet_id", newID, previous_id);
 									HashMap<String, String> outletMarket= new HashMap<String, String>();
 									outletMarket.put("isPushed", "1");
 									outletMarket.put("isUpdated", "1");
-									db.UpdateTable(outletMarket, "outlets","outlet_id",newID);
-									db.update_table_with_id("memos", "outlet_id", newID, previous_id);
-									db.update_table_with_id("payments", "outlet_id", newID, previous_id);
-									db.update_table_with_id("doctor_registration", "outlet_id", newID, previous_id);
-									db.update_table_with_id("gift_issue", "outlet_id", newID, previous_id);
-									db.update_table_with_id("product_boolean_table", "outlet_id", newID, previous_id);
-									db.update_table_with_id("ncp_returns", "outlet_id", newID, previous_id);
-									db.update_table_with_id("doctor_visit", "pharmacy_id", newID, previous_id);
-									db.update_table_with_id("credit_collections", "outlet_id", newID, previous_id);
+									db.UpdateTable(outletMarket, "temp_outlets","outlet_id",newID);
+//									db.update_table_with_id("memos", "outlet_id", newID, previous_id);
+//									db.update_table_with_id("payments", "outlet_id", newID, previous_id);
+//									db.update_table_with_id("doctor_registration", "outlet_id", newID, previous_id);
+//									db.update_table_with_id("gift_issue", "outlet_id", newID, previous_id);
+//									db.update_table_with_id("product_boolean_table", "outlet_id", newID, previous_id);
+//									db.update_table_with_id("ncp_returns", "outlet_id", newID, previous_id);
+//									db.update_table_with_id("doctor_visit", "pharmacy_id", newID, previous_id);
+//									db.update_table_with_id("credit_collections", "outlet_id", newID, previous_id);
 									}
 							}
 							else

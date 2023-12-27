@@ -57,6 +57,9 @@
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".PendingOutlet"
+            android:exported="false" />
+        <activity
             android:name=".WebView"
             android:exported="false" />
         <activity

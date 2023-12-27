@@ -282,10 +282,16 @@ public class SO_AccountActivity extends ParentActivity implements  OnClickListen
 			finish();  
 			break;
 		case 12:
+
+
+			if(db.checkOutletCreatePermission(getCurrentDateTime())) {
 			intent = new Intent(SO_AccountActivity.this, SO_New_OutletActivity.class);
 			intent.putExtra("PathName", "OSAccount");
 			startActivity(intent);
-			finish();  
+			finish();
+			}else {
+				Toast.makeText(SO_AccountActivity.this,"You Don't Have Permission To Create Outlet",Toast.LENGTH_LONG).show();
+			}
 			break;
 		case 13:
 			intent = new Intent(SO_AccountActivity.this, BonusPartyAffiliationActivity.class);

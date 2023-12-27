@@ -1222,7 +1222,7 @@ public class SyncActivity extends ParentActivity {
 
         if (getPreference("PushUnPushed").equalsIgnoreCase("NO PREFERENCE")) {
 
-            Cursor c3 = db.rawQuery("SELECT * FROM outlets");
+            Cursor c3 = db.rawQuery("SELECT * FROM temp_outlets");
             if (c3 != null) {
                 if (c3.moveToFirst()) {
                     do {
@@ -1303,7 +1303,7 @@ public class SyncActivity extends ParentActivity {
             }
 
         } else {
-            Cursor c3 = db.rawQuery("SELECT * FROM outlets WHERE isPushed=0 ");
+            Cursor c3 = db.rawQuery("SELECT * FROM temp_outlets WHERE isPushed=0 ");
             if (c3 != null) {
                 if (c3.moveToFirst()) {
                     do {
@@ -1434,7 +1434,7 @@ public class SyncActivity extends ParentActivity {
 
 
             try {
-                String url = URL.Create_Outlet;
+                String url = URL.Create_temp_Outlet;
 
 
                 //  Log.e("", "Create_Outlet(): " + CreateNewOutlet());
@@ -1481,21 +1481,21 @@ public class SyncActivity extends ParentActivity {
                                     Log.e("newID", newID);
                                     Log.e("previous_id", previous_id);
 
-                                    db.update_table_with_id("outlets", "outlet_id", newID, previous_id);
+                                    db.update_table_with_id("temp_outlets", "outlet_id", newID, previous_id);
                                     HashMap<String, String> outletMarket = new HashMap<String, String>();
                                     outletMarket.put("isPushed", "1");
                                     outletMarket.put("isUpdated", "1");
-                                    db.UpdateTable(outletMarket, "outlets", "outlet_id", newID);
-                                    db.update_table_with_id("memos", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("payments", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("doctor_registration", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("gift_issue", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("product_boolean_table", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("ncp_returns", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("doctor_visit", "pharmacy_id", newID, previous_id);
-                                    db.update_table_with_id("credit_collections", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("memos_draft", "outlet_id", newID, previous_id);
-                                    db.update_table_with_id("outlet_visit", "outlet_id", newID, previous_id);
+                                    db.UpdateTable(outletMarket, "temp_outlets", "outlet_id", newID);
+//                                    db.update_table_with_id("memos", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("payments", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("doctor_registration", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("gift_issue", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("product_boolean_table", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("ncp_returns", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("doctor_visit", "pharmacy_id", newID, previous_id);
+//                                    db.update_table_with_id("credit_collections", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("memos_draft", "outlet_id", newID, previous_id);
+//                                    db.update_table_with_id("outlet_visit", "outlet_id", newID, previous_id);
 
 
                                 }

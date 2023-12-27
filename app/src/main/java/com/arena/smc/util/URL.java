@@ -120,6 +120,7 @@ public class URL {
     //push data
     public String Create_Market = DOMAIN + "create_market.json";
     public String Create_Outlet = DOMAIN + "create_outlet.json";
+    public String Create_temp_Outlet = DOMAIN + "create_temp_outlet.json";
     //public  String Create_Outlet = "http://192.168.0.183/pushdata.php";
     public String Challan_Received = DOMAIN + "challan_received.json";
     public String Ncp_Challan_Received = DOMAIN + "ncp_return_challan_received.json";
@@ -146,6 +147,9 @@ public class URL {
     public String WATER_PRODUCT_PRICE = DOMAIN + "get_hotel_resturent_product_price_list.json";
     public String WATER_PRODUCT_COMBINATION = DOMAIN + "get_hotel_resturent_product_combination_list.json";
     public String GET_PRODUCT_FRACTION_SLABE = DOMAIN + "get_product_fraction_slab.json";
+    public String OUTLET_PERMISSION = DOMAIN + "get_outlet_permission_list.json";
+    public String TEMP_OUTLET_STATUS = DOMAIN + "get_temp_outlet_status.json";
+    public String GET_PENDING_OUTLET_LIST = DOMAIN + "get_pending_temp_outlet_list.json";
 
     public String getPreference(String key) {
 

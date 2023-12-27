@@ -1246,6 +1246,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     if (
                             OldBPSelected_bonus.get(policyId) != null
                                     && OldBPSelected_bonus.get(policyId).get(set) != null
+                                    && OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)) != null
                                     && (
                                     (
                                             OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)) == null

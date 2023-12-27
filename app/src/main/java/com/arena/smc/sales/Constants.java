@@ -25,6 +25,9 @@ public class Constants {
 	
 	public static String SERVER_MESSAGE="Working...";
 	public static Boolean isEdit = false;
+	public static final int PENDING = 0;
+	public static final int SUCCESS = 1;
+	public static final int REJECT = 2;
 
 }
   

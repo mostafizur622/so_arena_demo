@@ -37,7 +37,7 @@ import static com.arena.print.URL.context;
 
 public class SO_AccountEditAllActivity extends ParentActivity implements  OnClickListener, OnItemClickListener{
 
-	public static final String[] titles = new String[] {"Collection","Deposit","Market","Outlet","Doctor","Gift","Memo Web To App","Price List","Price Update","Bonus Campaign","Current Offer Product"};
+	public static final String[] titles = new String[] {"Collection","Deposit","Market","Outlet","Doctor","Gift","Memo Web To App","Price List","Price Update","Bonus Campaign","Current Offer Product","Pending Outlets"};
 
 	public static final Integer[] images = { R.drawable.ic_launcher,
 			R.drawable.ic_launcher,
@@ -284,6 +284,12 @@ public class SO_AccountEditAllActivity extends ParentActivity implements  OnClic
 				intent.putExtra("so_id", getPreference("UserName"));
 				intent.putExtra("so_id", getPreference("SO"));
 				intent.putExtra("mac", getPreference("mac_number"));
+				startActivity(intent);
+				finish();
+				break;
+			case 11:
+				intent = new Intent(SO_AccountEditAllActivity.this, PendingOutlet.class);
+
 				startActivity(intent);
 				finish();
 				break;

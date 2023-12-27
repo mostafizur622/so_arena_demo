@@ -14,6 +14,8 @@ public class WebView extends AppCompatActivity {
 
     Button close;
 
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

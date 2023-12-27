@@ -87,6 +87,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final String TABLE_PRODUCT_BOOLEAN = "product_boolean_table";
     private static final String TABLE_PRODUCT = "products";
     private static final String TABLE_OUTLET = "outlets";
+    private static final String TABLE_TEMP_OUTLET = "temp_outlets";
+    private static final String TABLE_OUTLET_PERMISSION = "outlet_permission";
 
     private static final String TABLE_MARKET = "markets";
     private static final String TABLE_BONUS_TYPE = "bonus_type";
@@ -1128,6 +1130,48 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_OUTLET_TABLE);
+
+        //...............................TEMP OUTLET TABLE......................................................
+        String CREATE_TEMP_OUTLET_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_TEMP_OUTLET + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "outlet_id" + " VARCHAR," +
+                "so_id" + " INTEGER," +
+                "territory_id" + " INTEGER," +
+                "thana_id" + " INTEGER," +
+                "market_id" + " VARCHAR," +
+                "outlet_category_id" + " INTEGER," +
+                "ngo_ins_id" + " INTEGER," +
+                "project_id" + " INTEGER," +
+                "outlet_name" + " VARCHAR," +
+                "incharge_name" + " VARCHAR," +
+                "owner_name" + " VARCHAR," +
+                "mobile" + " VARCHAR," +
+                "address" + " VARCHAR," +
+                "outlet_code" + " VARCHAR," +
+                "pharma_type" + " INTEGER," +
+                "latitude" + " DOUBLE," +
+                "langitude" + " DOUBLE," +
+                "isNgo" + " INTEGER," +
+                "isPushed" + " INTEGER," +
+                "isDeactivated" + " INTEGER," +
+                "bonus_party_type" + " INTEGER," +
+                "isUpdated" + " INTEGER," +
+                "is_within_group" + " INTEGER," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(CREATE_TEMP_OUTLET_TABLE);
+
+
+
+        //...............................OUTLET Permission TABLE......................................................
+        String Outlet_Permission = "CREATE TABLE IF NOT EXISTS " + TABLE_OUTLET_PERMISSION + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "start_time" + " VARCHAR," +
+                "end_time" + " INTEGER," +
+                "no_of_outlet" + " INTEGER," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(Outlet_Permission);
 
 
         //.................................MARKET TABLE...........................................
@@ -2852,5 +2896,25 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         }
         // return policy product list
         return memos;
+    }
+
+
+    public boolean checkOutletCreatePermission(String currentDateTime) {
+        Cursor c = rawQuery("Select * from outlet_permission where '"+currentDateTime+"' between start_time and end_time and no_of_outlet>0");
+
+        c.moveToFirst();
+        if (c.getCount()>0 && c!=null){
+
+            return true;
+        }
+
+        return false;
+
+    }
+
+    public void updatePermission(String currentDateTime) {
+
+        excQuery( "update outlet_permission set no_of_outlet=(no_of_outlet-1) where '"+currentDateTime+"' between start_time and end_time and no_of_outlet>0");
+
     }
 }

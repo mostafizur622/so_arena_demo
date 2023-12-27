@@ -296,11 +296,15 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
             public void onClick(View v) {
                 // TODO Auto-generated method stub
 
-                buttonLogin.setEnabled(true);
-                Intent idn = new Intent(OutletAccountActivity.this,SO_New_OutletActivity.class);
-                idn.putExtra("PathName", "OutletAccount");
-                startActivity(idn);
-                finish();
+                if(db.checkOutletCreatePermission(getCurrentDateTime())) {
+                    buttonLogin.setEnabled(true);
+                    Intent idn = new Intent(OutletAccountActivity.this, SO_New_OutletActivity.class);
+                    idn.putExtra("PathName", "OutletAccount");
+                    startActivity(idn);
+                    finish();
+                }else {
+                    Toast.makeText(OutletAccountActivity.this,"You Don't Have Permission To Create Outlet",Toast.LENGTH_LONG).show();
+                }
             }
         });
 

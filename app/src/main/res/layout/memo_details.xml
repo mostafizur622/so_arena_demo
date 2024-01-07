@@ -226,7 +226,7 @@
                         android:id="@+id/txtGift"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Gift Items:"
+                        android:text="Gift Items:Gift Items:"
                         android:textSize="11dp" />
                     </ScrollView>
                 </LinearLayout>

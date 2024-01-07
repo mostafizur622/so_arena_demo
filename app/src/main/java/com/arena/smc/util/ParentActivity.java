@@ -26,10 +26,16 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.arena.smc.sales.DatabaseHandler;
+import com.arena.smc.sales.GPSTracker;
 import com.arena.smc.sales.LoginActivity;
+import com.arena.smc.sales.SalesOrderDetailsActivity;
+
+import org.apache.commons.net.ntp.NTPUDPClient;
+import org.apache.commons.net.ntp.TimeInfo;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.net.InetAddress;
 import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.ParseException;
@@ -51,6 +57,7 @@ public class ParentActivity extends AppCompatActivity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+		db = new DatabaseHandler(this);
 	}
 
 
@@ -124,6 +131,18 @@ public class ParentActivity extends AppCompatActivity {
 			return false;
 		}
 
+	}
+
+	public boolean checkMemo() {
+
+		Cursor count = db.rawQuery("Select count(_id) from memos where isPushed='0'");
+
+		count.moveToFirst();
+		if (count.getInt(0)>=1){
+			return true;
+		}
+
+		return false;
 	}
 
 	public static String UpdateVanQuntityMinus(double sellQuantity, double strockQuantity, String product_id, DatabaseHandler db) {
@@ -1111,6 +1130,12 @@ public class ParentActivity extends AppCompatActivity {
 
 	}
 
+	public void getOparatortime(){
+		com.arena.smc.sales.GPSTracker gps = new GPSTracker(this);
+		double latitude = gps.getLatitude();
+		double longitude = gps.getLongitude();
+		Log.e("GPS_TIME",gps.getTime()+" ");
+	}
 	public String ViewFormatedDate(String date)
 	{
 		

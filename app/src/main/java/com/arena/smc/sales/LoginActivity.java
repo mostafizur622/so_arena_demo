@@ -188,6 +188,8 @@ public class LoginActivity extends ParentActivity {
 
         Log.e("DeviceName", Build.BRAND);
 
+        getOparatortime();
+
         //TempData.Flag="0";
 
         //String name = strings.get(100);
@@ -8429,7 +8431,8 @@ public class LoginActivity extends ParentActivity {
 
     }
 
-    //...............................Get_Deposit_balance........................................
+
+    //...............................Get outlet Permission........................................
 
     class Get_Outlet_Permission extends AsyncTask<String, String, String> {
         @Override
@@ -8485,7 +8488,7 @@ public class LoginActivity extends ParentActivity {
 
                             JSONObject jsonObj = new JSONObject(RESPONSE);
                             JSONArray jsonArray = jsonObj.getJSONArray("res");
-
+                            db.excQuery("delete from outlet_permission");
                             for (int i = 0; i < jsonArray.length(); i++) {
                                 JSONObject data12 = jsonArray.getJSONObject(i);
 
@@ -8517,6 +8520,7 @@ public class LoginActivity extends ParentActivity {
         }
 
     }
+
 
     class Get_Temp_Outlet extends AsyncTask<String, String, String> {
         @Override

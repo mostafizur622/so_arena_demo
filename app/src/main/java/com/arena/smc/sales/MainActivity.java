@@ -32,12 +32,15 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.arena.smc.HelperClass.MemoPushHelper;
 import com.arena.smc.util.AppManager;
 import com.arena.smc.util.DatabaseBackManager;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 import com.arena.smc.util.URL;
+import com.google.gson.Gson;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.text.ParseException;
@@ -82,7 +85,7 @@ public class MainActivity extends ParentActivity {
         ctx = getApplicationContext();
 
         db = new DatabaseHandler(this);
-
+        getOparatortime();
         MAC_Number = getPreference("mac_number");
         if (!getPreference("last_syn_time").equals("NO PREFERENCE")) {
             last_syn_time = Long.parseLong(getPreference("last_syn_time"));
@@ -565,17 +568,7 @@ public class MainActivity extends ParentActivity {
 
     }
 
-    private boolean checkMemo() {
 
-        Cursor count = db.rawQuery("Select count(_id) from memos where isPushed='0'");
-
-        count.moveToFirst();
-        if (count.getInt(0)>=10){
-            return true;
-        }
-
-                return false;
-    }
 
 
     String responseMemos="";
@@ -599,7 +592,8 @@ public class MainActivity extends ParentActivity {
             try {
                 String url=URL.Memos;
                 Log.e("request_push_Service_memo", "inMemo");
-                ArrayList requestJson= Memos();
+                MemoPushHelper memoPushHelper = new MemoPushHelper(db,MainActivity.this);
+                ArrayList requestJson= memoPushHelper.Memos();
                 for(int i=0;i<requestJson.size();i++)
                 {
                     Log.e("request_push_Service", requestJson.get(i).toString());
@@ -622,6 +616,7 @@ public class MainActivity extends ParentActivity {
                     try{
                         if (responseMemos !=null)
                         {
+
                             JSONObject jsonMemo = new JSONObject(responseMemos);
                             JSONObject jsonObjMemo = jsonMemo.getJSONObject("memo");
                             Log.e("STATUS_push", jsonObjMemo.getString("status"));
@@ -633,6 +628,8 @@ public class MainActivity extends ParentActivity {
                                 String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0";
                                 Log.e("queryMemoUpdte_push", queryMemoUpdte);
                                 db.excQuery(queryMemoUpdte);
+                            }else {
+                                Toast.makeText(MainActivity.this,jsonObjMemo.getString("message"),Toast.LENGTH_LONG).show();
                             }
                         }
                         else
@@ -650,109 +647,9 @@ public class MainActivity extends ParentActivity {
 
     }
 
-    public ArrayList Memos()
-    {
-       ArrayList ItemListFromDB = new ArrayList();
-        String MemosJsonValue2="", MemosJsonValue1="",MemosJsonValue="";
-        String MemosDetailsJsonValue2="", MemosDetailsJsonValue1="",MemosDetailsJsonValue="";
-        ArrayList jsonWhole= new ArrayList();
-
-        Log.e("SharePref In memo","............."+getPreference("PushUnPushed"));
-
-        if(getPreference("PushUnPushed").equalsIgnoreCase("NO PREFERENCE"))
-        {
-            db.excQuery("UPDATE memos SET isPushed=0 WHERE isPushed=1");
-        }
-
-        SQLiteDatabase db1 = db.getReadableDatabase();
-
-        Cursor c6 = db1.rawQuery("SELECT * FROM memos WHERE isPushed=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'",null);
-        Log.e("MemoCount:", "............."+c6.getCount()+" "+"SELECT * FROM memos WHERE isPushed=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'");
-        if (c6 != null) {
-            if (c6.moveToFirst()) {
-                do {
-                    String memo_no = c6.getString(c6.getColumnIndex("memo_no"));
-                    //String memo_date = c6.getString(c6.getColumnIndex("memo_date"));
-                    String memo_date = c6.getString(c6.getColumnIndex("updated_at"));
-                    String outlet_id = c6.getString(c6.getColumnIndex("outlet_id"));
-                    String market_id = c6.getString(c6.getColumnIndex("market_id"));
-                    String gross_value = c6.getString(c6.getColumnIndex("gross_value"));
-                    String cash_received = c6.getString(c6.getColumnIndex("cash_received"));
-                    String credit_amount = c6.getString(c6.getColumnIndex("credit_amount"));
-                    String is_active = c6.getString(c6.getColumnIndex("is_active"));
-                    String Latitude = ""+c6.getDouble(c6.getColumnIndex("Latitude"));
-                    String Longitude = ""+c6.getDouble(c6.getColumnIndex("Longitude"));
-                    String total_discount = c6.getString(c6.getColumnIndex("total_discount"));
-                    Cursor c7 = db.rawQuery("SELECT * FROM memo_details WHERE memo_no='"+memo_no+"'");
-                    if (c7 != null) {
-                        if (c7.moveToFirst()) {
-                            do {
-                                String memo_id = c7.getString(c7.getColumnIndex("memo_no"));
-                                String product_id = c7.getString(c7.getColumnIndex("product_id"));
-                                String current_inventory_id = c7.getString(c7.getColumnIndex("current_inventory_id"));
-                                String product_type = c7.getString(c7.getColumnIndex("product_type"));
-                                String sales_qty = c7.getString(c7.getColumnIndex("quantity"));
-                                String price = c7.getString(c7.getColumnIndex("price"));
-                                String discount_type = c7.getString(c7.getColumnIndex("discount_type"));
-                                String policy_type = c7.getString(c7.getColumnIndex("policy_type"));
-                                String Unit_id = c7.getString(c7.getColumnIndex("Unit_id"));
-                                String discount_amount = c7.getString(c7.getColumnIndex("discount_amount"));
-                                String product_price_id = "";
-                                String  bonus_product_id= c7.getString(c7.getColumnIndex("bonus_id"));
-                                String measurement_unit_id ="0";
-                                String bonus_qty ="0";
-                                String bonus_inventory_id ="0";
-                                product_price_id ="0";
-                                String selected_set = c7.getString(c7.getColumnIndex("selected_set"));
-                                String provided_qty = c7.getString(c7.getColumnIndex("provided_qty"));
-
-                                HashMap<String, String> product_list_map = new HashMap<String, String>();
-                                product_list_map.put("memo_id",memo_id);
-                                product_list_map.put("product_id",product_id);
-                                product_list_map.put("current_inventory_id",current_inventory_id);
-                                product_list_map.put("product_type",product_type);
-                                product_list_map.put("sales_qty",sales_qty);
-
-
-                                product_list_map.put("selected_set",selected_set);
-                                product_list_map.put("provided_qty",provided_qty);
-
-                                if(price.equalsIgnoreCase(""))
-                                    product_list_map.put("price","0");
-                                else
-                                    product_list_map.put("price",price);
-
-
-                                product_list_map.put("product_price_id",product_price_id);
-                                product_list_map.put("bonus_product_id",bonus_product_id);
-                                product_list_map.put("measurement_unit_id",measurement_unit_id);
-                                product_list_map.put("bonus_qty",bonus_qty);
-                                product_list_map.put("bonus_inventory_id",bonus_inventory_id);
-                                product_list_map.put("product_price_id",product_price_id);
-                                product_list_map.put("discount_type", discount_type);
-                                product_list_map.put("discount_amount", discount_amount);
-                                product_list_map.put("Unit_id", Unit_id);
-                                product_list_map.put("policy_type", policy_type);
-                                ItemListFromDB.add(product_list_map);
-
-                            } while (c7.moveToNext());
-
-                        }
-                    }
-
-                    MemosJsonValue = PushServices.memos_Json(MAC_Number,memo_no, memo_date,  getPreference("SO"), outlet_id, market_id, getPreference("Territory_Id"), gross_value, cash_received, Latitude, Longitude, total_discount, ItemListFromDB,getPreference("Child_Territory_Id"));
-                    jsonWhole.add(MemosJsonValue);
-                    ItemListFromDB.clear();
-                } while (c6.moveToNext());
-            }
-        }
 
 
 
-        Log.e("EEEEEEEEEEEEEEEEEEEE", "EEEEEEEEEEEEEEEEEEEEEE jsonWhole "+jsonWhole.toString());
-
-        return jsonWhole;
-    }
     public void TestingTable() {
 
         String TEST = "create table "

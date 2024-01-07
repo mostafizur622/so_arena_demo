@@ -179,34 +179,30 @@
                                     android:textSize="14dp"
                                     android:textStyle="bold" />
 
-                                <ScrollView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="30dp"
-                                    android:fadeScrollbars="false"
-                                    android:orientation="vertical"
-                                    android:scrollbarAlwaysDrawVerticalTrack="true"
-                                    android:scrollbarFadeDuration="50000">
+
 
                                     <LinearLayout
                                         android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
+                                        android:layout_height="match_parent"
                                         android:orientation="vertical">
 
-                                        <ScrollView
-                                            android:layout_width="match_parent"
-                                            android:nestedScrollingEnabled="true"
-                                            android:layout_height="30dp">
-                                        <TextView
-                                            android:id="@+id/txtGift"
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:gravity="center_vertical"
-                                            android:text="Gift &amp; Sample Items:"
-                                            android:textSize="11dp" />
+                                            <ScrollView
+                                                android:layout_width="match_parent"
+                                                android:nestedScrollingEnabled="true"
+                                                android:layout_height="match_parent">
 
-                                        </ScrollView>
+
+                                            <TextView
+                                                android:id="@+id/txtGift"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:gravity="center_vertical"
+                                                android:text="Gift &amp; Sample Items:"
+                                                android:textSize="11dp" />
+
+                                            </ScrollView>
                                     </LinearLayout>
-                                </ScrollView>
+
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"

@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 
 
+import com.arena.smc.HelperClass.MemoPushHelper;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 import com.arena.smc.util.URL;
@@ -620,7 +621,24 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                     if(itemName.equals("Sales Memo"))
                     {
 
-                        new GettingReadyForSales().execute();
+
+
+
+
+                        if (checkMemo()){
+
+                            if (isInternetOn()){
+                                new AsyncMemo_Table().execute();
+
+                            }else {
+                                new GettingReadyForSales().execute();
+                                Toast.makeText(OutletAccountActivity.this,"Please turn On Internet TO Sync",Toast.LENGTH_LONG).show();
+                            }
+
+                        }else {
+                            new GettingReadyForSales().execute();
+
+                        }
 
                     }
                     if(itemName.equalsIgnoreCase("Credit Collection"))
@@ -754,6 +772,81 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         btn.setOnClickListener((OnClickListener) this);
     }
 
+    String responseMemos="";
+    class AsyncMemo_Table extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(OutletAccountActivity.this);
+            pDialog.setMessage(" Updating memo. Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            //Log.e("HHHHHHHHHHHHHHHHHHH","*************MEMOS()**===***" +Memos());
+            try {
+                String url=URL.Memos;
+                Log.e("request_push_Service_memo", "inMemo");
+                MemoPushHelper memoPushHelper = new MemoPushHelper(db,OutletAccountActivity.this);
+                ArrayList requestJson= memoPushHelper.Memos();
+                for(int i=0;i<requestJson.size();i++)
+                {
+                    Log.e("request_push_Service", requestJson.get(i).toString());
+                    responseMemos= JsonParse.makeServiceCall(url, requestJson.get(i).toString());
+                    Log.e("request_push_Service", responseMemos);
+
+                }
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+
+
+            try{
+                if (responseMemos !=null)
+                {
+
+                    JSONObject jsonMemo = new JSONObject(responseMemos);
+                    JSONObject jsonObjMemo = jsonMemo.getJSONObject("memo");
+                    Log.e("STATUS_push", jsonObjMemo.getString("status"));
+
+                    if(jsonObjMemo.getString("status").equalsIgnoreCase("1"))
+                    {
+                        //IMPEMENT IN NEXT VERSION
+                        //String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0 AND memo_no='"+memo_no+"'";
+                        String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0";
+                        Log.e("queryMemoUpdte_push", queryMemoUpdte);
+                        db.excQuery(queryMemoUpdte);
+                    }else {
+                        Toast.makeText(OutletAccountActivity.this,jsonObjMemo.getString("message"),Toast.LENGTH_LONG).show();
+                    }
+                }
+                else
+                {
+                    Log.e("ServiceHandler", "Couldn't get any data from the url");
+                }
+            }catch(Exception e){/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+
+
+            pDialog.dismiss();
+
+            //new AsyncMemo_Table_LOG().execute();
+
+        }
+
+    }
     private void ThanaParse()
     {
         buttonLogin.setEnabled(true);

@@ -31,6 +31,7 @@ public class GPSTracker extends Service implements LocationListener {
 
 	Location location; // location
 	double latitude; // latitude
+	String time; // latitude
 	double longitude; // longitude
 
 	// The minimum distance to change Updates in meters
@@ -144,10 +145,21 @@ public class GPSTracker extends Service implements LocationListener {
 	public double getLatitude(){
 		if(location != null){
 			latitude = location.getLatitude();
+
 		}
 		
 		// return latitude
 		return latitude;
+	}
+
+	public String getTime(){
+		if(location != null){
+			time = location.getTime()+"";
+
+		}
+
+		// return latitude
+		return time;
 	}
 	
 	/**

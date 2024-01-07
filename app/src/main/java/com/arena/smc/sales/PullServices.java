@@ -5057,11 +5057,100 @@ public class PullServices {
                 }
             });
 
-            new SessionPull().execute();
+            new Get_Outlet_Permission().execute();
         }
 
     }
 
+    //...............................Get outlet Permission........................................
+
+    class Get_Outlet_Permission extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText(" Get Outlet Permission.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.OUTLET_PERMISSION;
+
+				/*if(getPreference("Get_Instrument").equalsIgnoreCase("NO PREFERENCE"))
+				{
+//					String  requestJson = Json_Value.NCP_Collection(getPreference("SO"));
+//					Log.e("Json", "GetDepositBalance: "+requestJson);
+
+				}*/
+
+                String json = Json_Value.ngo_institutes_Json(getPreference("Office_Id"), ngo_ins_update, "1", MAC_Number, getPreference("SO"));
+                RESPONSE = JsonParse.makeServiceCall(url, json);
+
+                Log.e("Outlet_JSON", "GetDepositBalance: "+json+"  "+url+" "+RESPONSE);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+//							JSONObject jsonObj = new JSONObject(RESPONSE);
+
+							/*JSONArray	jsonArray = jsonObj.getJSONArray("instrument");
+							JSONObject b = jsonObj.getJSONObject("instrument");*/
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("res");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data12 = jsonArray.getJSONObject(i);
+
+                                String start_time = data12.getString("start_time");
+                                String end_time = data12.getString("end_time");
+                                String no_of_outlet = data12.getString("no_of_outlet");
+
+                                HashMap<String, String> map2 = new HashMap<String, String>();
+                                map2.put("start_time", start_time);
+                                map2.put("end_time", end_time);
+                                map2.put("no_of_outlet", no_of_outlet);
+
+                                db.InsertTable(map2, "outlet_permission");
+
+
+                                //savePreference("Get_Instrument", "1");
+                            }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+
+                    }
+
+
+            new SessionPull().execute();
+
+        }
+
+    }
     //................................DOCTOR DESIGNATION.........................................
 
     class SessionPull extends AsyncTask<String, String, String> {

@@ -1246,7 +1246,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     if (
                             OldBPSelected_bonus.get(policyId) != null
                                     && OldBPSelected_bonus.get(policyId).get(set) != null
-                                    && OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)) != null
+                                    && checkoldBP(OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)),stockQty)
                                     && (
                                     (
                                             OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)) == null
@@ -1358,6 +1358,27 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         Log.e(TAG, "BPSelected_bonus_OB: " + new Gson().toJson(BPSelected_product));
         Log.e(TAG, "BPSelected_product_OB: " + new Gson().toJson(BPSelected_product));
         Log.e(TAG, "BPSelected_bonus_OB: " + new Gson().toJson(BPBonusProductView));
+
+    }
+
+    private boolean checkoldBP(HashMap<String, String> map, double stockQty) {
+        if (map==null){
+            return false;
+        }
+
+//        Log.e("checkoldBP",map.get("qty")+" "+stockQty);
+//
+//        if (Double.parseDouble(map.get("qty"))==0.00){
+//
+//            return false;
+//        }
+        if (Double.parseDouble(map.get("qty"))<=stockQty){
+
+            return true;
+        }
+
+
+        return true;
 
     }
 

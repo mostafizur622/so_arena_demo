@@ -598,6 +598,8 @@ public class MainActivity extends ParentActivity {
                 {
                     Log.e("request_push_Service", requestJson.get(i).toString());
                     responseMemos= JsonParse.makeServiceCall(url, requestJson.get(i).toString());
+
+                    memoPushHelper.processMemo(responseMemos);
                     Log.e("request_push_Service", responseMemos);
 
                 }
@@ -613,30 +615,6 @@ public class MainActivity extends ParentActivity {
 
 
 
-                    try{
-                        if (responseMemos !=null)
-                        {
-
-                            JSONObject jsonMemo = new JSONObject(responseMemos);
-                            JSONObject jsonObjMemo = jsonMemo.getJSONObject("memo");
-                            Log.e("STATUS_push", jsonObjMemo.getString("status"));
-
-                            if(jsonObjMemo.getString("status").equalsIgnoreCase("1"))
-                            {
-                                //IMPEMENT IN NEXT VERSION
-                                //String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0 AND memo_no='"+memo_no+"'";
-                                String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0";
-                                Log.e("queryMemoUpdte_push", queryMemoUpdte);
-                                db.excQuery(queryMemoUpdte);
-                            }else {
-                                Toast.makeText(MainActivity.this,jsonObjMemo.getString("message"),Toast.LENGTH_LONG).show();
-                            }
-                        }
-                        else
-                        {
-                            Log.e("ServiceHandler", "Couldn't get any data from the url");
-                        }
-                    }catch(Exception e){/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
 
 
             pDialog.dismiss();

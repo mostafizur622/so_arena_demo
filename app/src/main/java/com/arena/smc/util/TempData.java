@@ -15,6 +15,8 @@ public class TempData {
     public static String SO_ID;
     public static String so_id;
     public static String MAC = "";
+
+    public static final String MIN_ORDER_NUMBER = "push_memo_setting";
     public static String JsonResponse = "";
     public static ArrayList<HashMap<String, String>> tempData = new ArrayList<HashMap<String, String>>();
     public static String getSoId = "";

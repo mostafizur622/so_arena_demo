@@ -656,4 +656,245 @@ public class MemoPushHelper extends Helper {
         }
     }
 
+    public void processMemo(String responseMemos) {
+        try {
+
+            if (responseMemos != null) {
+
+                Log.e("responseMemosvalues_", responseMemos);
+
+                JSONObject jsonMemo = new JSONObject(responseMemos);
+                JSONObject jsonObjMemo = jsonMemo.getJSONObject("memo");
+                JSONObject jsonObjDepositt = jsonObjMemo.getJSONObject("deposit_value");
+                JSONObject jsonObjInstruement = jsonObjMemo.getJSONObject("intrument_value");
+                JSONObject jsonObCreditCollection = jsonObjMemo.getJSONObject("credit_collection");
+                JSONObject responsPayment = jsonObjMemo.getJSONObject("payments");
+
+                if (jsonObjMemo.has("update_memo")) {
+
+                    JSONObject data = jsonObjMemo.getJSONObject("update_memo").getJSONObject("Memo");
+                    JSONArray memodetails = data.getJSONArray("memo_details");
+
+
+
+                    String memo_no = data.getString("memo_no");
+
+                    db.excQuery("delete from memos where memo_no="+memo_no);
+                    db.excQuery("delete from memo_details where memo_no="+memo_no);
+
+                    String memo_date = data.getString("memo_date");
+                    String sales_person_id = data.getString("sales_person_id");
+                    String outlet_id = data.getString("outlet_id");
+                    String market_id = data.getString("market_id");
+                    String territory_id = data.getString("territory_id");
+                    String gross_value = data.getString("gross_value");
+                    String adjustment_amount = data.getString("adjustment_amount");
+                    String adjustment_note = data.getString("adjustment_note");
+                    String cash_recieved = data.getString("cash_recieved");
+                    String credit_amount = data.getString("credit_amount");
+                    String latitude = data.getString("latitude");
+                    String longitude = data.getString("longitude");
+                    String action = data.getString("action");
+                    String isDist = data.getString("is_distributor");
+                    String updated_at = data.getString("updated_at");
+                    String from_app = data.getString("from_app");
+                    String total_discount = "";
+                    if (data.has("total_discount")) ;
+                    total_discount = data.getString("total_discount");
+
+
+                    if (!db.GetMemoNO_FromApp(memo_no).equalsIgnoreCase(memo_no)) {
+                        HashMap<String, String> map = new HashMap<String, String>();
+//									map.put("_id", id);
+                        map.put("memo_no", memo_no);
+                        map.put("memo_date", memo_date);
+                        map.put("memo_date_time", updated_at);
+                        map.put("sales_person_id", sales_person_id);
+                        map.put("sales_to", "");
+                        map.put("outlet_id", outlet_id);
+                        map.put("market_id", market_id);
+                        map.put("teritory_id", territory_id);
+                        map.put("gross_value", gross_value);
+                        map.put("cash_received", cash_recieved);
+                        map.put("credit_amount", credit_amount);
+                        map.put("is_active", "1");
+                        map.put("Latitude", latitude);
+                        map.put("Longitude", longitude);
+                        map.put("from_app", from_app);
+                        map.put("for_memo_delete", "1");
+                        map.put("editable", "0");
+                        map.put("isPushed", "1");
+                        map.put("isDistibutor", isDist);
+                        map.put("total_discount", total_discount);
+                        map.put("updated_at", updated_at);
+                        db.InsertTable(map, "memos");
+
+
+                        for (int j = 0; j < memodetails.length(); j++) {
+                            JSONObject D = memodetails.getJSONObject(j);
+
+//										String iD = D.getString("id");
+                            String memo_id = D.getString("memo_id");
+                            String product_id = D.getString("product_id");
+                            String measurement_unit_id = D.getString("measurement_unit_id");
+                            String sales_qty = D.getString("sales_qty");
+                            String price = D.getString("price");
+                            String product_price_id = D.getString("product_price_id");
+                            String bonus_qty = D.getString("bonus_qty");
+                            String offer_id = D.getString("offer_id");
+                            String bonus_product_id = D.getString("bonus_product_id");
+                            String current_inventory_id = D.getString("current_inventory_id");
+                            String bonus_inventory_id = D.getString("bonus_inventory_id");
+                            String product_type_id = D.getString("product_type_id");
+                            String isBonus = D.getString("is_bonus");
+                            String vat = D.getString("vat");
+                            String discount_type = "", policy_type = "", discount_amount = "", Unit_id = "", policy_id = "", selected_set = "", provided_qty
+                                    = "";
+                            ;
+                            if (D.has("discount_type"))
+                                discount_type = D.getString("discount_type");
+                            if (D.has("measurement_unit_id"))
+                                Unit_id = D.getString("measurement_unit_id");
+                            if (D.has("policy_type"))
+                                policy_type = D.getString("policy_type");
+                            if (D.has("discount_amount"))
+                                discount_amount = D.getString("discount_amount");
+                            if (D.has("policy_id"))
+                                policy_id = D.getString("policy_id");
+                            if (D.has("selected_set"))
+                                selected_set = D.getString("selected_set");
+                            if (D.has("provided_qty"))
+                                provided_qty = D.getString("provided_qty");
+//										Log.e("----iD---", iD);
+										/*Log.e("----memo_id---", memo_id);
+										Log.e("----product_id---", product_id);
+										Log.e("measurement_unit_id: ", measurement_unit_id);
+										Log.e("----sales_qty---", sales_qty);
+										Log.e("----price---", price);
+										Log.e("----product_price_id---", product_price_id);
+										Log.e("----bonus_qty---", bonus_qty);
+										Log.e("----offer_id---", offer_id);
+										Log.e("----bonus_product_id---", bonus_product_id);
+										Log.e("----current_inventory_id---", current_inventory_id);
+										Log.e("----bonus_inventory_id---", bonus_inventory_id);
+										Log.e("----product_type_id---", product_type_id);*/
+
+                            String is_bonus = "";
+                            if (price.equalsIgnoreCase(".00") && isBonus.equalsIgnoreCase("0"))
+                                is_bonus = "1";
+                            else
+                                is_bonus = "0";
+
+                            if (D.getString("is_bonus").equalsIgnoreCase("3")) {
+                                is_bonus = "3";
+                            }
+
+                            HashMap<String, String> map1 = new HashMap<String, String>();
+//										map1.put("_id", iD);
+                            map1.put("memo_no", memo_no);
+                            map1.put("current_inventory_id", current_inventory_id);
+                            map1.put("product_id", product_id);
+                            map1.put("product_type", product_type_id);
+                            map1.put("quantity", sales_qty);
+                            map1.put("price", price);
+                            map1.put("bonus_id", "");
+                            map1.put("memo_date", memo_date);
+                            map1.put("vat", vat);
+                            map1.put("is_bonus", is_bonus);
+                            map1.put("discount_type", discount_type);
+                            map1.put("policy_type", policy_type);
+                            map1.put("Unit_id", Unit_id);
+                            map1.put("policy_id", policy_id);
+                            map1.put("discount_amount", discount_amount);
+                            map1.put("updated_at", updated_at);
+                            map1.put("selected_set", selected_set);
+                            map1.put("provided_qty", provided_qty);
+                            db.InsertTable(map1, "memo_details");
+
+
+                        }
+
+
+                    }
+
+
+                }
+
+                if (responsPayment.has("replaced_relation")) {
+
+                    JSONArray jsonObjRelation = responsPayment.getJSONArray("replaced_relation");
+
+                    Log.e("Length:", "" + jsonObjRelation.length());
+
+                    for (int j = 0; j < jsonObjRelation.length(); j++) {
+                        JSONObject c = jsonObjRelation.getJSONObject(j);
+                        String newID = c.getString("new_id");
+                        String previous_id = c.getString("previous_id");
+
+                        Log.e("newID", newID);
+                        Log.e("previous_id", previous_id);
+                        db.update_table_with_id("payments", "payment_temp_id", newID, previous_id);
+                        HashMap<String, String> mapPayments = new HashMap<String, String>();
+                        mapPayments.put("is_pushed", "1");
+                        db.UpdateTable(mapPayments, "payments", "payment_temp_id", newID);
+                    }
+
+                }
+
+                Log.e("STATUS", jsonObjMemo.getString("status"));
+                Log.e("memo_no", jsonObjMemo.getString("memo_no"));
+
+                if (jsonObjDepositt.has("replaced_relation")) {
+                    JSONArray jsonObjRelation1 = jsonObjDepositt.getJSONArray("replaced_relation");
+
+                    Log.e("Length:", "" + jsonObjRelation1.length());
+
+                    for (int k = 0; k < jsonObjRelation1.length(); k++) {
+
+                        JSONObject c = jsonObjRelation1.getJSONObject(k);
+                        String newID = c.getString("new_id");
+                        String previous_id = c.getString("previous_id");
+
+                        Log.e("newID", newID);
+                        Log.e("previous_id", previous_id);
+                        db.update_table_with_id("deposits", "deposit_id", newID, previous_id);
+                        HashMap<String, String> mapDeposit = new HashMap<String, String>();
+                        mapDeposit.put("isPushed", "1");
+                        db.UpdateTable(mapDeposit, "deposits", "deposit_id", newID);
+                    }
+                }
+
+                Log.e("memo_no", jsonObjMemo.getString("memo_no") + " status " + jsonObjMemo.getString("status"));
+                if (jsonObjMemo.getString("status").equalsIgnoreCase("1")) {
+                    //IMPEMENT IN NEXT VERSION
+                    //String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0 AND memo_no='"+memo_no+"'";
+                    String queryMemoUpdte = "UPDATE memos SET isPushed=1,editable=0, for_memo_delete = 1 WHERE isPushed=0 and memo_no='" + jsonObjMemo.getString("memo_no") + "'";
+                    Log.e("queryMemoUpdte", queryMemoUpdte);
+                    db.excQuery(queryMemoUpdte);
+                }
+
+                if (jsonObjInstruement.getString("status").equalsIgnoreCase("1")) {
+                    //IMPEMENT IN NEXT VERSION-----------------------------------------------------------------------
+                    String queryMemoUpdte = "UPDATE instrument_no SET isPushed=1 WHERE isPushed=0 and memo_no='" + jsonObjMemo.getString("memo_no") + "'";
+                    db.excQuery(queryMemoUpdte);
+                    //Log.e("queryMemoUpdte", queryMemoUpdte);
+                    //db.excQuery(queryMemoUpdte);
+                }
+
+                if (jsonObCreditCollection.getString("status").equalsIgnoreCase("1")) {
+                    //IMPEMENT IN NEXT VERSION-----------------------------------------------------------------------
+                    //String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0 AND memo_no='"+memo_no+"'";
+                    String UpdateQuery = "UPDATE credit_collections SET isPushed=1 WHERE isPushed=0 and memo_no='" + jsonObjMemo.getString("memo_no") + "'";
+                    db.excQuery(UpdateQuery);
+                    // db.excQuery(UpdateQuery);
+                }
+
+            } else {
+                Log.e("ServiceHandler", "Couldn't get any data from the url");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            /*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/
+        }
+    }
 }

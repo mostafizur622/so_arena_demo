@@ -801,6 +801,8 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                     responseMemos= JsonParse.makeServiceCall(url, requestJson.get(i).toString());
                     Log.e("request_push_Service", responseMemos);
 
+                    memoPushHelper.processMemo(responseMemos);
+
                 }
 
             } catch (Exception e) {
@@ -812,37 +814,15 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         @Override
         protected void onPostExecute(String file_url) {
 
-
-
-            try{
-                if (responseMemos !=null)
-                {
-
-                    JSONObject jsonMemo = new JSONObject(responseMemos);
-                    JSONObject jsonObjMemo = jsonMemo.getJSONObject("memo");
-                    Log.e("STATUS_push", jsonObjMemo.getString("status"));
-
-                    if(jsonObjMemo.getString("status").equalsIgnoreCase("1"))
-                    {
-                        //IMPEMENT IN NEXT VERSION
-                        //String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0 AND memo_no='"+memo_no+"'";
-                        String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0";
-                        Log.e("queryMemoUpdte_push", queryMemoUpdte);
-                        db.excQuery(queryMemoUpdte);
-                    }else {
-                        Toast.makeText(OutletAccountActivity.this,jsonObjMemo.getString("message"),Toast.LENGTH_LONG).show();
-                    }
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    pDialog.dismiss();
                 }
-                else
-                {
-                    Log.e("ServiceHandler", "Couldn't get any data from the url");
-                }
-            }catch(Exception e){/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+            });
 
 
-            pDialog.dismiss();
 
-            //new AsyncMemo_Table_LOG().execute();
 
         }
 

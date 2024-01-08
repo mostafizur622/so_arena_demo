@@ -1,6 +1,8 @@
 package com.arena.smc.util;
 
 
+import static com.arena.smc.util.TempData.MIN_ORDER_NUMBER;
+
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
@@ -138,7 +140,14 @@ public class ParentActivity extends AppCompatActivity {
 		Cursor count = db.rawQuery("Select count(_id) from memos where isPushed='0'");
 
 		count.moveToFirst();
-		if (count.getInt(0)>=1){
+
+		int push_count = Integer.parseInt(getPreference(MIN_ORDER_NUMBER));
+
+		if (push_count==0){
+			return false;
+		}
+
+		if (count.getInt(0)>=push_count){
 			return true;
 		}
 

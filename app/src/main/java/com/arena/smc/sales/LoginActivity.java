@@ -1,5 +1,7 @@
 package com.arena.smc.sales;
 
+import static com.arena.smc.util.TempData.MIN_ORDER_NUMBER;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
@@ -575,7 +577,7 @@ public class LoginActivity extends ParentActivity {
                                 Loginmsg = c.getString("message");
                                 if (c.getString("status").equalsIgnoreCase("1")) {
 
-
+                                    savePreference(MIN_ORDER_NUMBER,c.getString(MIN_ORDER_NUMBER));
                                     JSONObject obj = c.getJSONObject("User");
                                     String id = obj.getString("id");
                                     String sales_person_id = obj.getString("sales_person_id");

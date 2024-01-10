@@ -343,7 +343,7 @@ public class MemoDetails extends ParentActivity {
 
     private String getOutletCategory(String outletID) {
 
-        Cursor c = db.rawQuery("SELECT outlet_category_id FROM outlets where outlet_id='" + outletID + "'");
+        Cursor c = db.rawQuery("654321'" + outletID + "'");
         c.moveToFirst();
         if (c != null) {
 

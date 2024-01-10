@@ -1675,8 +1675,6 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "memo_no" + " VARCHAR," +
                 "memo_date" + " DATETIME," +
                 "memo_date_time" + " DATETIME," +
-                "memo_create_start_time" + " DATETIME," +
-                "memo_create_end_time" + " DATETIME," +
                 "sales_person_id" + " INTEGER," +
                 "sales_to" + " INTEGER," +
                 "outlet_id" + " VARCHAR," +
@@ -1693,7 +1691,9 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "isPushed" + " INTEGER," +
                 "isDistibutor" + " INTEGER," +
                 "total_discount" + " DOUBLE," +
-                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))," +
+                "memo_create_start_time" + " DATETIME," +
+                "memo_create_end_time" + " DATETIME" +
                 ")";
         db.execSQL(CREATE_MEMOS_TEMP);
 

@@ -2181,6 +2181,7 @@ public class SyncActivity extends ParentActivity {
             ob.put("isDeleted", isDeleted);
             ob.put("delete_time", delete_time);
             ob.put("temp_id", temp_id);
+            Log.e("start_end",start_time+" T "+endTime);
             ob.put(Constants.MEMO_START_TIME, start_time);
             ob.put(Constants.MEMO_END_TIME, endTime);
             ob.put("store_id", StoreId);
@@ -2213,7 +2214,7 @@ public class SyncActivity extends ParentActivity {
             ob.put("memo_details", ChildArray);
             ob1222.put("memo_list", ob);
 
-            Log.e("Memo Json", ob1222.toString());
+            Log.e("deleteMemoJson", ob1222.toString());
             return ob1222;
 
 

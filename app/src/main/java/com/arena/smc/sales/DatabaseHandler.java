@@ -1719,7 +1719,9 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "policy_id" + " INTEGER," +
                 "virtual_product_id" + " INTEGER," +
                 "Unit_id" + " INTEGER," +
-                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))," +
+                "memo_create_start_time" + " DATETIME," +
+                "memo_create_end_time" + " DATETIME" +
                 ")";
         db.execSQL(CREATE_MEMO_DETAILS_TEMP);
 
@@ -1746,7 +1748,9 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "editable" + " INTEGER," +
                 "isPushed" + " INTEGER," +
                 "delete_time" + " DATETIME," +
-                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))," +
+                "memo_create_start_time" + " DATETIME," +
+                "memo_create_end_time" + " DATETIME" +
                 ")";
         db.execSQL(CREATE_DELETE_MEMOS);
 

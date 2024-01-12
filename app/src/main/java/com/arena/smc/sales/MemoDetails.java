@@ -343,7 +343,7 @@ public class MemoDetails extends ParentActivity {
 
     private String getOutletCategory(String outletID) {
 
-        Cursor c = db.rawQuery("654321'" + outletID + "'");
+        Cursor c = db.rawQuery("SELECT outlet_category_id FROM outlets where outlet_id='" + outletID + "'");
         c.moveToFirst();
         if (c != null) {
 
@@ -1301,9 +1301,9 @@ public class MemoDetails extends ParentActivity {
 
         if (c != null && c.getCount() > 0) {
             db.excQuery("INSERT INTO delete_memos (memo_no, memo_date,memo_date_time,sales_person_id,sales_to,outlet_id,market_id,teritory_id,gross_value,cash_received," +
-                    "credit_amount,is_active,Latitude,Longitude,from_app,for_memo_delete,editable,isPushed,delete_time,updated_at) " +
+                    "credit_amount,is_active,Latitude,Longitude,"+Constants.MEMO_START_TIME+","+ Constants.MEMO_START_TIME+",from_app,for_memo_delete,editable,isPushed,delete_time,updated_at) " +
                     "SELECT memo_no, memo_date,memo_date_time,sales_person_id,sales_to,outlet_id,market_id,teritory_id,gross_value,cash_received,credit_amount," +
-                    "is_active,Latitude,Longitude,from_app,for_memo_delete,editable,isPushed, DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME') ,updated_at FROM  " +
+                    "is_active,Latitude,Longitude,"+Constants.MEMO_START_TIME+","+ Constants.MEMO_START_TIME+",from_app,for_memo_delete,editable,isPushed, DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME') ,updated_at FROM  " +
                     " memos WHERE memo_no ='" + TempData.SelectedMemoID + "'");
             db.excQuery("INSERT INTO delete_memo_details (memo_no, current_inventory_id,product_id,product_type,quantity,price,bonus_id,memo_date,is_bonus,delete_time,updated_at)" +
                     "SELECT memo_no, current_inventory_id,product_id,product_type,quantity,price,bonus_id,memo_date,is_bonus, DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME') ,updated_at" +
@@ -1335,6 +1335,8 @@ public class MemoDetails extends ParentActivity {
             map.put("isPushed", "0");
             map.put("delete_time", ParentActivity.getCurrentDateTime24());
             map.put("updated_at", ParentActivity.getCurrentDateTime24());
+            map.put(Constants.MEMO_START_TIME, c.getString(c.getColumnIndex(Constants.MEMO_START_TIME)));
+            map.put(Constants.MEMO_END_TIME, c.getString(c.getColumnIndex(Constants.MEMO_END_TIME)));
             map.put("isDeleted", "1");
 
             long mpid = db.InsertTable(map, "memos_LOG");

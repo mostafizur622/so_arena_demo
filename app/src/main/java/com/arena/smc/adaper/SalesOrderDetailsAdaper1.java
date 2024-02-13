@@ -1390,8 +1390,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     continue;
                 }
             }else {
-                if (Double.parseDouble(minQty) > 0)
-                    bonus_qty = String.valueOf(((Math.floor(Double.parseDouble(Quantity) / Double.parseDouble(minQty))) * Double.parseDouble(bonus_qty))); // Bonus Policy Change nasir vai for Joya 8 s belt
+                if (Double.parseDouble(minQty)>0)
+                    bonus_qty = String.valueOf(((Double.parseDouble(bonus_qty) * Double.parseDouble(Quantity)) / Double.parseDouble(minQty))); // Bonus Policy Change nasir vai for Joya 8 s belt
                 else {
                     bonus_qty = String.valueOf(((Double.parseDouble(bonus_qty) * Double.parseDouble(cart_value)) / Double.parseDouble(min_value))); // Bonus Policy Change nasir vai for Joya 8 s belt
 

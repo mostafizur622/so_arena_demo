@@ -1177,6 +1177,7 @@ public class SyncActivity extends ParentActivity {
                                     db.UpdateTable(mapMarket, "markets", "market_id", newID);
                                     db.update_table_with_id("memos", "market_id", newID, previous_id);
                                     db.update_table_with_id("outlets", "market_id", newID, previous_id);
+                                    db.update_table_with_id("temp_outlets", "market_id", newID, previous_id);
                                     db.update_table_with_id("doctor_visit", "market_id", newID, previous_id);
                                     db.update_table_with_id("ncp_returns", "market_id", newID, previous_id);
                                     db.update_table_with_id("doctor_registration", "market_id", newID, previous_id);

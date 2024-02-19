@@ -245,19 +245,19 @@ public class NCPAdapterForProductReturnDetails extends BaseAdapter {
 //					String query="SELECT sum(quantity) from so_stocks WHERE product_id='"+productID+"' and batch_no='"+batch+"' and expire_date='"+expireDate+"'";
 					double Stockqty = stockmap.get(itemListContent.get(position).get("product_id"));
 
-					if (GivenQuantity > Stockqty){
-
-						Toast.makeText(context,"Stock Limit Exceeded",Toast.LENGTH_LONG).show();
-
-
-						etQuantity.setText(Stockqty+"");
-						//return;
-					}else {
+//					if (GivenQuantity > Stockqty){
+//
+//						Toast.makeText(context,"Stock Limit Exceeded",Toast.LENGTH_LONG).show();
+//
+//
+//						etQuantity.setText(Stockqty+"");
+//						//return;
+//					}else {
 						stockmap.put(itemListContent.get(position).get("product_id"), stockmap.get(itemListContent.get(position).get("product_id"))-GivenQuantity);
 
 						TempData.RerurnProductDetails.get(position).put("quanity", s.toString());
 						itemListContent.get(position).put("quantity", s.toString());
-					}
+					//}
 				//notifyDataSetChanged();
 				}
 			}

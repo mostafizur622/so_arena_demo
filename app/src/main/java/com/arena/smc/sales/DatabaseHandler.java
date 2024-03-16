@@ -107,6 +107,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
 
 
     private static final String TABLE_CLINIC = "clinic";
+    public static final String TABLE_NCP_PRODUCT_REPLACEMENT = "ncp_product_replacement";
     private static final String TABLE_PRODUCTS_TARGET = "products_target";
     private static final String TABLE_OFFER = "offer_type";
     private static final String TABLE_MONTHLY_EFFECTIVE_CALL = "monthly_effective_call";
@@ -119,6 +120,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final String TABLE_INSTRUMENT = "instrument";
     private static final String TABLE_INSTRUMENT_NO = "instrument_no";
     private static final String TABLE_SALES_WEEKS = "sales_weeks";
+    static final String TABLE_NCP_PRICE_AND_VAT = "ncp_price_and_vat";
     private static final String TABLE_POST_DEPOSIT = "deposits";
 
     private static final String TABLE_MEMOS = "memos";
@@ -201,6 +203,17 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(product_price_other_for_slabs_v2);
+
+  //.................................ncp product ncp replacement ...............................................
+
+        String ncp_product_replacement  = "CREATE TABLE IF NOT EXISTS " + TABLE_NCP_PRODUCT_REPLACEMENT + "("
+                + "id" + " INTEGER PRIMARY KEY," +
+                "from_product_id" + " VARCHAR," +
+                "replacement_product_id" + " VARCHAR," +
+                "is_active" + " INT," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(ncp_product_replacement);
 
 
 
@@ -1481,8 +1494,18 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 ")";
         db.execSQL(CREATE_SALES_WEEKS);
 
+  //.................................NCP Price And Vat...........................................
+        String CREATE_NCP_PRICE_AND_VAT = "CREATE TABLE IF NOT EXISTS " + TABLE_NCP_PRICE_AND_VAT + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "product_id" + " INTEGER," +
+                "price" + " DOUBLE," +
+                "vat" + " DOUBLE," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(CREATE_NCP_PRICE_AND_VAT);
 
-        //.................................POST DEPOSIT...........................................
+
+        //.................................PO¬ST DEPOSIT...........................................
         String CREATE_POST_DEPOSIT = "CREATE TABLE IF NOT EXISTS " + TABLE_POST_DEPOSIT + "("
                 + "_id" + " INTEGER PRIMARY KEY," +
                 "deposit_id" + " INTEGER," +

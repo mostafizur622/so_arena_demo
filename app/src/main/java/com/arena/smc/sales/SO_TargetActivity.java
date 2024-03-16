@@ -37,7 +37,6 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.LinearLayout.LayoutParams;
 
-import static com.arena.smc.util.TempData.BPbonus_product;
 
 public class SO_TargetActivity extends ParentActivity implements  OnClickListener{
 

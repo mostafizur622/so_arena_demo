@@ -3,7 +3,10 @@ package com.arena.smc.HelperClass;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.database.Cursor;
+import android.os.Looper;
+import android.os.Message;
 import android.util.Log;
+import android.widget.Toast;
 
 import com.arena.smc.sales.Constants;
 import com.arena.smc.sales.DatabaseHandler;
@@ -15,6 +18,8 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.logging.Handler;
+import java.util.logging.LogRecord;
 
 /******
  **** Created By  TANVIR3488 AT 5/1/24 10:54 PM
@@ -661,8 +666,13 @@ public class MemoPushHelper extends Helper {
 
             if (responseMemos != null) {
 
-                Log.e("responseMemosvalues_", responseMemos);
+                Log.e("responseMemosvalues_", responseMemos+new JSONObject(responseMemos).getJSONObject("memo").getString("message"));
 
+                if (Looper.myLooper() == null)
+                {
+                    Looper.prepare();
+                }
+                Toast.makeText(getContext(),new JSONObject(responseMemos).getJSONObject("memo").getString("message"),Toast.LENGTH_LONG).show();
                 JSONObject jsonMemo = new JSONObject(responseMemos);
                 JSONObject jsonObjMemo = jsonMemo.getJSONObject("memo");
                 JSONObject jsonObjDepositt = jsonObjMemo.getJSONObject("deposit_value");
@@ -892,6 +902,8 @@ public class MemoPushHelper extends Helper {
             } else {
                 Log.e("ServiceHandler", "Couldn't get any data from the url");
             }
+
+
         } catch (Exception e) {
             e.printStackTrace();
             /*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/

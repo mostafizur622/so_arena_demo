@@ -1,10 +1,6 @@
 package com.arena.smc.sales;
 
-import static com.arena.smc.util.TempData.OldBPSelected_bonus;
 
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -1505,15 +1501,17 @@ public class SyncActivity extends ParentActivity {
                                 Log.e("Status:", "No Outlet List");
 
                             }
-                            new OutOfPlanVisit().execute("");
+
                             pDialog.dismiss();
                         }
 
 
                     } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
-
+                    new OutOfPlanVisit().execute("");
                     pDialog.dismiss();
                 }
+
+
             });
 
 

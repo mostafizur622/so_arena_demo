@@ -1372,6 +1372,8 @@ public class PushServices {
 								String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0";
 								Log.e("queryMemoUpdte_push", queryMemoUpdte);
 								db.excQuery(queryMemoUpdte);
+							}else {
+								Toast.makeText(context,jsonObjMemo.getString("message"),Toast.LENGTH_LONG).show();
 							}
 						}
 						else 

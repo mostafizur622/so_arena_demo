@@ -87,6 +87,7 @@ public class URL {
     public String GetTerritoryThana = DOMAIN + "get_territory_thana.json";
     public String GetDepositBalance = DOMAIN + "get_deposit_balance.json";
     public String GetInstrument = DOMAIN + "get_instrument_type.json";
+    public String GET_NCP_VAT_PRICE = DOMAIN + "get_product_vat_price_list.json";
 
     public String Inbox_Designation_Table = DOMAIN + "get_user_groups.json";
     public String General_Notice_Table = DOMAIN + "get_inbox_message.json";
@@ -150,6 +151,7 @@ public class URL {
     public String OUTLET_PERMISSION = DOMAIN + "get_outlet_permission_list.json";
     public String TEMP_OUTLET_STATUS = DOMAIN + "get_temp_outlet_status.json";
     public String GET_PENDING_OUTLET_LIST = DOMAIN + "get_pending_temp_outlet_list.json";
+    public String GET_NCP_REPLACMENT_SETTING =  "http://202.126.123.157/smc_test/api_data192_retrives/get_replace_product_web_setting.json";
 
     public String getPreference(String key) {
 

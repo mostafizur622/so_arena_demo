@@ -1,6 +1,8 @@
 package com.arena.smc.sales;
 
-import static com.arena.smc.util.TempData.MIN_ORDER_NUMBER;
+
+
+
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -8759,6 +8761,162 @@ public class LoginActivity extends ParentActivity {
 							map1.put("instrument_type_id", "1");
 							db.InsertTable(map1, "deposit_balance");
 							savePreference("GetInstrument", "1");*/
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
+           new Get_NCP_Replacement_product().execute();
+
+        }
+
+    }
+    class Get_NCP_Replacement_product extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("NCP Replacement Products.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.GET_NCP_REPLACMENT_SETTING;
+
+                RESPONSE = JsonParse.makeServiceCall(url);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("res");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data12 = jsonArray.getJSONObject(i);
+
+                                String from_product_id = data12.getString("from_product_id");
+                                String replacement_product_id = data12.getString("replacement_product_id");
+                                String is_active = data12.getString("is_active");
+
+                                HashMap<String, String> map2 = new HashMap<String, String>();
+                                map2.put("from_product_id", from_product_id);
+                                map2.put("replacement_product_id", replacement_product_id);
+                                map2.put("is_active", is_active);
+
+
+                                if (!db.checkDuplicate(TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id))
+                                    db.InsertTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT);
+                                else
+                                    db.UpdateTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id);
+
+
+                                //savePreference("Get_Instrument", "1");
+                            }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
+            new Get_NCP_VAT_AND_Price().execute();
+
+        }
+
+    }
+
+
+    class Get_NCP_VAT_AND_Price extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("NCP Price And Vat Loading.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.GET_NCP_VAT_PRICE;
+
+                RESPONSE = JsonParse.makeServiceCall(url);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("res");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data12 = jsonArray.getJSONObject(i);
+
+                                String product_id = data12.getString("product_id");
+                                String price = data12.getString("price");
+                                String vat = data12.getString("vat");
+
+                                HashMap<String, String> map2 = new HashMap<String, String>();
+                                map2.put("product_id", product_id);
+                                map2.put("price", price);
+                                map2.put("vat", vat);
+
+
+                                if (!db.checkDuplicate(DatabaseHandler.TABLE_NCP_PRICE_AND_VAT, "product_id", product_id))
+                                    db.InsertTable(map2, DatabaseHandler.TABLE_NCP_PRICE_AND_VAT);
+                                else
+                                    db.UpdateTable(map2, DatabaseHandler.TABLE_NCP_PRICE_AND_VAT, "product_id", product_id);
+
+
+                                //savePreference("Get_Instrument", "1");
+                            }
+
                         } else {
                             Log.e("ServiceHandler", "Couldn't get any data from the url");
                         }

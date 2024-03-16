@@ -1,9 +1,13 @@
 package com.arena.smc.sales;
 
+import static com.arena.smc.sales.DatabaseHandler.TABLE_NCP_PRICE_AND_VAT;
+import static com.arena.smc.sales.DatabaseHandler.TABLE_NCP_PRODUCT_REPLACEMENT;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.database.Cursor;
@@ -4807,12 +4811,197 @@ public class PullServices {
             });
 
 
-            new DoctorType().execute();
+            new Get_NCP_Replacement_product().execute();
 
         }
 
     }
 
+    class Get_NCP_Replacement_product extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("NCP Replacement Products.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.GET_NCP_REPLACMENT_SETTING;
+
+                RESPONSE = JsonParse.makeServiceCall(url);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            ac.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("res");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data12 = jsonArray.getJSONObject(i);
+
+                                String from_product_id = data12.getString("from_product_id");
+                                String replacement_product_id = data12.getString("replacement_product_id");
+                                String is_active = data12.getString("is_active");
+
+                                HashMap<String, String> map2 = new HashMap<String, String>();
+                                map2.put("from_product_id", from_product_id);
+                                map2.put("replacement_product_id", replacement_product_id);
+                                map2.put("is_active", is_active);
+
+
+                                if (!db.checkDuplicate(TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id))
+                                    db.InsertTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT);
+                                else
+                                    db.UpdateTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id);
+
+
+                                //savePreference("Get_Instrument", "1");
+                            }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
+            new LoginActivity.Get_NCP_VAT_AND_Price().execute();
+
+        }
+
+    }
+    class Get_NCP_VAT_AND_Price extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("NCP Price And Vat Loading.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.GET_NCP_VAT_PRICE;
+
+				/*if(getPreference("Get_Instrument").equalsIgnoreCase("NO PREFERENCE"))
+				{
+//					String  requestJson = Json_Value.NCP_Collection(getPreference("SO"));
+//					Log.e("Json", "GetDepositBalance: "+requestJson);
+
+				}*/
+
+                RESPONSE = JsonParse.makeServiceCall(url);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            ac.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+//							JSONObject jsonObj = new JSONObject(RESPONSE);
+
+							/*JSONArray	jsonArray = jsonObj.getJSONArray("instrument");
+							JSONObject b = jsonObj.getJSONObject("instrument");*/
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("res");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data12 = jsonArray.getJSONObject(i);
+
+                                String product_id = data12.getString("product_id");
+                                String price = data12.getString("price");
+                                String vat = data12.getString("vat");
+
+                                HashMap<String, String> map2 = new HashMap<String, String>();
+                                map2.put("product_id", product_id);
+                                map2.put("price", price);
+                                map2.put("vat", vat);
+
+
+                                if (!db.checkDuplicate(TABLE_NCP_PRICE_AND_VAT, "product_id", product_id))
+                                    db.InsertTable(map2, TABLE_NCP_PRICE_AND_VAT);
+                                else
+                                    db.UpdateTable(map2, TABLE_NCP_PRICE_AND_VAT, "product_id", product_id);
+
+
+                                //savePreference("Get_Instrument", "1");
+                            }
+
+
+							/*Cursor c1=db.rawQuery("SELECT *FROM instrument_type");
+							if(c1.getCount()<=0)
+							{
+								HashMap<String,String> map2= new HashMap<String,String>();
+								map2.put("instrument_type_id", "1");
+								map2.put("instrument_type_name", "Cash");
+								db.InsertTable(map2, "instrument_type");*/
+//							JSONArray	jsonArray = jsonObj.getJSONArray("thana_list");
+//							String balance = b.getString("amount");
+
+							/*Log.e("------","----balance----"+balance);
+							HashMap<String,String> map1= new HashMap<String,String>();
+							map1.put("_id", "1");
+							map1.put("deposit_balance_amount", balance);
+							map1.put("instrument_type_id", "1");
+							db.InsertTable(map1, "deposit_balance");
+							savePreference("GetInstrument", "1");*/
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
+            new DoctorType().execute();
+
+        }
+
+    }
 
     //----------------------------------Bonus-----------------------------------------------
     class GetCurrentStock extends AsyncTask<String, String, String> {

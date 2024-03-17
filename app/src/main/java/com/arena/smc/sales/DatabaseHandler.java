@@ -120,7 +120,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final String TABLE_INSTRUMENT = "instrument";
     private static final String TABLE_INSTRUMENT_NO = "instrument_no";
     private static final String TABLE_SALES_WEEKS = "sales_weeks";
-    static final String TABLE_NCP_PRICE_AND_VAT = "ncp_price_and_vat";
+    public static final String TABLE_NCP_PRICE_AND_VAT = "ncp_price_and_vat";
     private static final String TABLE_POST_DEPOSIT = "deposits";
 
     private static final String TABLE_MEMOS = "memos";
@@ -1602,6 +1602,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "editable" + " INTEGER," +
                 "isPushed" + " INTEGER," +
                 "isDistibutor" + " INTEGER," +
+                "ncp_challan" + " VARCHAR," +
                 "total_discount" + " DOUBLE," +
                 "provided_bonus" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +

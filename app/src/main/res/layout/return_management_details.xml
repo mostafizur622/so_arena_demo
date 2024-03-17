@@ -28,46 +28,128 @@
         <LinearLayout
             android:id="@+id/layoutBg"
             android:layout_width="match_parent"
+			android:weightSum="50"
             android:layout_height="match_parent"
             android:orientation="vertical" >
 
-            <RelativeLayout
-            android:id="@+id/navigation_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" 
-            android:layout_gravity="center_vertical"
-            android:layout_marginBottom="10dp"
-            >
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:orientation="horizontal"
+				android:weightSum="30"
+				android:layout_weight="7"
+				android:layout_height="0dp">
+				<LinearLayout
+					android:id="@+id/navigation_bar"
+					android:layout_width="0dp"
+					android:layout_weight="10"
+					android:orientation="vertical"
+					android:layout_height="wrap_content"
+					android:layout_gravity="center_vertical"
+					android:layout_marginBottom="10dp"
+					>
 
-            <TextView
-                android:id="@+id/txtMonth"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentLeft="true"
-                android:layout_gravity="center_vertical"
-                android:paddingLeft="5dp"
-                android:layout_marginTop="4dp"
-                android:text="Outlet Name: "
-                android:textColor="@color/title_text_color"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-            
-            <TextView
-                android:id="@+id/OutletNameTxt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_toRightOf="@+id/txtMonth"
-                android:layout_gravity="center_vertical"
-                android:paddingLeft="5dp"
-                android:layout_marginTop="4dp"
-                android:text=""
-                android:textColor="@color/title_text_color"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-           
-        </RelativeLayout>
-        
-                        <LinearLayout 
+					<TextView
+						android:id="@+id/txtMonth"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_alignParentLeft="true"
+						android:layout_gravity="center_vertical"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text="Outlet Name: "
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+					<TextView
+						android:id="@+id/OutletNameTxt"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_toRightOf="@+id/txtMonth"
+						android:layout_gravity="center_vertical"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text=""
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+				</LinearLayout>
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_weight="10"
+					android:orientation="vertical"
+					android:layout_height="wrap_content"
+					android:layout_gravity="center_vertical"
+					android:layout_marginBottom="10dp"
+					>
+
+					<TextView
+						android:id="@+id/txtTotalAmount"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_alignParentLeft="true"
+						android:layout_gravity="center_vertical"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text="Total Amount: "
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+					<TextView
+						android:id="@+id/totalAmount"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_toRightOf="@+id/txtTotalAmount"
+						android:layout_gravity="center_vertical"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text=""
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+				</LinearLayout>
+				<LinearLayout
+					android:layout_width="0dp"
+					android:layout_weight="10"
+					android:orientation="vertical"
+					android:layout_height="wrap_content"
+					android:layout_gravity="center_vertical"
+					android:layout_marginBottom="10dp"
+					>
+
+					<TextView
+						android:id="@+id/txtreplacementproduct"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_alignParentLeft="true"
+						android:layout_gravity="center_vertical"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text="Product Name"
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+					<TextView
+						android:id="@+id/replacement_product"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_toRightOf="@+id/txtreplacementproduct"
+						android:layout_gravity="center_vertical"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text=""
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+				</LinearLayout>
+			</LinearLayout>
+
+            <LinearLayout
 	            android:layout_width="match_parent"
 	            android:layout_height="40dp"
 	            android:orientation="horizontal" 
@@ -84,12 +166,12 @@
 	                android:textColor="@color/text_color"
 	                android:paddingLeft="3dp"
 	                android:background="@color/title_bg_color" 
-	                android:layout_weight="35"
+	                android:layout_weight="40"
 	                android:layout_marginLeft="1dp"
 	                android:layout_marginTop="1dp" /> 
 	                 
                 <TextView  
-	                android:text="Quantity" 
+	                android:text="Price"
 	                android:layout_width="0dp"
 	                android:layout_height="match_parent" 
 	                android:gravity="center_vertical|center_horizontal" 
@@ -98,13 +180,13 @@
 	                android:textColor="@color/text_color"
 	                android:paddingLeft="3dp"
 	                android:background="@color/title_bg_color" 
-	                android:layout_weight="30"
+	                android:layout_weight="20"
 	                android:layout_marginLeft="1dp"
 	                android:layout_marginTop="1dp"
 	               />  
 	                 
                 <TextView  
-	                android:text="Provide Quantity" 
+	                android:text="Provide Qty"
 	                android:layout_width="0dp"
 	                android:layout_height="match_parent" 
 	                android:gravity="center_vertical|center_horizontal" 
@@ -113,22 +195,44 @@
 	                android:textColor="@color/text_color"
 	                android:paddingLeft="3dp"
 	                android:background="@color/title_bg_color" 
-	                android:layout_weight="35"
+	                android:layout_weight="20"
 	                android:layout_marginLeft="1dp"
 	                android:layout_marginTop="1dp"
-	                 android:layout_marginRight="1dp" />  
-          
-        	</LinearLayout>
-                        <LinearLayout 
+	                 android:layout_marginRight="1dp" />
+
+				<TextView
+					android:text="Action"
+					android:layout_width="0dp"
+					android:layout_height="match_parent"
+					android:gravity="center_vertical|center_horizontal"
+					android:textSize="12sp"
+					android:textStyle="bold"
+					android:textColor="@color/text_color"
+					android:paddingLeft="3dp"
+					android:background="@color/title_bg_color"
+					android:layout_weight="20"
+					android:layout_marginLeft="1dp"
+					android:layout_marginTop="1dp"
+					android:layout_marginRight="1dp" />
+
+			</LinearLayout>
+
+			<ListView
+				android:id="@+id/list"
+				android:layout_width="match_parent"
+				android:layout_weight="30"
+				android:layout_height="0dp"/>
+
+			<LinearLayout
 	            android:layout_width="match_parent"
-	            android:layout_height="40dp"
+	            android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/_10sdp"
 	            android:orientation="horizontal" 
 	            android:weightSum="100" 
 	            android:background="#cd5216" >
 	            
-                <TextView 
-                    android:id="@+id/ProductNameTxt"
-	                android:text="Product Name" 
+                <Spinner
+                    android:id="@+id/productSp"
 	                android:layout_width="0dp"
 	                android:layout_height="match_parent" 
 	                android:gravity="center_vertical|left" 
@@ -141,7 +245,7 @@
 	                android:layout_marginLeft="1dp"
 	                android:layout_marginTop="1dp" 
 	                android:layout_marginBottom="1dp"> 
-	                </TextView>
+	                </Spinner>
 	                 
                 <LinearLayout  
 	                android:text="Quantity" 
@@ -159,17 +263,17 @@
 	                android:layout_marginBottom="1dp"
 	               >  
 	               
-                    <EditText
-                android:id="@+id/QuantityEd"
-                android:layout_width="80dp"
-                android:layout_height="35dp"
-                android:background="@drawable/bg_et_rounded_orange"
+                    <TextView
+                 android:id="@+id/unitprice"
+                 android:layout_width="80dp"
+                android:layout_height="match_parent"
                 android:inputType="phone"
+				android:textAlignment="center"
                 android:paddingLeft="2dp"
                 android:editable="false"
                 android:focusable="false"
                 android:enabled="false"
-                 />
+				android:gravity="center" />
 	               </LinearLayout>
 	                 
                 <LinearLayout  
@@ -199,6 +303,53 @@
 	                 </LinearLayout>  
           
         	</LinearLayout>
+			<RelativeLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content">
+				<LinearLayout
+					android:layout_width="wrap_content"
+					android:layout_weight="10"
+					android:orientation="vertical"
+					android:layout_height="wrap_content"
+					android:layout_gravity="center_vertical"
+					android:layout_marginBottom="10dp"
+					>
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_alignParentLeft="true"
+						android:layout_gravity="center"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text="Total Amount: "
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+					<TextView
+						android:id="@+id/providedAmount"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_toRightOf="@+id/txtTotalAmount"
+						android:layout_gravity="center"
+						android:paddingLeft="5dp"
+						android:layout_marginTop="4dp"
+						android:text="0.00"
+						android:textColor="@color/title_text_color"
+						android:textSize="14sp"
+						android:textStyle="bold" />
+
+				</LinearLayout>
+				<Button
+					android:id="@+id/add"
+					android:layout_marginTop="@dimen/_10sdp"
+					style="@style/LoginButton"
+					android:layout_alignParentEnd="true"
+					android:text="Add"
+					android:visibility="visible" />
+			</RelativeLayout>
+
               <RelativeLayout
     	        
                 android:id="@+id/layOutletSpinner"

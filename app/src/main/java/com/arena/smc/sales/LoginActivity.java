@@ -4,6 +4,9 @@ package com.arena.smc.sales;
 
 
 
+import static com.arena.smc.sales.DatabaseHandler.TABLE_NCP_PRODUCT_REPLACEMENT;
+import static com.arena.smc.util.TempData.MIN_ORDER_NUMBER;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
@@ -8817,7 +8820,7 @@ public class LoginActivity extends ParentActivity {
                             JSONArray jsonArray = jsonObj.getJSONArray("res");
 
                             for (int i = 0; i < jsonArray.length(); i++) {
-                                JSONObject data12 = jsonArray.getJSONObject(i);
+                                JSONObject data12 = jsonArray.getJSONObject(i).getJSONObject("NcpReturnProduct");
 
                                 String from_product_id = data12.getString("from_product_id");
                                 String replacement_product_id = data12.getString("replacement_product_id");
@@ -8842,6 +8845,7 @@ public class LoginActivity extends ParentActivity {
                             Log.e("ServiceHandler", "Couldn't get any data from the url");
                         }
                     } catch (Exception e) {
+                        Log.e("JSON",e.getMessage());
                     }
                 }
             });

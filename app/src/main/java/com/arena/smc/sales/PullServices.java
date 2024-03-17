@@ -4889,7 +4889,7 @@ public class PullServices {
                 }
             });
 
-            new LoginActivity.Get_NCP_VAT_AND_Price().execute();
+            new Get_NCP_VAT_AND_Price().execute();
 
         }
 

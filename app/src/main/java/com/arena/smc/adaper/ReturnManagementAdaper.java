@@ -128,6 +128,7 @@ public class ReturnManagementAdaper extends BaseAdapter {
 	    final String product_id= mapContent.get("product_id");
 	    final String quantity= mapContent.get("quantity");
 	    final String id= mapContent.get("id");
+	    final String challan_no= mapContent.get("challan_no");
 
 				
 		NameTv.setText(product_name);
@@ -151,6 +152,7 @@ public class ReturnManagementAdaper extends BaseAdapter {
 				idn.putExtra("product_name", product_name);
 				idn.putExtra("quantity", quantity);
 				idn.putExtra("id", id);
+				idn.putExtra("challan_no", challan_no);
 				context.startActivity(idn);
 				((Activity)context).finish();
 				

@@ -2,6 +2,9 @@ package com.arena.smc.sales;
 
 import static android.content.ContentValues.TAG;
 
+import static com.arena.smc.HelperClass.NcpMemoHelper.CREATE_NCP_MEMO_DETAILS_TABLE;
+import static com.arena.smc.HelperClass.NcpMemoHelper.CREATE_NCP_MEMO_TABLE;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -1913,6 +1916,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(policy_Root_product);
+        db.execSQL(CREATE_NCP_MEMO_TABLE);
+        db.execSQL(CREATE_NCP_MEMO_DETAILS_TABLE);
 
         //.................................Policy_product_Option ...........................................
         String policy_product_Option = "CREATE TABLE IF NOT EXISTS " + "policy_product_Option" + "("
@@ -2182,6 +2187,24 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         return insertedID;
         }catch (SQLiteAbortException e){
             Log.e("sqlexp",e.getMessage());
+        }
+        return 0;
+    }
+
+    public long InsertTable(ContentValues contentValues, String TableName) {
+
+        try {
+
+
+            long insertedID = 0;
+
+            SQLiteDatabase db = this.getWritableDatabase();
+            insertedID = db.insert(TableName, null, contentValues);
+            this.close();
+            db.close();
+            return insertedID;
+        }catch (SQLiteAbortException e){
+            Log.e("NEWINSERT",e.getMessage());
         }
         return 0;
     }

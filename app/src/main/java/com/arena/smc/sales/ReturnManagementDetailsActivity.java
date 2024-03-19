@@ -1,12 +1,14 @@
 package com.arena.smc.sales;
 
 import static com.arena.smc.sales.MemoDetails.getProductName;
+import static com.arena.smc.util.TempData.discountmap;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
@@ -29,6 +31,9 @@ import android.widget.TextView;
 import android.widget.LinearLayout.LayoutParams;
 import android.widget.Toast;
 
+import com.arena.smc.HelperClass.Model.NcpMemo;
+import com.arena.smc.HelperClass.Model.NcpMemoDetails;
+import com.arena.smc.HelperClass.NcpMemoHelper;
 import com.arena.smc.adaper.AdapterNcpReplacementList;
 import com.arena.smc.adaper.MarketReturnProductDetailsAdaper;
 import com.arena.smc.adaper.SalesOrderDetailsAdaper1;
@@ -40,19 +45,19 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 	MarketReturnProductDetailsAdaper Adapter;
 	ListView list_add_vehicle_details;
-	
+
 	private Button btnBack, btnHome;
 	TextView HeaderTitleTv, CodeNoTv;
 	Button SubmitBtn,add;
-	
+
 	ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
-	
-	String OutletName = "", Quantity = "", ProductName="", ProvideQuantity, OutletId,ProductId="",id="",challan_no="";
+
+	String OutletName = "", Quantity = "", vat="0.00",memo_no="",ProductName="", ProvideQuantity, OutletId,ProductId="",id="",challan_no="";
 	TextView OutletNameTxt, replacement_product,totalAmount,unitprice,providedAmount;
 
 	Spinner productSp;
 	EditText QuantityEd, ProvideQuantityEd;
-	
+
 	DatabaseHandler db;
 
 	int spPosition = 0;
@@ -72,7 +77,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		super.onCreate(savedInstanceState);
 		requestWindowFeature(Window.FEATURE_NO_TITLE);
 		setContentView(R.layout.return_management_details);
-		
+		 memo_no = getMemoNo();
 		db=new DatabaseHandler(this);
 		TextView txtUser=(TextView)findViewById(R.id.txtUser);
 		txtUser.setText(getPreference("UserName"));
@@ -96,10 +101,10 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 
 		LinearLayout layout = (LinearLayout)findViewById(R.id.layoutBg);
-		LayoutParams params = new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);            
-		params.setMargins(width, 0, width, 0); 
+		LayoutParams params = new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT);
+		params.setMargins(width, 0, width, 0);
 		layout.setLayoutParams(params);
-		
+
 		list_add_vehicle_details = (ListView)findViewById(R.id.list_add_vehicle_details);
 		HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
 		CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
@@ -112,7 +117,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		productSp = (Spinner) findViewById(R.id.productSp);
 		HeaderTitleTv.setText("Issue Replacement to Outlet");
 		CodeNoTv.setText(getPreference("SO"));
-		
+
 		initiateButtons(btnBack, R.id.btn_back);
 		initiateButtons(btnHome, R.id.btn_home);
 
@@ -120,17 +125,17 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		totalAmount.setText(String.valueOf(getProductPrice(ProductId)*Double.parseDouble(Quantity)));
 		OutletNameTxt = (TextView)findViewById(R.id.OutletNameTxt);
 
-		
+
 		QuantityEd = (EditText)findViewById(R.id.QuantityEd);
 		ProvideQuantityEd = (EditText)findViewById(R.id.ProvideQuantityEd);
 
 
-		
+
 		OutletNameTxt.setText(OutletName);
 
 		//QuantityEd.setText(Quantity);
-		
-		
+
+
 		 quantity = Double.parseDouble(Quantity);
 
 
@@ -151,19 +156,19 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 //		}
 
 		availQuantity = getVanStock(ProductId);
-		
+
 		ProvideQuantityEd.addTextChangedListener(new TextWatcher() {
-			
+
 			@Override
 			public void onTextChanged(CharSequence s, int start, int before, int count) {
 				// TODO Auto-generated method stub
 			}
-			
+
 			@Override
 			public void beforeTextChanged(CharSequence s, int start, int count,
 					int after) {
 			}
-			
+
 			@Override
 			public void afterTextChanged(Editable s) {
 				if(s.toString().length()>=1)
@@ -183,10 +188,15 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 			@Override
 			public void onClick(View view) {
 
+				if (prodvitQuantity<1){
+					Toast.makeText(ReturnManagementDetailsActivity.this,"Please Input Product Quantity",Toast.LENGTH_LONG).show();
+					return;
+				}
 				HashMap<String,String> map = new HashMap<>();
 				map.put("product_name",product_name.get(spPosition));
 				map.put("product_id",product_id.get(spPosition));
 				map.put("qty",prodvitQuantity+"");
+				map.put("vat",vat+"");
 				map.put("price",unitprice.getText().toString()+"");
 
 				Log.e("map",map.toString());
@@ -213,7 +223,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		});
 		SubmitBtn = (Button)findViewById(R.id.SubnitForReturnMangamentButton);
 		SubmitBtn.setOnClickListener(new OnClickListener() {
-			
+
 			@Override
 			public void onClick(View v) {
 				// TODO Auto-generated method stub
@@ -223,128 +233,197 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 				Double require_amount = Double.parseDouble(totalAmount.getText().toString().trim());
 
 				double qty = provided_amount/getProductPrice(ProductId);
-				if(provided_amount<=require_amount)
+				ArrayList<HashMap<String, String>> data = adapterNcpReplacementList.getData();
+				if(provided_amount<=require_amount && data.size()>0)
 				{
+					createMemo();
 					db.excQuery("UPDATE ncp_stocks SET isStored = '0', quantity=quantity-"+qty+" WHERE product_id="+ProductId);
 					db.excQuery("UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
 					Log.e("---",""+"UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
 
-					createMemo();
-					
+
+
 					Toast.makeText(getApplicationContext(), "Successfully return to outlet!", Toast.LENGTH_LONG).show();
 					Intent idn = new Intent(ReturnManagementDetailsActivity.this, ReturnManagementActivity.class);
 					startActivity(idn);
 					finish();
-			
+
 
 				}
 				else
 				{
 					Toast.makeText(getApplicationContext(), "Check your provided quantity!", Toast.LENGTH_LONG).show();
 				}
-				
-				
-			
-			
+
+
+
+
 			}
 		});
-		
-		
+
+
 //		ProductDisplayListView();
 	}
 
 	private void createMemo() {
+		ArrayList<HashMap<String, String>> data = adapterNcpReplacementList.getData();
+		if (data.size()>0) {
 
+			NcpMemoHelper ncpMemoHelper = new NcpMemoHelper(db, this);
 
+			Double total_vat = 0.00;
+			for (int i = 0; i < data.size(); i++) {
+				HashMap<String, String> map = data.get(i);
+				total_vat+=calculateVat( map.get("price"), map.get("vat"),map.get("qty"),map.get("product_id"));
 
-	}
+				ncpMemoHelper.CreateNcpMemoDetails(new NcpMemoDetails(memo_no, map.get("product_id"), map.get("vat"), map.get("price"), map.get("qty")));
+			}
 
+			ncpMemoHelper.CreateNcpMemo(new NcpMemo(memo_no, OutletId, "", challan_no, getCurrentDateTime(), providedAmount.getText().toString().trim(), getCurrentDate(),"0",total_vat.toString()));
+		}else {
 
-	public void Memo() {
-
-
-
-
-
-
-		final Calendar c = Calendar.getInstance();
-	 int	year1 = c.get(Calendar.YEAR);
-	 int	month1 = c.get(Calendar.MONTH);
-	 int	day1 = c.get(Calendar.DAY_OF_MONTH);
-
-		String day = "", month = "", year;
-
-
-		String year_ = String.valueOf(year1);
-		year = year_.substring(2, 4);
-
-
-		if (day1 < 10)
-			day = "0" + String.valueOf(day1);
-		else
-			day = String.valueOf(day1);
-		if (month1 + 1 < 10)
-			month = "0" + String.valueOf(month1 + 1);
-		else
-			month = String.valueOf(month1 + 1);
-	String	date = year1 + "-" + month + "-" + day;
-
-
-	 String	memoNo = getPreference("SO") + year + day + month + getCurrentTime24ForMemo();
-
-
-
-		String lat = "", lng = "";
-		GPSTracker gps = new GPSTracker(ReturnManagementDetailsActivity.this);
-		double latitude = gps.getLatitude();
-		double longitude = gps.getLongitude();
-
-		lat = String.valueOf(latitude);
-		lng = String.valueOf(longitude);
-
-		Log.e("lat: ", "" + lat);
-		Log.e("lng: ", "" + lng);
-
-
-		double paid_amount = Double.parseDouble(providedAmount.getText().toString());
-		HashMap<String, String> map1 = new HashMap<String, String>();
-		map1.put("memo_no", memoNo);
-		map1.put("memo_date", getCurrentDate());
-//		map1.put("memo_date", date);
-		map1.put("memo_date_time", getCurrentDateTime());
-		map1.put("sales_person_id", getPreference("SO"));
-		map1.put("sales_to", "0");
-		map1.put("outlet_id", TempData.OutletID);
-		map1.put("market_id", TempData.MarketID);
-		map1.put("teritory_id", db.SingleTerritoryId("1"));
-		map1.put("gross_value", paid_amount+"");
-		map1.put("cash_received", paid_amount+"");
-		map1.put("credit_amount","0");
-		map1.put("is_active", "1");
-		map1.put("Latitude", lat);
-		map1.put("Longitude", lng);
-		String outlate = "0";
-		if (TempData.OutletCatagoryID.equalsIgnoreCase("17")) {
-			outlate = "1";
-		} else if (TempData.OutletCatagoryID.equalsIgnoreCase("23")) {
-			outlate = "2";
+			Toast.makeText(this,"Please Select Product First",Toast.LENGTH_LONG).show();
 		}
-		map1.put("isDistibutor", outlate);
-		map1.put("from_app", FromApp);
-		map1.put("for_memo_delete", for_memo_delete);
-		map1.put("editable", editableAllow);
-		map1.put("isPushed", "0");
-		map1.put(Constants.MEMO_START_TIME, getPreference(Constants.MEMO_START_TIME));
-		map1.put(Constants.MEMO_END_TIME, getCurrentDateTime());
-		map1.put("provided_bonus", SalesOrderDetailsAdaper1.not_bonus+"");
-		map1.put("total_discount", total_discount.getText().toString().trim());
 
-		db.InsertTable(map1, "memos");
+	}
 
+
+	private Double calculateVat(String general_price, String vatvalue, String quantity, String product_id) {
+		String vatval = "";
+		if (vatvalue.equals("null")) {
+			vatval = "0.00";
+		} else {
+			vatval = vatvalue;
+		}
+
+		Double vatvalues = Double.parseDouble(vatval);
+		vatvalues = vatvalues + 100;
+
+
+		Double product_price = Double.parseDouble(general_price);
+		if (discountmap.get(product_id) != null) {
+			Log.e("product_priceb" + product_id, product_price + "");
+			product_price = product_price - Double.parseDouble(discountmap.get(product_id));
+			Log.e("product_pricea" + product_id, product_price + "");
+		}
+		Double vatprice = product_price - product_price * 100 / vatvalues;
+		Double totalvat = vatprice * Double.parseDouble(quantity);
+		return totalvat;
+	}
+
+
+	@SuppressLint("LongLogTag")
+	public void UpdateVan(String product_id, String quantity) {
+		String checkAmount = "SELECT quantity,current_inventory_id,batch_no,expire_date,_id FROM van_stocks WHERE product_id= " + product_id + " AND so_id=" + getPreference("SO") + " AND quantity > 0 Order By  expire_date";
+		Log.e("checkAmount1", checkAmount + "  " + quantity);
+		Cursor cursor = db.rawQuery(checkAmount);
+		double SellQuantity = Double.parseDouble(quantity);
+
+		if (cursor != null) {
+			if (cursor.moveToFirst()) {
+				do {
+					String inventoryID = cursor.getString(1);
+					Log.e("Stock Amount1:", cursor.getString(0));
+					Log.e("Inventory ID1:", cursor.getString(1));
+					TempData.CurrentInventoryID = cursor.getString(1);
+					double StrockQuantity = Double.parseDouble(cursor.getString(0));
+					int _id = Integer.parseInt(cursor.getString(4));
+
+
+					//------------------bappy------
+					// int current_inventory_id = Integer.parseInt(cursor.getString(1));
+					String quantity_value = cursor.getString(0);
+					String batch_no = cursor.getString(2);
+					String expire_date = cursor.getString(3);
+					Log.e("MemoExp", TempData.CurrentInventoryID + "->" + product_id + "->" + quantity_value + "->" + batch_no + "->" + expire_date);
+					double consumedQuantity = 0.0;
+
+					if (SellQuantity != 0) {
+						String UpdateQunatity = "";
+						if (StrockQuantity >= SellQuantity) {
+							UpdateQunatity = String.valueOf(StrockQuantity - SellQuantity);
+							consumedQuantity = SellQuantity;
+							SellQuantity = 0;
+							Log.e("updateqtyoldinconditionif", StrockQuantity + " SellQuantity  " + SellQuantity + " product_id  " + product_id + "UpdateQunatity " + UpdateQunatity + "   consumedQuantity" + consumedQuantity);
+						} else {
+							UpdateQunatity = String.valueOf("0");
+							SellQuantity = SellQuantity - StrockQuantity;
+							consumedQuantity = StrockQuantity;
+							Log.e("updateqtyoldinconditionelse", StrockQuantity + " SellQuantity  " + SellQuantity + " product_id  " + product_id + "UpdateQunatity " + UpdateQunatity + "   consumedQuantity" + consumedQuantity);
+						}
+
+						//------------------bappy------
+						MemoDetailsBatchExp(TempData.CurrentInventoryID, product_id, "" + consumedQuantity, batch_no, expire_date);
+						Log.e("updateqtyold", StrockQuantity + " SellQuantity  " + quantity + " product_id  " + product_id + "UpdateQunatity " + UpdateQunatity);
+
+						UpdateQunatity = ParentActivity.UpdateVanQuntityMinus(consumedQuantity, StrockQuantity, product_id, db);
+
+						String update = "UPDATE van_stocks SET quantity=" + UpdateQunatity + " WHERE product_id=" + product_id + " AND so_id=" + getPreference("SO") + " AND current_inventory_id='" + inventoryID + "' AND _id=" + _id;
+						Log.e("update", update);
+						db.excQuery(update);
+					}
+
+				} while (cursor.moveToNext());
+			}
+		}
+		Cursor cursor1 = db.rawQuery(checkAmount);
+
+		if (cursor1 != null) {
+			if (cursor1.moveToFirst()) {
+				do {
+					Log.e("Current Stock:", cursor1.getString(0));
+
+				} while (cursor1.moveToNext());
+			}
+		}
+
+
+	}
+
+	public void MemoDetailsBatchExp(String current_inventory_id, String product_id, String qunatity, String batch_no, String expire_date) {
+
+
+		Log.e("CurrentInventoryID", TempData.CurrentInventoryID);
+		HashMap<String, String> map = new HashMap<String, String>();
+		map.put("memo_no", memo_no);
+		map.put("current_inventory_id", current_inventory_id);
+		map.put("product_id", product_id);
+		map.put("quantity", qunatity + "");
+		map.put("batch_no", batch_no);
+		map.put("expire_date", expire_date);
+		db.InsertTable(map, "memo_details_batch_exp");
 
 
 
 	}
+
+	private String getMemoNo(){
+	final Calendar c = Calendar.getInstance();
+	int year1 = c.get(Calendar.YEAR);
+		int month1 = c.get(Calendar.MONTH);
+		int day1 = c.get(Calendar.DAY_OF_MONTH);
+
+	String day = "", month = "", year;
+
+
+	String year_ = String.valueOf(year1);
+	year = year_.substring(2, 4);
+
+
+        if (day1 < 10)
+	day = "0" + String.valueOf(day1);
+        else
+	day = String.valueOf(day1);
+        if (month1 + 1 < 10)
+	month = "0" + String.valueOf(month1 + 1);
+        else
+	month = String.valueOf(month1 + 1);
+	String date = year1 + "-" + month + "-" + day;
+
+	return  "NCP"+getPreference("SO") + year + day + month + getCurrentTime24ForMemo();
+	}
+
+
 
 	private boolean checkAndSave(HashMap<String, String> map) {
 
@@ -454,6 +533,8 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 			Log.e("Price_Query",price+""+(c.getString(0)!=null));
 			if (!c.getString(0).equalsIgnoreCase("null"))
 			price=c.getDouble(0);
+			if (!c.getString(1).equalsIgnoreCase("null"))
+				vat=c.getString(1);
 		}
 		Log.e("Price_Query",price+"");
 		return price;

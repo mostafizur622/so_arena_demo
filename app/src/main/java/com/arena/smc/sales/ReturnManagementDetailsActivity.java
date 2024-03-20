@@ -198,7 +198,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 				map.put("qty",prodvitQuantity+"");
 				map.put("vat",vat+"");
 				map.put("price",unitprice.getText().toString()+"");
-
+				availQuantity-=prodvitQuantity;
 				Log.e("map",map.toString());
 
 				Double totaamount = Double.parseDouble(providedAmount.getText().toString())+(prodvitQuantity*Double.parseDouble(unitprice.getText().toString()));
@@ -275,7 +275,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 			for (int i = 0; i < data.size(); i++) {
 				HashMap<String, String> map = data.get(i);
 				total_vat+=calculateVat( map.get("price"), map.get("vat"),map.get("qty"),map.get("product_id"));
-
+				UpdateVan(map.get("product_id"),map.get("qty"));
 				ncpMemoHelper.CreateNcpMemoDetails(new NcpMemoDetails(memo_no, map.get("product_id"), map.get("vat"), map.get("price"), map.get("qty")));
 			}
 
@@ -488,7 +488,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 	private Double getVanStock(String productId) {
 
 		Double qty = 10.00;
-		Cursor c =db.rawQuery("select quantity from van_stocks where product_id='"+productId+"'");
+		Cursor c =db.rawQuery("select SUM(quantity) from van_stocks where product_id='"+productId+"'");
 
 
 		c.moveToFirst();

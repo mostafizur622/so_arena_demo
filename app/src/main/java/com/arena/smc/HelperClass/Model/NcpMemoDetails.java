@@ -19,6 +19,7 @@ public class NcpMemoDetails {
     private String vat;
     private String price;
     private String quantity;
+    private String product_name;
 
 
     public NcpMemoDetails(String ncp_memo_no, String product_id, String vat, String price, String quantity) {
@@ -27,6 +28,34 @@ public class NcpMemoDetails {
         this.vat = vat;
         this.price = price;
         this.quantity = quantity;
+    }
+
+
+    public String getProduct_name() {
+        return product_name;
+    }
+
+
+    public String getTotalPrice() {
+
+        double price=0.00;
+        double qty=0.00;
+
+        try {
+            price = Double.parseDouble(this.price);
+            qty = Double.parseDouble(this.quantity);
+
+            return String.valueOf(price*qty);
+        }catch (Exception e){
+
+            return "0.00";
+        }
+
+
+    }
+
+    public void setProduct_name(String product_name) {
+        this.product_name = product_name;
     }
 
     public String getNcp_memo_no() {

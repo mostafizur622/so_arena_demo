@@ -331,7 +331,7 @@ public class ReturnManagementActivity extends ParentActivity implements  OnClick
 		 
 		Log.e("****************", "&&&&=====++++++++++++++++==&&&&"+OutletID);
 		ItemListFromDB.clear();
-		
+
 		Cursor c = db.rawQuery("SELECT NR.outlet_id, O.outlet_name, NR.product_id, P.product_name, NR.quantity, NR._id, NR.challan_no FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) LEFT JOIN outlets O ON(NR.outlet_id=O.outlet_id) where NR.outlet_id="+"'"+outletId+"' AND  NR.quantity>0");
 		if (c != null) {
 			if (c.moveToFirst()) {
@@ -345,11 +345,8 @@ public class ReturnManagementActivity extends ParentActivity implements  OnClick
 					String quantity = c.getString(4);
 					String id = c.getString(5);
 					String challan_no = c.getString(6);
-					Log.e("****************", "&&&&==============HHHHHHHHhh"+outlet_id);
-					Log.e("****************", "&&&&==============HHHHHHHHhh"+outlet_name);
-					Log.e("****************", "&&&&==============HHHHHHHHhh"+product_name);
-					Log.e("****************", "&&&&==============HHHHHHHHhh"+quantity);
-					Log.e("****************", "&&&&==============HHHHHidHHHhh"+id);
+
+					Log.e("TTT****************", "&&&&==============HHHHHidHHHhh"+challan_no);
 
 					Log.e("QUANTITY: ", "....."+quantity);
 					
@@ -393,7 +390,7 @@ public class ReturnManagementActivity extends ParentActivity implements  OnClick
 		ItemListFromDB.clear();
 		
 //		Cursor c = LoginActivity.myDB.rawQuery("SELECT * FROM product_market_table where outlet_id="+"'"+FiscalYearID+"'"+"and so_id="+"'"+getPreference("SO")+"'", null);
-		Cursor c = db.rawQuery("SELECT NR.outlet_id, O.outlet_name, NR.product_id,P.product_name,NR.quantity, NR._id FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) LEFT JOIN outlets O ON(NR.outlet_id=O.outlet_id) WHERE NR.quantity>0");
+		Cursor c = db.rawQuery("SELECT NR.outlet_id, O.outlet_name, NR.product_id,P.product_name,NR.quantity, NR._id, NR.challan_no FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) LEFT JOIN outlets O ON(NR.outlet_id=O.outlet_id) WHERE NR.quantity>0");
 		if (c != null) {
 			if (c.moveToFirst()) {
 				do {
@@ -406,6 +403,7 @@ public class ReturnManagementActivity extends ParentActivity implements  OnClick
 					String product_name = c.getString(3);
 					String quantity = c.getString(4);
 					String id = c.getString(5);
+					String challan_no = c.getString(6);
 
 					Log.e("****************", "&&&&==============HHHHHHHHhh"+outlet_id);
 					Log.e("****************", "&&&&==============HHHHHHHHhh"+outlet_name);
@@ -426,7 +424,8 @@ public class ReturnManagementActivity extends ParentActivity implements  OnClick
 					product_list_map.put("product_name",product_name);
 					product_list_map.put("quantity",quantity);
 					product_list_map.put("id",id);
-					
+					product_list_map.put("challan_no",challan_no);
+
 					ItemListFromDB.add(product_list_map);
 					 }
 					/*ProductID.add(product_id);

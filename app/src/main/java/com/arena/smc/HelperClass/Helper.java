@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.preference.PreferenceManager;
 import android.util.Log;
 
+import com.arena.print.BaseApplication;
 import com.arena.smc.sales.DatabaseHandler;
 
 /******
@@ -50,6 +51,44 @@ public class Helper {
 
     }
 
+    public String getOutlet_name(String outlet_id) {
+        String outletName="";
+        String outletNameQ= "SELECT outlet_name FROM outlets WHERE outlet_id='"+outlet_id+"'";
+        Cursor cursor=db.rawQuery(outletNameQ);
+        if(cursor!=null)
+        {
+            if(cursor.moveToFirst())
+            {
+                do{
+                    Log.e("MEEEEEEEOOOOOOOO:", cursor.getString(0));
+                    outletName=cursor.getString(0);
+                }while(cursor.moveToNext());
+            }
+            cursor.close();
+        }
+
+        return outletName;
+    }
+    public  String getProductName(String product_id) {
+        DatabaseHandler db = new DatabaseHandler(BaseApplication.context);
+        String product_name ="";
+        String query = "SELECT CASE \n" +
+                "WHEN p.is_virtual==1 \n" +
+                "THEN (SELECT product_name from products WHERE product_id = p.parent_id) \n" +
+                "ELSE p.product_name end as product_name from products as p  WHERE  product_id='" + product_id + "'";
+        Cursor c1 = db.rawQuery(query);
+        Log.e("query_product_name",query);
+        if (c1 != null) {
+            if (c1.moveToFirst()) {
+                do {
+                    product_name = c1.getString(0);
+
+                } while (c1.moveToNext());
+            }
+
+        }
+        return product_name;
+    }
     public  String roundTwoDecimals(double d)
     {
 

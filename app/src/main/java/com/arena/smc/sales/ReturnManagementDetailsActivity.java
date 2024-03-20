@@ -91,7 +91,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		challan_no = b.getString("challan_no");
 		id = b.getString("id");
 
-		Log.e("--++---","--id-+++--"+id);
+		Log.e("--++---","--id-+++--"+id+" "+challan_no);
 
 
 		DisplayMetrics dm = new DisplayMetrics();

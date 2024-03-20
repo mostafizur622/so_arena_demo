@@ -7,6 +7,7 @@ import com.google.gson.JsonObject;
 
 import org.json.JSONObject;
 
+import java.io.Serializable;
 import java.lang.reflect.Field;
 
 /******
@@ -14,7 +15,7 @@ import java.lang.reflect.Field;
  ******/
 
 
-public class NcpMemo {
+public class NcpMemo implements Serializable {
 
     private String ncp_memo_no;
     private String outlet_id;
@@ -25,6 +26,7 @@ public class NcpMemo {
     private String date;
     private String total_vat;
     private String is_pushed;
+    private String outlet_name;
 
     public NcpMemo(String ncp_memo_no, String outlet_id, String market_id, String challan_no, String memo_create_date_time , String gross_value,String date,String is_pushed,String total_vat) {
         this.ncp_memo_no = ncp_memo_no;
@@ -38,6 +40,38 @@ public class NcpMemo {
         this.total_vat = total_vat;
     }
 
+
+    public String getOutlet_name() {
+        return outlet_name;
+    }
+
+    public void setOutlet_name(String outlet_name) {
+        this.outlet_name = outlet_name;
+    }
+
+    public String getDate() {
+        return date;
+    }
+
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public String getTotal_vat() {
+        return total_vat;
+    }
+
+    public void setTotal_vat(String total_vat) {
+        this.total_vat = total_vat;
+    }
+
+    public String getIs_pushed() {
+        return is_pushed;
+    }
+
+    public void setIs_pushed(String is_pushed) {
+        this.is_pushed = is_pushed;
+    }
 
     public String getNcp_memo_no() {
         return ncp_memo_no;

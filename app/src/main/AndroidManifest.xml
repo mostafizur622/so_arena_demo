@@ -57,6 +57,12 @@
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:usesCleartextTraffic="true">
         <activity
+            android:name="com.arena.smc.adaper.NcpMemoDetails"
+            android:exported="false" />
+        <activity
+            android:name=".NcpMemoActivity"
+            android:exported="false" />
+        <activity
             android:name=".PendingOutlet"
             android:exported="false" />
         <activity

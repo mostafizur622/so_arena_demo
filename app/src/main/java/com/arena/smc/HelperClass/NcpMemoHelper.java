@@ -75,10 +75,14 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
 
 
     @SuppressLint("Range")
-    public ArrayList<NcpMemo> getMemos(String start_date,String end_date){
+    public ArrayList<NcpMemo> getMemos(String start_date,String end_date,String outletid ){
         ArrayList<NcpMemo> list = new ArrayList<>();
 
-      Cursor c = db.rawQuery("select * from "+TABLE_NAME_NCP_MEMO+" where date<='"+start_date+"' and date>='"+end_date+"'");
+        String query  = "select * from "+TABLE_NAME_NCP_MEMO+" where date<='"+start_date+"' and date>='"+end_date+"'";
+        if (!outletid.equalsIgnoreCase("0")){
+            query +=" outlet_id='"+outletid+"'";
+        }
+      Cursor c = db.rawQuery(query);
 
       c.moveToFirst();
       if (c.getCount()>0 && c!=null){
@@ -93,8 +97,9 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
                String date= c.getString(c.getColumnIndex("date"));
                String is_pushed= c.getString(c.getColumnIndex("is_pushed"));
                String total_vat= c.getString(c.getColumnIndex("total_vat"));
-
-               list.add(new NcpMemo(ncp_memo_no,outlet_id,market_id,challan_no,memo_create_date_time,gross_value,date,is_pushed,total_vat));
+               NcpMemo nm = new NcpMemo(ncp_memo_no,outlet_id,market_id,challan_no,memo_create_date_time,gross_value,date,is_pushed,total_vat);
+               nm.setOutlet_name(getOutlet_name(outlet_id));
+               list.add(nm);
 
 
           }while (c.moveToNext());
@@ -120,8 +125,9 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
                 String price= c.getString(c.getColumnIndex("price"));
                 String quantity= c.getString(c.getColumnIndex("quantity"));
 
-
-                list.add(new NcpMemoDetails(ncp_memo_no,product_id,vat,price,quantity));
+                NcpMemoDetails ncpMemoDetails = new NcpMemoDetails(ncp_memo_no,product_id,vat,price,quantity);
+                ncpMemoDetails.setProduct_name(getProductName(product_id));
+                list.add(ncpMemoDetails);
 
             }while (c.moveToNext());
 
@@ -132,9 +138,9 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
     }
 
     @SuppressLint("Range")
-    public JSONArray generatePushJson(){
+    public JSONObject generatePushJson(){
         JSONArray mainarray = new JSONArray();
-
+        JSONObject rtobj = new JSONObject();
         Cursor c = db.rawQuery("select * from "+TABLE_NAME_NCP_MEMO+" where is_pushed=0");
 
         c.moveToFirst();
@@ -172,7 +178,19 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
 
 
         }
-        return mainarray;
+
+
+        try {
+            rtobj.put("so_id",getSo());
+
+        rtobj.put("mac",getMacNumber());
+        rtobj.put("territory_id",getTerotoryID());
+        rtobj.put("ncp_memo",mainarray);
+
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        return rtobj;
     }
 
 

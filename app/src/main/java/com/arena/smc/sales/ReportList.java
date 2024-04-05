@@ -24,7 +24,7 @@ import java.util.List;
 public class ReportList extends ParentActivity implements OnClickListener, OnItemClickListener {
 
 	public static final String[] titles = new String[] { "Sales report",
-		"Bonus party report","Gift item issue report","Product wise sales report","Product wise sales Bonus report","Product wise Chalan report","Outlet Visit report","Product wise Memo Search","Ncp Memo Report"};
+		"Bonus party report","Gift item issue report","Product wise sales report","Product wise sales Bonus report","Product wise Chalan report","Outlet Visit report","Product wise Memo Search"};
 
 	public static final Integer[] images = { R.drawable.ic_launcher, R.drawable.ic_launcher, R.drawable.ic_launcher, R.drawable.ic_launcher, R.drawable.ic_launcher, R.drawable.ic_launcher,
 			R.drawable.ic_launcher,R.drawable.ic_launcher,R.drawable.ic_launcher};
@@ -195,11 +195,7 @@ public class ReportList extends ParentActivity implements OnClickListener, OnIte
 				startActivity(intent);
 				finish();
 				break;
-			case 8:
-				intent = new Intent(ReportList.this, NcpMemoActivity.class);
-				startActivity(intent);
-				finish();
-				break;
+
 
 		}
 	}

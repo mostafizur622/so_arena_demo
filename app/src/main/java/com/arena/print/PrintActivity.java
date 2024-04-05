@@ -697,15 +697,19 @@ public class PrintActivity extends ParentActivity {
 
 		SpannableStringBuilder receiptHeadBuffer = new SpannableStringBuilder();
 		receiptHeadBuffer.append("\n");
-		String value3 = String.format("%1$-11s %2$8s %3$8s %4$9s"," ",""," ","Mushak - 6.3");
-		receiptHeadBuffer.append(value3);
+		//String value3 = String.format("%1$-11s %2$8s %3$8s %4$9s"," ",""," ","Mushak - 6.3");
+		//receiptHeadBuffer.append(value3);
 		receiptHeadBuffer.append(Util.center("Government of the People's Republic",40));
 		receiptHeadBuffer.append("\n");
 		receiptHeadBuffer.append(Util.center(" of Bangladesh.",40));
 		receiptHeadBuffer.append("\n");
-		receiptHeadBuffer.append(Util.center("National Board of Revenue",40));
+		receiptHeadBuffer.append(Util.center("NBR, Dhaka",40));
 		receiptHeadBuffer.append("\n");
-		receiptHeadBuffer.append(Util.center("Vat Challan Patra",40));
+		receiptHeadBuffer.append(Util.center("TAX CHALLAN PATRA",40));
+		receiptHeadBuffer.append("\n");
+		receiptHeadBuffer.append(Util.center("See Clauses (c) and (f) of Sub-Rule(1)",40));
+		receiptHeadBuffer.append("\n");
+		receiptHeadBuffer.append(Util.center("of Rule 40]",40));
 		receiptHeadBuffer.append("\n");
 		receiptHeadBuffer.append("SMC Enterprise Ltd.");
 		receiptHeadBuffer.append("\n");

@@ -4858,9 +4858,9 @@ public class PullServices {
 
                             JSONObject jsonObj = new JSONObject(RESPONSE);
                             JSONArray jsonArray = jsonObj.getJSONArray("res");
-
+                                db.deleteAllRow(TABLE_NCP_PRODUCT_REPLACEMENT);
                             for (int i = 0; i < jsonArray.length(); i++) {
-                                JSONObject data12 = jsonArray.getJSONObject(i);
+                                JSONObject data12 = jsonArray.getJSONObject(i).getJSONObject("NcpReturnProduct");
 
                                 String from_product_id = data12.getString("from_product_id");
                                 String replacement_product_id = data12.getString("replacement_product_id");
@@ -4872,10 +4872,10 @@ public class PullServices {
                                 map2.put("is_active", is_active);
 
 
-                                if (!db.checkDuplicate(TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id))
+                                if (!db.checkDuplicate(TABLE_NCP_PRODUCT_REPLACEMENT, "from_product_id", from_product_id))
                                     db.InsertTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT);
                                 else
-                                    db.UpdateTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id);
+                                    db.UpdateTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT, "from_product_id", from_product_id);
 
 
                                 //savePreference("Get_Instrument", "1");
@@ -4885,6 +4885,7 @@ public class PullServices {
                             Log.e("ServiceHandler", "Couldn't get any data from the url");
                         }
                     } catch (Exception e) {
+                        Log.e("NCPReplacement", e.getLocalizedMessage());
                     }
                 }
             });
@@ -4993,6 +4994,7 @@ public class PullServices {
                             Log.e("ServiceHandler", "Couldn't get any data from the url");
                         }
                     } catch (Exception e) {
+
                     }
                 }
             });

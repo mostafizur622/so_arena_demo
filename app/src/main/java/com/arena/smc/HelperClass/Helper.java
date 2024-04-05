@@ -8,6 +8,7 @@ import android.util.Log;
 
 import com.arena.print.BaseApplication;
 import com.arena.smc.sales.DatabaseHandler;
+import com.arena.smc.util.ParentActivity;
 
 /******
  **** Created By  TANVIR3488 AT 5/1/24 10:55 PM
@@ -19,8 +20,8 @@ public class Helper {
     DatabaseHandler db;
     Context context;
 
-    public Helper(DatabaseHandler db, Context context) {
-        this.db = db;
+    public Helper(Context context) {
+        this.db = new DatabaseHandler(context);
         this.context = context;
     }
 
@@ -41,6 +42,20 @@ public class Helper {
         editor.commit();
     }
 
+     String getVirtualProductID(String product_id) {
+        Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id="+product_id);
+        virtual_cursor.moveToFirst();
+        if (virtual_cursor!=null && virtual_cursor.getCount()>0){
+            if (virtual_cursor.getInt(0)==0){
+
+                product_id="0";
+
+            }
+
+        }
+
+        return product_id;
+    }
     public String getPreference(String key)
     {
         String value="";
@@ -114,6 +129,19 @@ public class Helper {
 
     }
 
+    public String getBaseUnit(String product_id) {
+
+        Cursor c = db.rawQuery("select base_unit_id from products where  product_id='" + product_id + "'");
+        c.moveToFirst();
+        if (c != null && c.getCount() > 0) {
+
+            return c.getString(0);
+
+        } else
+            return "7";
+
+    }
+
     public String getStoreID(){
         return getPreference("Store_Id");
     }
@@ -128,5 +156,74 @@ public class Helper {
 
     public String getTerotoryID(){
         return   db.SingleTerritoryId("1");
+    }
+
+    public String getChildTerotoryID(){
+        return   getPreference("Child_Territory_Id");
+    }
+
+
+     public String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id) {
+
+        Double measurement_unit_idd = 0.0;
+        Double quantityd = 0.0;
+        try {
+
+            quantityd = Double.parseDouble(quantity);
+
+            measurement_unit_idd = Double.parseDouble(measurement_unit_id);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        Log.e("ConvertToDispencer", product_id + " " + quantity + " " + measurement_unit_id);
+
+
+        if (measurement_unit_idd == 7) {
+            return quantity;
+        } else {
+
+            Cursor cursor = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='" + measurement_unit_id + "'");
+
+            cursor.moveToFirst();
+
+            if (cursor.getCount() > 0 && cursor != null) {
+
+                quantityd = quantityd * cursor.getDouble(0);
+
+                Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+getsaleUnit(product_id)+"'");
+
+                cursor1.moveToFirst();
+
+                if (cursor1.getCount() > 0 && cursor1 != null) {
+
+                    quantityd = quantityd / cursor1.getDouble(0);
+                }
+
+            } else {
+
+                Cursor cursor1 = db.rawQuery("select qty_in_base from unit_details where product_id='" + product_id + "' and measurement_unit_id ='"+getsaleUnit(product_id)+"'");
+
+                cursor1.moveToFirst();
+
+                if (cursor1.getCount() > 0 && cursor1 != null) {
+
+                    quantityd = quantityd / cursor1.getDouble(0);
+//						quantityd = Double.parseDouble(ParentActivity.SpecialroundTwoDecimals(quantityd + ""));
+                    Log.e("quantityd/", quantityd + "");
+
+                }
+                cursor1.close();
+            }
+
+            cursor.close();
+
+            Log.e("ConvertToDispencer", product_id + " " + quantityd + " " + measurement_unit_id);
+            quantityd = Double.parseDouble(ParentActivity.SpecialroundTwoDecimals(quantityd + ""));
+            return quantityd + "";
+
+        }
+
+
     }
 }

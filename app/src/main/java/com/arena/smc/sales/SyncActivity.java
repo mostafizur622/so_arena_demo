@@ -46,6 +46,7 @@ import android.widget.Toast;
 import androidx.annotation.RequiresApi;
 
 import com.arena.smc.HelperClass.MemoPushHelper;
+import com.arena.smc.HelperClass.NcpMemoHelper;
 import com.arena.smc.adaper.Market_Name_Adapter;
 import com.arena.smc.util.DatabaseBackManager;
 import com.arena.smc.util.GetJson;
@@ -1930,7 +1931,7 @@ public class SyncActivity extends ParentActivity {
 
             //Log.e("HHHHHHHHHHHHHHHHHHH","*************MEMOS()**===***" +Memos());
 
-            MemoPushHelper memoPushHelper = new MemoPushHelper(db,SyncActivity.this);
+            MemoPushHelper memoPushHelper = new MemoPushHelper(SyncActivity.this);
             ArrayList requestJson = memoPushHelper.Memos();
             Log.e("requestJson", new Gson().toJson(requestJson));
 
@@ -2577,8 +2578,77 @@ public class SyncActivity extends ParentActivity {
             });
 
 
-            new AsyncCreditCollection_Table().execute();
+            new AsyncNcpMemoPush().execute();
             //	new AsyncPost_Deposit_Table().execute();
+        }
+
+    }
+
+    class AsyncNcpMemoPush extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(SyncActivity.this);
+            pDialog.setMessage(" Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+
+            try {
+
+                String url = URL.CREATE_NCP_MEMO;
+
+
+
+				NcpMemoHelper mh = new NcpMemoHelper(SyncActivity.this);
+
+                responsPayment = JsonParse.makeServiceCall(url,mh.generatePushJson().toString());
+                Log.e("Ncp_memo_create: ", responsPayment);
+
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+                        if (responsPayment != null) {
+
+                            Log.e("responsPaymentpayment ", responsPayment);
+                            JSONObject jsonObj = new JSONObject(responsPayment);
+                            if (jsonObj.getJSONObject("credit_collection").getString("status").equalsIgnoreCase("1")) {
+                                String UpdateQuery = "UPDATE credit_collections SET isPushed=1 WHERE isPushed=0";
+                                db.excQuery(UpdateQuery);
+                            }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+
+
+                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+
+                    pDialog.dismiss();
+                }
+            });
+
+            new AsyncCreditCollection_Table().execute();
         }
 
     }

@@ -24,8 +24,8 @@ import java.util.ArrayList;
 
 public class NcpMemoHelper extends Helper {
 
-public NcpMemoHelper(DatabaseHandler db, Context context) {
-        super(db, context);
+public NcpMemoHelper(Context context) {
+        super(context);
         }
 
     public static String TABLE_NAME_NCP_MEMO="ncp_memo";
@@ -78,7 +78,7 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
     public ArrayList<NcpMemo> getMemos(String start_date,String end_date,String outletid ){
         ArrayList<NcpMemo> list = new ArrayList<>();
 
-        String query  = "select * from "+TABLE_NAME_NCP_MEMO+" where date<='"+start_date+"' and date>='"+end_date+"'";
+        String query  = "select * from "+TABLE_NAME_NCP_MEMO+" where date>='"+start_date+"' and date<='"+end_date+"'";
         if (!outletid.equalsIgnoreCase("0")){
             query +=" outlet_id='"+outletid+"'";
         }
@@ -163,7 +163,14 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
                 ArrayList<NcpMemoDetails> memoDetails =  getMemoDetails(ncp_memo_no);
                 for (int i = 0 ; i<memoDetails.size() ; i++){
 
-                    detailsArr.put(memoDetails.get(i).modelToJsonObject());
+                    JSONObject obj = memoDetails.get(i).modelToJsonObject();
+                    try {
+                        obj.put("virtual_product_id",getVirtualProductID(memoDetails.get(i).getProduct_id()));
+                        obj.put("measurement_unit_id",getBaseUnit(memoDetails.get(i).getProduct_id()));
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                    detailsArr.put(obj);
                 }
                 try {
                     memoObject.put("memo_details",detailsArr);
@@ -185,6 +192,7 @@ public NcpMemoHelper(DatabaseHandler db, Context context) {
 
         rtobj.put("mac",getMacNumber());
         rtobj.put("territory_id",getTerotoryID());
+        rtobj.put("child_territory_id",getChildTerotoryID());
         rtobj.put("ncp_memo",mainarray);
 
         } catch (JSONException e) {

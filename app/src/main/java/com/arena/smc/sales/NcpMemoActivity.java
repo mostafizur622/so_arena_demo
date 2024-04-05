@@ -71,7 +71,7 @@ public class NcpMemoActivity extends ParentActivity  implements View.OnClickList
         setContentView(R.layout.activity_ncp_memo);
 
         db=new DatabaseHandler(this);
-        helper= new NcpMemoHelper(db,this);
+        helper= new NcpMemoHelper(this);
         TextView txtUser=(TextView)findViewById(R.id.txtUser);
         txtUser.setText(getPreference("UserName"));
 
@@ -149,7 +149,7 @@ public class NcpMemoActivity extends ParentActivity  implements View.OnClickList
             @Override
             public void onClick(View v) {
                 // TODO Auto-generated method stub
-                startActivity(new Intent(NcpMemoActivity.this, ReportList.class));
+                startActivity(new Intent(NcpMemoActivity.this, SO_Product_Return_NCP_ListActivity.class));
                 finish();
 
             }

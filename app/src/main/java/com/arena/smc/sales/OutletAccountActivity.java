@@ -793,7 +793,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
             try {
                 String url=URL.Memos;
                 Log.e("request_push_Service_memo", "inMemo");
-                MemoPushHelper memoPushHelper = new MemoPushHelper(db,OutletAccountActivity.this);
+                MemoPushHelper memoPushHelper = new MemoPushHelper(OutletAccountActivity.this);
                 ArrayList requestJson= memoPushHelper.Memos();
                 for(int i=0;i<requestJson.size();i++)
                 {

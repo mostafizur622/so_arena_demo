@@ -88,6 +88,7 @@ public class JsonParse {
 			else
 				JSONResponse = "Did not work!";
 
+			Log.e("API_DETAILS",url+" "+JSONResponse);
 		}
 		catch (Exception e) 
 		{

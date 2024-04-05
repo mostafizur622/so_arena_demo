@@ -332,7 +332,7 @@ public class ReturnManagementActivity extends ParentActivity implements  OnClick
 		Log.e("****************", "&&&&=====++++++++++++++++==&&&&"+OutletID);
 		ItemListFromDB.clear();
 
-		Cursor c = db.rawQuery("SELECT NR.outlet_id, O.outlet_name, NR.product_id, P.product_name, NR.quantity, NR._id, NR.challan_no FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) LEFT JOIN outlets O ON(NR.outlet_id=O.outlet_id) where NR.outlet_id="+"'"+outletId+"' AND  NR.quantity>0");
+		Cursor c = db.rawQuery("SELECT NR.outlet_id, O.outlet_name, NR.product_id, P.product_name, NR.quantity, NR._id, NR.challan_no FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) LEFT JOIN outlets O ON(NR.outlet_id=O.outlet_id) where NR.outlet_id="+"'"+outletId+"' AND  NR.quantity>0 and NR.isReplaced='0'");
 		if (c != null) {
 			if (c.moveToFirst()) {
 				do {
@@ -390,7 +390,7 @@ public class ReturnManagementActivity extends ParentActivity implements  OnClick
 		ItemListFromDB.clear();
 		
 //		Cursor c = LoginActivity.myDB.rawQuery("SELECT * FROM product_market_table where outlet_id="+"'"+FiscalYearID+"'"+"and so_id="+"'"+getPreference("SO")+"'", null);
-		Cursor c = db.rawQuery("SELECT NR.outlet_id, O.outlet_name, NR.product_id,P.product_name,NR.quantity, NR._id, NR.challan_no FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) LEFT JOIN outlets O ON(NR.outlet_id=O.outlet_id) WHERE NR.quantity>0");
+		Cursor c = db.rawQuery("SELECT NR.outlet_id, O.outlet_name, NR.product_id,P.product_name,NR.quantity, NR._id, NR.challan_no FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) LEFT JOIN outlets O ON(NR.outlet_id=O.outlet_id) WHERE NR.quantity>0 and NR.isReplaced='0'");
 		if (c != null) {
 			if (c.moveToFirst()) {
 				do {

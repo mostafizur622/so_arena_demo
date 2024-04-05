@@ -38,10 +38,11 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 	};*/
 
 	public static final String[] titles = new String[] { "NCP Collection","NCP Collection List", "Challan Request To Area Office","Challan Receive From Area Office",
-			"NCP Stock Status","Replacement to Outlet"
+			"Replacement to Outlet","Replacement History"
 	};
 
 	public static final Integer[] images = { R.drawable.ic_launcher,
+		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
@@ -181,18 +182,24 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 			startActivity(intent);
 			finish();  
 			break;
-	
+//
+//		case 4:
+//			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NcpStockStatusActivity.class);
+//			startActivity(intent);
+//			finish();
+//			break;
+
 		case 4:
-			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NcpStockStatusActivity.class);
+			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, ReturnManagementActivity.class);
 			startActivity(intent);
 			finish();  
 			break;
 
 		case 5:
-			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, ReturnManagementActivity.class);
+			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NcpMemoActivity.class);
 			startActivity(intent);
-			finish();  
-			break;
+			finish();
+				break;
 			
 		
 

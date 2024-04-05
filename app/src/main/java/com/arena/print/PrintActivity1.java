@@ -3,6 +3,7 @@ package com.arena.print;
 
 import static com.arena.print.P25Connector.SPP_UUID;
 import static com.arena.smc.sales.MemoDetails.discount_info;
+import static com.arena.smc.util.TempData.BonusShowList;
 import static com.arena.smc.util.TempData.discountmap;
 import static com.arena.smc.util.TempData.oldDevice;
 
@@ -146,11 +147,12 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     Button saveButton;
     LinearLayout savingLayout;
     TextView area_office, outlet_name_category_address, market_thana, order_memo_no_date, txtBonusPolicy, discounttv, Recived, refund;
-    TextView discountTxt, bonus, gift, total_bill, discount, vatCal, net_payable, sr_db_name;
+    TextView discountTxt, bonus, gift, total_bill, discount, vatCal, vat_cal_bonus,net_payable, sr_db_name;
     View viewBonuslist;
-    private RecyclerView printRecylerview;
+    private RecyclerView printRecylerview,nonSellAbleProduct;
 
     private PrintRecyclerAdapter mAdapter;
+    private PrintRecyclerAdapter nAdapter;
     LinearLayout extra;
     private int f = 0;
     ProgressDialog p;
@@ -211,7 +213,9 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         });
 
         printRecylerview = (RecyclerView) findViewById(R.id.product_list_recycler_view);
+        nonSellAbleProduct = (RecyclerView) findViewById(R.id.non_sell_able_product);
         printRecylerview.setNestedScrollingEnabled(false);
+        nonSellAbleProduct.setNestedScrollingEnabled(false);
         Log.e("size", TempData.INVOICE_DETAILS.size() + "");
 
         RecyclerView.LayoutManager mLayoutManager = new LinearLayoutManager(getApplicationContext(), LinearLayoutManager.VERTICAL,
@@ -223,9 +227,22 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
             }
         };
 
+        RecyclerView.LayoutManager nLayoutManager = new LinearLayoutManager(getApplicationContext(), LinearLayoutManager.VERTICAL,
+                false) {
+
+            @Override
+            public boolean canScrollHorizontally() {
+                return false;
+            }
+        };
+
         printRecylerview.setLayoutManager(mLayoutManager);
+        nonSellAbleProduct.setLayoutManager(nLayoutManager);
         mAdapter = new PrintRecyclerAdapter(this, TempData.INVOICE_DETAILS);
+        Log.e("BonusShowList", BonusShowList.size()+"");
+        nAdapter = new PrintRecyclerAdapter(this, TempData.BonusShowList);
         printRecylerview.setAdapter(mAdapter);
+        nonSellAbleProduct.setAdapter(nAdapter);
 
         area_office = (TextView) findViewById(R.id.area_office);
         outlet_name_category_address = (TextView) findViewById(R.id.outlet_name_category_address);
@@ -242,12 +259,14 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         total_bill = (TextView) findViewById(R.id.total_bill);
         discount = (TextView) findViewById(R.id.discount);
         vatCal = (TextView) findViewById(R.id.vatCal);
+        vat_cal_bonus = (TextView) findViewById(R.id.vat_cal_bonus);
         net_payable = (TextView) findViewById(R.id.net_payable);
         sr_db_name = (TextView) findViewById(R.id.sr_db_name);
         gift = (TextView) findViewById(R.id.gift);
         viewBonuslist = (View) findViewById(R.id.viewBonuslist);
         //showBluetoothDeviceChooseDialog();
         Bundle b = getIntent().getExtras();
+
 
         final String FROM = b.getString("From");
          p =new ProgressDialog(this);
@@ -1218,15 +1237,19 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
         SpannableStringBuilder receiptHeadBuffer = new SpannableStringBuilder();
         receiptHeadBuffer.append("\n");
-        String value3 = String.format("%1$-11s %2$8s %3$8s %4$9s", " ", "", " ", "Mushak - 6.3");
-        receiptHeadBuffer.append(value3);
+/*        String value3 = String.format("%1$-11s %2$8s %3$8s %4$9s", " ", "", " ", "Mushak - 6.3");
+        receiptHeadBuffer.append(value3);*/
         receiptHeadBuffer.append(Util.center("Government of the People's Republic", 40));
         receiptHeadBuffer.append("\n");
         receiptHeadBuffer.append(Util.center(" of Bangladesh.", 40));
         receiptHeadBuffer.append("\n");
-        receiptHeadBuffer.append(Util.center("National Board of Revenue", 40));
+        receiptHeadBuffer.append(Util.center("NBR, Dhaka",40));
         receiptHeadBuffer.append("\n");
-        receiptHeadBuffer.append(Util.center("Vat Challan Patra", 40));
+        receiptHeadBuffer.append(Util.center("TAX CHALLAN PATRA",40));
+        receiptHeadBuffer.append("\n");
+        receiptHeadBuffer.append(Util.center("See Clauses (c) and (f) of Sub-Rule(1)",40));
+        receiptHeadBuffer.append("\n");
+        receiptHeadBuffer.append(Util.center("of Rule 40]",40));
         receiptHeadBuffer.append("\n");
         receiptHeadBuffer.append("SMC Enterprise Ltd.");
         receiptHeadBuffer.append("\n");
@@ -1798,6 +1821,30 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
             e.printStackTrace();
             Log.i("TAG", "There was an issue scanning gallery.");
         }
+    }
+
+
+    private Double calculateVat(String general_price, String vatvalue, String quantity, String product_id) {
+        String vatval = "";
+        if (vatvalue.equals("null")) {
+            vatval = "0.00";
+        } else {
+            vatval = vatvalue;
+        }
+
+        Double vatvalues = Double.parseDouble(vatval);
+        vatvalues = vatvalues + 100;
+
+
+        Double product_price = Double.parseDouble(general_price);
+        if (discountmap.get(product_id) != null) {
+            Log.e("product_priceb" + product_id, product_price + "");
+            product_price = product_price - Double.parseDouble(discountmap.get(product_id));
+            Log.e("product_pricea" + product_id, product_price + "");
+        }
+        Double vatprice = product_price - product_price * 100 / vatvalues;
+        Double totalvat = vatprice * Double.parseDouble(quantity);
+        return totalvat;
     }
 }
 

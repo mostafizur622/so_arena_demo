@@ -409,6 +409,7 @@ public class AdapterForProductReturnDetails extends BaseAdapter {
 						map.put("inventory_status_id", dataMap.get("inventory_status_id"));
 						map.put("so_stock_id", "");
 						map.put("isPushed", "0");
+						map.put("isReplaced", "0");
 						long insertedID = db.InsertTable(map, "product_returns");
 
 

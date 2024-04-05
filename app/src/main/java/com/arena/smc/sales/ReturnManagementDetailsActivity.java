@@ -173,11 +173,18 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 			public void afterTextChanged(Editable s) {
 				if(s.toString().length()>=1)
 				{
-					prodvitQuantity = Double.parseDouble(s.toString());
+					try {
+						prodvitQuantity = Double.parseDouble(s.toString());
+					}catch (Exception e){
+						prodvitQuantity = 0.00;
+					}
+
 					if(prodvitQuantity>availQuantity)
 					{   prodvitQuantity=Double.parseDouble(s.toString());
 						ProvideQuantityEd.setText(availQuantity+"");
 						Toast.makeText(getApplicationContext(), "Your Van stock for this product "+availQuantity , Toast.LENGTH_LONG).show();
+					}else {
+
 					}
 				}
 			}
@@ -192,20 +199,21 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 					Toast.makeText(ReturnManagementDetailsActivity.this,"Please Input Product Quantity",Toast.LENGTH_LONG).show();
 					return;
 				}
-				HashMap<String,String> map = new HashMap<>();
-				map.put("product_name",product_name.get(spPosition));
-				map.put("product_id",product_id.get(spPosition));
-				map.put("qty",prodvitQuantity+"");
-				map.put("vat",vat+"");
-				map.put("price",unitprice.getText().toString()+"");
-				availQuantity-=prodvitQuantity;
-				Log.e("map",map.toString());
+
 
 				Double totaamount = Double.parseDouble(providedAmount.getText().toString())+(prodvitQuantity*Double.parseDouble(unitprice.getText().toString()));
 
 				if (totaamount>Double.parseDouble(totalAmount.getText().toString())){
 					Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Price IS Greater than NCP Product Price",Toast.LENGTH_LONG).show();
 				}else {
+					HashMap<String,String> map = new HashMap<>();
+					map.put("product_name",product_name.get(spPosition));
+					map.put("product_id",product_id.get(spPosition));
+					map.put("qty",prodvitQuantity+"");
+					map.put("vat",vat+"");
+					map.put("price",unitprice.getText().toString()+"");
+					availQuantity-=prodvitQuantity;
+					Log.e("map",map.toString());
 					Log.e("test", getVanStock(product_id.get(spPosition))+"");
 
 					if (checkAndSave(map)) {
@@ -238,7 +246,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 				{
 					createMemo();
 					db.excQuery("UPDATE ncp_stocks SET isStored = '0', quantity=quantity-"+qty+" WHERE product_id="+ProductId);
-					db.excQuery("UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
+					db.excQuery("UPDATE ncp_returns SET isStored = '0', isReplaced='1', provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
 					Log.e("---",""+"UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
 
 
@@ -269,13 +277,14 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		ArrayList<HashMap<String, String>> data = adapterNcpReplacementList.getData();
 		if (data.size()>0) {
 
-			NcpMemoHelper ncpMemoHelper = new NcpMemoHelper(db, this);
+			NcpMemoHelper ncpMemoHelper = new NcpMemoHelper( this);
 
 			Double total_vat = 0.00;
 			for (int i = 0; i < data.size(); i++) {
 				HashMap<String, String> map = data.get(i);
 				total_vat+=calculateVat( map.get("price"), map.get("vat"),map.get("qty"),map.get("product_id"));
-				UpdateVan(map.get("product_id"),map.get("qty"));
+				String qty = ncpMemoHelper.ConvertToDispencer(map.get("product_id"),map.get("qty"),ncpMemoHelper.getBaseUnit(map.get("product_id")));
+				UpdateVan(map.get("product_id"),qty);
 				ncpMemoHelper.CreateNcpMemoDetails(new NcpMemoDetails(memo_no, map.get("product_id"), map.get("vat"), map.get("price"), map.get("qty")));
 			}
 
@@ -286,6 +295,15 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		}
 
 	}
+
+
+	public void setupqty (){
+		availQuantity = getVanStock(product_id.get(spPosition));
+	}
+
+
+
+
 
 
 	private Double calculateVat(String general_price, String vatvalue, String quantity, String product_id) {
@@ -330,7 +348,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 					int _id = Integer.parseInt(cursor.getString(4));
 
 
-					//------------------bappy------
+
 					// int current_inventory_id = Integer.parseInt(cursor.getString(1));
 					String quantity_value = cursor.getString(0);
 					String batch_no = cursor.getString(2);
@@ -441,21 +459,23 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 	}
 
 	private void getReplacmentProduct(String productid, String productname) {
-		String[] products = {"65","66","67"};
+		String[] products = {};
 		product_name.clear();
 		product_id.clear();
 		product_name.add(productname);
 		product_id.add(productid);
 
 		Cursor c = db.rawQuery("select replacement_product_id from "+DatabaseHandler.TABLE_NCP_PRODUCT_REPLACEMENT+" where from_product_id='"+productid+"'");
-
+       c.moveToFirst();
 		if (c!=null && c.getCount()>0){
+			if (c.getString(0).contains(",") && !c.getString(0).equalsIgnoreCase(""))
 			 products = c.getString(0).split(",");
 		}
 
 
-		for (int i =0 ; i<products.length ; i++){
 
+		for (int i =0 ; i<products.length ; i++){
+			Log.e("Products",products[i]+" "+getProductName(products[i]));
 			if (getVanStock(products[i])>0) {
 				product_name.add(getProductName(products[i]));
 				product_id.add(products[i]);
@@ -471,6 +491,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 			@Override
 			public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
 				spPosition = i;
+				ProductId = product_id.get(i);
 				unitprice.setText(getProductPrice(product_id.get(i))+"");
 				availQuantity = getVanStock(ProductId);
 			}
@@ -487,7 +508,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 	private Double getVanStock(String productId) {
 
-		Double qty = 10.00;
+		Double qty = 0.00;
 		Cursor c =db.rawQuery("select SUM(quantity) from van_stocks where product_id='"+productId+"'");
 
 
@@ -495,10 +516,10 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 		if (c!=null && c.getCount()>0){
 
-			if (!c.getString(0).equalsIgnoreCase("null"))
+			if (c.getString(0)!=null)
 				qty=c.getDouble(0);
 		}
-		Log.e("Price_Query",qty+"");
+		Log.e("van_stocks","select SUM(quantity) from van_stocks where product_id='"+productId+"'"+qty+"");
 
 
 		return qty-getcartQty(productId);
@@ -513,6 +534,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 			HashMap<String,String> map = list.get(i);
 			if (map.get("product_id").equalsIgnoreCase(productId)){
+				Log.e("getcartQty",map.get("qty"));
 				return Double.parseDouble(map.get("qty"));
 			}
 		}

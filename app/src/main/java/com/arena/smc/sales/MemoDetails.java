@@ -874,7 +874,12 @@ public class MemoDetails extends ParentActivity {
             HashMap<String, String> product_map = new HashMap<String, String>();
 
             product_map.put("bonus_name", map.get("product_name"));
+            product_map.put("product_name", map.get("product_name"));
+            product_map.put("product_id", map.get("product_id"));
+            HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
             product_map.put("quantity", map.get("quantity"));
+            product_map.put("vat", vatprice.get("vat"));
+            product_map.put("price", vatprice.get("price"));
 
             //BonusItemList.add(product_map);
             TempData.BonusShowList.add(product_map);
@@ -918,6 +923,32 @@ public class MemoDetails extends ParentActivity {
         TempData.BonusArrayList = bonusList;
 
         Log.e("T", TempData.TempBonus + "no data");
+    }
+
+    private HashMap<String,String> getProductPrice(String productId) {
+
+        Double price = 0.00;
+        String vat = "0.00";
+
+        HashMap<String,String> map  = new HashMap<>();
+        Cursor c =db.rawQuery("select price,vat from "+DatabaseHandler.TABLE_NCP_PRICE_AND_VAT+" where product_id='"+productId+"'");
+
+        Log.e("Price_Query","select price,vat from "+DatabaseHandler.TABLE_NCP_PRICE_AND_VAT+" where product_id='"+productId+"'");
+
+        c.moveToFirst();
+
+        if (c!=null && c.getCount()>0){
+            Log.e("Price_Query",price+""+(c.getString(0)!=null));
+            if (!c.getString(0).equalsIgnoreCase("null"))
+                price=c.getDouble(0);
+            if (!c.getString(1).equalsIgnoreCase("null"))
+                vat=c.getString(1);
+        }
+        Log.e("Price_Query",price+"");
+
+        map.put("price",price.toString());
+        map.put("vat",vat);
+        return map;
     }
 
     private String getUnitname(String unit_id) {

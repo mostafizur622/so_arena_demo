@@ -23,7 +23,7 @@ public class PrintRecyclerAdapter extends RecyclerView.Adapter<PrintRecyclerAdap
 
     public PrintRecyclerAdapter(Context context, ArrayList<HashMap<String,String>> itemsList) {
         Log.e("PrintRecyclerAdapter", TempData.INVOICE_DETAILS.size()+"");
-        this.itemsList = TempData.INVOICE_DETAILS;
+        this.itemsList = itemsList;
         this.mContext = context;
 
 

@@ -134,6 +134,7 @@ public class URL {
     public String PostDeposite = DOMAIN + "create_deposit";
     public String Payment = DOMAIN + "create_payment";
     public String PUSH_CREDIT_COLLECTION = DOMAIN + "update_credit_collection.json";
+    public String CREATE_NCP_MEMO = DOMAIN + "create_ncp_memo.json";
     public String PUSH_SO_Tracking = DOMAIN + "map_sales_tracking.json";
     public String DELETE_MEMOS = DOMAIN + "delete_memo";
     public String DELETE_OUTLET = DOMAIN + "delete_outlets";
@@ -152,6 +153,7 @@ public class URL {
     public String TEMP_OUTLET_STATUS = DOMAIN + "get_temp_outlet_status.json";
     public String GET_PENDING_OUTLET_LIST = DOMAIN + "get_pending_temp_outlet_list.json";
     public String GET_NCP_REPLACMENT_SETTING =  "http://202.126.123.157/smc_test/api_data192_retrives/get_replace_product_web_setting.json";
+    public String GET_BONUS_TARGET =  "http://202.126.123.157/smc_test/api_data192_retrives/get_territory_trade_offer_target.json";
 
     public String getPreference(String key) {
 

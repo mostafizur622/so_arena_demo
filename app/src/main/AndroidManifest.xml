@@ -264,6 +264,7 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".ReturnManagementDetailsActivity"
+            android:windowSoftInputMode="adjustNothing"
             android:screenOrientation="portrait" />
         <activity
             android:name=".ProductReturnNCPActivity"

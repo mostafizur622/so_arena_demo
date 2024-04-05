@@ -76,6 +76,8 @@ public class AdapterNcpReplacementList extends BaseAdapter {
 				Double totaamount = Double.parseDouble(providedAmount.getText().toString())-(Double.parseDouble(finalMapContent.get("qty"))*Double.parseDouble(finalMapContent.get("price")));
 				providedAmount.setText(totaamount+"");
 				notifyDataSetChanged();
+				ReturnManagementDetailsActivity tv =	(ReturnManagementDetailsActivity) context;
+				tv.setupqty();
 
 			}
 		});

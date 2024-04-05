@@ -367,7 +367,8 @@ public class NCPAdapterForProductReturnDetails extends BaseAdapter {
 					map.put("remarks_type", remark_id_list.get(remarkstype.getSelectedItemPosition()));
 					map.put("isPushed", "0");
 					map.put("isStored", "0");
-					
+					map.put("isReplaced", "0");
+
 /*					Cursor c=db.rawQuery("SELECT *FROM ncp_returns  WHERE product_id="+dataMap.get("product_id")+" AND outlet_id='"+TempData.OutletID+"'");
 					if(c.getCount()!=0)
 					db.excQuery("UPDATE ncp_returns SET quantity=quantity+"+Double.parseDouble(dataMap.get("quanity"))+" WHERE product_id="+dataMap.get("product_id")+" AND outlet_id='"+TempData.OutletID+"'");

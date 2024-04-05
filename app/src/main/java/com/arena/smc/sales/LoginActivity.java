@@ -50,6 +50,7 @@ import androidx.lifecycle.ViewModelStoreOwner;
 
 import com.arena.kotlin.DataViewModel;
 import com.arena.kotlin.DataViewModelFactory;
+import com.arena.smc.HelperClass.BonusTargetHelper;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 import com.arena.smc.util.URL;
@@ -720,9 +721,7 @@ public class LoginActivity extends ParentActivity {
                             new AsyncTikerMSG_Table().execute();
                             Log.e("error", soID);
                             //db.close();
-									/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-									startActivity(idn);
-									finish();*/
+
                         } else
                             Toast.makeText(getApplicationContext(), "You must login with " + soName, Toast.LENGTH_LONG).show();
 
@@ -5245,9 +5244,6 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-					/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-					startActivity(idn);
-					finish();*/
 
             new GetCurrentStock().execute();
 
@@ -5711,9 +5707,7 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-			startActivity(idn);
-			finish();*/
+
             new SessionProductPull().execute();
         }
 
@@ -5811,9 +5805,7 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-			startActivity(idn);
-			finish();*/
+
             new SalesTargetPull().execute();
         }
 
@@ -6828,7 +6820,7 @@ public class LoginActivity extends ParentActivity {
                                 String exp_date = data.getString("exp_date");
                                 String unit_id = data.getString("unit_id");
                                 String product_category_id = data.getString("product_category_id");
-                                double collected_qty = data.getDouble("collected_qty");
+                                double collected_qty = (data.get("collected_qty")==null)? 0.00 : data.getDouble("collected_qty");
                                 double return_qty = data.getDouble("return_qty");
                                 String remarks = data.getString("remarks");
                                 String remarks_type = data.has("remarks_type")?data.getString("remarks_type"):"";
@@ -6895,6 +6887,10 @@ public class LoginActivity extends ParentActivity {
                                     map1.put("remarks_type", remarks_type);
                                     map1.put("isPushed", isPushed);
                                     map1.put("isStored", "1");
+                                    if (return_qty>0)
+                                    map1.put("isReplaced", "1");
+                                    else
+                                     map1.put("isReplaced", "0");
                                     map1.put("updated_at", updated_at);
 
                                     db.InsertTable(map1, "ncp_returns");
@@ -6913,13 +6909,13 @@ public class LoginActivity extends ParentActivity {
                             Log.e("ServiceHandler", "Couldn't get any data from the url");
                         }
                     } catch (Exception e) {
+                        Log.e("ncp_returns_exc", "Couldn't get any data from the url"+e.getLocalizedMessage());
                     }
                 }
             });
 
-				/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-				startActivity(idn);
-				finish();*/
+
+
             new Get_NCP_Stocks().execute();
         }
 
@@ -8023,9 +8019,6 @@ public class LoginActivity extends ParentActivity {
 
             new Get_TerritoryThana().execute();
 
-				/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-				startActivity(idn);
-				finish();*/
 
         }
 
@@ -8103,9 +8096,6 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-			startActivity(idn);
-			finish();*/
             new Get_Deposit_balance().execute();
 
         }
@@ -8179,9 +8169,7 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-			startActivity(idn);
-			finish();*/
+
             new Get_Visit_outlet().execute();
 
         }
@@ -8259,9 +8247,7 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-			startActivity(idn);
-			finish();*/
+
             new getRemarksList().execute();
 
         }
@@ -8337,9 +8323,7 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-			/*Intent idn = new Intent(LoginActivity.this, MainActivity.class);
-			startActivity(idn);
-			finish();*/
+
             new getOfferType().execute();
 
         }
@@ -8795,6 +8779,7 @@ public class LoginActivity extends ParentActivity {
                 RESPONSE = JsonParse.makeServiceCall(url);
 
             } catch (Exception e) {
+                Log.e("NCPJSONEXCE",e.getLocalizedMessage());
             }
 
             return null;
@@ -8832,14 +8817,77 @@ public class LoginActivity extends ParentActivity {
                                 map2.put("is_active", is_active);
 
 
-                                if (!db.checkDuplicate(TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id))
+                                if (!db.checkDuplicate(TABLE_NCP_PRODUCT_REPLACEMENT, "from_product_id", from_product_id))
                                     db.InsertTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT);
                                 else
-                                    db.UpdateTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT, "product_id", replacement_product_id);
+                                    db.UpdateTable(map2, TABLE_NCP_PRODUCT_REPLACEMENT, "from_product_id", from_product_id);
 
 
                                 //savePreference("Get_Instrument", "1");
                             }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                        Log.e("JSON",e.getMessage());
+                    }
+                }
+            });
+
+            new GetBonusTaget().execute();
+
+        }
+
+    }
+    class GetBonusTaget extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Getting Bonus Target.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.GET_BONUS_TARGET;
+
+                JSONObject object = new JSONObject();
+                object.put("territory_id",db.SingleTerritoryId("1"));
+                RESPONSE = JsonParse.makeServiceCall(url,object.toString());
+
+            } catch (Exception e) {
+                Log.e("GET_BONUS_TARGET",e.getLocalizedMessage());
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("res");
+
+                            BonusTargetHelper bonusTargetHelper = new BonusTargetHelper(LoginActivity.this);
+                            bonusTargetHelper.insert(jsonArray);
+
 
                         } else {
                             Log.e("ServiceHandler", "Couldn't get any data from the url");

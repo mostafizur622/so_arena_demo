@@ -2,6 +2,7 @@ package com.arena.smc.sales;
 
 import static android.content.ContentValues.TAG;
 
+import static com.arena.smc.HelperClass.BonusTargetHelper.CREATE_BONUS_TARGET_TABLE;
 import static com.arena.smc.HelperClass.NcpMemoHelper.CREATE_NCP_MEMO_DETAILS_TABLE;
 import static com.arena.smc.HelperClass.NcpMemoHelper.CREATE_NCP_MEMO_TABLE;
 
@@ -1015,6 +1016,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "isPushed" + " INTEGER," +
                 "remarks_type" + " VARCHAR," +
                 "isStored" + " INTEGER," +
+                "isReplaced" + " INTEGER," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" + ")";
         db.execSQL(CREATE_PRODUCT_RETURNS_NCB);
 
@@ -1918,6 +1920,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         db.execSQL(policy_Root_product);
         db.execSQL(CREATE_NCP_MEMO_TABLE);
         db.execSQL(CREATE_NCP_MEMO_DETAILS_TABLE);
+        db.execSQL(CREATE_BONUS_TARGET_TABLE);
 
         //.................................Policy_product_Option ...........................................
         String policy_product_Option = "CREATE TABLE IF NOT EXISTS " + "policy_product_Option" + "("
@@ -2429,7 +2432,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     public boolean checkDuplicate(String tableName, String culumnName, String culumnValue) {
         String getDate = "";
         SQLiteDatabase db = this.getReadableDatabase();
-        if (tableName.equalsIgnoreCase("sales_targets"))
+        if (tableName.equalsIgnoreCase(TABLE_NCP_PRODUCT_REPLACEMENT))
             Log.e("Duplicate Check Query", "SELECT * FROM " + tableName + " WHERE " + culumnName + "= '" + culumnValue + "'");
 
         Cursor c = db.rawQuery("SELECT * FROM " + tableName + " WHERE " + culumnName + "= '" + culumnValue + "'", null);

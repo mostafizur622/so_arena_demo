@@ -51,7 +51,7 @@
                         android:text="Mushak - 6.3"
                         android:textColor="#000"
                         android:textSize="@dimen/_14sdp"
-                        android:visibility="visible"
+                        android:visibility="gone"
                         android:textStyle="bold" />
                     <ImageView
                         android:layout_margin="10dp"
@@ -75,7 +75,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/linegap"
-                        android:text="National Board of Revenue"
+                        android:text="NBR,Dhaka"
                         android:gravity="center_horizontal"
                         android:textColor="#000000"
                         android:textSize="@dimen/_14sdp"
@@ -84,7 +84,17 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="VAT Challan Patra"
+                        android:text="TAX CHALLAN PATRA"
+                        android:gravity="center_horizontal"
+                        android:textColor="#000000"
+                        android:layout_marginBottom="@dimen/linegap"
+                        android:textSize="@dimen/_14sdp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="See Clauses (c) and (f) of Sub-Rule(1) of Rule 40]"
                         android:gravity="center_horizontal"
                         android:textColor="#000000"
                         android:layout_marginBottom="@dimen/linegap"
@@ -438,6 +448,157 @@
                     android:textSize="@dimen/_15sdp"
                     android:textStyle="bold" />
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:orientation="vertical"
+                    android:layout_height="wrap_content">
+
+                <TextView
+
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Free/Replacement Product:"
+                    android:gravity="start"
+                    android:textColor="#000"
+                    android:layout_marginBottom="@dimen/linegap"
+                    android:textSize="@dimen/_13sdp"
+                    android:textStyle="bold" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/linegap"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight=".67"
+                        android:layout_height="wrap_content">
+
+
+                        <TextView
+                            android:id="@+id/itemName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="start"
+                            android:text="Items"
+                            android:textColor="#000"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight=".99"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/vat"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="start"
+                            android:text="Vat"
+                            android:textColor="#000"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight=".95"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/price"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="start"
+                            android:text="Price"
+                            android:textColor="#000"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight=".98"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/qty"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="start"
+                            android:text="Qty"
+                            android:textColor="#000"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight=".95"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/total"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="start"
+                            android:text="Total"
+                            android:textColor="#000"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/viewHeadBelow"
+                    android:layout_width="match_parent"
+                    android:background="@drawable/dottet_line"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:textSize="@dimen/_12sdp"
+                    android:textStyle="normal" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:orientation="vertical"
+                    android:layout_height="wrap_content">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/non_sell_able_product"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        tools:itemCount="5"
+                        tools:listitem="@layout/print_item" />
+
+                    <View
+
+                        android:layout_width="match_parent"
+                        android:background="@drawable/dottet_line"
+                        android:layout_height="2dp"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:layout_marginBottom="@dimen/linegap"
+                        android:textSize="@dimen/_12sdp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/freeprofuct"
                     android:layout_width="match_parent"
@@ -446,10 +607,34 @@
                     android:gravity="start"
                     android:layout_marginBottom="@dimen/linegap"
                     android:textColor="#000"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     android:textSize="@dimen/_13sdp"
                     android:textStyle="bold"
                     />
+                <TextView
+                    android:id="@+id/vat_cal_bonus"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Vat: 0.00"
+                    android:gravity="end"
+                    android:layout_marginBottom="@dimen/linegap"
+                    android:textColor="#000"
+                    android:textSize="@dimen/_15sdp"
+                    android:textStyle="bold" />
+
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:text="** VAT Able Product Price are Including VAT"
+                    android:layout_marginBottom="@dimen/linegap"
+                    android:gravity="start"
+                    android:textColor="#000"
+                    android:textSize="@dimen/_13sdp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/sr_db_name"
                     android:layout_width="match_parent"
@@ -461,6 +646,7 @@
                     android:textColor="#000"
                     android:textSize="@dimen/_13sdp"
                     android:textStyle="bold" />
+
 
                 <TextView
                     android:id="@+id/sales_officer"

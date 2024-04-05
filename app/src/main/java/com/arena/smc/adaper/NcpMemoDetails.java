@@ -46,7 +46,7 @@ public class NcpMemoDetails extends ParentActivity implements View.OnClickListen
         setContentView(R.layout.activity_ncp_memo_details);
 
         db = new DatabaseHandler(this);
-        ncpMemoHelper = new NcpMemoHelper(db,this);
+        ncpMemoHelper = new NcpMemoHelper(this);
         ncpMemo = ( NcpMemo) getIntent().getSerializableExtra("ncpMemo");
         //bxlPrinter = new BixolonPrinter(this);
 

@@ -592,7 +592,7 @@ public class MainActivity extends ParentActivity {
             try {
                 String url=URL.Memos;
                 Log.e("request_push_Service_memo", "inMemo");
-                MemoPushHelper memoPushHelper = new MemoPushHelper(db,MainActivity.this);
+                MemoPushHelper memoPushHelper = new MemoPushHelper(MainActivity.this);
                 ArrayList requestJson= memoPushHelper.Memos();
                 for(int i=0;i<requestJson.size();i++)
                 {

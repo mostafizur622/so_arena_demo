@@ -28,8 +28,8 @@ import java.util.logging.LogRecord;
 
 public class MemoPushHelper extends Helper {
 
-    public MemoPushHelper(DatabaseHandler db, Context context) {
-        super(db, context);
+    public MemoPushHelper(Context context) {
+        super(context);
     }
 
     @SuppressLint("Range")

@@ -5,6 +5,7 @@ import static com.arena.smc.util.TempData.discountmap;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.HashMap;
 
@@ -53,7 +54,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 	ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
 
 	String OutletName = "", Quantity = "", vat="0.00",memo_no="",ProductName="", ProvideQuantity, OutletId,ProductId="",id="",challan_no="";
-	TextView OutletNameTxt, replacement_product,totalAmount,unitprice,providedAmount;
+	TextView OutletNameTxt, replacement_product,totalAmount,unitprice,providedAmount,txtTotalAmount;
 
 	Spinner productSp;
 	EditText QuantityEd, ProvideQuantityEd;
@@ -69,6 +70,8 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 	double availQuantity;
 
 	ListView list;
+
+	boolean isReplaceByValue=false;
 	AdapterNcpReplacementList adapterNcpReplacementList ;
 
 	ArrayList<HashMap<String,String>> replacementData;
@@ -109,6 +112,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
 		CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
 		totalAmount = (TextView)findViewById(R.id.totalAmount);
+		txtTotalAmount = (TextView)findViewById(R.id.txtTotalAmount);
 		list = (ListView) findViewById(R.id.list);
 		unitprice = (TextView)findViewById(R.id.unitprice);
 		replacement_product = (TextView)findViewById(R.id.replacement_product);
@@ -122,7 +126,13 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		initiateButtons(btnHome, R.id.btn_home);
 
 		replacement_product.setText(ProductName);
+		getReplacmentProduct(ProductId,ProductName);
+		if (isReplaceByValue)
 		totalAmount.setText(String.valueOf(getProductPrice(ProductId)*Double.parseDouble(Quantity)));
+		else {
+			txtTotalAmount.setText("Total Collected Qty");
+			totalAmount.setText(Quantity);
+		}
 		OutletNameTxt = (TextView)findViewById(R.id.OutletNameTxt);
 
 
@@ -142,7 +152,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		replacementData = new ArrayList<>();
 		adapterNcpReplacementList = new AdapterNcpReplacementList(this,replacementData);
 		list.setAdapter(adapterNcpReplacementList);
-		getReplacmentProduct(ProductId,ProductName);
+
 //		Cursor c=db.rawQuery("SELECT quantity FROM ncp_stocks WHERE product_id='"+ProductId+"'");
 //		if(c!=null)
 //		{
@@ -246,7 +256,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 				{
 					createMemo();
 					db.excQuery("UPDATE ncp_stocks SET isStored = '0', quantity=quantity-"+qty+" WHERE product_id="+ProductId);
-					db.excQuery("UPDATE ncp_returns SET isStored = '0', isReplaced='1', provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
+					db.excQuery("UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+prodvitQuantity+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
 					Log.e("---",""+"UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
 
 
@@ -459,7 +469,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 	}
 
 	private void getReplacmentProduct(String productid, String productname) {
-		String[] products = {};
+		ArrayList<String> products = new ArrayList<>();
 		product_name.clear();
 		product_id.clear();
 		product_name.add(productname);
@@ -468,17 +478,19 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		Cursor c = db.rawQuery("select replacement_product_id from "+DatabaseHandler.TABLE_NCP_PRODUCT_REPLACEMENT+" where from_product_id='"+productid+"'");
        c.moveToFirst();
 		if (c!=null && c.getCount()>0){
-			if (c.getString(0).contains(",") && !c.getString(0).equalsIgnoreCase(""))
-			 products = c.getString(0).split(",");
+			if (c.getString(0).contains(",") && !c.getString(0).equalsIgnoreCase("")) {
+				isReplaceByValue = true;
+				products.addAll(Arrays.asList(c.getString(0).split(",")));
+			}
 		}
 
-
-
-		for (int i =0 ; i<products.length ; i++){
-			Log.e("Products",products[i]+" "+getProductName(products[i]));
-			if (getVanStock(products[i])>0) {
-				product_name.add(getProductName(products[i]));
-				product_id.add(products[i]);
+		ArrayList<String> childParent  = getChildParentProduct(productid);
+	    products.addAll(childParent);
+		for (int i =0 ; i<products.size() ; i++){
+			Log.e("Products",products.get(i)+" "+getProductName(products.get(i)));
+			if (getVanStock(products.get(i))>0) {
+				product_name.add(getProductName(products.get(i)));
+				product_id.add(products.get(i));
 			}
 
 		}
@@ -503,6 +515,34 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		});
 
 
+	}
+
+	private ArrayList<String> getChildParentProduct(String productid) {
+
+		ArrayList<String> products =new ArrayList<>();
+
+		Cursor c = db.rawQuery("Select product_id from products where parent_id='"+productid+"'");
+		c.moveToFirst();
+
+		if (c!=null && c.getCount()>0){
+			for (int i = 0 ; i<c.getCount() ; i++){
+				products.add(c.getString(0));
+			}
+		}
+
+		Cursor c1 = db.rawQuery("Select parent_id from products where product_id='"+productid+"'");
+		c1.moveToFirst();
+
+		if (c1!=null && c1.getCount()>0){
+			for (int i = 0 ; i<c1.getCount() ; i++){
+				products.add(c1.getString(0));
+			}
+		}
+
+
+
+
+		return products;
 	}
 
 

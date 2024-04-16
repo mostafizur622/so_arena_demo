@@ -45,6 +45,7 @@ import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
 
+import com.arena.smc.HelperClass.ChallanPushHelper;
 import com.arena.smc.HelperClass.MemoPushHelper;
 import com.arena.smc.HelperClass.NcpMemoHelper;
 import com.arena.smc.adaper.Market_Name_Adapter;
@@ -717,10 +718,13 @@ public class SyncActivity extends ParentActivity {
 
 
     class RecevingAcknowledgment extends AsyncTask<String, String, String> {
+
+
+        ChallanPushHelper challanPushHelper;
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-
+            challanPushHelper = new ChallanPushHelper(SyncActivity.this);
             pDialog = new ProgressDialog(SyncActivity.this);
             pDialog.setMessage(" Please wait.....");
             pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -734,67 +738,8 @@ public class SyncActivity extends ParentActivity {
 
             try {
                 String url = URL.Challan_Received;
-
-                JSONArray arrChallan = new JSONArray();
-
-                String query = "SELECT * FROM challan WHERE isAck=0 AND received_date!='null'";
-                Cursor c = db.rawQuery(query);
-                if (c != null) {
-                    if (c.moveToNext()) {
-                        do {
-                            JSONObject obChallan = new JSONObject();
-
-                            String receivedate = c.getString(c.getColumnIndex("received_date"));
-                            String fomratted = DateFormatedConverter1(receivedate.replace("/", "-"));
-                            obChallan.put("received_date", fomratted);
-                            obChallan.put("so_id", getPreference("SO"));
-                            obChallan.put("store_id", getPreference("Store_Id"));
-                            obChallan.put("challan_id", c.getString(c.getColumnIndex("chalan_id")));
-
-                            JSONArray arrDetail = new JSONArray();
-                            Cursor c1 = db.rawQuery("SELECT * FROM challan_details WHERE chalan_id='" + c.getString(c.getColumnIndex("chalan_id")) + "'");
-                            if (c1 != null) {
-                                if (c1.moveToFirst()) {
-                                    do {
-                                        JSONObject obDetails = new JSONObject();
-                                        obDetails.put("product_id", c1.getString(c1.getColumnIndex("product_id")));
-                                        obDetails.put("unit", c1.getString(c1.getColumnIndex("unit")));
-                                        obDetails.put("received_qty", c1.getString(c1.getColumnIndex("received_quantity")));
-                                        obDetails.put("batch", c1.getString(c1.getColumnIndex("batch_no")));
-                                        String expireDate = c1.getString(c1.getColumnIndex("expire_date"));
-
-
-                                        if (expireDate.equalsIgnoreCase("null"))
-                                            ExpireDate = "";
-                                        else
-                                            ExpireDate = expireDate;
-
-
-                                        Log.e("expireDate: ", ExpireDate);
-
-                                        obDetails.put("expire_date", ExpireDate);
-                                        arrDetail.put(obDetails);
-
-                                    } while (c1.moveToNext());
-                                }
-                            }
-
-                            obChallan.put("challan_details", arrDetail);
-                            arrChallan.put(obChallan);
-
-                        } while (c.moveToNext());
-                    }
-
-                }
-
-
-                JSONObject obJson = new JSONObject();
-                obJson.put("challan_list", arrChallan);
-                obJson.put("mac", MAC_Number);
-                obJson.put("so_id", getPreference("SO"));
-                Log.e("challan json:", obJson.toString());
-                challanResponse = JsonParse.makeServiceCall(url, obJson.toString());
-
+                challanResponse = JsonParse.makeServiceCall(url, challanPushHelper.getPendingAckChallan());
+                challanPushHelper.processChallanPush(challanResponse);
 
             } catch (Exception e) {
             }
@@ -802,74 +747,12 @@ public class SyncActivity extends ParentActivity {
             return null;
         }
 
+
         @Override
         protected void onPostExecute(String file_url) {
 
-            runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
 
-
-                    try {
-
-                        if (challanResponse != null) {
-
-                            Log.e("ACKNOWLEDGEMENT general11", challanResponse);
-                            JSONObject jsonObj = new JSONObject(challanResponse);
-                            JSONObject objson = jsonObj.getJSONObject("challan_received");
-
-
-                            if (objson.getString("status").equalsIgnoreCase("1")) {
-
-                                Log.e("loopstatus1", "status1");
-                                Log.e("--------------------", "" + objson.getString("challan_id"));
-
-                                Log.e("challan_id", objson.getString("challan_id"));
-                                String challan_id2 = objson.getString("challan_id");
-                                String challan_id = challan_id2.substring(1, challan_id2.length() - 1);
-                                //if(challan_id.equalsIgnoreCase(string))
-                                String[] challans_id = challan_id.split(",");//splits the string based on whitespace
-                                Log.e("CHallan ID SIZE", challans_id.length + "");
-                                if (challans_id.length == 1) {
-
-                                    String challan_Id = challan_id.substring(1, challan_id.length() - 1);
-
-                                    String query = "UPDATE challan SET  isAck='1' WHERE isAck='0' and chalan_id='" + challan_Id + "'";
-                                    Log.e("SingleChallanUpdate", "" + query);
-                                    db.excQuery(query);
-                                } else {
-                                    Log.e("loopstatus2", "status2");
-                                    Log.e("Ki Hocche Ki??", challans_id.toString());
-                                    for (String challanId : challans_id) {
-
-                                        Log.e("Ki Hocche Ki??", challanId);
-
-                                        String challan_Id = challanId.substring(1, challanId.length() - 1);
-
-                                        String query = "UPDATE challan SET isAck='1' WHERE isAck='0' and chalan_id='" + challan_Id + "'";
-                                        Log.e("MultipleChallanUpdate", query);
-                                        db.excQuery(query);
-
-                                    }
-                                }
-
-
-                                /*String query="";
-                                 */
-
-                            }
-
-
-                        } else {
-                            Log.e("ServiceHandler", "Couldn't get any data from the url");
-                        }
-                    } catch (Exception e) {
-                        Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, Toast.LENGTH_LONG).show();
-                    }
-                    pDialog.dismiss();
-                }
-            });
-
+            pDialog.dismiss();
 
             new NCPChallanAcknowledgment().execute();
 

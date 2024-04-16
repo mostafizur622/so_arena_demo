@@ -565,7 +565,7 @@ public class MemoDetails extends ParentActivity {
        DatabaseHandler db = new DatabaseHandler(BaseApplication.context);
         String product_name ="";
         String query = "SELECT CASE \n" +
-                "WHEN p.is_virtual==1 \n" +
+                "WHEN p.is_virtual==11 \n" +
                 "THEN (SELECT product_name from products WHERE product_id = p.parent_id) \n" +
                 "ELSE p.product_name end as product_name from products as p  WHERE  product_id='" + product_id + "'";
         Cursor c1 = db.rawQuery(query);

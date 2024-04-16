@@ -28,7 +28,9 @@ public class NcpMemo implements Serializable {
     private String is_pushed;
     private String outlet_name;
 
-    public NcpMemo(String ncp_memo_no, String outlet_id, String market_id, String challan_no, String memo_create_date_time , String gross_value,String date,String is_pushed,String total_vat) {
+    private String remaining_qty;
+
+    public NcpMemo(String ncp_memo_no, String outlet_id, String market_id, String challan_no, String memo_create_date_time , String gross_value,String date,String is_pushed,String total_vat,String remaining_qty) {
         this.ncp_memo_no = ncp_memo_no;
         this.outlet_id = outlet_id;
         this.market_id = market_id;
@@ -38,6 +40,7 @@ public class NcpMemo implements Serializable {
         this.date = date;
         this.is_pushed = is_pushed;
         this.total_vat = total_vat;
+        this.remaining_qty = remaining_qty;
     }
 
 

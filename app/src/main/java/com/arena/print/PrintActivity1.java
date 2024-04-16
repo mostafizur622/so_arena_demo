@@ -536,8 +536,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     }
 
     private double getbonusvat(HashMap<String, String> map) {
-        Log.e("product_id"+map.get("product_id"), calculateVat(CheckVat(map.get("product_id")),map.get("product_id")) +"  "+getproductQtyinbase(map.get("product_id"),map.get("Unit_id")));
-        return (calculateVat(CheckVat(map.get("product_id")),map.get("product_id"))/ getproductQtyinbase(map.get("product_id"),map.get("Unit_id")))*Double.parseDouble(map.get("quantity"));
+        Log.e("product_id"+map.get("product_id"), calculateVat(CheckBonusVat(map.get("product_id")),map.get("product_id")) +"  "+getproductQtyinbase(map.get("product_id"),map.get("Unit_id")));
+        return (calculateVat(CheckBonusVat(map.get("product_id")),map.get("product_id"))/ getproductQtyinbase(map.get("product_id"),map.get("Unit_id")))*Double.parseDouble(map.get("quantity"));
 
     }
 
@@ -591,6 +591,36 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         try {
             String queryforvat = "SELECT vat From product_prices WHERE product_id='" + product_id + "' AND effective_date=(SELECT max(effective_date) from product_prices where product_id='" + product_id + "' AND has_combination=0 AND effective_date<='" + TempData.MemoDate + "') AND has_combination=0 ORDER BY  vat DESC LIMIT 1";
            // Log.e("queryvatnormal", queryforvat);
+            Cursor cursorvat = db.rawQuery(queryforvat);
+
+            if (cursorvat.getCount() > 0) {
+                try {
+                    if (cursorvat.moveToFirst()) {
+                        do {
+                            vat = cursorvat.getDouble(0);
+                        } while (cursorvat.moveToNext());
+                    }
+
+                } finally {
+                    try {
+                        cursorvat.close();
+                    } catch (Exception ignore) {
+                    }
+                }
+                cursorvat.close();
+            }
+            cursorvat.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return vat;
+    }
+
+    public Double CheckBonusVat(String product_id) {
+        Double vat = 0.00;
+        try {
+            String queryforvat = "select price,vat from "+DatabaseHandler.TABLE_NCP_PRICE_AND_VAT+" where product_id='"+product_id+"'";
+            // Log.e("queryvatnormal", queryforvat);
             Cursor cursorvat = db.rawQuery(queryforvat);
 
             if (cursorvat.getCount() > 0) {

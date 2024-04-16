@@ -10,6 +10,12 @@ import com.arena.print.BaseApplication;
 import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.util.ParentActivity;
 
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 /******
  **** Created By  TANVIR3488 AT 5/1/24 10:55 PM
  ******/
@@ -42,6 +48,23 @@ public class Helper {
         editor.commit();
     }
 
+    public String DateFormatedConverter1(String oldDateString)
+    {
+        DateFormat originalFormat = new SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH);
+        DateFormat targetFormat = new SimpleDateFormat("dd-MMM-yyyy");
+        Date date;
+        String formattedDate="";
+        try {
+            date = originalFormat.parse(oldDateString);
+            formattedDate = targetFormat.format(date);
+        } catch (ParseException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        Log.e("DATE AFTER CONVERT:", formattedDate);
+        return formattedDate;
+
+    }
      String getVirtualProductID(String product_id) {
         Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id="+product_id);
         virtual_cursor.moveToFirst();

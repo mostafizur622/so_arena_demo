@@ -1289,6 +1289,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 getOutletCategory_name();
                 TempData.MemoDate = date;
                 Log.e("datesalesorder",TempData.MemoDate);
+                Bonus();
                 Intent idn = new Intent(SalesOrderDetailsActivity.this, PrintActivity1.class);
 
 
@@ -1311,6 +1312,157 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         }
     }
 
+    private void Bonus() {
+        Log.e("T1", TempData.TempBonus + "no data");
+        TempData.TempBonus = "";
+        Log.e("T2", TempData.TempBonus + "no data");
+
+        // TODO Auto-generated method stub
+        ArrayList<HashMap<String, String>> bonusList = new ArrayList<HashMap<String, String>>();
+
+        String memoQuery = "SELECT product_id, quantity,Unit_id ,virtual_product_id FROM memo_details WHERE memo_no='" + memoNo + "' AND product_type='2'";
+        Log.e("memoQuery", memoQuery);
+        Cursor cursor = db.rawQuery(memoQuery);
+        Log.e("memoQueryCount", String.valueOf(cursor.getCount()));
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                String product_name = "";
+                do {
+                    Cursor c1 = db.rawQuery("SELECT product_name From products WHERE product_id='" + cursor.getString(0) + "'");
+                    if (c1 != null) {
+                        if (c1.moveToFirst()) {
+                            do {
+                                product_name = c1.getString(0);
+                            } while (c1.moveToNext());
+                        }
+                    }
+
+                    HashMap<String, String> map = new HashMap<String, String>();
+                    map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(3)));
+                    map.put("product_name", MemoDetails.getProductName(cursor.getString(0)));
+                    map.put("quantity", cursor.getString(1));
+                    map.put("Unit_id", cursor.getString(2));
+                    bonusList.add(map);
+                } while (cursor.moveToNext());
+            }
+        }
+
+        String bonus = "";
+        String bonus1 = "";
+        TempData.BonusShowList.clear();
+
+        for (int i = 0; i < bonusList.size(); i++) {
+
+            HashMap<String, String> map = bonusList.get(i);
+            String Unit_name = getUnitname(map.get("Unit_id"));
+            bonus = bonus + map.get("product_name") + "(" + map.get("quantity") + "" + Unit_name + ")";
+            Log.e("horecabonus", bonus);
+
+
+            HashMap<String, String> product_map = new HashMap<String, String>();
+
+            product_map.put("bonus_name", map.get("product_name"));
+            product_map.put("product_name", map.get("product_name"));
+            product_map.put("product_id", map.get("product_id"));
+            HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
+            product_map.put("quantity", map.get("quantity"));
+            product_map.put("vat", vatprice.get("vat"));
+            product_map.put("price", vatprice.get("price"));
+
+            //BonusItemList.add(product_map);
+            TempData.BonusShowList.add(product_map);
+
+            if (i != bonusList.size() - 1)
+                bonus = bonus + ", ";
+        }
+
+        if (bonus.length() > 0) {
+
+            if (TempData.OutletName.equalsIgnoreCase("HoReCa")) {
+
+                /*String tembonus="";
+                for (int i = 0; i < bonusList.size(); i++) {
+                    tembonus= TempData.OpenBonusSave.trim()+ ", "+ TempData.ProductBonusSave;
+                    ArrayList<String> bonusArrayList = new ArrayList<String>();
+                    bonusArrayList.add(tembonus);
+                }
+                txtBonus.setText(tembonus);
+                bonus=TempData.OpenBonusSave.trim()+ ", "+ TempData.ProductBonusSave;*/
+
+                TempData.TempBonus = "";
+                txtBonus.setText(bonus);
+                TempData.TempBonus = bonus;
+                Log.e("Horeca", "Horeca Data");
+
+            } else {
+                TempData.TempBonus = "";
+                txtBonus.setText(bonus);
+                TempData.TempBonus = bonus;
+                Log.e("Others", "All Data");
+            }
+
+        } else {
+
+            LinearLayout llBonus = (LinearLayout) findViewById(R.id.llBonus);
+            llBonus.setVisibility(View.GONE);
+        }
+
+        //txtBonus.setText("Nill");
+        TempData.BonusArrayList = bonusList;
+
+        Log.e("T", TempData.TempBonus + "no data");
+    }
+
+
+    private HashMap<String,String> getProductPrice(String productId) {
+
+        Double price = 0.00;
+        String vat = "0.00";
+
+        HashMap<String,String> map  = new HashMap<>();
+        Cursor c =db.rawQuery("select price,vat from "+DatabaseHandler.TABLE_NCP_PRICE_AND_VAT+" where product_id='"+productId+"'");
+
+        Log.e("Price_Query","select price,vat from "+DatabaseHandler.TABLE_NCP_PRICE_AND_VAT+" where product_id='"+productId+"'");
+
+        c.moveToFirst();
+
+        if (c!=null && c.getCount()>0){
+            Log.e("Price_Query",price+""+(c.getString(0)!=null));
+            if (!c.getString(0).equalsIgnoreCase("null"))
+                price=c.getDouble(0);
+            if (!c.getString(1).equalsIgnoreCase("null"))
+                vat=c.getString(1);
+        }
+        Log.e("Price_Query",price+"");
+
+        map.put("price",price.toString());
+        map.put("vat",vat);
+        return map;
+    }
+
+    private String getUnitname(String unit_id) {
+
+        if (unit_id == null) {
+            return "";
+        }
+        Cursor c = db.rawQuery("select unit_name from unit where unit_id='" + unit_id + "'");
+        c.moveToFirst();
+        if (c.getCount() > 0) {
+            return " " + c.getString(0);
+        }
+        return "";
+    }
+
+    public static String swapProductID(String product_id, String virtual_product_id) {
+
+        Log.e("swapProductID",   product_id+" "+ virtual_product_id);
+        if (virtual_product_id!=null && !virtual_product_id.equalsIgnoreCase("0") && !virtual_product_id.equalsIgnoreCase("") && !virtual_product_id.equalsIgnoreCase("null")){
+            return virtual_product_id;
+        }else {
+            return product_id;
+        }
+
+    }
     public boolean EmptyPaymentValidation() {
         if (etPayment.getText().toString().equalsIgnoreCase("") || etPayment.getText().toString().equalsIgnoreCase(".")) {
             Toast.makeText(getApplicationContext(), "Enter into payment field!", Toast.LENGTH_LONG).show();

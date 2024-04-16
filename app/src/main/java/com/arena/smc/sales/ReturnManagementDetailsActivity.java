@@ -24,6 +24,7 @@ import android.view.View.OnClickListener;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -69,6 +70,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 	double quantity ;
 	double availQuantity;
 
+	CheckBox settle;
 	ListView list;
 
 	boolean isReplaceByValue=false;
@@ -110,6 +112,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 		list_add_vehicle_details = (ListView)findViewById(R.id.list_add_vehicle_details);
 		HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
+		settle = (CheckBox) findViewById(R.id.settle);
 		CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
 		totalAmount = (TextView)findViewById(R.id.totalAmount);
 		txtTotalAmount = (TextView)findViewById(R.id.txtTotalAmount);
@@ -122,6 +125,10 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		HeaderTitleTv.setText("Issue Replacement to Outlet");
 		CodeNoTv.setText(getPreference("SO"));
 
+		replacementData = new ArrayList<>();
+		adapterNcpReplacementList = new AdapterNcpReplacementList(this,replacementData);
+		list.setAdapter(adapterNcpReplacementList);
+
 		initiateButtons(btnBack, R.id.btn_back);
 		initiateButtons(btnHome, R.id.btn_home);
 
@@ -130,7 +137,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		if (isReplaceByValue)
 		totalAmount.setText(String.valueOf(getProductPrice(ProductId)*Double.parseDouble(Quantity)));
 		else {
-			txtTotalAmount.setText("Total Collected Qty");
+			txtTotalAmount.setText("Total  Qty");
 			totalAmount.setText(Quantity);
 		}
 		OutletNameTxt = (TextView)findViewById(R.id.OutletNameTxt);
@@ -149,9 +156,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		 quantity = Double.parseDouble(Quantity);
 
 
-		replacementData = new ArrayList<>();
-		adapterNcpReplacementList = new AdapterNcpReplacementList(this,replacementData);
-		list.setAdapter(adapterNcpReplacementList);
+
 
 //		Cursor c=db.rawQuery("SELECT quantity FROM ncp_stocks WHERE product_id='"+ProductId+"'");
 //		if(c!=null)
@@ -213,9 +218,21 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 				Double totaamount = Double.parseDouble(providedAmount.getText().toString())+(prodvitQuantity*Double.parseDouble(unitprice.getText().toString()));
 
-				if (totaamount>Double.parseDouble(totalAmount.getText().toString())){
-					Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Price IS Greater than NCP Product Price",Toast.LENGTH_LONG).show();
+
+				if (isReplaceByValue){
+
+					if (totaamount>Double.parseDouble(totalAmount.getText().toString())){
+						Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Price IS Greater than NCP Product Price",Toast.LENGTH_LONG).show();
+						return;
+					}
 				}else {
+					if (getTotalcartQty()+prodvitQuantity > Double.parseDouble(Quantity)){
+						Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Quantity is Greater than NCP Product Qty",Toast.LENGTH_LONG).show();
+						return;
+					}
+				}
+
+
 					HashMap<String,String> map = new HashMap<>();
 					map.put("product_name",product_name.get(spPosition));
 					map.put("product_id",product_id.get(spPosition));
@@ -234,7 +251,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 					availQuantity = getVanStock(product_id.get(spPosition));
 					ProvideQuantityEd.setText("0.00");
 
-				}
+
 
 
 			}
@@ -250,11 +267,31 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 				Double provided_amount = Double.parseDouble(providedAmount.getText().toString().trim());
 				Double require_amount = Double.parseDouble(totalAmount.getText().toString().trim());
 
-				double qty = provided_amount/getProductPrice(ProductId);
+				double qty = 0.00;
 				ArrayList<HashMap<String, String>> data = adapterNcpReplacementList.getData();
-				if(provided_amount<=require_amount && data.size()>0)
+
+				if (isReplaceByValue){
+					qty = provided_amount/getProductPrice(ProductId);
+					if (provided_amount>require_amount){
+						Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Price IS Greater than NCP Product Price",Toast.LENGTH_LONG).show();
+						return;
+					}
+				}else {
+					qty = getTotalcartQty();
+					if (getTotalcartQty() > Double.parseDouble(Quantity)){
+						Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Quantity is Greater than NCP Product Qty",Toast.LENGTH_LONG).show();
+						return;
+					}
+				}
+
+				if(data.size()>0)
 				{
-					createMemo();
+
+					if (settle.isChecked())
+						qty=quantity;
+
+					createMemo(String.valueOf(quantity-qty));
+
 					db.excQuery("UPDATE ncp_stocks SET isStored = '0', quantity=quantity-"+qty+" WHERE product_id="+ProductId);
 					db.excQuery("UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+prodvitQuantity+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
 					Log.e("---",""+"UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
@@ -283,7 +320,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 //		ProductDisplayListView();
 	}
 
-	private void createMemo() {
+	private void createMemo(String remainQty) {
 		ArrayList<HashMap<String, String>> data = adapterNcpReplacementList.getData();
 		if (data.size()>0) {
 
@@ -298,7 +335,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 				ncpMemoHelper.CreateNcpMemoDetails(new NcpMemoDetails(memo_no, map.get("product_id"), map.get("vat"), map.get("price"), map.get("qty")));
 			}
 
-			ncpMemoHelper.CreateNcpMemo(new NcpMemo(memo_no, OutletId, "", challan_no, getCurrentDateTime(), providedAmount.getText().toString().trim(), getCurrentDate(),"0",total_vat.toString()));
+			ncpMemoHelper.CreateNcpMemo(new NcpMemo(memo_no, OutletId, "", challan_no, getCurrentDateTime(), providedAmount.getText().toString().trim(), getCurrentDate(),"0",total_vat.toString(),remainQty));
 		}else {
 
 			Toast.makeText(this,"Please Select Product First",Toast.LENGTH_LONG).show();
@@ -472,28 +509,35 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		ArrayList<String> products = new ArrayList<>();
 		product_name.clear();
 		product_id.clear();
+
 		product_name.add(productname);
 		product_id.add(productid);
 
 		Cursor c = db.rawQuery("select replacement_product_id from "+DatabaseHandler.TABLE_NCP_PRODUCT_REPLACEMENT+" where from_product_id='"+productid+"'");
        c.moveToFirst();
 		if (c!=null && c.getCount()>0){
+			isReplaceByValue = true;
 			if (c.getString(0).contains(",") && !c.getString(0).equalsIgnoreCase("")) {
-				isReplaceByValue = true;
+
 				products.addAll(Arrays.asList(c.getString(0).split(",")));
+			}else {
+				products.add(c.getString(0));
 			}
 		}
 
-		ArrayList<String> childParent  = getChildParentProduct(productid);
-	    products.addAll(childParent);
-		for (int i =0 ; i<products.size() ; i++){
-			Log.e("Products",products.get(i)+" "+getProductName(products.get(i)));
-			if (getVanStock(products.get(i))>0) {
-				product_name.add(getProductName(products.get(i)));
-				product_id.add(products.get(i));
+		if (!isReplaceByValue) {
+			ArrayList<String> childParent = getChildParentProduct(productid);
+			products.addAll(childParent);
+		}
+			for (int i = 0; i < products.size(); i++) {
+				Log.e("Products", products.get(i) + " " + getProductName(products.get(i)));
+				if (getVanStock(products.get(i)) > 0) {
+					product_name.add(getProductName(products.get(i)));
+					product_id.add(products.get(i));
+				}
+
 			}
 
-		}
 
 		ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(ReturnManagementDetailsActivity.this,R.layout.spinner_text, product_name);
 		dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -580,6 +624,23 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		}
 
 		return 0.00;
+	}
+
+	private Double getTotalcartQty() {
+		ArrayList<HashMap<String,String>> list  = adapterNcpReplacementList.getData();
+		if (list==null){
+			return 0.00;
+		}
+		Double total_qty = 0.00;
+		for (int i = 0 ; i<list.size() ; i++){
+
+			HashMap<String,String> map = list.get(i);
+
+			total_qty += Double.parseDouble(map.get("qty"));
+
+		}
+
+		return total_qty;
 	}
 
 	private Double getProductPrice(String productId) {

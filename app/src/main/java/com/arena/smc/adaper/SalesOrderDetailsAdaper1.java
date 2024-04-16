@@ -33,6 +33,7 @@ import com.arena.pricing.CombinationPrices;
 import com.arena.pricing.CombinationProductDetails;
 import com.arena.pricing.GSOPrice;
 import com.arena.smc.Bonus_policy;
+import com.arena.smc.HelperClass.BonusTargetHelper;
 import com.arena.smc.sales.Constants;
 import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.MainActivity;
@@ -123,7 +124,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     String TargetCustomer = "0";
     String InstietuteID = "";
     boolean setbounseligible = true;
-
+    BonusTargetHelper bonusTargetHelper;
     double in_qty = 10000;
     int T;
     int state = 0;
@@ -168,7 +169,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         this.context = context;
         this.outlet_ID = outlet_ID;
         itemListContent = arraylistContent;
-
+        bonusTargetHelper = new BonusTargetHelper(context);
         db = new DatabaseHandler(context);
         if (TempData.policyClear) {
             db.excQuery("delete from policy_product_Option_temp");
@@ -1502,32 +1503,36 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                         }
                     }
                     else {
-                        Log.e("bonus_value_eif001", stockQty+" "+bonusqty+" "+bonus_value + " " + mesurement_unit_id+"  "+provide_qty);
+                        Log.e("bonus_value_eif001", stockQty + " " + bonusqty + " " + bonus_value + " " + mesurement_unit_id + "  " + provide_qty);
 
 
                         Log.e("set_bonus", bonus_value + "");
-                        if (stockQty > 0 && provide_qty < bonusqty) {
-                            if (stockQty <= (bonusqty - provide_qty)) {
-                                bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
-                                        policyBonusProductArrayList.get(vs).getBonus_product_id(),
-                                        String.valueOf(stockQty), mesurement_unit_id));
-                                provide_qty += stockQty;
+                        if (checkTargetQty(policyBonusProductArrList.get(vs).getBonus_product_id(), bonusqty, policyId, set)) {
+                            if (stockQty > 0 && provide_qty < bonusqty) {
+                                if (stockQty <= (bonusqty - provide_qty)) {
+                                    bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
+                                            policyBonusProductArrayList.get(vs).getBonus_product_id(),
+                                            String.valueOf(stockQty), mesurement_unit_id));
+                                    provide_qty += stockQty;
 //                                if(stockQty<(bonusqty - provide_qty) )
 //                                noBonusDailog(3,policyBonusProductArrayList.get(vs).getBonus_product_id());
 
-                            } else if (stockQty > (bonusqty - provide_qty)) {
-                                bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
-                                        policyBonusProductArrayList.get(vs).getBonus_product_id(),
-                                        String.valueOf((bonusqty - provide_qty)), mesurement_unit_id));
-                                provide_qty += (bonusqty - provide_qty);
-                                Log.e("bonus_value_eif", bonus_value + "");
+                                } else if (stockQty > (bonusqty - provide_qty)) {
+                                    bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
+                                            policyBonusProductArrayList.get(vs).getBonus_product_id(),
+                                            String.valueOf((bonusqty - provide_qty)), mesurement_unit_id));
+                                    provide_qty += (bonusqty - provide_qty);
+                                    Log.e("bonus_value_eif", bonus_value + "");
+                                }
+                                if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
+                                    selected = "true";
                             }
-                            if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
-                                selected = "true";
-                        }
-                        Log.e("bonus_value_eif001", bonus_value+" "+provide_qty);
+                            Log.e("bonus_value_eif001", bonus_value + " " + provide_qty);
 //                        if (vs==policyBonusProductArrayList.size()-1 && provide_qty !=bonus_value )
 //                            noBonusDailog(16,bonus_product_id);
+                        }
+                        else
+                            Toast.makeText(context,"Policy Taget Limit Exeed",Toast.LENGTH_LONG).show();
                     }
 
                     cursor1.close();
@@ -1581,6 +1586,23 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         Log.e(TAG, "BPSelected_bonus_OB: " + new Gson().toJson(BPBonusProductView));
 
     }
+
+    private boolean checkTargetQty(String bonusProductId, double bonusqty, String policyId,String set) {
+       Double availableqty =  bonusTargetHelper.getAvailableQty(policyId,bonusProductId);
+
+       Double provided_bonusqty = 0.0 ;
+        String policy_qty = "0.0";
+       if (BPSelected_bonus.get(policyId)!=null) {
+           policy_qty = BPSelected_bonus.get(policyId).get("qty").get(set).get("qty");
+           if (BPSelected_bonus.get(policyId).get("qty").get(set).get("qty") != null)
+               availableqty = availableqty - Double.parseDouble(policy_qty);
+       }
+
+           return availableqty>bonusqty;
+
+
+    }
+
 
     private boolean checkoldBP(HashMap<String, String> map, double stockQty) {
 

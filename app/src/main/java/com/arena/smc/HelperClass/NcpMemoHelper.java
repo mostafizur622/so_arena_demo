@@ -42,6 +42,7 @@ public NcpMemoHelper(Context context) {
             "date" + " DATE," +
             "gross_value" + " Double," +
             "total_vat" + " Double," +
+            "remainQty" + " Double," +
             "is_pushed" + " INTEGER," +
             "end_date" + " DATE," +
             "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
@@ -97,7 +98,8 @@ public NcpMemoHelper(Context context) {
                String date= c.getString(c.getColumnIndex("date"));
                String is_pushed= c.getString(c.getColumnIndex("is_pushed"));
                String total_vat= c.getString(c.getColumnIndex("total_vat"));
-               NcpMemo nm = new NcpMemo(ncp_memo_no,outlet_id,market_id,challan_no,memo_create_date_time,gross_value,date,is_pushed,total_vat);
+               String remainQty= c.getString(c.getColumnIndex("remainQty"));
+               NcpMemo nm = new NcpMemo(ncp_memo_no,outlet_id,market_id,challan_no,memo_create_date_time,gross_value,date,is_pushed,total_vat,remainQty);
                nm.setOutlet_name(getOutlet_name(outlet_id));
                list.add(nm);
 
@@ -156,7 +158,8 @@ public NcpMemoHelper(Context context) {
                 String date= c.getString(c.getColumnIndex("date"));
                 String is_pushed= c.getString(c.getColumnIndex("is_pushed"));
                 String total_vat= c.getString(c.getColumnIndex("total_vat"));
-                NcpMemo memo =   new NcpMemo(ncp_memo_no,outlet_id,market_id,challan_no,memo_create_date_time,gross_value,date,is_pushed,total_vat);
+                String remainQty= c.getString(c.getColumnIndex("remainQty"));
+                NcpMemo memo =   new NcpMemo(ncp_memo_no,outlet_id,market_id,challan_no,memo_create_date_time,gross_value,date,is_pushed,total_vat,remainQty);
 
                 JSONObject memoObject =  memo.modelToJsonObject();
                 JSONArray detailsArr = new JSONArray();

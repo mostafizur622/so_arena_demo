@@ -36,7 +36,7 @@
 				android:layout_width="match_parent"
 				android:orientation="horizontal"
 				android:weightSum="30"
-				android:layout_weight="7"
+				android:layout_weight="9"
 				android:layout_height="0dp">
 				<LinearLayout
 					android:id="@+id/navigation_bar"
@@ -356,13 +356,22 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:orientation="horizontal"
-                android:gravity="center" 
                 android:layout_alignParentBottom="true"
                  android:layout_marginTop="15dp">
+				  <CheckBox
+					  android:id="@+id/settle"
+					  android:layout_width="wrap_content"
+					  android:text="Settled"
+					  android:checked="false"
+					  android:layout_centerVertical="true"
+					  android:layout_marginLeft="@dimen/_10sdp"
+					  android:layout_alignParentLeft="true"
+					  android:layout_height="wrap_content"/>
                 <Button
                 android:id="@+id/SubnitForReturnMangamentButton"
                 style="@style/LoginButton"
                android:text="Submit"
+					android:layout_centerInParent="true"
                 android:visibility="visible" />
                 </RelativeLayout>
 

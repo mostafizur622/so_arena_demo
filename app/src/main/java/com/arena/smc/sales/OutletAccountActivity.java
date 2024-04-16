@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 
 
+import com.arena.smc.HelperClass.ChallanPushHelper;
 import com.arena.smc.HelperClass.MemoPushHelper;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
@@ -54,6 +55,7 @@ import static com.arena.smc.util.TempData.OldBPSelected_bonus;
 import static com.arena.smc.util.TempData.PolicySetRelation;
 import static com.arena.smc.util.TempData.policyArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -820,6 +822,62 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                     pDialog.dismiss();
                 }
             });
+            new RecevingAcknowledgment().execute();
+
+
+
+        }
+
+    }
+
+    String challanResponse = "";
+    String ExpireDate = "";
+
+
+
+
+
+    class RecevingAcknowledgment extends AsyncTask<String, String, String> {
+
+        ChallanPushHelper challanPushHelper;
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            challanPushHelper = new ChallanPushHelper(OutletAccountActivity.this);
+            pDialog = new ProgressDialog(OutletAccountActivity.this);
+            pDialog.setMessage(" Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.Challan_Received;
+                challanResponse = JsonParse.makeServiceCall(url, challanPushHelper.getPendingAckChallan());
+                challanPushHelper.processChallanPush(challanResponse);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+
+                    pDialog.dismiss();
+                }
+            });
+
 
 
 

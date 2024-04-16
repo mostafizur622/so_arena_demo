@@ -32,6 +32,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.arena.smc.HelperClass.ChallanPushHelper;
 import com.arena.smc.HelperClass.MemoPushHelper;
 import com.arena.smc.util.AppManager;
 import com.arena.smc.util.DatabaseBackManager;
@@ -617,9 +618,66 @@ public class MainActivity extends ParentActivity {
 
 
 
-            pDialog.dismiss();
+           // pDialog.dismiss();
 
-            //new AsyncMemo_Table_LOG().execute();
+            new RecevingAcknowledgment().execute();
+
+        }
+
+    }
+
+
+    String challanResponse = "";
+    String ExpireDate = "";
+
+
+
+
+
+    class RecevingAcknowledgment extends AsyncTask<String, String, String> {
+
+        ChallanPushHelper challanPushHelper;
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            challanPushHelper = new ChallanPushHelper(MainActivity.this);
+            pDialog = new ProgressDialog(MainActivity.this);
+            pDialog.setMessage(" Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.Challan_Received;
+                challanResponse = JsonParse.makeServiceCall(url, challanPushHelper.getPendingAckChallan());
+                challanPushHelper.processChallanPush(challanResponse);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+
+                    pDialog.dismiss();
+                }
+            });
+
+
+
+
 
         }
 

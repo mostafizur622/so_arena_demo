@@ -156,6 +156,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     LinearLayout extra;
     private int f = 0;
     ProgressDialog p;
+
+    LinearLayout nonsellablelay;
     //private static final String SPP_UUID = "00001101-0000-1000-8000-00805F9B34FB";
     boolean disconnect= true;
     @Override
@@ -165,6 +167,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
         setContentView(R.layout.test_print);
         db = new DatabaseHandler(this);
+        nonsellablelay = findViewById(R.id.vatdetails);
+        vat_cal_bonus = (TextView) findViewById(R.id.vat_cal_bonus);
         Log.e("print1activity", "onCreate: ");
         Log.e("mytest",  TempData.BonusArrayList.size()+" log");
 
@@ -175,12 +179,17 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
           bonusvat += getbonusvat(TempData.BonusArrayList.get(i));
       }
+
+        for (int i = 0 ; i<TempData.GiftArrayList.size() ; i++) {
+
+            bonusvat += getbonusvat(TempData.GiftArrayList.get(i));
+        }
       //  BaseApplication.getInstance().setRtPrinter(null);
 
      TextView tv =   findViewById(R.id.freeprofuct);
       tv.setText("Total Free Products VAT : "+ParentActivity.SpecialroundTwoDecimals(bonusvat+""));
         Log.e("bonusvat", bonusvat+"");
-
+        vat_cal_bonus.setText("Total Vat: "+ ParentActivity.SpecialroundTwoDecimals(bonusvat+""));
         //Start--Create image for print android ----------------------------
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("Please Wait Printer Getting Ready");
@@ -240,7 +249,13 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         nonSellAbleProduct.setLayoutManager(nLayoutManager);
         mAdapter = new PrintRecyclerAdapter(this, TempData.INVOICE_DETAILS);
         Log.e("BonusShowList", BonusShowList.size()+"");
-        nAdapter = new PrintRecyclerAdapter(this, TempData.BonusShowList);
+         ArrayList<HashMap<String, String>> nonsellable = new ArrayList<HashMap<String, String>>();
+         nonsellable.addAll(TempData.BonusShowList);
+         nonsellable.addAll(TempData.GiftArrayList);
+         if (nonsellable.size()==0){
+             nonsellablelay.setVisibility(View.GONE);
+         }
+        nAdapter = new PrintRecyclerAdapter(this, nonsellable);
         printRecylerview.setAdapter(mAdapter);
         nonSellAbleProduct.setAdapter(nAdapter);
 
@@ -259,7 +274,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         total_bill = (TextView) findViewById(R.id.total_bill);
         discount = (TextView) findViewById(R.id.discount);
         vatCal = (TextView) findViewById(R.id.vatCal);
-        vat_cal_bonus = (TextView) findViewById(R.id.vat_cal_bonus);
+
         net_payable = (TextView) findViewById(R.id.net_payable);
         sr_db_name = (TextView) findViewById(R.id.sr_db_name);
         gift = (TextView) findViewById(R.id.gift);
@@ -536,24 +551,28 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     }
 
     private double getbonusvat(HashMap<String, String> map) {
-        Log.e("product_id"+map.get("product_id"), calculateVat(CheckBonusVat(map.get("product_id")),map.get("product_id")) +"  "+getproductQtyinbase(map.get("product_id"),map.get("Unit_id")));
-        return (calculateVat(CheckBonusVat(map.get("product_id")),map.get("product_id"))/ getproductQtyinbase(map.get("product_id"),map.get("Unit_id")))*Double.parseDouble(map.get("quantity"));
+
+        HashMap<String,Double> vatandPrice = CheckBonusVat(map.get("product_id"));
+        Log.e("product_id"+map.get("product_id"), vatandPrice.toString() +"  "+getproductQtyinbase(map.get("product_id"),map.get("Unit_id")));
+
+        return (calculateVat(vatandPrice.get("vat"),vatandPrice.get("price"),map.get("product_id"))*Double.parseDouble(map.get("quantity")));
 
     }
 
-    private Double calculateVat(Double vatvalues, String product_id) {
+    private Double calculateVat(Double vatvalues,Double product_price, String product_id) {
 
 
 
         vatvalues = vatvalues + 100;
 
-        Double product_price = getgeneralPrice(product_id,TempData.MemoDate);
+
         if (discountmap.get(product_id) != null) {
             Log.e("product_priceb" + product_id, product_price + "");
             product_price = product_price - Double.parseDouble(discountmap.get(product_id));
             Log.e("product_pricea" + product_id, product_price + "");
         }
         Double vatprice = product_price - product_price * 100 / vatvalues;
+        Log.e("product_pricea",vatprice+" "+product_price+" "+vatvalues );
         return vatprice;
     }
 
@@ -616,7 +635,43 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         return vat;
     }
 
-    public Double CheckBonusVat(String product_id) {
+    public HashMap<String,Double> CheckBonusVat(String product_id) {
+        Double vat = 0.00;
+
+        HashMap<String,Double> map = new HashMap<>();
+        map.put("vat",0.00);
+        map.put("price",0.00);
+        try {
+            String queryforvat = "select price,vat from "+DatabaseHandler.TABLE_NCP_PRICE_AND_VAT+" where product_id='"+product_id+"'";
+            // Log.e("queryvatnormal", queryforvat);
+            Cursor cursorvat = db.rawQuery(queryforvat);
+
+            if (cursorvat.getCount() > 0) {
+                try {
+                    if (cursorvat.moveToFirst()) {
+                        do {
+                            vat = cursorvat.getDouble(0);
+                            map.put("vat",cursorvat.getDouble(1));
+                            map.put("price",cursorvat.getDouble(0));
+                        } while (cursorvat.moveToNext());
+                    }
+
+                } finally {
+                    try {
+                        cursorvat.close();
+                    } catch (Exception ignore) {
+                    }
+                }
+                cursorvat.close();
+            }
+            cursorvat.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return map;
+    }
+
+    public Double getPriecForNonSellable(String product_id) {
         Double vat = 0.00;
         try {
             String queryforvat = "select price,vat from "+DatabaseHandler.TABLE_NCP_PRICE_AND_VAT+" where product_id='"+product_id+"'";

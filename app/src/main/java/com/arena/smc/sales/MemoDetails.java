@@ -999,6 +999,9 @@ public class MemoDetails extends ParentActivity {
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(2)));
                     map.put("product_name", getProductName(cursor.getString(0)));
                     map.put("quantity", cursor.getString(1));
+                    HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
+                    map.put("vat", vatprice.get("vat"));
+                    map.put("price", vatprice.get("price"));
                     giftList.add(map);
                 } while (cursor.moveToNext());
             }

@@ -52,7 +52,7 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 	String expireDate,batchNo="",OutletName = "", Quantity = "", ProductName="", ProvideQuantity, OutletId,ProductId="",challan_date="",id="",remarks="",remarks_type="";
 	EditText etBatch,etQuantity,etRemarks;
 	Button etExpire,btnCurrentDate;
-	TextView txtOutlet,txtDate,txtProductName;
+	TextView txtOutlet,txtDate,txtProductName,market,thana;
 	private DatePickerDialog CurrentDatePickerDialog;
 	Button btnDelete;
 	 private int year1;
@@ -108,6 +108,8 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 
 
 		txtOutlet = (TextView)findViewById(R.id.txtOutlet);
+		market = (TextView)findViewById(R.id.market);
+		thana = (TextView)findViewById(R.id.thana);
 		txtDate = (TextView)findViewById(R.id.txtDate);
 		txtProductName = (TextView)findViewById(R.id.txtProductName);
 
@@ -136,7 +138,7 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 	    }
 	    
 	    Log.e("OutletId", "........."+OutletId);
-	    Cursor c1=db.rawQuery("SELECT outlet_name FROM outlets WHERE outlet_id='"+OutletId+"'");
+	    Cursor c1=db.rawQuery("SELECT t.thana_name,o.outlet_name,m.market_name FROM  outlets as o inner join markets as m on o.market_id=m.market_id inner join thana as t on m.thana_id==t.thana_id WHERE outlet_id='"+OutletId+"'");
 	    
 	    Log.e("Outlet Name Query", ",,,,,"+c1.getCount());
 	    if(c1!=null)
@@ -144,7 +146,9 @@ public class OutleReturnNCPSOListDetailsActivity extends ParentActivity  impleme
 	    	if(c1.moveToFirst())
 	    	{
 	    		do{
-	    			txtOutlet.setText(c1.getString(0));
+	    			txtOutlet.setText("Outlet Name:"+c1.getString(1));
+	    			market.setText("Market Name:"+c1.getString(2));
+	    			thana.setText("Thana Name:"+c1.getString(0));
 	    		}while(c1.moveToNext());
 	    	}
 	    }

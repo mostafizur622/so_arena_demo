@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
+import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ListView;
@@ -17,6 +18,8 @@ import com.arena.smc.sales.MainActivity;
 import com.arena.smc.sales.NcpMemoActivity;
 import com.arena.smc.sales.R;
 import com.arena.smc.sales.ReportSalesReport;
+import com.arena.smc.sales.ReturnManagementActivity;
+import com.arena.smc.sales.ReturnManagementDetailsActivity;
 import com.arena.smc.util.ParentActivity;
 
 import java.util.ArrayList;
@@ -96,6 +99,20 @@ public class NcpMemoDetails extends ParentActivity implements View.OnClickListen
             }
         });
 
+
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        // TODO Auto-generated method stub
+        if(keyCode==KeyEvent.KEYCODE_BACK)
+        {
+            Intent idd = new Intent(NcpMemoDetails.this, NcpMemoActivity.class);
+            startActivity(idd);
+            finish();
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
 
     }
 

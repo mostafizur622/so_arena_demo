@@ -1507,7 +1507,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
 
                         Log.e("set_bonus", bonus_value + "");
-                        if (checkTargetQty(policyBonusProductArrList.get(vs).getBonus_product_id(), bonusqty, policyId, set)) {
+
                             if (stockQty > 0 && provide_qty < bonusqty) {
                                 if (stockQty <= (bonusqty - provide_qty)) {
                                     bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
@@ -1530,9 +1530,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             Log.e("bonus_value_eif001", bonus_value + " " + provide_qty);
 //                        if (vs==policyBonusProductArrayList.size()-1 && provide_qty !=bonus_value )
 //                            noBonusDailog(16,bonus_product_id);
-                        }
-                        else
-                            Toast.makeText(context,"Policy Taget Limit Exeed",Toast.LENGTH_LONG).show();
+
                     }
 
                     cursor1.close();

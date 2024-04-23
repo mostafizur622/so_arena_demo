@@ -278,6 +278,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 					}
 				}else {
 					qty = getTotalcartQty();
+					Log.e("getTotalcartQty",qty+" ");
 					if (getTotalcartQty() > Double.parseDouble(Quantity)){
 						Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Quantity is Greater than NCP Product Qty",Toast.LENGTH_LONG).show();
 						return;
@@ -292,9 +293,10 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 					createMemo(String.valueOf(quantity-qty));
 
-					db.excQuery("UPDATE ncp_stocks SET isStored = '0', quantity=quantity-"+qty+" WHERE product_id="+ProductId);
-					db.excQuery("UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+prodvitQuantity+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
-					Log.e("---",""+"UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
+					db.excQuery("UPDATE ncp_stocks SET isStored = '0', quantity=quantity-"+qty+" WHERE product_id='"+b.getString("product_id")+"'");
+					db.excQuery("UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id='"+b.getString("product_id")+"' AND outlet_id='"+OutletId+"' and _id='"+id+"'");
+					Log.e("1---",""+"UPDATE ncp_returns SET isStored = '0', quantity=quantity-"+qty+", provide_quantity=provide_quantity+"+qty+" WHERE product_id="+ProductId+" AND outlet_id='"+OutletId+"' and _id='"+id+"'");
+					Log.e("1---",""+"UPDATE ncp_stocks SET isStored = '0', quantity=quantity-"+qty+" WHERE product_id='"+b.getString("product_id")+"'");
 
 
 

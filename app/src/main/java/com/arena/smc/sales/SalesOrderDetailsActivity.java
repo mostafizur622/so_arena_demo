@@ -1290,6 +1290,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 TempData.MemoDate = date;
                 Log.e("datesalesorder",TempData.MemoDate);
                 Bonus();
+                Gift();
                 Intent idn = new Intent(SalesOrderDetailsActivity.this, PrintActivity1.class);
 
 
@@ -1312,6 +1313,61 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         }
     }
 
+    private void Gift() {
+        // TODO Auto-generated method stub
+        ArrayList<HashMap<String, String>> giftList = new ArrayList<HashMap<String, String>>();
+
+        String memoGIFTQuery = "SELECT product_id, quantity,virtual_product_id FROM memo_details WHERE memo_no='" + memoNo + "' AND product_type='1'";
+        Log.e("memoGIFTQuery", memoGIFTQuery);
+        Cursor cursor = db.rawQuery(memoGIFTQuery);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                String product_name = "";
+                do {
+
+                    Log.e("product_id: ", cursor.getString(0));
+                    Log.e("quantity: ", cursor.getString(1));
+
+                    Log.e("memoGIFTQuery products", "SELECT product_name From products WHERE product_id='" + cursor.getString(0) + "'");
+
+                    Cursor c1 = db.rawQuery("SELECT product_name From products WHERE product_id='" + cursor.getString(0) + "'");
+
+                    if (c1 != null) {
+                        if (c1.moveToFirst()) {
+                            do {
+                                product_name = c1.getString(0);
+
+                                Log.e("product_name: ", product_name);
+                            } while (c1.moveToNext());
+                        }
+
+                    }
+                    HashMap<String, String> map = new HashMap<String, String>();
+                    map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(2)));
+                    map.put("product_name", MemoDetails.getProductName(cursor.getString(0)));
+                    map.put("quantity", cursor.getString(1));
+                    HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
+                    map.put("vat", vatprice.get("vat"));
+                    map.put("price", vatprice.get("price"));
+                    giftList.add(map);
+                } while (cursor.moveToNext());
+            }
+        }
+
+        Log.e("giftList : ", giftList.toString());
+
+        String gift = "";
+        for (int i = 0; i < giftList.size(); i++) {
+            HashMap<String, String> map = giftList.get(i);
+            gift = gift + map.get("product_name") + "(" + map.get("quantity") + ")";
+            if (i != giftList.size() - 1)
+                gift = gift + ", ";
+
+            Log.e("gift: ", gift);
+        }
+
+        TempData.GiftArrayList = giftList;
+    }
     private void Bonus() {
         Log.e("T1", TempData.TempBonus + "no data");
         TempData.TempBonus = "";
@@ -1390,21 +1446,21 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 bonus=TempData.OpenBonusSave.trim()+ ", "+ TempData.ProductBonusSave;*/
 
                 TempData.TempBonus = "";
-                txtBonus.setText(bonus);
+               // txtBonus.setText(bonus);
                 TempData.TempBonus = bonus;
                 Log.e("Horeca", "Horeca Data");
 
             } else {
                 TempData.TempBonus = "";
-                txtBonus.setText(bonus);
+                //txtBonus.setText(bonus);
                 TempData.TempBonus = bonus;
                 Log.e("Others", "All Data");
             }
 
         } else {
 
-            LinearLayout llBonus = (LinearLayout) findViewById(R.id.llBonus);
-            llBonus.setVisibility(View.GONE);
+           // LinearLayout llBonus = (LinearLayout) findViewById(R.id.llBonus);
+          //  llBonus.setVisibility(View.GONE);
         }
 
         //txtBonus.setText("Nill");

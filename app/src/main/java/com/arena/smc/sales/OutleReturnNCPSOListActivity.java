@@ -355,9 +355,9 @@ public class OutleReturnNCPSOListActivity extends ParentActivity implements  OnC
 		
 		String query="";
 		if(!_OutletID.equals("0"))
-		 query="SELECT * FROM ncp_returns WHERE outlet_id='"+outletId+"' AND challan_date>='"+FromDateEd.getText().toString()+"' and challan_date<='"+ ToDateEd.getText().toString()+"'";
+		 query="SELECT * FROM ncp_returns WHERE outlet_id='"+outletId+"' AND challan_date>='"+FromDateEd.getText().toString()+"' and challan_date<='"+ ToDateEd.getText().toString()+"' and provide_quantity='0'";
 		else
-		 query="SELECT * FROM ncp_returns WHERE challan_date>='"+FromDateEd.getText().toString()+"' and challan_date<='"+ ToDateEd.getText().toString()+"'";
+		 query="SELECT * FROM ncp_returns WHERE challan_date>='"+FromDateEd.getText().toString()+"' and challan_date<='"+ ToDateEd.getText().toString()+"'  and provide_quantity='0'";
 	
 			
 			Cursor c = db.rawQuery(query);

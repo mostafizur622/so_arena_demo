@@ -37,7 +37,7 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 		"NCP Stock Status","Replacement to Outlet"
 	};*/
 
-	public static final String[] titles = new String[] { "NCP Collection","NCP Collection List", "Challan Request To Area Office","Challan Receive From Area Office",
+	public static final String[] titles = new String[] { "NCP Collection","NCP Collection List", "Product Send To Area Office",
 			"Replacement to Outlet","Replacement History"
 	};
 
@@ -176,12 +176,12 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 			finish();  
 			break;
 
-		case 3:
-			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, SO_Receive_ProductActivity.class);
-			intent.putExtra("From", "NCP");
-			startActivity(intent);
-			finish();  
-			break;
+//		case 3:
+//			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, SO_Receive_ProductActivity.class);
+//			intent.putExtra("From", "NCP");
+//			startActivity(intent);
+//			finish();
+//			break;
 //
 //		case 4:
 //			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NcpStockStatusActivity.class);
@@ -189,13 +189,13 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 //			finish();
 //			break;
 
-		case 4:
+		case 3:
 			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, ReturnManagementActivity.class);
 			startActivity(intent);
 			finish();  
 			break;
 
-		case 5:
+		case 4:
 			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NcpMemoActivity.class);
 			startActivity(intent);
 			finish();

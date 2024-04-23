@@ -152,8 +152,8 @@ public class URL {
     public String OUTLET_PERMISSION = DOMAIN + "get_outlet_permission_list.json";
     public String TEMP_OUTLET_STATUS = DOMAIN + "get_temp_outlet_status.json";
     public String GET_PENDING_OUTLET_LIST = DOMAIN + "get_pending_temp_outlet_list.json";
-    public String GET_NCP_REPLACMENT_SETTING =  "http://202.126.123.157/smc_test/api_data192_retrives/get_replace_product_web_setting.json";
-    public String GET_BONUS_TARGET =  "http://202.126.123.157/smc_test/api_data192_retrives/get_territory_trade_offer_target.json";
+    public String GET_NCP_REPLACMENT_SETTING =   DOMAIN+"get_replace_product_web_setting.json";
+    public String GET_BONUS_TARGET =  DOMAIN+"get_territory_trade_offer_target.json";
 
     public String getPreference(String key) {
 

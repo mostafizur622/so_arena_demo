@@ -81,7 +81,7 @@ public NcpMemoHelper(Context context) {
 
         String query  = "select * from "+TABLE_NAME_NCP_MEMO+" where date>='"+start_date+"' and date<='"+end_date+"'";
         if (!outletid.equalsIgnoreCase("0")){
-            query +=" outlet_id='"+outletid+"'";
+            query +=" and outlet_id='"+outletid+"'";
         }
       Cursor c = db.rawQuery(query);
 

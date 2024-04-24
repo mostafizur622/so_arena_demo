@@ -465,9 +465,9 @@ public class MainActivity extends ParentActivity {
             public void onClick(View arg0) {
                 // TODO Auto-generated method stub
 
-                Intent idn = new Intent(MainActivity.this, SO_Product_Return_NCP_ListActivity.class);
-                startActivity(idn);
-                finish();
+//                Intent idn = new Intent(MainActivity.this, SO_Product_Return_NCP_ListActivity.class);
+//                startActivity(idn);
+//                finish();
             }
         });
 

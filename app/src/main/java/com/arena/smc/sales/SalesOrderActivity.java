@@ -1,5 +1,13 @@
 package com.arena.smc.sales;
 
+import static com.arena.smc.util.TempData.BPSelected_bonus;
+import static com.arena.smc.util.TempData.BPSelected_option_id;
+import static com.arena.smc.util.TempData.BPSelected_policy_type;
+import static com.arena.smc.util.TempData.BPSelected_product;
+import static com.arena.smc.util.TempData.BPSelected_set;
+import static com.arena.smc.util.TempData.PolicySetRelation;
+import static com.arena.smc.util.TempData.policyArrayList;
+
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Color;
@@ -22,6 +30,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.arena.smc.adaper.SalesOrderAdaper;
+import com.arena.smc.adaper.SalesOrderDetailsAdaper1;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.Product;
 import com.arena.smc.util.TempData;
@@ -186,7 +195,14 @@ public class SalesOrderActivity extends ParentActivity implements OnClickListene
 
 
         NextButton.setOnClickListener(v -> {
-
+            SalesOrderDetailsAdaper1.not_bonus=0;
+            BPSelected_bonus.clear();
+            BPSelected_product.clear();
+            BPSelected_set.clear();
+            BPSelected_policy_type.clear();
+            BPSelected_option_id.clear();
+            policyArrayList.clear();
+            PolicySetRelation.clear();
             Log.e("SalesOrderDetailsActivity1"," Start");
             // TODO Auto-generated method stub
             Boolean validInput = true;

@@ -219,6 +219,7 @@ public class SalesOrderAdaper extends BaseAdapter {
 						        	 }
 						         }
 						         c.close();
+
 						         if(TempData.editMemo.equalsIgnoreCase("true"))
 		    			         {
 		         					 Cursor c1= db.rawQuery("SELECT SUM(quantity) as quantity  FROM memo_details WHERE  product_id = '"+itemListContent.get(position).get("product_id")+"' AND memo_no='"+TempData.SalesMemoNo+"'");
@@ -356,8 +357,8 @@ public class SalesOrderAdaper extends BaseAdapter {
     			         if(TempData.editMemo.equalsIgnoreCase("true"))
     			         {
          					 Cursor c1= db.rawQuery("SELECT SUM(quantity) as quantity  FROM " +
-									 "memo_details WHERE  product_id = '"+itemListContent.get
-									 (position).get("product_id")+"' AND memo_no='"+TempData
+									 "memo_details WHERE  product_id = '"+getProduct_id(itemListContent.get
+									 (position).get("product_id"))+"' AND memo_no='"+TempData
 									 .SalesMemoNo+"'"+" And price > 0");
                              if(c1!=null)
                              {
@@ -411,6 +412,19 @@ public class SalesOrderAdaper extends BaseAdapter {
 	  db.excQuery("UPDATE product_boolean_table SET quantity ="+"'"+QuantityEd.getText().toString()+"'" +", boolean = "+"'"+chbox.isChecked()+"'"+" WHERE product_id = "+"'"+_product_id+"'"+"and so_id="+"'"+SO_ID+"'"+" and outlet_id="+"'"+OutletID+"'");
   }
 		return view2;
+	}
+
+	private String getProduct_id(String productId) {
+
+		Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id='"+productId+"'");
+		virtual_cursor.moveToFirst();
+		if (virtual_cursor.getCount()>0 && virtual_cursor!=null){
+			if (virtual_cursor.getInt(0)==1){
+				return virtual_cursor.getString(1);
+			}
+		}
+
+		return productId;
 	}
 
 	private double checkAndSetQuantity(double giventQty,String product_id) {

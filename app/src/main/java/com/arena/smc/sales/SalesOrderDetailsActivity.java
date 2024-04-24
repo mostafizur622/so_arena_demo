@@ -313,6 +313,11 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
         SavePrintButton.setOnClickListener(v -> {
 
+            if (SalesOrderDetailsAdaper1.not_bonus==1){
+                Toast.makeText(getApplicationContext(), "This Memo Doesn't meet Bonus Policy!", Toast.LENGTH_LONG).show();
+                return;
+            }
+
             SavePrintButton.setEnabled(false);
 
             SaveBtn.setEnabled(false);
@@ -367,6 +372,10 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         SaveBtn.setOnClickListener(new OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (SalesOrderDetailsAdaper1.not_bonus==1){
+                    Toast.makeText(getApplicationContext(), "This Memo Doesn't meet Bonus Policy!", Toast.LENGTH_LONG).show();
+                    return;
+                }
                 SavePrintButton.setEnabled(false);
                 SaveBtn.setEnabled(false);
                 Cursor c1 = db.rawQuery("SELECT * FROM memos where from_app='1' order by _id DESC limit 1");

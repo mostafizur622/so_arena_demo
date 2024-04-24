@@ -1482,35 +1482,35 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
             SpannableStringBuilder receiptHeadBuffer1 = new SpannableStringBuilder();
 
-            if (!TempData.TempGift.equals("Nill") && !TempData.TempGift.equals("")) {
-                gift.setText("Gift:" + TempData.TempGift);
-                extra.setVisibility(View.VISIBLE);
-            }else
-                gift.setVisibility(View.GONE);
+//            if (!TempData.TempGift.equals("Nill") && !TempData.TempGift.equals("")) {
+//                gift.setText("Gift:" + TempData.TempGift);
+//                extra.setVisibility(View.VISIBLE);
+//            }else
+//                gift.setVisibility(View.GONE);
 
-            if (!TempData.TempBonus.equals("") && TempData.TempExtraBonus.equals("")){
-                bonus.setText("Bonus:" + TempData.TempBonus);
-            extra.setVisibility(View.VISIBLE);
-        }
+//            if (!TempData.TempBonus.equals("") && TempData.TempExtraBonus.equals("")){
+//                bonus.setText("Bonus:" + TempData.TempBonus);
+//            extra.setVisibility(View.VISIBLE);
+//        }
 
-            if (TempData.TempBonus.equals("") && !TempData.TempExtraBonus.equals("")) {
-                bonus.setText("Bonus:" + TempData.TempExtraBonus);
-                extra.setVisibility(View.VISIBLE);
+//            if (TempData.TempBonus.equals("") && !TempData.TempExtraBonus.equals("")) {
+//                bonus.setText("Bonus:" + TempData.TempExtraBonus);
+//                extra.setVisibility(View.VISIBLE);
+//
+//            }
 
-            }
+//            if (!TempData.txtBonusPolicy.equals("")){
+//                txtBonusPolicy.setText("Bonus:" + TempData.txtBonusPolicy);
+//                extra.setVisibility(View.VISIBLE);
+//            }
+//            else
+//                txtBonusPolicy.setVisibility(View.GONE);
 
-            if (!TempData.txtBonusPolicy.equals("")){
-                txtBonusPolicy.setText("Bonus:" + TempData.txtBonusPolicy);
-                extra.setVisibility(View.VISIBLE);
-            }
-            else
-                txtBonusPolicy.setVisibility(View.GONE);
-
-            if (!TempData.TempBonus.equals("") && !TempData.TempExtraBonus.equals("")) {
-                bonus.setText("Bonus:" + TempData.TempBonus + "," + TempData.TempExtraBonus);
-                extra.setVisibility(View.VISIBLE);
-
-            }
+//            if (!TempData.TempBonus.equals("") && !TempData.TempExtraBonus.equals("")) {
+//                bonus.setText("Bonus:" + TempData.TempBonus + "," + TempData.TempExtraBonus);
+//                extra.setVisibility(View.VISIBLE);
+//
+//            }
 
             if(MemoDetails.discount_info!="") {
                 discountTxt.setText("Discount:" + discount_info);

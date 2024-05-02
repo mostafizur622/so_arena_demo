@@ -2,6 +2,7 @@ package com.arena.smc.HelperClass;
 
 import android.content.Context;
 import android.database.Cursor;
+import android.util.Log;
 
 import com.arena.smc.sales.DatabaseHandler;
 
@@ -36,6 +37,7 @@ public class BonusTargetHelper extends Helper{
 
 
     public void insert(JSONArray array){
+        Log.e("Tagget_array",array.toString());
         db.deleteAllRow(TABLE_NAME_BONUS_TARGET);
         for (int i = 0 ; i<array.length() ; i++){
             try {

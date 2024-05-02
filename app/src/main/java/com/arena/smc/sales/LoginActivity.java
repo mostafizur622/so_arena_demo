@@ -6885,7 +6885,7 @@ public class LoginActivity extends ParentActivity {
                                     map1.put("product_category_id", product_category_id);
                                     map1.put("remarks", remarks);
                                     map1.put("remarks_type", remarks_type);
-                                    map1.put("isPushed", isPushed);
+                                    map1.put("isPushed", "1");
                                     map1.put("isStored", "1");
                                     if (return_qty>0)
                                     map1.put("isReplaced", "1");

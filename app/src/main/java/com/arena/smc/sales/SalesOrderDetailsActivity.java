@@ -27,6 +27,7 @@ import android.widget.Toast;
 
 import com.arena.print.PrintActivity1;
 import com.arena.print.PrintDaftMemoActivity;
+import com.arena.smc.HelperClass.BonusTargetHelper;
 import com.arena.smc.adaper.SalesOrderDetailsAdaper1;
 import com.arena.smc.util.EditMemoDatabaseHelper;
 import com.arena.smc.util.ParentActivity;
@@ -97,7 +98,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
     ArrayList<HashMap<String, String>> SampleItem = new ArrayList<HashMap<String, String>>();
     ArrayList<HashMap<String, String>> Bonus = new ArrayList<HashMap<String, String>>();
     ArrayList<HashMap<String, String>> orderList = new ArrayList<HashMap<String, String>>();
-
+    BonusTargetHelper bonusTargetHelper;
     private String ForEditMeno;
     private String memodate;
     ImageView addBonusBtn;
@@ -112,7 +113,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         setContentView(R.layout.sales_order_details);
 
         policyArrayList.clear();
-
+        bonusTargetHelper = new BonusTargetHelper(this);
         Bundle b = getIntent().getExtras();
         if (b != null) {
             ForEditMeno = b.getString("ForEditMeno");
@@ -1804,8 +1805,11 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             map.put("discount_type", discounttype.get(product_id));
         if (discountoffer.get(product_id) != null)
             map.put("policy_type", discountoffer.get(product_id));
-        if (discountofferPolicyid.get(product_id) != null)
+        if (discountofferPolicyid.get(product_id) != null) {
             map.put("policy_id", discountofferPolicyid.get(product_id));
+            CheckAndUpdateTarget(discountofferPolicyid.get(product_id));
+        }
+
 
         map.put("price_id", product_price_id); // Added 21 April , 2021
         map.put("combination_id", TempData.PriceCombinationID); //Added 21 April , 2021
@@ -1819,6 +1823,24 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             map2.put("quantity", qunatity);
             db.InsertTable(map2, "gift_issue_details");
         }
+
+    }
+
+    private void updateTarget(String policy_id, String productId,String qunatity) {
+
+        bonusTargetHelper.incrementAchiveQuantity(policy_id,productId,qunatity);
+
+    }
+
+    private void CheckAndUpdateTarget(String policy_id) {
+
+
+        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
+            String qunatity =  getPreference(product_id);
+            if (Double.parseDouble(qunatity)>0)
+            bonusTargetHelper.incrementAchiveQuantity(policy_id,product_id,qunatity);
+        }
+
 
     }
 
@@ -1868,6 +1890,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map.put("quantity", qunatity);
         map.put("Unit_id", unit_id);
         map.put("price", price);
+        CheckAndUpdateTarget(policy_id);
         map.put("policy_id", policy_id);
         map.put("policy_type", policy_type);
         map.put("selected_set", set);

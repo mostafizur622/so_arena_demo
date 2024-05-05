@@ -4,12 +4,11 @@ import android.content.Context;
 import android.database.Cursor;
 import android.util.Log;
 
-import com.arena.smc.sales.DatabaseHandler;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /******
@@ -31,7 +30,7 @@ public class BonusTargetHelper extends Helper{
             "policy_id" + " VARCHAR," +
             "product_id" + " VARCHAR," +
             "quantity" + " DOUBLE," +
-            "achieve_quality" + " DOUBLE," +
+            "achieve_quantity" + " DOUBLE," +
             "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
             ")";
 
@@ -47,10 +46,10 @@ public class BonusTargetHelper extends Helper{
                 map.put("product_id",obj.getString("product_id"));
                 map.put("quantity",obj.getString("quantity"));
                 String qty = "0";
-                if (obj.get("policy_id")==null)
-                    qty = obj.getString("policy_id");
+                if (obj.has("achieve_quantity"))
+                    qty = obj.getString("achieve_quantity");
 
-                map.put("achieve_quality",qty);
+                map.put("achieve_quantity",qty);
                 db.InsertTable(map,TABLE_NAME_BONUS_TARGET);
 
             } catch (JSONException e) {
@@ -73,8 +72,27 @@ public class BonusTargetHelper extends Helper{
     }
 
 
-    public void updateAvailableQty(String policy_id,String product_id,String qty){
-        db.rawQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quality+="+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+    public void incrementAchiveQuantity(String policy_id, String product_id, String qty){
+        db.rawQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity+="+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+    }
+
+    public void decrementAchiveQuantity(String policy_id, String product_id, String qty){
+        db.rawQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity-="+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+    }
+
+    public ArrayList<String> getProduct_id_with_policy(String policy_id){
+        ArrayList<String> product_list = new ArrayList<>();
+      Cursor c =  db.rawQuery("select product_id from"+TABLE_NAME_BONUS_TARGET+" where policy_id='"+policy_id+"'");
+
+      if (c.getCount()>0 && c!=null){
+          c.moveToFirst();
+          do {
+              product_list.add(c.getString(0));
+          }while (c.moveToNext());
+
+      }
+
+      return product_list;
     }
 
 }

@@ -142,6 +142,7 @@ public class TempData {
     public static HashMap<String, String> discountmap = new HashMap<String, String>();
     public static HashMap<String, String> discountmapview = new HashMap<String, String>();
     public static HashMap<String, String> discountoffer = new HashMap<String, String>();
+    public static ArrayList<String> all_selected_polices = new ArrayList<>();
     public static HashMap<String, String> discountofferPolicyid = new HashMap<String, String>();
     public static HashMap<String, String> discounttype = new HashMap<String, String>();
     public static ArrayList<HashMap<String, String>> BPbonus_product = new ArrayList<HashMap<String, String>>();

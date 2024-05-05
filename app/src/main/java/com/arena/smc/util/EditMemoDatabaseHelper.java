@@ -1,15 +1,13 @@
 package com.arena.smc.util;
 
+import com.arena.smc.HelperClass.BonusTargetHelper;
 import com.arena.smc.sales.Constants;
 import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.MemoDetails;
-import com.arena.smc.sales.ReportSalesReport;
 
 import android.content.Context;
-import android.content.Intent;
 import android.database.Cursor;
 import android.util.Log;
-import android.widget.Toast;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -19,11 +17,13 @@ import java.util.HashMap;
 
 public class EditMemoDatabaseHelper {
     DatabaseHandler db;
+    BonusTargetHelper bonusTargetHelper;
 
     public void UpdateVan(Context context, String SelectedMemoID) {
 
         db = new DatabaseHandler(context);
-        String query = "SELECT product_id,current_inventory_id,quantity,Unit_id,virtual_product_id FROM memo_details WHERE memo_no='" + SelectedMemoID + "'";
+        bonusTargetHelper = new BonusTargetHelper(context);
+        String query = "SELECT product_id,current_inventory_id,quantity,Unit_id,virtual_product_id,policy_id FROM memo_details WHERE memo_no='" + SelectedMemoID + "'";
         Log.e("Memos Query:", query);
         Cursor cursor = db.rawQuery(query);
         if (cursor != null) {
@@ -38,7 +38,7 @@ public class EditMemoDatabaseHelper {
                     double vanStockQty = 0;
                     Log.e("SalesQty", "SalesQty: " + SalesQty);
 
-
+                    CheckAndUpdateTarget(cursor.getString(5),SalesQty+"");
                     String queryFirstRow = "SELECT  * FROM van_stocks WHERE product_id='" + productID + "' LIMIT 1";
                     Log.e("queryFirstRow", queryFirstRow);
                     Cursor c = db.rawQuery(queryFirstRow);
@@ -68,6 +68,19 @@ public class EditMemoDatabaseHelper {
         }
 
         deleteMemo(context);
+    }
+
+
+    private void CheckAndUpdateTarget(String policy_id,String qty) {
+
+
+        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
+            String qunatity = qty;
+            if (Double.parseDouble(qunatity)>0)
+                bonusTargetHelper.decrementAchiveQuantity(policy_id,product_id,qunatity);
+        }
+
+
     }
 
     private String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id) {

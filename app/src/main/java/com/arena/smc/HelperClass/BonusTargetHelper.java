@@ -62,7 +62,7 @@ public class BonusTargetHelper extends Helper{
 
 
     public Double getAvailableQty(String policy_id,String product_id){
-      Cursor cursor =  db.rawQuery("Select (quantity-achieve_quality) from "+TABLE_NAME_BONUS_TARGET+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+      Cursor cursor =  db.rawQuery("Select (quantity-achieve_quantity) from "+TABLE_NAME_BONUS_TARGET+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
       Double qty = 0.00;
       cursor.moveToFirst();
       if (cursor!=null && cursor.getCount()>0){
@@ -73,16 +73,18 @@ public class BonusTargetHelper extends Helper{
 
 
     public void incrementAchiveQuantity(String policy_id, String product_id, String qty){
-        db.rawQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity+="+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+        Log.e("policy_T","Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity + "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+        db.excQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity + "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
     }
 
     public void decrementAchiveQuantity(String policy_id, String product_id, String qty){
-        db.rawQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity-="+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+        db.excQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity - "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
     }
 
     public ArrayList<String> getProduct_id_with_policy(String policy_id){
         ArrayList<String> product_list = new ArrayList<>();
-      Cursor c =  db.rawQuery("select product_id from"+TABLE_NAME_BONUS_TARGET+" where policy_id='"+policy_id+"'");
+
+      Cursor c =  db.rawQuery("select product_id from "+TABLE_NAME_BONUS_TARGET+" where policy_id='"+policy_id+"'");
 
       if (c.getCount()>0 && c!=null){
           c.moveToFirst();

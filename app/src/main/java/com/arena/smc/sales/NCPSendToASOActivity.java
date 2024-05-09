@@ -212,9 +212,9 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 		Cursor c1;
 		String query;
 		if(productId.equals("0"))
-			query="SELECT P.product_name, NR.batch_no, NR.unit, NR.expire_date, NR.quantity, NR.product_id FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) WHERE NR.isPushed=0";
+			query="SELECT P.product_name, NR.batch_no, NR.unit, NR.expire_date, (NR.quantity+NR.provide_quantity) as quantity, NR.product_id FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) WHERE NR.isPushed=0";
 		else
-			query="SELECT P.product_name, NR.batch_no, NR.unit, NR.expire_date, NR.quantity, NR.product_id FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) WHERE NR.product_id='"+productId+"' AND NR.isPushed=0";
+			query="SELECT P.product_name, NR.batch_no, NR.unit, NR.expire_date, (NR.quantity+NR.provide_quantity) as quantity, NR.product_id FROM ncp_returns NR LEFT JOIN products P ON(NR.product_id=P.product_id) WHERE NR.product_id='"+productId+"' AND NR.isPushed=0";
 	
 		c1=db.rawQuery(query);
 		Log.e("query",".............."+query );
@@ -378,6 +378,7 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 				String statusID = "";
 				String challan_date = "";
 				String challan_no = "";
+				String update_at = "";
 				Log.e("return Challan Count:", "" + c2.getCount());
 				String remarks = "";
 				if (c2 != null) {
@@ -390,7 +391,7 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 							JSONObject obChallanDetails = new JSONObject();
 
 							obChallanDetails.put("product_id", c2.getString(c2.getColumnIndex("product_id")));
-							obChallanDetails.put("quantity", c2.getString(c2.getColumnIndex("quantity")));
+							obChallanDetails.put("quantity", String.valueOf(c2.getDouble(c2.getColumnIndex("quantity"))+c2.getDouble(c2.getColumnIndex("provide_quantity"))));
 							obChallanDetails.put("measurement_unit", c2.getString(c2.getColumnIndex("unit")));
 							obChallanDetails.put("batch_no", c2.getString(c2.getColumnIndex("batch_no")));
 							obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
@@ -399,6 +400,7 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 
 							challan_date = c2.getString(c2.getColumnIndex("challan_date"));
 							challan_no = c2.getString(c2.getColumnIndex("challan_no"));
+							update_at = c2.getString(c2.getColumnIndex("updated_at"));
 							challanDetails.put(obChallanDetails);
 
 							Log.e("Details:", challanDetails.toString());
@@ -415,6 +417,7 @@ public class NCPSendToASOActivity extends ParentActivity implements OnClickListe
 					parrentData.put("remarks_type", remarks_type);
 					parrentData.put("challan_date", getCurrentDate());
 					parrentData.put("temp_id", cursort.getString(0));
+					parrentData.put("challan_create_time", update_at);
 					parrentData.put("challan_no", challan_no);
 					parrentData.put("store_id", getPreference("Store_Id"));
 					parrentData.put("office_id", getPreference("Office_Id"));

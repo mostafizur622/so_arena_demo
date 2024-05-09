@@ -1501,8 +1501,6 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     ) {
 
 
-                        Log.e("bonus_value_eif00111", stockQty+" "+bonusqty+" "+bonus_value + " " + mesurement_unit_id+"  "+provide_qty+" " +
-                                ""+(OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty") != null)+" "+OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty"));
 
                         if (
                                 OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)) != null
@@ -1605,12 +1603,17 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
     private double checkTargetQty(String ProductId, double qty, String policyId) {
-       Double availableqty =  bonusTargetHelper.getAvailableQty(policyId,ProductId);
-        if (availableqty==0){
-            availableqty = qty;
-        }
-
-           return availableqty;
+//       Double availableqty =  bonusTargetHelper.getAvailableQty(policyId,ProductId);
+//        if (availableqty==0){
+//            availableqty = qty;
+//        }
+//        Log.e("checkTargetQty",availableqty+" "+qty);
+//
+//        if (availableqty<qty)
+//           return availableqty;
+//        else {
+            return qty;
+       // }
 
 
     }

@@ -1323,6 +1323,15 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         }
     }
 
+    private String getSaleQty(String product_id){
+        String qty = "0.00";
+        for (int i = 0; i < orderList.size(); i++) {
+            if (orderList.get(i).get("product_id").equalsIgnoreCase(product_id)){
+                return orderList.get(i).get("quantity");
+            }
+        }
+        return qty;
+    }
     private void Gift() {
         // TODO Auto-generated method stub
         ArrayList<HashMap<String, String>> giftList = new ArrayList<HashMap<String, String>>();
@@ -1826,20 +1835,21 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
     }
 
-    private void updateTarget(String policy_id, String productId,String qunatity) {
 
-        bonusTargetHelper.incrementAchiveQuantity(policy_id,productId,qunatity);
-
-    }
 
     private void CheckAndUpdateTarget(String policy_id) {
 
-
-        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
-            String qunatity =  getPreference(product_id);
-            if (Double.parseDouble(qunatity)>0)
-            bonusTargetHelper.incrementAchiveQuantity(policy_id,product_id,qunatity);
-        }
+//        Log.e("policy_T",policy_id);
+//        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
+//            String qunatity =  getSaleQty(product_id);
+//            Log.e("policy_T",policy_id);
+//            if (Double.parseDouble(qunatity)>0) {
+//                Log.e("policy_T","update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
+//                db.excQuery("update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
+//                bonusTargetHelper.incrementAchiveQuantity(policy_id, product_id, qunatity);
+//            }
+//
+//        }
 
 
     }

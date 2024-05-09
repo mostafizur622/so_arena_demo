@@ -1392,6 +1392,7 @@ public class MemoDetails extends ParentActivity {
                     map1.put("price", c1.getString(c1.getColumnIndex("price")));
                     map1.put("bonus_id", c1.getString(c1.getColumnIndex("bonus_id")));
                     map1.put("memo_date", c1.getString(c1.getColumnIndex("memo_date")));
+
                     map1.put("is_bonus", c1.getString(c1.getColumnIndex("is_bonus")));
                     map1.put("updated_at", ParentActivity.getCurrentDateTime24());
                     db.InsertTable(map1, "memo_details_LOG");

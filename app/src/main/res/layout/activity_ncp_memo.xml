@@ -171,7 +171,7 @@
                     android:textColor="@color/text_color"
                     android:paddingLeft="3dp"
                     android:background="@color/title_bg_color"
-                    android:layout_weight="8"
+                    android:layout_weight="6"
                     android:layout_marginLeft="1dp"
                     android:layout_marginTop="1dp" />
 
@@ -199,7 +199,7 @@
                     android:textColor="@color/text_color"
                     android:paddingLeft="3dp"
                     android:background="@color/title_bg_color"
-                    android:layout_weight="16"
+                    android:layout_weight="22"
                     android:layout_marginLeft="1dp"
                     android:layout_marginTop="1dp" />
                 <TextView
@@ -212,7 +212,7 @@
                     android:textColor="@color/text_color"
                     android:paddingLeft="3dp"
                     android:background="@color/title_bg_color"
-                    android:layout_weight="27"
+                    android:layout_weight="25"
                     android:layout_marginLeft="1dp"
                     android:layout_marginTop="1dp" />
                 <TextView
@@ -225,7 +225,7 @@
                     android:textColor="@color/text_color"
                     android:paddingLeft="3dp"
                     android:background="@color/title_bg_color"
-                    android:layout_weight="15"
+                    android:layout_weight="13"
                     android:layout_marginLeft="1dp"
                     android:layout_marginTop="1dp" />
                 <TextView

@@ -65,7 +65,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
     Spinner ThanaSp, MarketSp, OutletCategorySp,OutletSp , offerSp;
     int autoPos;
     ArrayAdapter<String> dataAdapter;
-
+    ChallanPushHelper challanPushHelper;
     ArrayList<String> ThanaID=new ArrayList<String>();
     ArrayList<String> ThanaName=new ArrayList<String>();
     ArrayList<String> offerid=new ArrayList<String>();
@@ -137,6 +137,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.outlet_account111222);
         URL = new URL(this);
+        challanPushHelper = new ChallanPushHelper(OutletAccountActivity.this);
         /*
         StrictMode.VmPolicy policy = new StrictMode.VmPolicy.Builder()
                 .detectLeakedClosableObjects()
@@ -822,7 +823,15 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                     pDialog.dismiss();
                 }
             });
-            new RecevingAcknowledgment().execute();
+            try {
+                JSONObject challan_list =  challanPushHelper.getPendingAckChallan();
+
+                if (challan_list.getJSONArray("challan_list").length()>0){
+                    new RecevingAcknowledgment().execute();
+                }
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
 
 
 
@@ -839,11 +848,11 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
     class RecevingAcknowledgment extends AsyncTask<String, String, String> {
 
-        ChallanPushHelper challanPushHelper;
+
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            challanPushHelper = new ChallanPushHelper(OutletAccountActivity.this);
+
             pDialog = new ProgressDialog(OutletAccountActivity.this);
             pDialog.setMessage(" Please wait.....");
             pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -857,7 +866,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
             try {
                 String url = URL.Challan_Received;
-                challanResponse = JsonParse.makeServiceCall(url, challanPushHelper.getPendingAckChallan());
+                challanResponse = JsonParse.makeServiceCall(url, challanPushHelper.getPendingAckChallan().toString());
                 challanPushHelper.processChallanPush(challanResponse);
 
             } catch (Exception e) {

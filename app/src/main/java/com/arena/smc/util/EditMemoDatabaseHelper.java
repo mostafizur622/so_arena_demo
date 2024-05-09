@@ -73,12 +73,12 @@ public class EditMemoDatabaseHelper {
 
     private void CheckAndUpdateTarget(String policy_id,String qty) {
 
-
-        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
-            String qunatity = qty;
-            if (Double.parseDouble(qunatity)>0)
-                bonusTargetHelper.decrementAchiveQuantity(policy_id,product_id,qunatity);
-        }
+//
+//        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
+//            String qunatity = qty;
+//            if (Double.parseDouble(qunatity)>0)
+//                bonusTargetHelper.decrementAchiveQuantity(policy_id,product_id,qunatity);
+//        }
 
 
     }

@@ -42,6 +42,7 @@ import com.arena.smc.util.URL;
 import com.google.gson.Gson;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.text.ParseException;
@@ -65,6 +66,8 @@ public class MainActivity extends ParentActivity {
     DatabaseHandler db;
     ImageView btn_Session;
 
+    ChallanPushHelper challanPushHelper;
+
     private TextView ecTextView, ocTextView, CashTextView, CreditTextView, NEOTextView;
     private Double totlaCash_received = 0.0;
     private Double totlaCredit = 0.0;
@@ -81,7 +84,7 @@ public class MainActivity extends ParentActivity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.home_screen);
        //  TempData.Flag="0";
-
+        challanPushHelper = new ChallanPushHelper(MainActivity.this);
         URL = new URL(this);
         ctx = getApplicationContext();
 
@@ -619,8 +622,16 @@ public class MainActivity extends ParentActivity {
 
 
            // pDialog.dismiss();
+            try {
+                JSONObject challan_list =  challanPushHelper.getPendingAckChallan();
 
-            new RecevingAcknowledgment().execute();
+                if (challan_list.getJSONArray("challan_list").length()>0){
+                    new RecevingAcknowledgment().execute();
+                }
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+
 
         }
 
@@ -636,11 +647,11 @@ public class MainActivity extends ParentActivity {
 
     class RecevingAcknowledgment extends AsyncTask<String, String, String> {
 
-        ChallanPushHelper challanPushHelper;
+
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            challanPushHelper = new ChallanPushHelper(MainActivity.this);
+
             pDialog = new ProgressDialog(MainActivity.this);
             pDialog.setMessage(" Please wait.....");
             pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -651,11 +662,14 @@ public class MainActivity extends ParentActivity {
 
         @Override
         protected String doInBackground(String... args) {
-
             try {
-                String url = URL.Challan_Received;
-                challanResponse = JsonParse.makeServiceCall(url, challanPushHelper.getPendingAckChallan());
-                challanPushHelper.processChallanPush(challanResponse);
+          JSONObject challan_list =  challanPushHelper.getPendingAckChallan();
+
+                if (challan_list.getJSONArray("challan_list").length()>0) {
+                    String url = URL.Challan_Received;
+                    challanResponse = JsonParse.makeServiceCall(url,challan_list.toString() );
+                    challanPushHelper.processChallanPush(challanResponse);
+                }
 
             } catch (Exception e) {
             }

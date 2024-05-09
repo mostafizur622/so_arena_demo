@@ -1664,7 +1664,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "discount_type" + " INTEGER," +
                 "policy_type" + " INTEGER," +
                 "selected_set" + " INTEGER," +
-                "provided_qty" + " DOUBLE," +
+                "provided_qty" + " DOUBLE ," +
+                "target_policy" + " INTEGER DEFAULT 0," +
                 "policy_id" + " INTEGER," +
                 "Unit_id" + " INTEGER," +
                 "price_id" + " INTEGER," +

@@ -209,9 +209,9 @@ public class BonusPartyAffiliationAdaper extends BaseAdapter {
 
 							Log.e("Updated:", "UPDATE outlets SET bonus_party_type="+itemListContent.get(i).get("checked") +" WHERE outlet_id='"+itemListContent.get(i).get("outlet_id")+"'");
 
-							/*Intent in=new Intent(context,SO_AccountActivity.class);
-							context.startActivity(in);
-							((Activity) context).finish();*/
+						Intent in=new Intent(context,SO_AccountActivity.class);
+						context.startActivity(in);
+						((Activity) context).finish();
 
 
 						}

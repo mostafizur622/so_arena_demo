@@ -25,7 +25,7 @@ public class ChallanPushHelper extends Helper{
         this.db = new DatabaseHandler(context);
     }
 
-    public String getPendingAckChallan() throws JSONException {
+    public JSONObject getPendingAckChallan() throws JSONException {
         JSONArray arrChallan = new JSONArray();
         String ExpireDate ;
         String query = "SELECT * FROM challan WHERE isAck=0 AND received_date!='null'";
@@ -83,7 +83,7 @@ public class ChallanPushHelper extends Helper{
         obJson.put("challan_list", arrChallan);
         obJson.put("mac",  getMacNumber());
         obJson.put("so_id", getSo());
-        return  obJson.toString();
+        return  obJson;
 
     }
 

@@ -859,7 +859,7 @@ public class PushServices {
 								Log.e("Status:", "No Outlet List");
 
 							}	
-							new  OutOfPlanVisit().execute("");
+							new  AsyncUpdate_Table().execute("");
 							pDialog.dismiss();
 						}		
 
@@ -874,6 +874,270 @@ public class PushServices {
 	}	
 
 	//.........................................................VISIT PLAN.................................................
+
+
+	public String updateOutlets()
+	{
+		String NewOutletJsonValue2="",NewOutletJsonValue1="",NewOutletJsonValue="";
+		JSONObject ob=new JSONObject();
+		JSONArray arrJson=new JSONArray();
+
+
+		if(getPreference("PushUnPushed").equalsIgnoreCase("NO PREFERENCE"))
+		{
+
+			Cursor c3 = db.rawQuery("SELECT * FROM outlets");
+			if (c3 != null) {
+				if (c3.moveToFirst()) {
+					do {
+						JSONObject ob1=new JSONObject();
+						String so_id = c3.getString(c3.getColumnIndex("so_id"));
+						String thana_id = "";
+						String market_id = c3.getString(c3.getColumnIndex("market_id"));
+						String outlet_category_id = c3.getString(c3.getColumnIndex("outlet_category_id"));
+						String ngo_ins_id = c3.getString(c3.getColumnIndex("ngo_ins_id"));
+						String ngo_ins_name_id = "";
+						String outlet_name = c3.getString(c3.getColumnIndex("outlet_name"));
+						String incharge_name = "";
+						String owner_name = "";
+						String mobile = "";
+						String address = "";
+						String new_outlet_code = c3.getString(c3.getColumnIndex("outlet_code"));
+						String pharma = c3.getString(c3.getColumnIndex("is_pharma_type"));
+						String lat = c3.getString(c3.getColumnIndex("latitude"));
+						String lang = c3.getString(c3.getColumnIndex("langitude"));
+						String isNgo = c3.getString(c3.getColumnIndex("is_ngo"));
+
+						try {
+
+							Log.e("isNgo", isNgo);
+
+							ob1.put("temp_id",new_outlet_code );
+							ob1.put("so_id",so_id );
+							ob1.put("name",outlet_name );
+							ob1.put("in_charge",incharge_name );
+							ob1.put("address", address);
+							ob1.put("telephone", " ");
+							ob1.put("mobile", mobile);
+							ob1.put("market_id", market_id);
+							ob1.put("category_id", outlet_category_id);
+							ob1.put("is_ngo_type", isNgo);
+							ob1.put("user_id", userId);
+							ob1.put("institute_id", ngo_ins_id);
+							ob1.put("is_pharma_type",pharma);
+							ob1.put("latitude", lat);
+							ob1.put("langitude",lang);
+
+
+						} catch (JSONException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+						arrJson.put(ob1);
+
+						//NewOutletJsonValue1 = NewOutletJsonValue1+","+NewOutletJsonValue2;
+					} while (c3.moveToNext());
+				}
+				try
+				{
+					ob.put("outlet_list", arrJson);
+					ob.put("mac", MAC_Number);
+					ob.put("so_id",getPreference("SO"));
+				}catch(Exception e){};
+
+			}
+
+		}
+
+		else
+		{
+			Cursor c3 = db.rawQuery("SELECT * FROM outlets WHERE isPushed=0");
+			if (c3 != null) {
+				if (c3.moveToFirst()) {
+					do {
+
+						JSONObject ob1=new JSONObject();
+						String so_id = c3.getString(c3.getColumnIndex("so_id"));
+						String thana_id = c3.getString(c3.getColumnIndex("thana_id"));
+						String market_id = c3.getString(c3.getColumnIndex("market_id"));
+						String outlet_category_id = c3.getString(c3.getColumnIndex("outlet_category_id"));
+						String ngo_ins_id = c3.getString(c3.getColumnIndex("ngo_ins_id"));
+						String ngo_ins_name_id = "";
+						String outlet_name = c3.getString(c3.getColumnIndex("outlet_name"));
+						String incharge_name = c3.getString(c3.getColumnIndex("incharge_name"));
+						String owner_name = c3.getString(c3.getColumnIndex("owner_name"));
+						String mobile = c3.getString(c3.getColumnIndex("mobile"));
+						String address = c3.getString(c3.getColumnIndex("address"));
+						String new_outlet_code = c3.getString(c3.getColumnIndex("outlet_id"));
+						String pharma = c3.getString(c3.getColumnIndex("pharma_type"));
+						String lat = c3.getString(c3.getColumnIndex("latitude"));
+						String lang = c3.getString(c3.getColumnIndex("langitude"));
+						String isNgo = c3.getString(c3.getColumnIndex("isNgo"));
+						String isUpdated = c3.getString(c3.getColumnIndex("isUpdated"));
+
+
+						/*String outlet_id = c3.getString(c3.getColumnIndex("outlet_id"));
+	                    if(outlet_id.startsWith("O"))
+	                    	outlet_id="0";
+						 */
+
+
+
+						if(incharge_name==null)
+							incharge_name = " ";
+
+						if(owner_name==null)
+							owner_name = " ";
+
+						if(address==null)
+							address = " ";
+
+
+						String bonus_party_type = c3.getString(c3.getColumnIndex("bonus_party_type"));
+						try {
+
+							Log.e("isNgo", isNgo);
+							if(new_outlet_code.startsWith("O"))
+								ob1.put("id","0" );
+							else
+								ob1.put("id",new_outlet_code );
+							/*						ob1.put("outlet_id",outlet_id );
+							 */						ob1.put("temp_id",new_outlet_code );
+							ob1.put("name",outlet_name );
+							ob1.put("in_charge",incharge_name );
+							ob1.put("owner_name",owner_name );
+							ob1.put("address", address);
+							ob1.put("telephone", " ");
+							ob1.put("mobile", mobile);
+							ob1.put("market_id", market_id);
+							ob1.put("category_id", outlet_category_id);
+							ob1.put("bonus_party_type", bonus_party_type);
+							ob1.put("is_ngo_type", isNgo);
+							ob1.put("user_id", userId);
+							ob1.put("institute_id", ngo_ins_id);
+							ob1.put("is_pharma_type",pharma);
+							ob1.put("latitude", lat);
+							ob1.put("langitude",lang);
+							ob1.put("isUpdated",isUpdated);
+						} catch (JSONException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+						arrJson.put(ob1);
+
+					} while (c3.moveToNext());
+				}
+				try
+				{
+					ob.put("outlet_list", arrJson);
+					ob.put("mac", MAC_Number);
+					ob.put("so_id",getPreference("SO"));
+
+				}catch(Exception e){};
+
+			}
+
+		}
+
+		Log.e("OutletJson", ob.toString());
+		return ob.toString();
+	}
+
+
+
+	class AsyncUpdate_Table extends AsyncTask<String, String, String> {
+		@Override
+		protected void onPreExecute() {
+			super.onPreExecute();
+			Log.e("text", "AsyncCreateOutlet_Table");
+			pDialog = new ProgressDialog(ac);
+			pDialog.setMessage("Outlet updating. Please wait.....");
+			pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+			pDialog.setIndeterminate(false);
+			pDialog.setCancelable(false);
+			pDialog.show();
+		}
+
+		@Override
+		protected String doInBackground(String... args) {
+
+			Log.e("AsyncCreateOutlet_Table","*************Create_Outlet()**===***" +CreateNewOutlet());
+			try {
+				String url=URL.Create_Outlet;
+				Log.e("AsyncCreateOutlet_Table","*************Create_Outlet()*********" +CreateNewOutlet());
+				responseCreateNewOutlet= JsonParse.makeServiceCall(url, updateOutlets());
+
+				Log.e("responseCreateNewOutlet", responseCreateNewOutlet);
+
+			} catch (Exception e) {
+			}
+
+			return null;
+		}
+
+		@Override
+		protected void onPostExecute(String file_url) {
+
+			ac.runOnUiThread(new Runnable() {
+				@Override
+				public void run() {
+
+
+					try{
+
+						if (responseCreateNewOutlet != null)
+						{
+
+							JSONObject jsonCreateMarket = new JSONObject(responseCreateNewOutlet);
+							JSONObject jsonObjMarket = jsonCreateMarket.getJSONObject("outlet");
+
+							if (jsonObjMarket.has("replaced_relation")) {
+								JSONArray jsonObjRelation = jsonObjMarket.getJSONArray("replaced_relation");
+
+								Log.e("Length:", ""+jsonObjRelation.length());
+
+								for(int i=0;i<jsonObjRelation.length();i++)
+								{
+									JSONObject c = jsonObjRelation.getJSONObject(i);
+									String  newID=   c.getString("new_id");
+									String  previous_id=   c.getString("previous_id");
+
+									Log.e("newID", newID);
+									Log.e("previous_id", previous_id);
+
+									db.update_table_with_id("outlets", "outlet_id", newID, previous_id);
+									HashMap<String, String> outletMarket= new HashMap<String, String>();
+									outletMarket.put("isPushed", "1");
+									outletMarket.put("isUpdated", "1");
+									db.UpdateTable(outletMarket, "outlets","outlet_id",newID);
+									db.update_table_with_id("memos", "outlet_id", newID, previous_id);
+									db.update_table_with_id("payments", "outlet_id", newID, previous_id);
+									db.update_table_with_id("doctor_registration", "outlet_id", newID, previous_id);
+									db.update_table_with_id("gift_issue", "outlet_id", newID, previous_id);
+									db.update_table_with_id("product_boolean_table", "outlet_id", newID, previous_id);
+									db.update_table_with_id("ncp_returns", "outlet_id", newID, previous_id);
+									db.update_table_with_id("doctor_visit", "pharmacy_id", newID, previous_id);
+									db.update_table_with_id("credit_collections", "outlet_id", newID, previous_id);
+								}
+							}
+							else
+							{
+								Log.e("Status:", "No Outlet List");
+
+							}
+							new  OutOfPlanVisit().execute("");
+							pDialog.dismiss();
+						}
+
+
+					}catch(Exception e){/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+				}
+			});
+			pDialog.dismiss();
+
+		}
+
+	}
 	class OutOfPlanVisit extends AsyncTask<String, String, String> {
 		@Override
 		protected void onPreExecute() {

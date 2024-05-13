@@ -418,15 +418,20 @@ public class MainActivity extends ParentActivity {
 
                 if (checkMemo()){
 
-                    if (isInternetOn()){
-                        new AsyncMemo_Table().execute();
+                        if (isInternetOn()) {
+                            if (checkWebMemo()) {
+                              new AsyncMemo_Table().execute();
+                            }else {
+                                Toast.makeText(getApplicationContext(), "Please Save All Web Memo First!", Toast.LENGTH_LONG).show();
+                            }
 
-                    }else {
-                        Intent idn = new Intent(MainActivity.this, OutletAccountActivity.class);
-                        startActivity(idn);
-                        finish();
-                        Toast.makeText(MainActivity.this,"Please turn On Internet TO Sync",Toast.LENGTH_LONG).show();
-                    }
+                        } else {
+                            Intent idn = new Intent(MainActivity.this, OutletAccountActivity.class);
+                            startActivity(idn);
+                            finish();
+                            Toast.makeText(MainActivity.this, "Please turn On Internet TO Sync", Toast.LENGTH_LONG).show();
+                        }
+
 
                 }else {
                     Intent idn = new Intent(MainActivity.this, OutletAccountActivity.class);
@@ -574,7 +579,14 @@ public class MainActivity extends ParentActivity {
 
 
 
-
+    private boolean checkWebMemo() {
+        Cursor count = db.rawQuery("select * from memos_temp");
+        count.moveToFirst();
+        if (count.getCount()>0 && count!=null){
+            return false;
+        }
+        return true;
+    }
     String responseMemos="";
     class AsyncMemo_Table extends AsyncTask<String, String, String> {
         @Override

@@ -321,16 +321,20 @@ public class SyncActivity extends ParentActivity {
             @Override
             public void onClick(View v) {
                 btnPush.setEnabled(false);
-                if (checkTime()) {
-                    if (isInternetOn()) {
-                        savePreference("lastSyncTime",(System.currentTimeMillis()+(5*60*1000))+"");
-                        new UpdatePushTime().execute("");
-                        // new AsyncMemo_Table_LOG().execute(""); // 6/16/2021
-                        // new AsyncPost_Deposit_Table().execute();
+                if (checkWebMemo()) {
+                    if (checkTime()) {
+                        if (isInternetOn()) {
+                            savePreference("lastSyncTime", (System.currentTimeMillis() + (5 * 60 * 1000)) + "");
+                            new UpdatePushTime().execute("");
+                            // new AsyncMemo_Table_LOG().execute(""); // 6/16/2021
+                            // new AsyncPost_Deposit_Table().execute();
 
 
-                    } else
-                        Toast.makeText(getApplicationContext(), "Your device have no internet connectivity!", Toast.LENGTH_LONG).show();
+                        } else
+                            Toast.makeText(getApplicationContext(), "Your device have no internet connectivity!", Toast.LENGTH_LONG).show();
+                    }
+                }else {
+                    Toast.makeText(getApplicationContext(), "Please Save All Web Memo First!", Toast.LENGTH_LONG).show();
                 }
             }
 
@@ -375,6 +379,15 @@ public class SyncActivity extends ParentActivity {
                 alert.show();
             }
         });
+    }
+
+    private boolean checkWebMemo() {
+        Cursor count = db.rawQuery("select * from memos_temp");
+        count.moveToFirst();
+        if (count.getCount()>0 && count!=null){
+            return false;
+        }
+        return true;
     }
 
     @RequiresApi(api = Build.VERSION_CODES.N)

@@ -1,5 +1,7 @@
 package com.arena.smc.sales;
 
+import static com.arena.smc.util.TempData.discountmap;
+
 import android.content.Intent;
 import android.os.AsyncTask;
 import android.os.Build;
@@ -39,6 +41,13 @@ public class SplashActivity extends ParentActivity {
             Intent intent = new Intent(SplashActivity.this, LoginActivity.class);
             startActivity(intent);
         }, 2000);
+
+
+       // Double vatvalues = 0.00;
+
+   //        vatvalues+=calculateVat(15.0,92.58);
+
+       // Log.e("Vat",vatvalues.toString());
     }
 
     public class advertizingId extends AsyncTask<Void, Void, Void> {
@@ -70,5 +79,13 @@ public class SplashActivity extends ParentActivity {
 
             return null;
         }
+    }
+
+    private Double calculateVat(Double vatvalues,Double product_price) {
+
+        vatvalues = vatvalues + 100;
+        Double vatprice = product_price - product_price * 100 / vatvalues;
+        Log.e("product_pricea",vatprice+" "+product_price+" "+vatvalues);
+        return vatprice;
     }
 }

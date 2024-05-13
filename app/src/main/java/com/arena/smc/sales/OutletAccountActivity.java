@@ -630,13 +630,19 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
                         if (checkMemo()){
 
-                            if (isInternetOn()){
-                                new AsyncMemo_Table().execute();
 
-                            }else {
-                                new GettingReadyForSales().execute();
-                                Toast.makeText(OutletAccountActivity.this,"Please turn On Internet TO Sync",Toast.LENGTH_LONG).show();
-                            }
+                                if (isInternetOn()) {
+                                    if (checkWebMemo()) {
+                                        new AsyncMemo_Table().execute();
+                                    }else {
+                                    Toast.makeText(getApplicationContext(), "Please Save All Web Memo First!", Toast.LENGTH_LONG).show();
+                                   }
+
+                                } else {
+                                    new GettingReadyForSales().execute();
+                                    Toast.makeText(OutletAccountActivity.this, "Please turn On Internet TO Sync", Toast.LENGTH_LONG).show();
+                                }
+
 
                         }else {
                             new GettingReadyForSales().execute();
@@ -773,6 +779,14 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
     {
         btn = (Button) findViewById(id);
         btn.setOnClickListener((OnClickListener) this);
+    }
+    private boolean checkWebMemo() {
+        Cursor count = db.rawQuery("select * from memos_temp");
+        count.moveToFirst();
+        if (count.getCount()>0 && count!=null){
+            return false;
+        }
+        return true;
     }
 
     String responseMemos="";

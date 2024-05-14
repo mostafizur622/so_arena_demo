@@ -116,6 +116,7 @@ public class MemoPushHelper extends Helper {
                                 String virtual_product_id = c7.getString(c7.getColumnIndex("virtual_product_id"));
                                 String price_id = c7.getString(c7.getColumnIndex("price_id"));// 21 April 2021
                                 String combination_id = c7.getString(c7.getColumnIndex("combination_id"));// 21 April 2021
+                                String target_policy = c7.getString(c7.getColumnIndex("target_policy"));// 21 April 2021
                                 String selected_set = "";// 30 May 2021 , Added by Naser. for set selection
                                 String provided_qty = "";// 30 May 2021 , Added by Naser. for set selection
                                 if (c7.getString(c7.getColumnIndex("selected_set")) != null) {
@@ -153,6 +154,7 @@ public class MemoPushHelper extends Helper {
                                 product_list_map.put("discount_amount", discount_amount);
                                 product_list_map.put("policy_type", policy_type);
                                 product_list_map.put("policy_id", policy_id);
+                                product_list_map.put("target_policy", target_policy);
                                 product_list_map.put("price_id", price_id); // 21 April 2021
                                 product_list_map.put("combination_id", combination_id);// 21 April 2021
                                 product_list_map.put("vat", vat);// 21 April 2021
@@ -457,6 +459,7 @@ public class MemoPushHelper extends Helper {
                 ob1.put("bonus_inventory_id", map.get("bonus_inventory_id"));
                 ob1.put("policy_type", map.get("policy_type"));
                 ob1.put("policy_id", map.get("policy_id"));
+                ob1.put("target_policy", map.get("target_policy"));
                 ob1.put("vat", map.get("vat"));// 21 April , 2021
                 ob1.put("price_id", map.get("price_id"));// 21 April , 2021
                 ob1.put("combination_id", map.get("combination_id"));// 21 April , 2021

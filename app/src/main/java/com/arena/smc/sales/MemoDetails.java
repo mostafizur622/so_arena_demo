@@ -876,6 +876,8 @@ public class MemoDetails extends ParentActivity {
             product_map.put("bonus_name", map.get("product_name"));
             product_map.put("product_name", map.get("product_name"));
             product_map.put("product_id", map.get("product_id"));
+            product_map.put("unit_title", Unit_name);
+            product_map.put("unit_id", map.get("Unit_id"));
             HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
             product_map.put("quantity", map.get("quantity"));
             product_map.put("vat", vatprice.get("vat"));
@@ -999,6 +1001,8 @@ public class MemoDetails extends ParentActivity {
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(2)));
                     map.put("product_name", getProductName(cursor.getString(0)));
                     map.put("quantity", cursor.getString(1));
+                    map.put("unit_title", "dispenser");
+                    map.put("unit_id", "7");
                     HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
                     map.put("vat", vatprice.get("vat"));
                     map.put("price", vatprice.get("price"));

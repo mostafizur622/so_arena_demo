@@ -823,6 +823,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 }
 
             } catch (Exception e) {
+                Log.e("MemoAutoPush",e.getLocalizedMessage());
             }
 
             return null;
@@ -831,15 +832,17 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         @Override
         protected void onPostExecute(String file_url) {
 
-            runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
-                    pDialog.dismiss();
-                }
-            });
+//            runOnUiThread(new Runnable() {
+//                @Override
+//                public void run() {
+//
+//                }
+//            });
+
+            pDialog.dismiss();
             try {
                 JSONObject challan_list =  challanPushHelper.getPendingAckChallan();
-
+                Log.e("challan_list",challan_list.getJSONArray("challan_list")+"");
                 if (challan_list.getJSONArray("challan_list").length()>0){
                     new RecevingAcknowledgment().execute();
                 }

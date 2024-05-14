@@ -146,13 +146,13 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     ProgressDialog pd;
     Button saveButton;
     LinearLayout savingLayout;
-    TextView area_office, outlet_name_category_address, market_thana, order_memo_no_date, txtBonusPolicy, discounttv, Recived, refund;
+    TextView area_office, outlet_name_category_address, market_thana, order_memo_no_date, txtBonusPolicy, discounttv, Recived, refund,freeprofuct;
     TextView discountTxt, bonus, gift, total_bill, discount, vatCal, vat_cal_bonus,net_payable, sr_db_name;
     View viewBonuslist;
     private RecyclerView printRecylerview,nonSellAbleProduct;
 
     private PrintRecyclerAdapter mAdapter;
-    private PrintRecyclerAdapter nAdapter;
+    private PrintUnitRecyclerAdapter nAdapter;
     LinearLayout extra;
     private int f = 0;
     ProgressDialog p;
@@ -160,6 +160,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     LinearLayout nonsellablelay;
     //private static final String SPP_UUID = "00001101-0000-1000-8000-00805F9B34FB";
     boolean disconnect= true;
+    double bonusvat = 0.0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -172,7 +173,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         Log.e("print1activity", "onCreate: ");
         Log.e("mytest",  TempData.BonusArrayList.size()+" log");
 
-        double bonusvat = 0.0;
+
 
         Log.e("TanvirDateCheck",TempData.MemoDate);
        for (int i = 0 ; i<TempData.BonusArrayList.size() ; i++) {
@@ -186,8 +187,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         }
       //  BaseApplication.getInstance().setRtPrinter(null);
 
-     TextView tv =   findViewById(R.id.freeprofuct);
-      tv.setText("Total Free Products VAT : "+ParentActivity.SpecialroundTwoDecimals(bonusvat+""));
+      freeprofuct =   findViewById(R.id.freeprofuct);
+
         Log.e("bonusvat", bonusvat+"");
         vat_cal_bonus.setText("Total Vat: "+ ParentActivity.SpecialroundTwoDecimals(bonusvat+""));
         //Start--Create image for print android ----------------------------
@@ -255,7 +256,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
          if (nonsellable.size()==0){
              nonsellablelay.setVisibility(View.GONE);
          }
-        nAdapter = new PrintRecyclerAdapter(this, nonsellable);
+        nAdapter = new PrintUnitRecyclerAdapter(this, nonsellable);
         printRecylerview.setAdapter(mAdapter);
         nonSellAbleProduct.setAdapter(nAdapter);
 
@@ -1425,6 +1426,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
                 String price = String.valueOf(roundTwoDecimals(Double.parseDouble(map.get("price"))));
                 totalvat = String.valueOf(roundTwoDecimals(Double.parseDouble(map.get("totalvat"))));
+
                 String total_price = String.valueOf(roundTwoDecimals(Double.parseDouble(map.get("price")) * Double.parseDouble(map.get("quantity"))));
 
                 Log.e("prodcut_length", "Product_Name" + map.get("product_name") + "length" + map.get("product_name").length());
@@ -1465,6 +1467,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
                 vatCal.setText("Total VAT: " + totalvat);
                 Recived.setText("Received: " + receivedAmt);
+
+                freeprofuct.setText("Total  VAT (a & b)= "+ParentActivity.SpecialroundTwoDecimals((bonusvat+Double.parseDouble(totalvat))+""));
 
                 //Double due = (Double.parseDouble(TempData.InvoiceTotal)) - (Double.parseDouble(TempData.InvoiceTotal));
                 Double due = (Double.parseDouble(total)) - (Double.parseDouble(total));

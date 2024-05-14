@@ -1,0 +1,95 @@
+package com.arena.print;
+
+import android.content.Context;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.arena.smc.sales.R;
+import com.arena.smc.util.TempData;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class PrintUnitRecyclerAdapter extends RecyclerView.Adapter<PrintUnitRecyclerAdapter.SingleItemRowHolder> {
+
+    private ArrayList<HashMap<String,String>>  itemsList;
+    private Context mContext;
+
+    public PrintUnitRecyclerAdapter(Context context, ArrayList<HashMap<String,String>> itemsList) {
+        Log.e("PrintRecyclerAdapter", TempData.INVOICE_DETAILS.size()+"");
+        this.itemsList = itemsList;
+        this.mContext = context;
+
+
+    }
+
+    @Override
+    public SingleItemRowHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
+        View v = LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.print_item_unit, null);
+        SingleItemRowHolder mh = new SingleItemRowHolder(v);
+        return mh;
+    }
+
+    @Override
+    public void onBindViewHolder(SingleItemRowHolder holder, int i) {
+
+        String price = String.valueOf(roundTwoDecimals(Double.parseDouble(itemsList.get(i).get("price"))));
+        String total_price = String.valueOf(roundTwoDecimals(Double.parseDouble(itemsList.get(i).get("price")) * Double.parseDouble(itemsList.get(i).get("quantity"))));
+
+
+        holder.itemName.setText(itemsList.get(i).get("product_name"));
+
+            holder.vat.setText(itemsList.get(i).get("vat"));
+
+            if (holder.vat.getText().toString().trim().equalsIgnoreCase("null"))
+                holder.vat.setText("0");
+        holder.price.setText(price);
+        holder.qty.setText(itemsList.get(i).get("quantity"));
+        holder.total.setText(total_price);
+        holder.unit.setText(itemsList.get(i).get("unit_title"));
+
+        Log.e("Unit",itemsList.get(i).get("unit_title")+" ");
+    }
+
+    @Override
+    public int getItemCount() {
+        return itemsList.size();
+    }
+
+    public class SingleItemRowHolder extends RecyclerView.ViewHolder {
+
+        protected TextView itemName;
+        protected TextView vat;
+        protected TextView price;
+        protected TextView qty;
+        protected TextView total;
+        protected TextView unit;
+
+        public SingleItemRowHolder(View view) {
+
+            super(view);
+
+            this.itemName = (TextView) view.findViewById(R.id.itemName);
+            this.vat = (TextView) view.findViewById(R.id.vat);
+            this.price = (TextView) view.findViewById(R.id.price);
+            this.qty = (TextView) view.findViewById(R.id.qty);
+            this.total = (TextView) view.findViewById(R.id.total);
+            this.unit = (TextView) view.findViewById(R.id.unit);
+
+        }
+
+    }
+
+    public String roundTwoDecimals(double d) {
+
+        Log.e("Double:", String.valueOf(d));
+        Log.e("Modulus:", String.valueOf(d % 1));
+        return String.format("%.2f", d);
+    }
+
+}

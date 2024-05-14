@@ -633,10 +633,10 @@ public class MainActivity extends ParentActivity {
 
 
 
-           // pDialog.dismiss();
+            pDialog.dismiss();
             try {
                 JSONObject challan_list =  challanPushHelper.getPendingAckChallan();
-
+                Log.e("challan_list",challan_list.getJSONArray("challan_list")+"");
                 if (challan_list.getJSONArray("challan_list").length()>0){
                     new RecevingAcknowledgment().execute();
                 }

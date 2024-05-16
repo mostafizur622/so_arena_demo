@@ -180,7 +180,7 @@
 
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="a. Sellable product"
+                        android:text="a. Saleable product"
                         android:layout_marginBottom="@dimen/linegap"
                         android:gravity="start"
                         android:textColor="#000"
@@ -234,7 +234,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:gravity="start"
-                            android:text="Vat"
+                            android:text="VAT%"
                             android:textColor="#000"
                             android:textSize="@dimen/_14sdp"
                             android:textStyle="bold" />
@@ -368,6 +368,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text=" "
+                    android:visibility="gone"
                     android:background="@color/Blue"
                     android:gravity="start"
                     android:layout_marginBottom="@dimen/linegap"
@@ -376,11 +377,12 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/txtBonusPolicy"
+                        android:id="@+id/txtBonusPolicy"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:text=" "
                     android:gravity="start"
+                    android:visibility="gone"
                     android:background="@color/Violet"
                     android:layout_marginBottom="@dimen/linegap"
                     android:textColor="#000"
@@ -505,7 +507,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:orientation="horizontal"
-                        android:layout_weight=".99"
+                        android:layout_weight=".95"
                         android:layout_height="wrap_content">
 
                         <TextView
@@ -513,7 +515,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:gravity="start"
-                            android:text="Vat"
+                            android:text="VAT%"
                             android:textColor="#000"
                             android:textSize="@dimen/_14sdp"
                             android:textStyle="bold" />
@@ -524,6 +526,7 @@
                         android:layout_width="match_parent"
                         android:orientation="horizontal"
                         android:layout_weight=".95"
+                        android:visibility="gone"
                         android:layout_height="wrap_content">
 
                         <TextView
@@ -588,7 +591,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:gravity="start"
-                            android:text="Total"
+                            android:text="VAT"
                             android:textColor="#000"
                             android:textSize="@dimen/_14sdp"
                             android:textStyle="bold" />
@@ -648,7 +651,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Sales Officer"
-                        android:gravity="start"
+                        android:gravity="end"
                         android:layout_marginBottom="@dimen/linegap"
                         android:textColor="#000"
                         android:visibility="visible"
@@ -662,7 +665,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_10sdp"
-                    android:text="** VAT Able Product Price are Including VAT"
+                    android:text="** Price are Including VAT"
                     android:layout_marginBottom="@dimen/linegap"
                     android:gravity="start"
                     android:textColor="#000"

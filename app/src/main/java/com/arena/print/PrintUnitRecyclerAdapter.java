@@ -1,6 +1,8 @@
 package com.arena.print;
 
+import android.app.Activity;
 import android.content.Context;
+import android.database.Cursor;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,7 +11,9 @@ import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.R;
+import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 
 import java.util.ArrayList;
@@ -19,11 +23,19 @@ public class PrintUnitRecyclerAdapter extends RecyclerView.Adapter<PrintUnitRecy
 
     private ArrayList<HashMap<String,String>>  itemsList;
     private Context mContext;
+    DatabaseHandler db;
+    TextView vat_cal_bonus;
+    Double allvat = 0.0 ;
 
-    public PrintUnitRecyclerAdapter(Context context, ArrayList<HashMap<String,String>> itemsList) {
+
+    public PrintUnitRecyclerAdapter(Context context, ArrayList<HashMap<String,String>> itemsList, DatabaseHandler db) {
         Log.e("PrintRecyclerAdapter", TempData.INVOICE_DETAILS.size()+"");
         this.itemsList = itemsList;
         this.mContext = context;
+        this.db = db;
+        this.allvat = 0.00;
+
+        vat_cal_bonus = ((Activity) context).findViewById(R.id.vat_cal_bonus);
 
 
     }
@@ -39,19 +51,31 @@ public class PrintUnitRecyclerAdapter extends RecyclerView.Adapter<PrintUnitRecy
     public void onBindViewHolder(SingleItemRowHolder holder, int i) {
 
         String price = String.valueOf(roundTwoDecimals(Double.parseDouble(itemsList.get(i).get("price"))));
-        String total_price = String.valueOf(roundTwoDecimals(Double.parseDouble(itemsList.get(i).get("price")) * Double.parseDouble(itemsList.get(i).get("quantity"))));
+        Double qty = Double.parseDouble(ConvertDisToBonusMeasurement(itemsList.get(i).get("product_id"),itemsList.get(i).get("quantity"),itemsList.get(i).get("unit_id")));
+        Double vat =0.0;
+        if (!itemsList.get(i).get("vat").equalsIgnoreCase("null")){
+            vat =  Double.parseDouble(itemsList.get(i).get("vat"));
+        }
+        Double total_price = Double.parseDouble(itemsList.get(i).get("price")) * qty;
+
+        String total_vat = String.valueOf(roundTwoDecimals(calculateVat(vat,total_price)));
+
+        allvat+=calculateVat(vat,total_price);
+
+                    vat_cal_bonus.setText("VAT: "+roundTwoDecimals(allvat));
 
 
-        holder.itemName.setText(itemsList.get(i).get("product_name"));
+
+            holder.itemName.setText(itemsList.get(i).get("product_name"));
 
             holder.vat.setText(itemsList.get(i).get("vat"));
 
             if (holder.vat.getText().toString().trim().equalsIgnoreCase("null"))
                 holder.vat.setText("0");
-        holder.price.setText(price);
-        holder.qty.setText(itemsList.get(i).get("quantity"));
-        holder.total.setText(total_price);
-        holder.unit.setText(itemsList.get(i).get("unit_title"));
+                holder.price.setText(price);
+                holder.qty.setText(itemsList.get(i).get("quantity"));
+                holder.total.setText(total_vat);
+                holder.unit.setText(itemsList.get(i).get("unit_title"));
 
         Log.e("Unit",itemsList.get(i).get("unit_title")+" ");
     }
@@ -90,6 +114,52 @@ public class PrintUnitRecyclerAdapter extends RecyclerView.Adapter<PrintUnitRecy
         Log.e("Double:", String.valueOf(d));
         Log.e("Modulus:", String.valueOf(d % 1));
         return String.format("%.2f", d);
+    }
+
+    private String ConvertDisToBonusMeasurement(String product_id, String quantity, String measurement_unit_id) {
+        if (measurement_unit_id == null || measurement_unit_id.equalsIgnoreCase("null")) {
+            return quantity;
+        }
+
+        Double quantityd = Double.parseDouble(quantity);
+        Double measurement_unit_idd = Double.parseDouble(measurement_unit_id);
+
+
+        Cursor cursor = db.rawQuery("select \n" +
+                "\tROUND(((case when ud.qty_in_base is null then 1 else ud.qty_in_base end)*" + quantityd + "),0)\n" +
+                "from \n" +
+                "unit_details ud\n" +
+                "where \n" +
+                "\tud.product_id=" + product_id + "\n" +
+                " and ud.measurement_unit_id="+measurement_unit_id+ "\n" +
+                "limit 1");
+        Log.e("ConvertCursor", "select \n" +
+                "\tROUND(((case when ud.qty_in_base is null then 1 else ud.qty_in_base end)*" + quantityd + "),0)\n" +
+                "from \n" +
+                "unit_details ud\n" +
+                "where \n" +
+                "\tud.product_id=" + product_id + "\n" +
+                " and ud.measurement_unit_id="+measurement_unit_id+ "\n" +
+                "limit 1");
+        cursor.moveToFirst();
+
+        if (cursor.getCount() > 0 && cursor != null) {
+
+            quantityd = cursor.getDouble(0);
+
+
+        }
+        return quantityd + "";
+
+
+    }
+
+    private Double calculateVat(Double vatvalues,Double product_price) {
+
+        vatvalues = vatvalues + 100;
+        Double vatprice = product_price - product_price * 100 / vatvalues;
+        Log.e("product_pricea",vatprice+" "+product_price+" "+vatvalues);
+        return vatprice;
     }
 
 }

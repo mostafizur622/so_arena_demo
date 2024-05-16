@@ -502,7 +502,8 @@ public class MemoDetails extends ParentActivity {
                     String product_name = getProductName(cursor.getString(0));
 
                     Log.e("vatprice", roundTwoDecimals(cursor.getDouble(3)));
-                    Double val = calculateVat(cursor.getDouble(2), cursor.getDouble(3), cursor.getDouble(1));
+                    Double price = cursor.getDouble(2) - getDiscountAmount(cursor.getString(0),TempData.SelectedMemoID);
+                    Double val = calculateVat(price, cursor.getDouble(3), cursor.getDouble(1));
                     totalvat = totalvat + val;
                     Log.e("totalvat", String.valueOf(totalvat));
 
@@ -547,6 +548,22 @@ public class MemoDetails extends ParentActivity {
         TempData.INVOICE_DETAILS = Data;
 
         Log.e("data_from_sales_details", String.valueOf(Data.size()));
+
+    }
+
+    private double getDiscountAmount(String product_id, String selectedMemoID) {
+
+      String  memo_id = "SELECT product_id, quantity, price, vat,discount_type,discount_amount,virtual_product_id FROM memo_details WHERE memo_no='" +selectedMemoID + "' AND product_type='0' and product_id='"+product_id+"'";
+        Log.e("getDiscountAmount",memo_id);
+      Cursor c = db.rawQuery(memo_id);
+      c.moveToFirst();
+      Double discount = 0.0;
+      if (c.getCount()>0 && c!=null){
+          discount = c.getDouble(5);
+      }
+
+      Log.e("DiscountQQQ",discount+" ");
+      return discount;
 
     }
 
@@ -596,6 +613,8 @@ public class MemoDetails extends ParentActivity {
         double vatvalue = vat + 100;
         Double vatprice = price - price * 100 / vatvalue;
         Double totalvat = vatprice * quantity;
+
+        Log.e("testr",totalvat+" "+price);
         return totalvat;
     }
 
@@ -972,7 +991,7 @@ public class MemoDetails extends ParentActivity {
         // TODO Auto-generated method stub
         ArrayList<HashMap<String, String>> giftList = new ArrayList<HashMap<String, String>>();
 
-        String memoGIFTQuery = "SELECT product_id, quantity,virtual_product_id FROM memo_details WHERE memo_no='" + TempData.SelectedMemoID + "' AND product_type='1'";
+        String memoGIFTQuery = "SELECT product_id, quantity,virtual_product_id,Unit_id FROM memo_details WHERE memo_no='" + TempData.SelectedMemoID + "' AND product_type='1'";
         Log.e("memoGIFTQuery", memoGIFTQuery);
         Cursor cursor = db.rawQuery(memoGIFTQuery);
         if (cursor != null) {
@@ -997,12 +1016,13 @@ public class MemoDetails extends ParentActivity {
                         }
 
                     }
+                    String Unit_name = getUnitname(cursor.getString(3));
                     HashMap<String, String> map = new HashMap<String, String>();
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(2)));
                     map.put("product_name", getProductName(cursor.getString(0)));
                     map.put("quantity", cursor.getString(1));
-                    map.put("unit_title", "dispenser");
-                    map.put("unit_id", "7");
+                    map.put("unit_id", cursor.getString(3));
+                    map.put("unit_title", Unit_name);
                     HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
                     map.put("vat", vatprice.get("vat"));
                     map.put("price", vatprice.get("price"));

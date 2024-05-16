@@ -1336,7 +1336,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         // TODO Auto-generated method stub
         ArrayList<HashMap<String, String>> giftList = new ArrayList<HashMap<String, String>>();
 
-        String memoGIFTQuery = "SELECT product_id, quantity,virtual_product_id FROM memo_details WHERE memo_no='" + memoNo + "' AND product_type='1'";
+        String memoGIFTQuery = "SELECT product_id, quantity,virtual_product_id,Unit_id FROM memo_details WHERE memo_no='" + memoNo + "' AND product_type='1'";
         Log.e("memoGIFTQuery", memoGIFTQuery);
         Cursor cursor = db.rawQuery(memoGIFTQuery);
         if (cursor != null) {
@@ -1361,12 +1361,13 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                         }
 
                     }
+                    String Unit_name = getUnitname(cursor.getString(3));
                     HashMap<String, String> map = new HashMap<String, String>();
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(2)));
                     map.put("product_name", MemoDetails.getProductName(cursor.getString(0)));
                     map.put("quantity", cursor.getString(1));
-                    map.put("unit_id", "7");
-                    map.put("unit_title", "Dispenser");
+                    map.put("unit_id", cursor.getString(3));
+                    map.put("unit_title", Unit_name);
                     HashMap<String,String> vatprice = getProductPrice(map.get("product_id"));
                     map.put("vat", vatprice.get("vat"));
                     map.put("price", vatprice.get("price"));

@@ -175,22 +175,22 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
 
 
-        Log.e("TanvirDateCheck",TempData.MemoDate);
-       for (int i = 0 ; i<TempData.BonusArrayList.size() ; i++) {
 
-          bonusvat += getbonusvat(TempData.BonusArrayList.get(i));
-      }
-
-        for (int i = 0 ; i<TempData.GiftArrayList.size() ; i++) {
-
-            bonusvat += getbonusvat(TempData.GiftArrayList.get(i));
-        }
+//       for (int i = 0 ; i<TempData.BonusArrayList.size() ; i++) {
+//           Log.e("TanvirDateCheck",getbonusvat(TempData.BonusArrayList.get(i))+"");
+//          bonusvat += getbonusvat(TempData.BonusArrayList.get(i),);
+//      }
+//
+//        for (int i = 0 ; i<TempData.GiftArrayList.size() ; i++) {
+//            Log.e("TanvirDateCheck1",getbonusvat(TempData.BonusArrayList.get(i))+"");
+//            bonusvat += getbonusvat(TempData.GiftArrayList.get(i));
+//        }
       //  BaseApplication.getInstance().setRtPrinter(null);
 
       freeprofuct =   findViewById(R.id.freeprofuct);
 
         Log.e("bonusvat", bonusvat+"");
-        vat_cal_bonus.setText("Total Vat: "+ ParentActivity.SpecialroundTwoDecimals(bonusvat+""));
+        //vat_cal_bonus.setText("Total Vat: "+ ParentActivity.SpecialroundTwoDecimals(bonusvat+""));
         //Start--Create image for print android ----------------------------
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("Please Wait Printer Getting Ready");
@@ -256,7 +256,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
          if (nonsellable.size()==0){
              nonsellablelay.setVisibility(View.GONE);
          }
-        nAdapter = new PrintUnitRecyclerAdapter(this, nonsellable);
+        nAdapter = new PrintUnitRecyclerAdapter(this, nonsellable,db);
         printRecylerview.setAdapter(mAdapter);
         nonSellAbleProduct.setAdapter(nAdapter);
 
@@ -567,13 +567,13 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         vatvalues = vatvalues + 100;
 
 
-        if (discountmap.get(product_id) != null) {
-            Log.e("product_priceb" + product_id, product_price + "");
-            product_price = product_price - Double.parseDouble(discountmap.get(product_id));
-            Log.e("product_pricea" + product_id, product_price + "");
-        }
+//        if (discountmap.get(product_id) != null) {
+//            Log.e("product_priceb" + product_id, product_price + "");
+//            product_price = product_price - Double.parseDouble(discountmap.get(product_id));
+//            Log.e("product_pricea" + product_id, product_price + "");
+//        }
         Double vatprice = product_price - product_price * 100 / vatvalues;
-        Log.e("product_pricea",vatprice+" "+product_price+" "+vatvalues );
+        Log.e("VatDetails",vatprice+" "+product_price+" "+vatvalues );
         return vatprice;
     }
 
@@ -1465,10 +1465,10 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
             try {
                 net_payable.setText("Net Payable:" + roundTwoDecimals(Double.parseDouble(total)-Double.parseDouble(discount)));
 
-                vatCal.setText("Total VAT: " + totalvat);
+                vatCal.setText("VAT: " + totalvat);
                 Recived.setText("Received: " + receivedAmt);
 
-                freeprofuct.setText("Total  VAT (a & b)= "+ParentActivity.SpecialroundTwoDecimals((bonusvat+Double.parseDouble(totalvat))+""));
+                freeprofuct.setText("Total  VAT: "+ParentActivity.SpecialroundTwoDecimals((Double.parseDouble(vat_cal_bonus.getText().toString().trim().split(" ")[1].trim())+Double.parseDouble(totalvat))+""));
 
                 //Double due = (Double.parseDouble(TempData.InvoiceTotal)) - (Double.parseDouble(TempData.InvoiceTotal));
                 Double due = (Double.parseDouble(total)) - (Double.parseDouble(total));
@@ -1913,27 +1913,27 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     }
 
 
-    private Double calculateVat(String general_price, String vatvalue, String quantity, String product_id) {
-        String vatval = "";
-        if (vatvalue.equals("null")) {
-            vatval = "0.00";
-        } else {
-            vatval = vatvalue;
-        }
-
-        Double vatvalues = Double.parseDouble(vatval);
-        vatvalues = vatvalues + 100;
-
-
-        Double product_price = Double.parseDouble(general_price);
-        if (discountmap.get(product_id) != null) {
-            Log.e("product_priceb" + product_id, product_price + "");
-            product_price = product_price - Double.parseDouble(discountmap.get(product_id));
-            Log.e("product_pricea" + product_id, product_price + "");
-        }
-        Double vatprice = product_price - product_price * 100 / vatvalues;
-        Double totalvat = vatprice * Double.parseDouble(quantity);
-        return totalvat;
-    }
+//    private Double calculateVat(String general_price, String vatvalue, String quantity, String product_id) {
+//        String vatval = "";
+//        if (vatvalue.equals("null")) {
+//            vatval = "0.00";
+//        } else {
+//            vatval = vatvalue;
+//        }
+//
+//        Double vatvalues = Double.parseDouble(vatval);
+//        vatvalues = vatvalues + 100;
+//
+//
+//        Double product_price = Double.parseDouble(general_price);
+//        if (discountmap.get(product_id) != null) {
+//            Log.e("product_priceb" + product_id, product_price + "");
+//            product_price = product_price - Double.parseDouble(discountmap.get(product_id));
+//            Log.e("product_pricea" + product_id, product_price + "");
+//        }
+//        Double vatprice = product_price - product_price * 100 / vatvalues;
+//        Double totalvat = vatprice * Double.parseDouble(quantity);
+//        return totalvat;
+//    }
 }
 

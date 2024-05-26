@@ -5779,6 +5779,9 @@ public class PullServices {
                                 String longitude = data.getString("longitude");
                                 String action = data.getString("action");
                                 String isDist = data.getString("is_distributor");
+                                String target_policy ="0";
+                                if (data.has("target_policy"))
+                                    target_policy = data.getString("target_policy");
                                 String updated_at = data.getString("updated_at");
                                 String from_app = data.getString("from_app");
 
@@ -5834,6 +5837,7 @@ public class PullServices {
                                     map.put("from_app", from_app);
                                     map.put("editable", "0");
                                     map.put("isPushed", "1");
+                                    map.put("target_policy", target_policy);
                                     map.put("isDistibutor", isDist);
                                     map.put("total_discount",total_discount);
                                     map.put("updated_at", updated_at);

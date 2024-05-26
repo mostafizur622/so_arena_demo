@@ -66,18 +66,20 @@ public class BonusTargetHelper extends Helper{
       Double qty = 0.00;
       cursor.moveToFirst();
       if (cursor!=null && cursor.getCount()>0){
-          qty = cursor.getDouble(0);
+          qty = Double.parseDouble(ConvertToDispencer(product_id,cursor.getString(0),getBaseUnit(product_id)));
       }
       return qty;
     }
 
 
     public void incrementAchiveQuantity(String policy_id, String product_id, String qty){
+        qty=convertToBaseUnit(product_id,qty,getsaleUnit(product_id));
         Log.e("policy_T","Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity + "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
         db.excQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity + "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
     }
 
     public void decrementAchiveQuantity(String policy_id, String product_id, String qty){
+        qty=convertToBaseUnit(product_id,qty,getsaleUnit(product_id));
         db.excQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity - "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
     }
 

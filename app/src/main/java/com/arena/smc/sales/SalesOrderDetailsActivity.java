@@ -1844,17 +1844,17 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
     private void CheckAndUpdateTarget(String policy_id) {
 
-//        Log.e("policy_T",policy_id);
-//        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
-//            String qunatity =  getSaleQty(product_id);
-//            Log.e("policy_T",policy_id);
-//            if (Double.parseDouble(qunatity)>0) {
-//                Log.e("policy_T","update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
-//                db.excQuery("update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
-//                bonusTargetHelper.incrementAchiveQuantity(policy_id, product_id, qunatity);
-//            }
-//
-//        }
+        Log.e("policy_T",policy_id);
+        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
+            String qunatity =  getSaleQty(product_id);
+            Log.e("policy_T",policy_id);
+            if (Double.parseDouble(qunatity)>0) {
+                Log.e("policy_T","update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
+                db.excQuery("update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
+                bonusTargetHelper.incrementAchiveQuantity(policy_id, product_id, qunatity);
+            }
+
+        }
 
 
     }

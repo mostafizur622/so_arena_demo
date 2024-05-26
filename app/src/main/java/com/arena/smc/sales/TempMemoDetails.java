@@ -14,6 +14,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.arena.smc.HelperClass.BonusTargetHelper;
 import com.arena.smc.adaper.AdapterForMemoDetails;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
@@ -38,6 +39,7 @@ public class TempMemoDetails extends ParentActivity  {
 	DatabaseHandler db;
 	String memoNO;
 //	String Flag="";
+BonusTargetHelper bonusTargetHelper ;
 	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -45,7 +47,7 @@ public class TempMemoDetails extends ParentActivity  {
 		requestWindowFeature(Window.FEATURE_NO_TITLE);
 		setContentView(R.layout.temp_memo_details);
         db=new DatabaseHandler(this);
-		
+		bonusTargetHelper = new BonusTargetHelper(this);
 		TextView txtUser=(TextView)findViewById(R.id.txtUser);
 		txtUser.setText(getPreference("UserName"));
 
@@ -378,6 +380,7 @@ public class TempMemoDetails extends ParentActivity  {
 					String virtual_product_id=cursor.getString(17);
 					String Unit_id=cursor.getString(18);
 					String updated_at=cursor.getString(19);
+					String target_policy=cursor.getString(cursor.getColumnIndex("target_policy"));
 
 					HashMap<String,String> map1= new HashMap<String,String>();
 					map1.put("memo_no", memo_no);
@@ -396,11 +399,12 @@ public class TempMemoDetails extends ParentActivity  {
 					map1.put("selected_set",  selected_set);
 					map1.put("provided_qty",  provided_qty);
 					map1.put("policy_id",  policy_id);
+					map1.put("target_policy",  target_policy);
 					map1.put("virtual_product_id",  virtual_product_id);
 					map1.put("Unit_id",  Unit_id);
 					map1.put("updated_at",  updated_at);
 					db.InsertTable(map1, "memo_details");
-
+					CheckAndUpdateTarget(target_policy,quantity,product_id);
 					if(product_type.equalsIgnoreCase("1")) {
 						HashMap<String,String> map2=new HashMap<String,String>();
 						map2.put("gift_issue_id", ""+memo_no);
@@ -447,7 +451,16 @@ public class TempMemoDetails extends ParentActivity  {
 
 }
 
+	private void CheckAndUpdateTarget(String policy_id,String qty,String product_id) {
 
+		if (Integer.parseInt(policy_id)>0 && Double.parseDouble(qty) > 0) {
+
+			bonusTargetHelper.incrementAchiveQuantity(policy_id, product_id, qty);
+
+		}
+
+
+	}
 	public void UpdateSo_Stock(String product_id,String quantity)
 	{
 		String checkAmount= "SELECT Cast(quantity as text) ,current_inventory_id,batch_no,expire_date,_id FROM so_stocks WHERE product_id= "+product_id+ " AND so_id="+getPreference("SO")+" AND quantity > 0 Order By  expire_date";

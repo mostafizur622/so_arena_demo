@@ -1603,19 +1603,35 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
     private double checkTargetQty(String ProductId, double qty, String policyId) {
-//       Double availableqty =  bonusTargetHelper.getAvailableQty(policyId,ProductId);
-//        if (availableqty==0){
-//            availableqty = qty;
-//        }
-//        Log.e("checkTargetQty",availableqty+" "+qty);
-//
-//        if (availableqty<qty)
-//           return availableqty;
-//        else {
+       Double availableqty =  bonusTargetHelper.getAvailableQty(policyId,ProductId);
+        if (availableqty==0){
+            availableqty = qty;
+        }
+        Log.e("checkTargetQty",availableqty+" "+qty);
+
+        if (TempData.editMemo.equalsIgnoreCase("true")) {
+            availableqty+=getmemoQtyForTarget(policyId,ProductId);
+        }
+
+        if (availableqty<qty)
+           return availableqty;
+        else {
             return qty;
-       // }
+        }
 
 
+    }
+
+    private Double getmemoQtyForTarget(String policyId, String productId) {
+        Double quantity = 0.00;
+        Cursor memo_product = db.rawQuery("select quantity,unit_id from memo_details where memo_no='" + TempData.SalesMemoNo + "' and product_id ='" + productId + "' and target_policy='"+policyId+"'", "getmemoqty");
+        memo_product.moveToFirst();
+        if (memo_product!=null && memo_product.getCount()>0){
+
+            quantity=Double.parseDouble(bonusTargetHelper.ConvertToDispencer(productId,memo_product.getString(0),memo_product.getString(1)));
+        }
+
+        return quantity;
     }
 
 

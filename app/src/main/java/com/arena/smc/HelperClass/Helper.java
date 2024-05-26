@@ -48,6 +48,44 @@ public class Helper {
         editor.commit();
     }
 
+    public String convertToBaseUnit(String product_id, String quantity, String measurement_unit_id) {
+        if (measurement_unit_id == null || measurement_unit_id.equalsIgnoreCase("null")) {
+            return quantity;
+        }
+
+        Double quantityd = Double.parseDouble(quantity);
+        Double measurement_unit_idd = Double.parseDouble(measurement_unit_id);
+
+
+        Cursor cursor = db.rawQuery("select \n" +
+                "\tROUND(((case when ud.qty_in_base is null then 1 else ud.qty_in_base end)*" + quantityd + "),0)\n" +
+                "from \n" +
+                "unit_details ud\n" +
+                "where \n" +
+                "\tud.product_id=" + product_id + "\n" +
+                " and ud.measurement_unit_id="+measurement_unit_id+ "\n" +
+                "limit 1");
+        Log.e("ConvertCursor", "select \n" +
+                "\tROUND(((case when ud.qty_in_base is null then 1 else ud.qty_in_base end)*" + quantityd + "),0)\n" +
+                "from \n" +
+                "unit_details ud\n" +
+                "where \n" +
+                "\tud.product_id=" + product_id + "\n" +
+                " and ud.measurement_unit_id="+measurement_unit_id+ "\n" +
+                "limit 1");
+        cursor.moveToFirst();
+
+        if (cursor.getCount() > 0 && cursor != null) {
+
+            quantityd = cursor.getDouble(0);
+
+
+        }
+        return quantityd + "";
+
+
+    }
+
     public String DateFormatedConverter1(String oldDateString)
     {
         DateFormat originalFormat = new SimpleDateFormat("dd-MM-yyyy", Locale.ENGLISH);

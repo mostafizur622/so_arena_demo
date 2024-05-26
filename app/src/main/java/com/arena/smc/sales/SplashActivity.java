@@ -24,9 +24,9 @@ public class SplashActivity extends ParentActivity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setContentView(R.layout.splash);
         new advertizingId().execute();
-     //  savePreference("get_url", "http://202.126.123.157/smc_test/api_data192_retrives/");// virtual_product -----
+       savePreference("get_url", "http://202.126.123.157/smc_test/api_data192_retrives/");// virtual_product -----
      //savePreference("get_url", "http://202.126.123.157/smc_esales/api_data179_retrives/");// virtual_product -----
-        savePreference("get_url", "http://182.160.103.236:8079/api_data194_retrives/");// virtual_product -----
+       // savePreference("get_url", "http://182.160.103.236:8079/api_data194_retrives/");// virtual_product -----
        // savePreference("get_url", "http://182.160.103.236:8079/api_data186_Retrives/");// virtual_product -----
 
 

@@ -473,7 +473,7 @@
 
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:text="b. Free/Replacement Product:"
+                    android:text="b. Free Product:"
                     android:gravity="start"
                     android:textColor="#000"
                     android:layout_marginBottom="@dimen/linegap"
@@ -504,23 +504,7 @@
 
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:orientation="horizontal"
-                        android:layout_weight=".95"
-                        android:layout_height="wrap_content">
 
-                        <TextView
-                            android:id="@+id/vat"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="start"
-                            android:text="VAT%"
-                            android:textColor="#000"
-                            android:textSize="@dimen/_14sdp"
-                            android:textStyle="bold" />
-
-                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -545,7 +529,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:orientation="horizontal"
-                        android:layout_weight=".98"
+                        android:layout_weight=".90"
                         android:layout_height="wrap_content">
 
                         <TextView
@@ -564,6 +548,7 @@
                         android:layout_width="match_parent"
                         android:orientation="horizontal"
                         android:layout_weight=".88"
+                        android:visibility="gone"
                         android:layout_height="wrap_content">
 
                         <TextView
@@ -579,7 +564,23 @@
                     </LinearLayout>
 
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_weight=".95"
+                        android:layout_height="wrap_content">
 
+                        <TextView
+                            android:id="@+id/vat"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="start"
+                            android:text="VAT%"
+                            android:textColor="#000"
+                            android:textSize="@dimen/_14sdp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:orientation="horizontal"
@@ -703,6 +704,7 @@
                     android:text="* Product(s) price are SD free &amp; including VAT"
                     android:gravity="start"
                     android:textColor="#000"
+                    android:visibility="gone"
                     android:layout_marginBottom="@dimen/linegap"
                     android:textSize="@dimen/_13sdp"
                     android:textStyle="bold" />
@@ -713,6 +715,7 @@
                     android:layout_height="wrap_content"
                     android:text="Thank You!"
                     android:gravity="start"
+                    android:visibility="gone"
                     android:layout_marginBottom="@dimen/linegap"
                     android:textColor="#000"
                     android:textSize="@dimen/_13sdp"

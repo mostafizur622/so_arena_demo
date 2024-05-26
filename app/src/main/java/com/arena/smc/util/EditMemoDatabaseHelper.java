@@ -23,7 +23,7 @@ public class EditMemoDatabaseHelper {
 
         db = new DatabaseHandler(context);
         bonusTargetHelper = new BonusTargetHelper(context);
-        String query = "SELECT product_id,current_inventory_id,quantity,Unit_id,virtual_product_id,policy_id FROM memo_details WHERE memo_no='" + SelectedMemoID + "'";
+        String query = "SELECT product_id,current_inventory_id,quantity,Unit_id,virtual_product_id,target_policy FROM memo_details WHERE memo_no='" + SelectedMemoID + "'";
         Log.e("Memos Query:", query);
         Cursor cursor = db.rawQuery(query);
         if (cursor != null) {
@@ -38,7 +38,7 @@ public class EditMemoDatabaseHelper {
                     double vanStockQty = 0;
                     Log.e("SalesQty", "SalesQty: " + SalesQty);
 
-                    CheckAndUpdateTarget(cursor.getString(5),SalesQty+"");
+                    CheckAndUpdateTarget(cursor.getString(5),SalesQty+"",productID);
                     String queryFirstRow = "SELECT  * FROM van_stocks WHERE product_id='" + productID + "' LIMIT 1";
                     Log.e("queryFirstRow", queryFirstRow);
                     Cursor c = db.rawQuery(queryFirstRow);
@@ -71,14 +71,13 @@ public class EditMemoDatabaseHelper {
     }
 
 
-    private void CheckAndUpdateTarget(String policy_id,String qty) {
+    private void CheckAndUpdateTarget(String policy_id,String qty,String product_id) {
 
-//
-//        for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
-//            String qunatity = qty;
-//            if (Double.parseDouble(qunatity)>0)
-//                bonusTargetHelper.decrementAchiveQuantity(policy_id,product_id,qunatity);
-//        }
+        if (Integer.parseInt(policy_id)>0 && Double.parseDouble(qty) > 0) {
+
+            bonusTargetHelper.decrementAchiveQuantity(policy_id, product_id, qty);
+
+        }
 
 
     }

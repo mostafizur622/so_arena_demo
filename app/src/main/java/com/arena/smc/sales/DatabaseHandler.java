@@ -5,6 +5,7 @@ import static android.content.ContentValues.TAG;
 import static com.arena.smc.HelperClass.BonusTargetHelper.CREATE_BONUS_TARGET_TABLE;
 import static com.arena.smc.HelperClass.NcpMemoHelper.CREATE_NCP_MEMO_DETAILS_TABLE;
 import static com.arena.smc.HelperClass.NcpMemoHelper.CREATE_NCP_MEMO_TABLE;
+import static com.arena.smc.HelperClass.SpecialPolicyHelper.CREATE_IGNORE_OUTLET_FOR_POLICY_TABLE;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1923,6 +1924,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         db.execSQL(CREATE_NCP_MEMO_TABLE);
         db.execSQL(CREATE_NCP_MEMO_DETAILS_TABLE);
         db.execSQL(CREATE_BONUS_TARGET_TABLE);
+        db.execSQL(CREATE_IGNORE_OUTLET_FOR_POLICY_TABLE);
 
         //.................................Policy_product_Option ...........................................
         String policy_product_Option = "CREATE TABLE IF NOT EXISTS " + "policy_product_Option" + "("

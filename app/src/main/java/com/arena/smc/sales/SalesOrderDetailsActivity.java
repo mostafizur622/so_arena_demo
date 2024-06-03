@@ -1821,7 +1821,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             map.put("policy_type", discountoffer.get(product_id));
         if (discountofferPolicyid.get(product_id) != null) {
             map.put("policy_id", discountofferPolicyid.get(product_id));
-            CheckAndUpdateTarget(discountofferPolicyid.get(product_id));
+          //  CheckAndUpdateTarget(discountofferPolicyid.get(product_id));
         }
 
 
@@ -2034,7 +2034,9 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map.put("price", price);
         map.put("vat", vat);
         map.put("totalvat", String.valueOf(totalvat));
-
+        String unit = getsaleUnit(product_id);
+        map.put("unit_id", unit);
+        map.put("unit_title", getUnitname(unit));
         TempData.INVOICE_DETAILS.add(map);
 
         Log.e("quan", quantity);

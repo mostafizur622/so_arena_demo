@@ -1489,13 +1489,15 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
             RESPONSE = "";
 
             try {
-                String url = "http://182.160.103.236:8079/api_data_webtoapp_retrives/get_so_token.json";
+              //  String url = "http://182.160.103.236:8079/api_data_webtoapp_retrives/get_so_token.json";
+                String url = "http://202.126.123.157/smc_test/api_data_webtoapp_retrives/get_so_token.json";
 
                 String requestJson = generateTokenJson();
                 Log.e("InstrumentNo Json", "" + requestJson);
                 RESPONSE = JsonParse.makeServiceCall(url, requestJson);
 
             } catch (Exception e) {
+
             }
 
 

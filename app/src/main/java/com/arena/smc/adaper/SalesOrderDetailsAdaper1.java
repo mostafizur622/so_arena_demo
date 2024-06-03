@@ -34,6 +34,7 @@ import com.arena.pricing.CombinationProductDetails;
 import com.arena.pricing.GSOPrice;
 import com.arena.smc.Bonus_policy;
 import com.arena.smc.HelperClass.BonusTargetHelper;
+import com.arena.smc.HelperClass.SpecialPolicyHelper;
 import com.arena.smc.sales.Constants;
 import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.MainActivity;
@@ -126,6 +127,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     String InstietuteID = "";
     boolean setbounseligible = true;
     BonusTargetHelper bonusTargetHelper;
+    SpecialPolicyHelper specialPolicyHelper;
     double in_qty = 10000;
     int T;
     int state = 0;
@@ -171,6 +173,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         this.outlet_ID = outlet_ID;
         itemListContent = arraylistContent;
         bonusTargetHelper = new BonusTargetHelper(context);
+        specialPolicyHelper = new SpecialPolicyHelper(context);
         db = new DatabaseHandler(context);
         if (TempData.policyClear) {
             db.excQuery("delete from policy_product_Option_temp");
@@ -923,9 +926,12 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
         for (int i = 0; i < policyIdsArrayList.size(); i++) {
             String policyProductsId = policyProductMap.get(policyIdsArrayList.get(i).getPolicy_id());
-            if (policyProductsId == null) {
+            if (policyProductsId == null || checkPolicyCapability(policyIdsArrayList.get(i).getPolicy_id())) {
                 continue;
             }
+
+
+
             Log.e("policyProductsId", policyProductsId);
 
             String[] policyProductsIdArray = policyProductsId.split(",");
@@ -1302,6 +1308,15 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     }
 
+    private boolean checkPolicyCapability(String policyId) {
+        if (policyId.equalsIgnoreCase(TempData.SPPolicyID)){
+            return specialPolicyHelper.checkOutlet(TempData.OutletID);
+        }else {
+            return false;
+        }
+
+    }
+
     private String chekcVanQty(Double bonusqty, String bonusProductId) {
         String stockQtyquey = "SELECT SUM(quantity) as quantity FROM  van_stocks WHERE product_id='" + bonusProductId + "'";
         Log.e("STOCK_QUERY:", stockQtyquey);
@@ -1604,8 +1619,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     private double checkTargetQty(String ProductId, double qty, String policyId) {
        Double availableqty =  bonusTargetHelper.getAvailableQty(policyId,ProductId);
-        if (availableqty==0){
-            availableqty = qty;
+        if (availableqty==-10000.00){
+            return qty;
         }
         Log.e("checkTargetQty",availableqty+" "+qty);
 
@@ -1613,6 +1628,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             availableqty+=getmemoQtyForTarget(policyId,ProductId);
         }
 
+        Log.e("checkTargetQty",product_id+" "+policyId+" "+availableqty+" "+qty);
         if (availableqty<qty)
            return availableqty;
         else {

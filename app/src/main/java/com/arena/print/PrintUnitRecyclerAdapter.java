@@ -66,14 +66,14 @@ public class PrintUnitRecyclerAdapter extends RecyclerView.Adapter<PrintUnitRecy
 
 
 
-            holder.itemName.setText(itemsList.get(i).get("product_name"));
+            holder.itemName.setText(itemsList.get(i).get("product_name")+"("+itemsList.get(i).get("unit_title")+")");
 
             holder.vat.setText(itemsList.get(i).get("vat"));
 
             if (holder.vat.getText().toString().trim().equalsIgnoreCase("null"))
                 holder.vat.setText("0");
                 holder.price.setText(price);
-                holder.qty.setText(itemsList.get(i).get("quantity")+"("+itemsList.get(i).get("unit_title")+")");
+                holder.qty.setText(itemsList.get(i).get("quantity"));
                 holder.total.setText(total_vat);
                 //holder.unit.setText(itemsList.get(i).get("unit_title"));
 

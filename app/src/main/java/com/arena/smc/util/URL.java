@@ -154,6 +154,7 @@ public class URL {
     public String GET_PENDING_OUTLET_LIST = DOMAIN + "get_pending_temp_outlet_list.json";
     public String GET_NCP_REPLACMENT_SETTING =   DOMAIN+"get_replace_product_web_setting.json";
     public String GET_BONUS_TARGET =  DOMAIN+"get_territory_trade_offer_target.json";
+    public String IGNORE_OUTLET_FOR_POLICY =  DOMAIN+"get_so_outlet_list_for_policy_slab.json";
 
     public String getPreference(String key) {
 

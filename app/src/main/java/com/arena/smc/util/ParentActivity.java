@@ -62,6 +62,7 @@ public class ParentActivity extends AppCompatActivity {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		db = new DatabaseHandler(this);
+
 	}
 
 

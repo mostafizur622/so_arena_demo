@@ -33,7 +33,7 @@ public class TempData {
     public static String APP_VERSION_FOR_PUSH = "1.7.5";*/
 
 	// change on : 27/01/2022
-	public static String APP_VERSION_FOR_PUSH="1.9.2";
+	public static String APP_VERSION_FOR_PUSH="1.9.5";
     public static String APP_VERSION="VERSION("+APP_VERSION_FOR_PUSH+")";
     public static String InstituteID = "";
     public static String TargetCustomer = "";
@@ -46,6 +46,8 @@ public class TempData {
     public static ArrayList<HashMap<String, String>> INVOICE_DETAILS_DRAFT_PRINT = new ArrayList<HashMap<String, String>>();
     public static String InvoiceTotal = "";
     public static String InvoicePayment = "";
+    public static String Current_Date = "";
+    public static String DATE = "date";
     public static String InvoiceGrand = "";
     public static String TempBonus = "";
     public static String TempBonusHoreca = "";
@@ -194,6 +196,7 @@ public class TempData {
     public static String policy_id = "";
     public static String disselection = "";
     public static String edit_data_remove = "0";
+    public static String SPPolicyID = "794";
 
     public static String roundTwoDecimal(double d) {
 

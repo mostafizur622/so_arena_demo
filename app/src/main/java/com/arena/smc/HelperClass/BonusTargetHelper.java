@@ -67,6 +67,8 @@ public class BonusTargetHelper extends Helper{
       cursor.moveToFirst();
       if (cursor!=null && cursor.getCount()>0){
           qty = Double.parseDouble(ConvertToDispencer(product_id,cursor.getString(0),getBaseUnit(product_id)));
+      }else {
+          return -10000.00;
       }
       return qty;
     }

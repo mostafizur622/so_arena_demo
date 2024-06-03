@@ -51,6 +51,7 @@ import androidx.lifecycle.ViewModelStoreOwner;
 import com.arena.kotlin.DataViewModel;
 import com.arena.kotlin.DataViewModelFactory;
 import com.arena.smc.HelperClass.BonusTargetHelper;
+import com.arena.smc.HelperClass.SpecialPolicyHelper;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 import com.arena.smc.util.URL;
@@ -8890,6 +8891,78 @@ public class LoginActivity extends ParentActivity {
                             JSONArray jsonArray = jsonObj.getJSONArray("res");
 
                             BonusTargetHelper bonusTargetHelper = new BonusTargetHelper(LoginActivity.this);
+                            bonusTargetHelper.insert(jsonArray);
+
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                        Log.e("JSON",e.getMessage());
+                    }
+                }
+            });
+
+            new GetIgnoreOutletForPolicy().execute();
+
+        }
+
+    }
+    class GetIgnoreOutletForPolicy extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Getting Bonus Target.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.IGNORE_OUTLET_FOR_POLICY;
+
+                JSONObject jsonObject = new JSONObject();
+                try {
+
+                    jsonObject.put("so_id", getPreference("SO"));
+
+                    jsonObject.put("mac", MAC_Number);
+
+                } catch (JSONException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+                RESPONSE = JsonParse.makeServiceCall(url,jsonObject.toString());
+
+            } catch (Exception e) {
+                Log.e("GET_BONUS_TARGET",e.getLocalizedMessage());
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("so_outlet");
+
+                            SpecialPolicyHelper bonusTargetHelper = new SpecialPolicyHelper(LoginActivity.this);
                             bonusTargetHelper.insert(jsonArray);
 
 

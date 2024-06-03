@@ -22,6 +22,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.arena.smc.HelperClass.SpecialPolicyHelper;
 import com.arena.smc.util.GetJson;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
@@ -4890,6 +4891,70 @@ public class PullServices {
                 }
             });
 
+            new GetIgnoreOutletForPolicy().execute();
+
+        }
+
+    }
+
+    class GetIgnoreOutletForPolicy extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Getting Bonus Target.......");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.IGNORE_OUTLET_FOR_POLICY;
+
+                JSONObject object = new JSONObject();
+                object.put("territory_id",db.SingleTerritoryId("1"));
+                RESPONSE = JsonParse.makeServiceCall(url,object.toString());
+
+            } catch (Exception e) {
+                Log.e("GET_BONUS_TARGET",e.getLocalizedMessage());
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            ac.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GetDepositBalance: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+
+
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("so_outlet");
+
+                            SpecialPolicyHelper bonusTargetHelper = new SpecialPolicyHelper(context);
+                            bonusTargetHelper.insert(jsonArray);
+
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                        Log.e("JSON",e.getMessage());
+                    }
+                }
+            });
+
             new Get_NCP_VAT_AND_Price().execute();
 
         }
@@ -5779,9 +5844,7 @@ public class PullServices {
                                 String longitude = data.getString("longitude");
                                 String action = data.getString("action");
                                 String isDist = data.getString("is_distributor");
-                                String target_policy ="0";
-                                if (data.has("target_policy"))
-                                    target_policy = data.getString("target_policy");
+
                                 String updated_at = data.getString("updated_at");
                                 String from_app = data.getString("from_app");
 
@@ -5837,7 +5900,6 @@ public class PullServices {
                                     map.put("from_app", from_app);
                                     map.put("editable", "0");
                                     map.put("isPushed", "1");
-                                    map.put("target_policy", target_policy);
                                     map.put("isDistibutor", isDist);
                                     map.put("total_discount",total_discount);
                                     map.put("updated_at", updated_at);
@@ -5862,6 +5924,9 @@ public class PullServices {
                                         String product_type_id = D.getString("product_type_id");
                                         String bonus_id = D.getString("bonus_id");
                                         String isBonus = D.getString("is_bonus");
+                                        String target_policy ="0";
+                                        if (data.has("target_policy"))
+                                            target_policy = data.getString("target_policy");
                                         String vat = D.getString("vat");
                                         String selected_set="";
                                         String virtual_product_id = D.getString("virtual_product_id");
@@ -5934,6 +5999,7 @@ public class PullServices {
                                         map1.put("Unit_id", Unit_id);
                                         map1.put("updated_at", updated_at);
                                         map1.put("selected_set", selected_set);
+                                        map1.put("target_policy", target_policy);
                                         map1.put("provided_qty", provided_qty);
                                         map1.put("virtual_product_id", virtual_product_id);
                                         map1.put("policy_id", policy_id);

@@ -30,6 +30,7 @@ import android.widget.Toast;
 import com.arena.print.BaseApplication;
 import com.arena.print.PrintActivity;
 import com.arena.print.PrintActivity1;
+import com.arena.smc.HelperClass.BonusTargetHelper;
 import com.arena.smc.adaper.AdapterForMemoDetails;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
@@ -56,6 +57,7 @@ public class MemoDetails extends ParentActivity {
     TextView txtBonus, txtGift, txtTotal, txtPayment, txtCredit, txtDueChange, txtVat, total_discount, txtdiscount;
     public static String discount_info = "";
     DatabaseHandler db;
+    BonusTargetHelper bonusTargetHelper;
     ArrayList<HashMap<String, String>> Data;
     Double totalvat = 0.0;
     Double vatsum = 0.0;
@@ -70,7 +72,7 @@ public class MemoDetails extends ParentActivity {
         db = new DatabaseHandler(this);
 
         //bxlPrinter = new BixolonPrinter(this);
-
+        bonusTargetHelper= new BonusTargetHelper(this);
         TextView txtUser = (TextView) findViewById(R.id.txtUser);
         txtUser.setText(getPreference("UserName"));
 
@@ -491,7 +493,7 @@ public class MemoDetails extends ParentActivity {
         Data = new ArrayList<HashMap<String, String>>();
         Data.clear();
         String memo_id = "";
-        memo_id = "SELECT product_id, quantity, price, vat,discount_type,discount_amount,virtual_product_id FROM memo_details WHERE memo_no='" + TempData.SelectedMemoID + "' AND product_type='0'";
+        memo_id = "SELECT product_id, quantity, price, vat,discount_type,discount_amount,virtual_product_id,Unit_id FROM memo_details WHERE memo_no='" + TempData.SelectedMemoID + "' AND product_type='0'";
         Log.e("MemoDetails", memo_id);
 
         Cursor cursor = db.rawQuery(memo_id);
@@ -510,6 +512,8 @@ public class MemoDetails extends ParentActivity {
                     map = new HashMap<String, String>();
                     map.put("product_name", product_name);
                     map.put("quantity", String.valueOf(cursor.getDouble(1)));
+                    map.put("unit_id", cursor.getString(7));
+                    map.put("unit_title", getUnitname(cursor.getString(7)));
                     map.put("price", roundTwoDecimals(cursor.getDouble(2)));
                     tPrice = roundTwoDecimals(cursor.getDouble(1) * cursor.getDouble(2));
                     map.put("total_price", String.valueOf(tPrice));
@@ -1416,7 +1420,7 @@ public class MemoDetails extends ParentActivity {
                     map1.put("price", c1.getString(c1.getColumnIndex("price")));
                     map1.put("bonus_id", c1.getString(c1.getColumnIndex("bonus_id")));
                     map1.put("memo_date", c1.getString(c1.getColumnIndex("memo_date")));
-
+                    CheckAndUpdateTarget(c1.getString(c1.getColumnIndex("target_policy")),c1.getString(c1.getColumnIndex("quantity")),c1.getString(c1.getColumnIndex("product_id")));
                     map1.put("is_bonus", c1.getString(c1.getColumnIndex("is_bonus")));
                     map1.put("updated_at", ParentActivity.getCurrentDateTime24());
                     db.InsertTable(map1, "memo_details_LOG");
@@ -1459,7 +1463,16 @@ public class MemoDetails extends ParentActivity {
 
     }
 
+    private void CheckAndUpdateTarget(String policy_id,String qty,String product_id) {
 
+        if (Integer.parseInt(policy_id)>0 && Double.parseDouble(qty) > 0) {
+
+            bonusTargetHelper.decrementAchiveQuantity(policy_id, product_id, qty);
+
+        }
+
+
+    }
     private String gettempId(String sr_id) {
 
 

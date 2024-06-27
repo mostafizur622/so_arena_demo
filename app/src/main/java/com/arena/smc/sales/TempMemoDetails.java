@@ -377,9 +377,9 @@ BonusTargetHelper bonusTargetHelper ;
 					String selected_set=cursor.getString(14);
 					String provided_qty=cursor.getString(15);
 					String policy_id=cursor.getString(16);
-					String virtual_product_id=cursor.getString(17);
-					String Unit_id=cursor.getString(18);
-					String updated_at=cursor.getString(19);
+					String virtual_product_id=cursor.getString(18);
+					String Unit_id=cursor.getString(19);
+					String updated_at=cursor.getString(20);
 					String target_policy=cursor.getString(cursor.getColumnIndex("target_policy"));
 
 					HashMap<String,String> map1= new HashMap<String,String>();

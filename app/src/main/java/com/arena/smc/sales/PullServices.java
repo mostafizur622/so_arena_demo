@@ -5925,8 +5925,8 @@ public class PullServices {
                                         String bonus_id = D.getString("bonus_id");
                                         String isBonus = D.getString("is_bonus");
                                         String target_policy ="0";
-                                        if (data.has("target_policy"))
-                                            target_policy = data.getString("target_policy");
+                                        if (D.has("target_policy"))
+                                            target_policy = D.getString("target_policy");
                                         String vat = D.getString("vat");
                                         String selected_set="";
                                         String virtual_product_id = D.getString("virtual_product_id");
@@ -5965,20 +5965,8 @@ public class PullServices {
                                         if (D.has("provided_qty"))
                                             provided_qty = D.getString("provided_qty");
 
-                                        Log.e("----iD---", iD);
-                                        Log.e("----memo_id---", memo_id);
-                                        Log.e("----product_id---", product_id);
-                                        Log.e("measurement_unit_id:", measurement_unit_id);
-                                        Log.e("----sales_qty---", sales_qty);
-                                        Log.e("----price---", price);
-                                        Log.e("----product_price_id---", product_price_id);
-                                        Log.e("----bonus_qty---", bonus_qty);
-                                        Log.e("----offer_id---", offer_id);
-                                        Log.e("----bonus_product_id---", bonus_product_id);
-                                        Log.e("current_inventory_id:", current_inventory_id);
-                                        Log.e("bonus_inventory_id:", bonus_inventory_id);
-                                        Log.e(":product_type_id:", product_type_id);
-                                        Log.e(":is_bonus:", is_bonus);
+                                        Log.e("----target_policy---", target_policy);
+
 
 
                                         HashMap<String, String> map1 = new HashMap<String, String>();

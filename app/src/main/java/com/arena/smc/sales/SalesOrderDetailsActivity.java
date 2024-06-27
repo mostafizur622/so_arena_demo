@@ -1828,7 +1828,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map.put("price_id", product_price_id); // Added 21 April , 2021
         map.put("combination_id", TempData.PriceCombinationID); //Added 21 April , 2021
 
-        db.InsertTable(map, "memo_details");
+        db.InsertTable(map, "memo_details","MAIN_PRODUCT");
 
         if (type.equalsIgnoreCase("1")) {
             HashMap<String, String> map2 = new HashMap<String, String>();
@@ -1848,9 +1848,11 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         for (String product_id : bonusTargetHelper.getProduct_id_with_policy(policy_id)) {
             String qunatity =  getSaleQty(product_id);
             Log.e("policy_T",policy_id);
-            if (Double.parseDouble(qunatity)>0) {
+            if (Double.parseDouble(qunatity)>0 && bonusTargetHelper.getAvailableQty(policy_id,product_id)>=Double.parseDouble(qunatity)) {
                 Log.e("policy_T","update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
-                db.excQuery("update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
+              Cursor c =  db.rawQuery("select * from memo_details where memo_no='"+memoNo+"' and product_id='"+product_id+"' and product_type='0'");
+                  Log.e("Cursore",c.getCount()+"");
+                db.excQuery("update memo_details set target_policy='"+policy_id+"' where memo_no='"+memoNo+"' and product_id='"+getProductID(product_id)+"' and product_type='0'");
                 bonusTargetHelper.incrementAchiveQuantity(policy_id, product_id, qunatity);
             }
 
@@ -1905,7 +1907,6 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map.put("quantity", qunatity);
         map.put("Unit_id", unit_id);
         map.put("price", price);
-        CheckAndUpdateTarget(policy_id);
         map.put("policy_id", policy_id);
         map.put("policy_type", policy_type);
         map.put("selected_set", set);
@@ -1921,6 +1922,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map.put("memo_date", MemosDate);
         map.put("is_bonus", "3");
         db.InsertTable(map, "memo_details");
+        CheckAndUpdateTarget(policy_id);
 
         if (type.equalsIgnoreCase("1")) {
             HashMap<String, String> map2 = new HashMap<String, String>();

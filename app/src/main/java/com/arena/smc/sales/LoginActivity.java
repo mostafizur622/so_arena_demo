@@ -51,6 +51,7 @@ import androidx.lifecycle.ViewModelStoreOwner;
 import com.arena.kotlin.DataViewModel;
 import com.arena.kotlin.DataViewModelFactory;
 import com.arena.smc.HelperClass.BonusTargetHelper;
+import com.arena.smc.HelperClass.MemoPushHelper;
 import com.arena.smc.HelperClass.SpecialPolicyHelper;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
@@ -6164,6 +6165,8 @@ public class LoginActivity extends ParentActivity {
                         JSONObject jsonObj = new JSONObject(RESPONSE);
                         JSONArray jsonArray = jsonObj.getJSONArray("memo_list");
 
+                        MemoPushHelper mp = new MemoPushHelper(LoginActivity.this);
+                       // mp.processMemo();
 
                         for (int i = 0; i < jsonArray.length(); i++) {
                             JSONObject c = jsonArray.getJSONObject(i);

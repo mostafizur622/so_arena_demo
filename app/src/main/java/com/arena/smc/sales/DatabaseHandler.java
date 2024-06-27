@@ -2198,6 +2198,43 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         return 0;
     }
 
+    public long InsertTable(HashMap<String, String> data, String TableName,String tag) {
+
+        try {
+
+
+            ContentValues values = new ContentValues();
+
+            Iterator it = data.entrySet().iterator();
+            long insertedID = 0;
+
+            while (it.hasNext()) {
+                Map.Entry<String, String> pair = (Map.Entry) it.next();
+                values.put(pair.getKey(), pair.getValue()); // Contact Name
+
+                it.remove();
+            }
+            if (TableName.equalsIgnoreCase("product_history")) {
+                Log.e("Content producthistory:", values.toString());
+            }
+
+            if (TableName.equalsIgnoreCase("delete_memo_details")) {
+                Log.e("delete_memo_detailsLOG:", values.toString());
+            }
+            Log.e(tag, values.toString());
+            Log.e(TableName, "   :" + "INSERTED");
+            SQLiteDatabase db = this.getWritableDatabase();
+            insertedID = db.insert(TableName, null, values);
+            this.close();
+            db.close();
+
+            return insertedID;
+        }catch (SQLiteAbortException e){
+            Log.e("sqlexp",e.getMessage());
+        }
+        return 0;
+    }
+
     public long InsertTable(ContentValues contentValues, String TableName) {
 
         try {

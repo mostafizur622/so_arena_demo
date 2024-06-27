@@ -380,9 +380,9 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					String selected_set=cursor.getString(14);
 					String provided_qty=cursor.getString(15);
 					String policy_id=cursor.getString(16);
-					String virtual_product_id=cursor.getString(17);
-					String Unit_id=cursor.getString(18);
-					String updated_at=cursor.getString(19);
+					String virtual_product_id=cursor.getString(18);
+					String Unit_id=cursor.getString(cursor.getColumnIndex("Unit_id"));
+					String updated_at=cursor.getString(cursor.getColumnIndex("updated_at"));
 					String target_policy=cursor.getString(cursor.getColumnIndex("target_policy"));
 
 					HashMap<String,String> map1= new HashMap<String,String>();
@@ -405,6 +405,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					map1.put("target_policy",  target_policy);
 					map1.put("virtual_product_id",  virtual_product_id);
 					map1.put("Unit_id",  Unit_id);
+					Log.e("Unit_id",Unit_id);
 					map1.put("updated_at",  updated_at);
 					CheckAndUpdateTarget(target_policy,quantity,product_id);
 

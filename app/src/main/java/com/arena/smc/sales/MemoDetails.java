@@ -1420,7 +1420,8 @@ public class MemoDetails extends ParentActivity {
                     map1.put("price", c1.getString(c1.getColumnIndex("price")));
                     map1.put("bonus_id", c1.getString(c1.getColumnIndex("bonus_id")));
                     map1.put("memo_date", c1.getString(c1.getColumnIndex("memo_date")));
-                    CheckAndUpdateTarget(c1.getString(c1.getColumnIndex("target_policy")),c1.getString(c1.getColumnIndex("quantity")),c1.getString(c1.getColumnIndex("product_id")));
+                    String product_id = swapProductID(c1.getString(c1.getColumnIndex("product_id")),c1.getString(c1.getColumnIndex("virtual_product_id")));
+                    CheckAndUpdateTarget(c1.getString(c1.getColumnIndex("target_policy")),c1.getString(c1.getColumnIndex("quantity")),product_id);
                     map1.put("is_bonus", c1.getString(c1.getColumnIndex("is_bonus")));
                     map1.put("updated_at", ParentActivity.getCurrentDateTime24());
                     db.InsertTable(map1, "memo_details_LOG");

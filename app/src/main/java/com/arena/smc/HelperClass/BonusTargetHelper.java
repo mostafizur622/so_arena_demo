@@ -46,14 +46,15 @@ public class BonusTargetHelper extends Helper{
                 map.put("product_id",obj.getString("product_id"));
                 map.put("quantity",obj.getString("quantity"));
                 String qty = "0";
-                if (obj.has("achieve_quantity"))
-                    qty = obj.getString("achieve_quantity");
+                if (obj.has("achieve_quality"))
+                    qty = obj.getString("achieve_quality");
 
                 map.put("achieve_quantity",qty);
                 db.InsertTable(map,TABLE_NAME_BONUS_TARGET);
 
             } catch (JSONException e) {
-                throw new RuntimeException(e);
+                //throw new RuntimeException(e);
+                Log.e("BonusTargetHelper",e.getLocalizedMessage());
             }
         }
 
@@ -76,8 +77,11 @@ public class BonusTargetHelper extends Helper{
 
     public void incrementAchiveQuantity(String policy_id, String product_id, String qty){
         qty=convertToBaseUnit(product_id,qty,getsaleUnit(product_id));
-        Log.e("policy_T","Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity + "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
-        db.excQuery("Update "+TABLE_NAME_BONUS_TARGET+" set achieve_quantity = achieve_quantity + "+qty+" where policy_id='"+policy_id+"' and product_id='"+product_id+"'");
+        if (getAvailableQty(policy_id,product_id)>=Double.parseDouble(qty)) {
+
+            Log.e("policy_T", "Update " + TABLE_NAME_BONUS_TARGET + " set achieve_quantity = achieve_quantity + " + qty + " where policy_id='" + policy_id + "' and product_id='" + product_id + "'");
+            db.excQuery("Update " + TABLE_NAME_BONUS_TARGET + " set achieve_quantity = achieve_quantity + " + qty + " where policy_id='" + policy_id + "' and product_id='" + product_id + "'");
+        }
     }
 
     public void decrementAchiveQuantity(String policy_id, String product_id, String qty){
@@ -97,7 +101,7 @@ public class BonusTargetHelper extends Helper{
           }while (c.moveToNext());
 
       }
-
+        Log.e("product_list",product_list.toString());
       return product_list;
     }
 

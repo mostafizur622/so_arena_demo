@@ -212,7 +212,7 @@ public class Helper {
     }
 
     public String getSo(){
-        return    getPreference("SO");
+        return   getPreference("SO");
     }
 
     public String getTerotoryID(){

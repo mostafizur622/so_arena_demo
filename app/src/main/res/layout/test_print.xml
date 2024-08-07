@@ -43,16 +43,7 @@
                     android:orientation="vertical">
 
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_margin="10dp"
-                        android:gravity="end"
-                        android:text="Mushak - 6.3"
-                        android:textColor="#000"
-                        android:textSize="@dimen/_14sdp"
-                        android:visibility="gone"
-                        android:textStyle="bold" />
+
                     <ImageView
                         android:layout_margin="10dp"
                         android:src="@drawable/logo1"
@@ -60,6 +51,17 @@
                         android:tint="@color/black"
                         android:layout_width="@dimen/_30sdp"
                         android:layout_height="@dimen/_30sdp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="1dp"
+                        android:gravity="end"
+                        android:text="Mushak - 6.3"
+                        android:textColor="#000"
+                        android:textSize="@dimen/_14sdp"
+                        android:visibility="visible"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -91,6 +93,8 @@
                         android:textSize="@dimen/_14sdp"
                         android:textStyle="bold" />
 
+
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -100,6 +104,8 @@
                         android:layout_marginBottom="@dimen/linegap"
                         android:textSize="@dimen/_14sdp"
                         android:textStyle="bold" />
+
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -125,7 +131,7 @@
                         android:layout_width="match_parent"
                         android:layout_marginBottom="@dimen/linegap"
                         android:layout_height="match_parent"
-                        android:text="Central BIN: 000049992-0101."
+                        android:text="BIN: 000049992-0101."
                         android:gravity="left"
                         android:textColor="#000000"
                         android:textSize="@dimen/_14sdp"
@@ -216,7 +222,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="start"
-                            android:text="Items"
+                            android:text="Products"
                             android:textColor="#000"
                             android:textSize="@dimen/_14sdp"
                             android:textStyle="bold" />
@@ -497,7 +503,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="start"
-                            android:text="Items"
+                            android:text="Products"
                             android:textColor="#000"
                             android:textSize="@dimen/_14sdp"
                             android:textStyle="bold" />
@@ -651,7 +657,7 @@
                         android:id="@+id/freeprofuct"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Sales Officer"
+                        android:text=""
                         android:gravity="end"
                         android:layout_marginBottom="@dimen/linegap"
                         android:textColor="#000"
@@ -666,7 +672,30 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_10sdp"
-                    android:text="** Price are Including VAT"
+                    android:text="Price: SD &amp; NA Including VAT"
+                    android:layout_marginBottom="@dimen/linegap"
+                    android:gravity="start"
+                    android:textColor="#000"
+                    android:textSize="@dimen/_13sdp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/hin1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_1sdp"
+                    android:text="Payable VAT of this challan will be Paid under the Central BIN:000049992-0101"
+                    android:layout_marginBottom="@dimen/linegap"
+                    android:gravity="start"
+                    android:textColor="#000"
+                    android:textSize="@dimen/_13sdp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/hin2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_1sdp"
+                    android:text=""
                     android:layout_marginBottom="@dimen/linegap"
                     android:gravity="start"
                     android:textColor="#000"

@@ -146,7 +146,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     ProgressDialog pd;
     Button saveButton;
     LinearLayout savingLayout;
-    TextView area_office, outlet_name_category_address, market_thana, order_memo_no_date, txtBonusPolicy, discounttv, Recived, refund,freeprofuct;
+    TextView area_office, outlet_name_category_address, market_thana, order_memo_no_date, txtBonusPolicy, discounttv, Recived, refund,freeprofuct,hin2;
     TextView discountTxt, bonus, gift, total_bill, discount, vatCal, vat_cal_bonus,net_payable, sr_db_name;
     View viewBonuslist;
     private RecyclerView printRecylerview,nonSellAbleProduct;
@@ -275,6 +275,7 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         total_bill = (TextView) findViewById(R.id.total_bill);
         discount = (TextView) findViewById(R.id.discount);
         vatCal = (TextView) findViewById(R.id.vatCal);
+        hin2 = (TextView) findViewById(R.id.hin2);
 
         net_payable = (TextView) findViewById(R.id.net_payable);
         sr_db_name = (TextView) findViewById(R.id.sr_db_name);
@@ -1455,20 +1456,31 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 
             SpannableStringBuilder receiptHeadBufferTotal = new SpannableStringBuilder();
 
-            if (!discount.equalsIgnoreCase("null") && !discount.equalsIgnoreCase("")) {
-                total_bill.setText("Total Bill :" + String.valueOf(Double.parseDouble(total)));
+            if (!discount.equalsIgnoreCase("null") && !discount.equalsIgnoreCase("") && !total.isEmpty()) {
+
+                total_bill.setText("Total Bill :" + total);
                 discounttv.setText("(-) Discount:" + discount);
 
-            } else
-                total_bill.setText("Total Bill:" + converttoBangla(total));
+
+            }
 
             try {
+                Log.e("freetest",total+" T");
+                if (!total.equalsIgnoreCase("0.00")) {
+                    hin2.setText("Value excluding all Taxes: " + roundTwoDecimals((Double.parseDouble(total) - Double.parseDouble(discount) - Double.parseDouble(totalvat))));
+                    freeprofuct.setText("Total  VAT: "+ParentActivity.SpecialroundTwoDecimals((Double.parseDouble(vat_cal_bonus.getText().toString().trim().split(" ")[1].trim())+Double.parseDouble(totalvat))+""));
+                }else {
+                    hin2.setText("Value excluding all Taxes: 0.00");
+                    freeprofuct.setText("Total  VAT: " + ParentActivity.SpecialroundTwoDecimals((Double.parseDouble(vat_cal_bonus.getText().toString().trim().split(" ")[1].trim())) + ""));
+                }
+                Log.e("freetest1",total+" T");
+
+                freeprofuct.setText("Total  VAT: "+ParentActivity.SpecialroundTwoDecimals((Double.parseDouble(vat_cal_bonus.getText().toString().trim().split(" ")[1].trim())+Double.parseDouble(totalvat))+""));
                 net_payable.setText("Net Payable:" + roundTwoDecimals(Double.parseDouble(total)-Double.parseDouble(discount)));
 
                 vatCal.setText("VAT: " + totalvat);
                 Recived.setText("Received: " + receivedAmt);
 
-                freeprofuct.setText("Total  VAT: "+ParentActivity.SpecialroundTwoDecimals((Double.parseDouble(vat_cal_bonus.getText().toString().trim().split(" ")[1].trim())+Double.parseDouble(totalvat))+""));
 
                 //Double due = (Double.parseDouble(TempData.InvoiceTotal)) - (Double.parseDouble(TempData.InvoiceTotal));
                 Double due = (Double.parseDouble(total)) - (Double.parseDouble(total));
@@ -1476,8 +1488,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
                 //receiptHeadBufferTotal.append("\n"+String.format("%1$-4s %2$3s %3$5s %4$4s %5$5s", "","", "","Refund:",roundTwoDecimals(due)));
                 receiptHeadBufferTotal.append("\n" + String.format("%1$-4s %2$3s %3$5s %4$4s %5$5s", "", "", "", "Refund:", due));
 
-            } catch (NumberFormatException e) {
-                e.printStackTrace();
+            } catch (Exception e) {
+               Log.e("freetest",e.getLocalizedMessage());
             }
 
             if ((TempData.TempGift != "Nill" && TempData.TempGift != "") || TempData.TempBonus != "" || TempData.TempExtraBonus != "" || discount_info.length() > 0)

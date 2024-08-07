@@ -8,6 +8,7 @@ import static com.arena.smc.util.TempData.MIN_ORDER_NUMBER;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -15,6 +16,8 @@ import android.content.SharedPreferences.Editor;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.PersistableBundle;
@@ -31,11 +34,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.GPSTracker;
+import com.arena.smc.sales.JsonParse;
 import com.arena.smc.sales.LoginActivity;
+import com.arena.smc.sales.R;
 import com.arena.smc.sales.SalesOrderDetailsActivity;
 
 import org.apache.commons.net.ntp.NTPUDPClient;
 import org.apache.commons.net.ntp.TimeInfo;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -53,16 +60,111 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class ParentActivity extends AppCompatActivity {
 	public static SQLiteDatabase myDB;
 	public ProgressDialog pDialog;
 	DatabaseHandler db;
+	String dateTag = "Date";
+	String IsTryTOFake = "try_to_fake";
+	String NO_PREFERENCE = "NO PREFERENCE";
+	AlertDialog progressDialog;
+	AlertDialog.Builder builder;
+
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		db = new DatabaseHandler(this);
 
+
+
+
+	}
+
+	@Override
+	protected void onResume() {
+		super.onResume();
+		getServerDateTime();
+	}
+	public void getServerDateTime()  {
+
+		if (isInternetOn(this))
+		{
+			/*JSONObject object = null;
+			try {
+				object = new JSONObject().put("mac", getPreference("mac")).put(IsTryTOFake,getPreference(IsTryTOFake));
+			} catch (JSONException e) {
+				throw new RuntimeException(e);
+			}
+			api.getTimeDate(convertTORequestdata(object)).enqueue(new Callback<String>() {
+				@Override
+				public void onResponse(Call<String> call, Response<String> response) {
+					try {
+						savePreference(dateTag,new JSONObject(response.body()).getString("date"));
+						savePreference(IsTryTOFake,"0");
+						showPrintDailog();
+					} catch (JSONException e) {
+						throw new RuntimeException(e);
+					}
+				}
+
+				@Override
+				public void onFailure(Call<String> call, Throwable throwable) {
+
+				}
+			});*/
+			new GetTimeDate().execute();
+		}else {
+			showPrintDailog();
+		}
+	}
+
+	private void showPrintDailog() {
+
+		if (getPreference(dateTag).equalsIgnoreCase(NO_PREFERENCE)){
+			return;
+		}
+		if (!getCurrentDate().equalsIgnoreCase(getPreference(dateTag))) {
+			Log.e("dateSpookyes",getCurrentDate()+" "+getPreference(dateTag));
+			savePreference(IsTryTOFake,"1");
+			if (builder==null) {
+				builder = new AlertDialog.Builder(this)
+						.setIcon(R.drawable.alert)
+						.setTitle("Warning")
+						.setMessage("Device date is wrong.")
+						.setCancelable(false);
+			}
+			if (progressDialog==null)
+				progressDialog = builder.create();
+			if (!progressDialog.isShowing()){
+				progressDialog.show();
+			}
+		}else {
+			Log.e("dateSpookNO",getCurrentDate()+" "+getPreference(dateTag));
+			if (progressDialog!=null)
+				if (progressDialog.isShowing()){
+					progressDialog.dismiss();
+				}
+		}
+
+	}
+	public static  boolean isInternetOn(Context context) {
+		ConnectivityManager connec =  (ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE);
+		if ((connec.getNetworkInfo(0).getState() == NetworkInfo.State.CONNECTED) ||
+				(connec.getNetworkInfo(0).getState() == NetworkInfo.State.CONNECTING) ||
+				(connec.getNetworkInfo(1).getState() == NetworkInfo.State.CONNECTING) ||
+				(connec.getNetworkInfo(1).getState() == NetworkInfo.State.CONNECTED)) {
+
+			return true;
+		} else if ( connec.getNetworkInfo(0).getState() == NetworkInfo.State.DISCONNECTED ||  connec.getNetworkInfo(1).getState() == NetworkInfo.State.DISCONNECTED  ) {
+
+			return false;
+		}
+		return false;
 	}
 
 
@@ -1342,6 +1444,72 @@ public class ParentActivity extends AppCompatActivity {
 
 		}
 		
+	}
+
+
+	public class GetTimeDate extends AsyncTask<String, String, String> {
+		String Url="http://202.126.123.157/smc_only_dms/api_data_dist145_retrives/get_system_current_date_time.json";
+		ArrayList<String> VALUE;
+		String RESPONSE = "";
+
+
+
+
+		@Override
+		protected void onPreExecute() {
+			super.onPreExecute();
+
+
+		}
+
+		@Override
+		protected String doInBackground(String... args) {
+
+			try {
+			Log.e("SUBROTO VALUE******", ""+VALUE);
+			String so_id = getPreference("SO");
+			JSONObject object = new JSONObject();
+			object.put("so_id",so_id);
+			object.put("mac",getPreference("mac_number"));
+			object.put(IsTryTOFake,getPreference(IsTryTOFake));
+			RESPONSE= JsonParse.makeServiceCall(Url, object.toString());
+			} catch (JSONException e) {
+				throw new RuntimeException(e);
+			}
+			return null;
+		}
+
+		@Override
+		public void onPostExecute(String file_url) {
+			runOnUiThread(new Runnable() {
+				@SuppressLint("SetJavaScriptEnabled")
+				@Override
+				public void run() {
+
+					try {
+						Log.e("RESPONSE:("+Url+")", RESPONSE);
+
+						Log.e("RESPONSE :", RESPONSE);
+
+
+							savePreference(dateTag,new JSONObject(RESPONSE).getString("date"));
+							savePreference(IsTryTOFake,"0");
+							showPrintDailog();
+						} catch (JSONException e) {
+						 Log.e("JSONException :", e.getLocalizedMessage());
+							//throw new RuntimeException(e);
+						}
+
+
+
+				}
+
+			});
+
+		//	pDialog.dismiss();
+
+		}
+
 	}
 
 

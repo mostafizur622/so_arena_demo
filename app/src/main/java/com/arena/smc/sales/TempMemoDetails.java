@@ -404,6 +404,7 @@ BonusTargetHelper bonusTargetHelper ;
 					map1.put("Unit_id",  Unit_id);
 					map1.put("updated_at",  updated_at);
 					db.InsertTable(map1, "memo_details");
+					if (target_policy!=null && !target_policy.equalsIgnoreCase("null"))
 					CheckAndUpdateTarget(target_policy,quantity,product_id);
 					if(product_type.equalsIgnoreCase("1")) {
 						HashMap<String,String> map2=new HashMap<String,String>();

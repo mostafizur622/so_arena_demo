@@ -407,6 +407,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					map1.put("Unit_id",  Unit_id);
 					Log.e("Unit_id",Unit_id);
 					map1.put("updated_at",  updated_at);
+					if (target_policy!=null && !target_policy.equalsIgnoreCase("null"))
 					CheckAndUpdateTarget(target_policy,quantity,product_id);
 
 
@@ -458,9 +459,15 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 }
 	private void CheckAndUpdateTarget(String policy_id,String qty,String product_id) {
 
-		if (Integer.parseInt(policy_id)>0 && Double.parseDouble(qty) > 0) {
+		Log.e("CheckAndUpdateTarget",policy_id+" "+qty+" "+product_id);
 
-			bonusTargetHelper.incrementAchiveQuantity(policy_id, product_id, qty);
+		try {
+			if (Integer.parseInt(policy_id) > 0 && Double.parseDouble(qty) > 0) {
+
+				bonusTargetHelper.incrementAchiveQuantity(policy_id, product_id, qty);
+
+			}
+		}catch (Exception e) {
 
 		}
 

@@ -672,7 +672,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_10sdp"
-                    android:text="Price: SD &amp; NA Including VAT"
+                    android:text="Price: SD NA &amp; Including VAT"
                     android:layout_marginBottom="@dimen/linegap"
                     android:gravity="start"
                     android:textColor="#000"

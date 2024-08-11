@@ -96,6 +96,7 @@ public class MemoPushHelper extends Helper {
                     String start_time= c6.getString(c6.getColumnIndex(Constants.MEMO_START_TIME));
                     String end_time =c6.getString(c6.getColumnIndex(Constants.MEMO_END_TIME));
                     Cursor c7 = db.rawQuery("SELECT * FROM memo_details WHERE memo_no='" + memo_no + "'");
+                    Log.e("Query","SELECT * FROM memo_details WHERE memo_no='" + memo_no + "' "+c7.getCount());
                     if (c7 != null) {
                         if (c7.moveToFirst()) {
                             do {

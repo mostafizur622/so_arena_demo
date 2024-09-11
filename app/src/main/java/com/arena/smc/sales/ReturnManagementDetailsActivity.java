@@ -33,6 +33,7 @@ import android.widget.TextView;
 import android.widget.LinearLayout.LayoutParams;
 import android.widget.Toast;
 
+import com.arena.smc.HelperClass.Helper;
 import com.arena.smc.HelperClass.Model.NcpMemo;
 import com.arena.smc.HelperClass.Model.NcpMemoDetails;
 import com.arena.smc.HelperClass.NcpMemoHelper;
@@ -62,6 +63,8 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 	DatabaseHandler db;
 
+	Helper helper;
+
 	int spPosition = 0;
 
 	ArrayList<String> product_name = new ArrayList<>();
@@ -87,6 +90,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		TextView txtUser=(TextView)findViewById(R.id.txtUser);
 		txtUser.setText(getPreference("UserName"));
 
+		helper=new Helper(this);
 		Bundle b = getIntent().getExtras();
 		OutletId = b.getString("outlet_id");
 		OutletName = b.getString("outlet_name");
@@ -270,8 +274,10 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 				double qty = 0.00;
 				ArrayList<HashMap<String, String>> data = adapterNcpReplacementList.getData();
 
+
 				if (isReplaceByValue){
-					qty = provided_amount/getProductPrice(ProductId);
+					Log.e("isReplaceByValue",provided_amount+" "+getProductPrice(ProductId));
+					qty = provided_amount/getProductPrice(b.getString("product_id"));
 					if (provided_amount>require_amount){
 						Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Price IS Greater than NCP Product Price",Toast.LENGTH_LONG).show();
 						return;
@@ -284,6 +290,8 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 						return;
 					}
 				}
+
+
 
 				if(data.size()>0)
 				{
@@ -607,6 +615,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		}
 		Log.e("van_stocks","select SUM(quantity) from van_stocks where product_id='"+productId+"'"+qty+"");
 
+		qty=Double.parseDouble(helper.convertToBaseUnit(productId,String.valueOf(qty),helper.getsaleUnit(productId)));
 
 		return qty-getcartQty(productId);
 	}

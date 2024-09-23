@@ -33,12 +33,15 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
+import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.LinearLayout.LayoutParams;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.core.widget.NestedScrollView;
 
 public class SO_AddVehicleStoctActivity extends ParentActivity implements OnClickListener{
 
@@ -88,6 +91,7 @@ public class SO_AddVehicleStoctActivity extends ParentActivity implements OnClic
 		db=new DatabaseHandler(this);
 		TextView txtUser=(TextView)findViewById(R.id.txtUser);
 		txtUser.setText(getPreference("UserName"));
+
 
 
 
@@ -465,7 +469,10 @@ public class SO_AddVehicleStoctActivity extends ParentActivity implements OnClic
 				Log.e(" reOrder(ItemListFromDB)in claim",  reOrder(ItemListFromDB).toString());
 				claimAdapter = new ProductNameForClaimAdapter(this, reOrder(ItemListFromDB), getPreference("SO"), ActivityName, getCurrentDate());
 				ListView listView = (ListView) findViewById(R.id.ProductListView);
+				listView.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+				listView.setItemsCanFocus(true);
 				listView.setAdapter(claimAdapter);
+				setListViewHeightBasedOnChildren(listView);
 			}
 			
 		   else
@@ -478,6 +485,7 @@ public class SO_AddVehicleStoctActivity extends ParentActivity implements OnClic
 				dataAdapter = new ProductNameForAddVehicleAdaper(this, reOrder(ItemListFromDB), getPreference("SO"));
 				ListView listView = (ListView) findViewById(R.id.ProductListView);
 				listView.setAdapter(dataAdapter);
+				setListViewHeightBasedOnChildren(listView);
 
 			
 
@@ -638,6 +646,10 @@ public class SO_AddVehicleStoctActivity extends ParentActivity implements OnClic
 		Editor editor = sharedPreferences.edit();
 		editor.putString(key, value);
 		editor.commit();
+
+	}
+
+	public static void setListViewHeightBasedOnChildren(ListView listView) {
 
 	}
 

@@ -1,5 +1,13 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+
+<LinearLayout
+    android:id="@+id/main_lay"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -191,6 +199,8 @@
 
             </LinearLayout>
 
+
+
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" >
@@ -206,31 +216,39 @@
                     android:textColor="@color/title_text_color"
                     android:textSize="14sp" />
 
-                <ListView
-                    android:id="@+id/ProductListView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_below="@+id/ProductName"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="50dp"></ListView>
+
+
+
+
+                        <ListView
+                            android:id="@+id/ProductListView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_below="@+id/ProductName"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="50dp"
+                            android:nestedScrollingEnabled="true"
+                            android:descendantFocusability="beforeDescendants"></ListView>
+
+
 
                 <RelativeLayout
+                    android:id="@+id/relativeLayout"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_alignParentBottom="true"
                     android:layout_marginTop="15dp"
                     android:gravity="center"
-                    android:orientation="horizontal" >
-
+                    android:orientation="horizontal">
 
 
                     <Button
 
-                        android:layout_marginRight="10dp"
                         android:id="@+id/VisitButton"
                         style="@style/LoginButton"
-                        android:text="Visit"
                         android:layout_alignParentLeft="true"
+                        android:layout_marginRight="10dp"
+                        android:text="Visit"
                         android:visibility="gone" />
 
                     <Button
@@ -258,3 +276,5 @@
     </LinearLayout>
 
 </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

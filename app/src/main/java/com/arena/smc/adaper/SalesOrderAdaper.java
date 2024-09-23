@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Color;
 import android.preference.PreferenceManager;
 import android.text.Editable;
+import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -133,7 +134,9 @@ public class SalesOrderAdaper extends BaseAdapter {
 
 				  if(chbox.isChecked())
 				  {
+					  QuantityEd.setInputType(InputType.TYPE_CLASS_NUMBER);
 					  AppManager.setOpenKeyBoard(context);
+
 					  db.excQuery("UPDATE product_boolean_table SET quantity = "+"'"+qty+"'"+", boolean = "+"'"+chbox.isChecked()+"'"+" WHERE product_id = "+"'"+_product_id+"'"+"and so_id="+"'"+SO_ID+"'"+" and outlet_id="+"'"+OutletID+"'");
 
 			        	 Log.e("UPDATED AFTER CHECKED:", "UPDATED");
@@ -147,7 +150,7 @@ public class SalesOrderAdaper extends BaseAdapter {
 						QuantityEd.setVisibility(View.VISIBLE);
 						  itemListContent.get(position).put("boolean", "true");
 
-						QuantityEd.setFocusableInTouchMode(true);
+						//QuantityEd.setFocusableInTouchMode(true);
 						QuantityEd.requestFocus();
 						
 						Cursor c = db.rawQuery("SELECT * FROM product_boolean_table where product_id = "+"'"+_product_id+"'" +" and outlet_id="+"'"+OutletID+"'");

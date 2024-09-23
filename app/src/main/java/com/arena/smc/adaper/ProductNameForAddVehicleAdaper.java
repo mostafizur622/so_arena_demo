@@ -18,6 +18,7 @@ import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.LoginActivity;
 import com.arena.smc.sales.R;
 import com.arena.smc.sales.SO_AddVehicleStoctDetailsActivity;
+import com.arena.smc.util.AppManager;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 
@@ -54,6 +55,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -120,7 +122,7 @@ public class ProductNameForAddVehicleAdaper extends BaseAdapter {
         TextView NameTv = (TextView) view2.findViewById(R.id.prodcutName);
         final EditText QuantityEd = (EditText) view2.findViewById(R.id.QuantityEdTxtforProduct);
         final CheckBox chbox = (CheckBox) view2.findViewById(R.id.checkBox1);
-
+        LinearLayout mainlay =  ((Activity) context).findViewById(R.id.main_lay);
 
         HashMap<String, String> mapContent = new HashMap<String, String>();
 
@@ -153,13 +155,10 @@ public class ProductNameForAddVehicleAdaper extends BaseAdapter {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 // TODO Auto-generated method stub
-                InputMethodManager imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
+              //  InputMethodManager imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
                 if (isChecked) {
-                    if (imm != null) {
-                        imm.toggleSoftInput(0, InputMethodManager.SHOW_IMPLICIT);
-                    }
-
-                    chbox.setFocusable(true);
+                    AppManager.setOpenKeyBoard(context);
+                  //  chbox.setFocusable(true);
                     //QuantityEd.setFocusable(true);
                     Log.e("Position:", "" + position);
                     chxSelected.add("" + position);
@@ -190,9 +189,7 @@ public class ProductNameForAddVehicleAdaper extends BaseAdapter {
 
                 } else {
 
-                    if (imm != null) {
-                        imm.hideSoftInputFromWindow(QuantityEd.getWindowToken(), 0);
-                    }
+                    AppManager.setCloseKeyBoard(context,QuantityEd);
                     chxSelected.remove("" + position);
                     for (int i = 0; i < chxSelected.size(); i++)
                         Log.e("SELECTED POSITION:", "" + chxSelected.get(i));

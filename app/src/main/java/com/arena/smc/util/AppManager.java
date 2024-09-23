@@ -16,7 +16,16 @@ public class AppManager {
 		InputMethodManager imm = (InputMethodManager) context
 				.getSystemService(Context.INPUT_METHOD_SERVICE);
 		if (imm != null) {
-			imm.toggleSoftInput(0, InputMethodManager.SHOW_IMPLICIT);
+			imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.SHOW_IMPLICIT);
+		}
+	}
+
+	public static void setOpenKeyBoard(Context context,EditText editText) {
+		editText.requestFocus();
+		InputMethodManager imm = (InputMethodManager) context
+				.getSystemService(Context.INPUT_METHOD_SERVICE);
+		if (imm != null) {
+			imm.showSoftInput(editText, InputMethodManager.SHOW_IMPLICIT);
 		}
 	}
 

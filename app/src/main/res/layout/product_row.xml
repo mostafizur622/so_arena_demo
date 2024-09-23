@@ -34,8 +34,12 @@
         android:descendantFocusability="afterDescendants"
         android:inputType="number"
         android:digits=".0123456789"
+        android:focusable="true"
         android:paddingLeft="3dp"
-        android:visibility="invisible" >
+        android:visibility="invisible"
+        android:importantForAccessibility="no"
+        android:textIsSelectable="false"
+        android:importantForAutofill="no">
 
         <requestFocus />
 

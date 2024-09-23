@@ -3,6 +3,7 @@ package com.arena.smc.sales;
 import static com.arena.smc.sales.MemoDetails.getProductName;
 import static com.arena.smc.util.TempData.discountmap;
 
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -139,7 +140,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 		replacement_product.setText(ProductName);
 		getReplacmentProduct(ProductId,ProductName);
 		if (isReplaceByValue)
-		totalAmount.setText(String.valueOf(getProductPrice(ProductId)*Double.parseDouble(Quantity)));
+		totalAmount.setText(String.format("%.2f",getProductPrice(ProductId)*Double.parseDouble(Quantity)));
 		else {
 			txtTotalAmount.setText("Total  Qty");
 			totalAmount.setText(Quantity);
@@ -277,7 +278,18 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 
 				if (isReplaceByValue){
 					Log.e("isReplaceByValue",provided_amount+" "+getProductPrice(ProductId));
-					qty = provided_amount/getProductPrice(b.getString("product_id"));
+					DecimalFormat df = new DecimalFormat("#");
+					df.setMaximumFractionDigits(8); // Set the desired number of decimal places
+					String formattedNumber = df.format(provided_amount/getProductPrice(b.getString("product_id")));
+					Log.e("price",formattedNumber);
+					if (formattedNumber.contains("."))
+					qty = Double.parseDouble(String.format("%.2f",formattedNumber));
+					else {
+						qty = Double.parseDouble(formattedNumber);
+					}
+					if (qty<0){
+						qty=0;
+					}
 					if (provided_amount>require_amount){
 						Toast.makeText(ReturnManagementDetailsActivity.this,"Provided Product Price IS Greater than NCP Product Price",Toast.LENGTH_LONG).show();
 						return;

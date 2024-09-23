@@ -4060,8 +4060,8 @@ public class SyncActivity extends ParentActivity {
             });
 
 
-            new ProdcutReplacementToOutlet_Table().execute();
-//           new NCPProdcutReturn_Table().execute();
+
+         new NCPProdcutReturn_Table().execute();
 
 
         }
@@ -4132,8 +4132,8 @@ public class SyncActivity extends ParentActivity {
                 }
             });
 
-
             new ProdcutReplacementToOutlet_Table().execute();
+           // new ProdcutReplacementToOutlet_Table().execute();
 
         }
     }

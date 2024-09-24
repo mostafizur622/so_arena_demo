@@ -283,7 +283,7 @@ public class ReturnManagementDetailsActivity extends ParentActivity  implements 
 					String formattedNumber = df.format(provided_amount/getProductPrice(b.getString("product_id")));
 					Log.e("price",formattedNumber);
 					if (formattedNumber.contains("."))
-					qty = Double.parseDouble(String.format("%.2f",formattedNumber));
+					qty = Double.parseDouble(String.format("%.2f",Double.parseDouble(formattedNumber)));
 					else {
 						qty = Double.parseDouble(formattedNumber);
 					}

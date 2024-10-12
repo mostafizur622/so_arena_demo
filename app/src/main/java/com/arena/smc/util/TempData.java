@@ -125,7 +125,7 @@ public class TempData {
     public static String editMemo = "";
     public static String isPushed = "";
 
-    public static String LastUpdateData = "2024-05-19";
+    public static String LastUpdateData = "2024-10-06";
     public static String editMarketID = "";
     public static String editOutletID = "";
     public static String SESSIONID = "";

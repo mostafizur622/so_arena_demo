@@ -32,13 +32,10 @@
         android:cursorVisible="true"
         android:textColor="@color/black"
         android:descendantFocusability="afterDescendants"
-        android:focusable="true"
-        android:inputType="numberDecimal"
+        android:inputType="number"
+        android:digits=".0123456789"
         android:paddingLeft="3dp"
-        android:visibility="invisible"
-        android:importantForAccessibility="no"
-        android:textIsSelectable="false"
-        android:importantForAutofill="no">
+        android:visibility="invisible" >
 
         <requestFocus />
 

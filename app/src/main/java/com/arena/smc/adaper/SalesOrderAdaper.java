@@ -134,7 +134,7 @@ public class SalesOrderAdaper extends BaseAdapter {
 
 				  if(chbox.isChecked())
 				  {
-					  QuantityEd.setInputType(InputType.TYPE_CLASS_NUMBER);
+					  QuantityEd.setInputType(InputType.TYPE_NUMBER_FLAG_DECIMAL);
 					  AppManager.setOpenKeyBoard(context);
 
 					  db.excQuery("UPDATE product_boolean_table SET quantity = "+"'"+qty+"'"+", boolean = "+"'"+chbox.isChecked()+"'"+" WHERE product_id = "+"'"+_product_id+"'"+"and so_id="+"'"+SO_ID+"'"+" and outlet_id="+"'"+OutletID+"'");

@@ -552,8 +552,14 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     double Quantity = c.getDouble(1);
                     if (checkAndSetQuantityValidation(Quantity, productId)) {
                         showAssistToast(productId);
-                        SavePrintButton.setEnabled(true);
-                        SaveBtn.setEnabled(true);
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                SavePrintButton.setEnabled(true);
+                                SaveBtn.setEnabled(true);
+                            }
+                        });
+
                         return;
                     }
 
@@ -1056,6 +1062,18 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
                     String productId = c.getString(0);
                     double Quantity = c.getDouble(1);
+                    if (checkAndSetQuantityValidation(Quantity, productId)) {
+                        showAssistToast(productId);
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                SavePrintButton.setEnabled(true);
+                                SaveBtn.setEnabled(true);
+                            }
+                        });
+
+                        return;
+                    }
 
                     Log.e("productId: ", "" + productId);
                     Log.e("Quantity : ", "" + Quantity);
@@ -3162,7 +3180,9 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
                 @Override
                 public void run() {
+
                     Toast.makeText(SalesOrderDetailsActivity.this, c2.getString(0) + " Product Quantity Not Meet The Fraction Salb", Toast.LENGTH_LONG).show();
+
                 }
             });
 

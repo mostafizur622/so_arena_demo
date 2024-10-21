@@ -94,7 +94,7 @@ public class JAPIClient {
 
 
             retrofit = new Retrofit.Builder()
-                    .baseUrl(URL.DOMAIN)
+                    .baseUrl(URL.DOMAIN1)
                     .addConverterFactory(ScalarsConverterFactory.create())
                     .client(client)
                     .build();

@@ -14,7 +14,7 @@ public class URL {
         Log.e("context1234", "Null");
     }
     public String DOMAIN = getPreference("get_url"); /// live
-    public static String DOMAIN1 = "http://182.160.103.236:8079/api_data_modify_v1_retrives/"; /// live
+    public static String DOMAIN1 = "http://182.160.103.236:8079/api_data197_retrives/"; /// live
     //public String DOMAIN = "http://202.126.123.157/BLVMS/index.php/";/// live
     //production------------------------------------------------------------------------------------
     // public  static String DOMAIN = "http://202.126.123.157/smc_test/api_data174_retrives/";

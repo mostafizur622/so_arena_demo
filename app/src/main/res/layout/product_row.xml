@@ -32,7 +32,7 @@
         android:cursorVisible="true"
         android:textColor="@color/black"
         android:descendantFocusability="afterDescendants"
-        android:inputType="number"
+        android:inputType="numberDecimal"
         android:digits=".0123456789"
         android:paddingLeft="3dp"
         android:visibility="invisible" >

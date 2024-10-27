@@ -1,10 +1,14 @@
 package com.arena.smc.sales;
 
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import org.json.JSONArray;
@@ -4070,6 +4074,7 @@ public class SyncActivity extends ParentActivity {
 
 
     //.........................................................NCP PR0DUCT RETURN.................................................
+
     class NCPProdcutReturn_Table extends AsyncTask<String, String, String> {
         @Override
         protected void onPreExecute() {
@@ -4139,80 +4144,184 @@ public class SyncActivity extends ParentActivity {
     }
 
 
-    public String NCPProductReturnList() {
-
-        Cursor c2 = db.rawQuery("SELECT * FROM ncp_returns WHERE isPushed=0");
+    public String NCPProductReturnList() throws JSONException{
+        String tempID1;
+        JSONArray list = new JSONArray();
         JSONObject parrentObject = new JSONObject();
-        JSONObject parrentData = new JSONObject();
-
-        try {
 
 
-            JSONArray challanDetails = new JSONArray();
+        Random rnd = new Random();
+        int n = 100000 + rnd.nextInt(900000);
 
-            String statusID = "";
-            String challan_date = "";
-            String challan_no = "";
-            String updated_at = "";
-            Log.e("NCP", "Get return Challan Count:" + c2.getCount());
-            String remarks = "";
-            String remarks_type = "";
-            if (c2 != null) {
-                if (c2.moveToFirst()) {
-                    do {
-                        remarks = c2.getString(c2.getColumnIndex("remarks"));
-                        remarks_type = c2.getString(c2.getColumnIndex("remarks_type"));
-                        Log.e("product_id......", c2.getString(c2.getColumnIndex("product_id")));
-                        JSONObject obChallanDetails = new JSONObject();
+        DateFormat dateFormat = new SimpleDateFormat("MMddHHmmss");
+        Calendar cal = Calendar.getInstance();
 
-                        obChallanDetails.put("product_id", c2.getString(c2.getColumnIndex("product_id")));
-                        obChallanDetails.put("quantity",String.valueOf(c2.getDouble(c2.getColumnIndex("quantity"))+c2.getDouble(c2.getColumnIndex("provide_quantity"))));
-                        obChallanDetails.put("measurement_unit", c2.getString(c2.getColumnIndex("unit")));
-                        obChallanDetails.put("batch_no", c2.getString(c2.getColumnIndex("batch_no")));
-                        obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
-                        obChallanDetails.put("remarks", remarks);
-                        obChallanDetails.put("remarks_type", remarks_type);
+        tempID1  ="NCP"+getPreference("SO")+dateFormat.format(cal.getTime());
 
-                        challan_date = c2.getString(c2.getColumnIndex("challan_date"));
-                        challan_no = c2.getString(c2.getColumnIndex("challan_no"));
-                        updated_at = c2.getString(c2.getColumnIndex("updated_at"));
-                        challanDetails.put(obChallanDetails);
-
-                        Log.e("Details:", challanDetails.toString());
+        db.excQuery("update ncp_returns set temp_id='"+tempID1+"' Where isPushed=0 and temp_id is NULL");
 
 
-                    } while (c2.moveToNext());
+        Cursor cursort= db.rawQuery("select DISTINCT temp_id from ncp_returns where isPushed=0");
+        Log.e("cursort","select DISTINCT temp_id from ncp_returns where isPushed=0");
+
+        cursort.moveToFirst();
+        Log.e("requestjson",cursort.getCount()+"");
+        Log.e("cursort","update ncp_returns set temp_id='"+tempID1+"' Where isPushed=0 and temp_id='Null'");
+        if (cursort.getCount()>0) {
+
+            do{
+
+                String remarks_type="0";
+                JSONObject parrentData = new JSONObject();
+
+                Cursor c2 = db.rawQuery("SELECT * FROM ncp_returns WHERE temp_id='"+cursort.getString(0) +"'");
+                Log.e("c2","SELECT * FROM ncp_returns WHERE temp_id='"+cursort.getString(0) +"'");
+
+
+                try {
+
+
+                    JSONArray challanDetails = new JSONArray();
+
+                    String statusID = "";
+                    String challan_date = "";
+                    String challan_no = "";
+                    String update_at = "";
+                    Log.e("return Challan Count:", "" + c2.getCount());
+                    String remarks = "";
+                    if (c2 != null) {
+                        if (c2.moveToFirst()) {
+                            do {
+
+
+                                remarks = c2.getString(c2.getColumnIndex("remarks"));
+                                Log.e("product_id......", c2.getString(c2.getColumnIndex("product_id")));
+                                JSONObject obChallanDetails = new JSONObject();
+
+                                obChallanDetails.put("product_id", c2.getString(c2.getColumnIndex("product_id")));
+                                obChallanDetails.put("quantity", String.valueOf(c2.getDouble(c2.getColumnIndex("quantity"))+c2.getDouble(c2.getColumnIndex("provide_quantity"))));
+                                obChallanDetails.put("measurement_unit", c2.getString(c2.getColumnIndex("unit")));
+                                obChallanDetails.put("batch_no", c2.getString(c2.getColumnIndex("batch_no")));
+                                obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
+                                obChallanDetails.put("remarks", c2.getString(c2.getColumnIndex("remarks")));
+                                remarks_type= c2.getString(c2.getColumnIndex("remarks_type"));
+
+                                challan_date = c2.getString(c2.getColumnIndex("challan_date"));
+                                challan_no = c2.getString(c2.getColumnIndex("challan_no"));
+                                update_at = c2.getString(c2.getColumnIndex("updated_at"));
+                                challanDetails.put(obChallanDetails);
+
+                                Log.e("Details:", challanDetails.toString());
+
+
+                            } while (c2.moveToNext());
+                        }
+
+                    }
+
+
+                    if (c2.getCount() >= 1) {
+                        parrentData.put("challan_details", challanDetails);
+                        parrentData.put("remarks_type", remarks_type);
+                        parrentData.put("challan_date", getCurrentDate());
+                        parrentData.put("temp_id", cursort.getString(0));
+                        parrentData.put("challan_create_time", update_at);
+                        parrentData.put("challan_no", challan_no);
+                        parrentData.put("store_id", getPreference("Store_Id"));
+                        parrentData.put("office_id", getPreference("Office_Id"));
+
+
+                        list.put(parrentData);
+
+
+                    }
+
+                } catch (JSONException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
                 }
+            }while (cursort.moveToNext());
 
-            }
-
-
-            if (c2.getCount() >= 1) {
-                parrentData.put("challan_details", challanDetails);
-                parrentData.put("challan_date", challan_date);
-                parrentData.put("challan_no", challan_no);
-                parrentData.put("challan_create_time", updated_at);
-                parrentData.put("store_id", getPreference("Store_Id"));
-                parrentData.put("so_id", getPreference("SO"));
-                parrentData.put("office_id", getPreference("Office_Id"));
-                parrentData.put("remarks", remarks);
-                parrentData.put("remarks_type", remarks_type);
-                parrentData.put("mac", MAC_Number);
-                JSONArray list = new JSONArray();
-                list.put(parrentData);
-                JSONArray list1 = new JSONArray();
-                list1.put(list);
-                parrentObject.put("challan_list", parrentData);
-            }
-
-        } catch (JSONException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            parrentObject.put("challan_list", list);
+            parrentObject.put("mac", getPreference("mac_number"));
+            parrentObject.put("so_id", getPreference("SO"));
         }
-
 
         Log.e("PRODUCT_RETURN LIST", parrentObject.toString());
         return parrentObject.toString();
+
+//        Cursor c2 = db.rawQuery("SELECT * FROM ncp_returns WHERE isPushed=0");
+//        JSONObject parrentObject = new JSONObject();
+//        JSONObject parrentData = new JSONObject();
+//
+//        try {
+//
+//
+//            JSONArray challanDetails = new JSONArray();
+//
+//            String statusID = "";
+//            String challan_date = "";
+//            String challan_no = "";
+//            String updated_at = "";
+//            Log.e("NCP", "Get return Challan Count:" + c2.getCount());
+//            String remarks = "";
+//            String remarks_type = "";
+//            if (c2 != null) {
+//                if (c2.moveToFirst()) {
+//                    do {
+//                        remarks = c2.getString(c2.getColumnIndex("remarks"));
+//                        remarks_type = c2.getString(c2.getColumnIndex("remarks_type"));
+//                        Log.e("product_id......", c2.getString(c2.getColumnIndex("product_id")));
+//                        JSONObject obChallanDetails = new JSONObject();
+//
+//                        obChallanDetails.put("product_id", c2.getString(c2.getColumnIndex("product_id")));
+//                        obChallanDetails.put("quantity",String.valueOf(c2.getDouble(c2.getColumnIndex("quantity"))+c2.getDouble(c2.getColumnIndex("provide_quantity"))));
+//                        obChallanDetails.put("measurement_unit", c2.getString(c2.getColumnIndex("unit")));
+//                        obChallanDetails.put("batch_no", c2.getString(c2.getColumnIndex("batch_no")));
+//                        obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
+//                        obChallanDetails.put("remarks", remarks);
+//                        obChallanDetails.put("remarks_type", remarks_type);
+//
+//                        challan_date = c2.getString(c2.getColumnIndex("challan_date"));
+//                        challan_no = c2.getString(c2.getColumnIndex("challan_no"));
+//                        updated_at = c2.getString(c2.getColumnIndex("updated_at"));
+//                        challanDetails.put(obChallanDetails);
+//
+//                        Log.e("Details:", challanDetails.toString());
+//
+//
+//                    } while (c2.moveToNext());
+//                }
+//
+//            }
+//
+//
+//            if (c2.getCount() >= 1) {
+//                parrentData.put("challan_details", challanDetails);
+//                parrentData.put("challan_date", challan_date);
+//                parrentData.put("challan_no", challan_no);
+//                parrentData.put("challan_create_time", updated_at);
+//                parrentData.put("store_id", getPreference("Store_Id"));
+//                parrentData.put("so_id", getPreference("SO"));
+//                parrentData.put("office_id", getPreference("Office_Id"));
+//                parrentData.put("remarks", remarks);
+//                parrentData.put("remarks_type", remarks_type);
+//                parrentData.put("mac", MAC_Number);
+//                JSONArray list = new JSONArray();
+//                list.put(parrentData);
+//                JSONArray list1 = new JSONArray();
+//                list1.put(list);
+//                parrentObject.put("challan_list", parrentData);
+//            }
+//
+//        } catch (JSONException e) {
+//            // TODO Auto-generated catch block
+//            e.printStackTrace();
+//        }
+//
+//
+//        Log.e("PRODUCT_RETURN LIST", parrentObject.toString());
+//        return parrentObject.toString();
     }
 
 

@@ -1,8 +1,12 @@
 package com.arena.smc.sales;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Random;
 
 
 import com.arena.smc.HelperClass.ChallanPushHelper;
@@ -845,6 +849,8 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                 Log.e("challan_list",challan_list.getJSONArray("challan_list")+"");
                 if (challan_list.getJSONArray("challan_list").length()>0){
                     new RecevingAcknowledgment().execute();
+                }else {
+                    new  ProdcutReturn_Table().execute();
                 }
             } catch (JSONException e) {
                 throw new RuntimeException(e);
@@ -854,6 +860,185 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
         }
 
+    }
+    String response="";
+    String tempID;
+    class ProdcutReturn_Table extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(OutletAccountActivity.this);
+            pDialog.setMessage("Product Return updating. Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url=URL.NCPCreatetReturnChallan;
+
+                Log.e("url", url);
+
+                String requestjson = ProductReturnList();
+                Log.e("requestjson",requestjson);
+                response= JsonParse.makeServiceCall(url, requestjson);
+
+                Log.e("responseCreateNewMarket", ""+response);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    Log.e("responseCreateNewMarket", response);
+
+
+                    try{
+
+                        if (response != null )
+                        {
+                            JSONObject jsonObj = new JSONObject(response);
+                            JSONObject return_challan=jsonObj.getJSONObject("return_challan");
+                            if(return_challan.getString("status").equalsIgnoreCase("1"))
+                            {
+                                for (int i=0;i<return_challan.getJSONArray("temp_id").length();i++) {
+                                    String query = "UPDATE ncp_returns SET isPushed=1 where isPushed=0 and temp_id='"+ return_challan.getJSONArray("temp_id").getString(i)+"'";
+                                    db.excQuery(query);
+                                    Log.e("NCP Tbl Update",query);
+                                }
+                                Toast.makeText(OutletAccountActivity.this, return_challan.getString("message"), Toast.LENGTH_LONG).show();
+                            }
+
+                        }
+
+
+                    }catch(Exception e){Toast.makeText(OutletAccountActivity.this, Constants.SERVER_MESSAGE, Toast.LENGTH_LONG).show();}
+                }
+            });
+            pDialog.dismiss();
+
+        }
+    }
+
+    public String ProductReturnList() throws JSONException {
+        JSONArray list = new JSONArray();
+        JSONObject parrentObject = new JSONObject();
+
+
+        Random rnd = new Random();
+        int n = 100000 + rnd.nextInt(900000);
+
+        DateFormat dateFormat = new SimpleDateFormat("MMddHHmmss");
+        Calendar cal = Calendar.getInstance();
+
+        tempID  ="NCP"+getPreference("SO")+dateFormat.format(cal.getTime());
+
+        db.excQuery("update ncp_returns set temp_id='"+tempID+"' Where isPushed=0 and temp_id is NULL");
+
+
+        Cursor cursort= db.rawQuery("select DISTINCT temp_id from ncp_returns where isPushed=0");
+        Log.e("cursort","select DISTINCT temp_id from ncp_returns where isPushed=0");
+
+        cursort.moveToFirst();
+        Log.e("requestjson",cursort.getCount()+"");
+        Log.e("cursort","update ncp_returns set temp_id='"+tempID+"' Where isPushed=0 and temp_id='Null'");
+        if (cursort.getCount()>0) {
+
+            do{
+
+                String remarks_type="0";
+                JSONObject parrentData = new JSONObject();
+
+                Cursor c2 = db.rawQuery("SELECT * FROM ncp_returns WHERE temp_id='"+cursort.getString(0) +"'");
+                Log.e("c2","SELECT * FROM ncp_returns WHERE temp_id='"+cursort.getString(0) +"'");
+
+
+                try {
+
+
+                    JSONArray challanDetails = new JSONArray();
+
+                    String statusID = "";
+                    String challan_date = "";
+                    String challan_no = "";
+                    String update_at = "";
+                    Log.e("return Challan Count:", "" + c2.getCount());
+                    String remarks = "";
+                    if (c2 != null) {
+                        if (c2.moveToFirst()) {
+                            do {
+
+
+                                remarks = c2.getString(c2.getColumnIndex("remarks"));
+                                Log.e("product_id......", c2.getString(c2.getColumnIndex("product_id")));
+                                JSONObject obChallanDetails = new JSONObject();
+
+                                obChallanDetails.put("product_id", c2.getString(c2.getColumnIndex("product_id")));
+                                obChallanDetails.put("quantity", String.valueOf(c2.getDouble(c2.getColumnIndex("quantity"))+c2.getDouble(c2.getColumnIndex("provide_quantity"))));
+                                obChallanDetails.put("measurement_unit", c2.getString(c2.getColumnIndex("unit")));
+                                obChallanDetails.put("batch_no", c2.getString(c2.getColumnIndex("batch_no")));
+                                obChallanDetails.put("expire_date", c2.getString(c2.getColumnIndex("expire_date")));
+                                obChallanDetails.put("remarks", c2.getString(c2.getColumnIndex("remarks")));
+                                remarks_type= c2.getString(c2.getColumnIndex("remarks_type"));
+
+                                challan_date = c2.getString(c2.getColumnIndex("challan_date"));
+                                challan_no = c2.getString(c2.getColumnIndex("challan_no"));
+                                update_at = c2.getString(c2.getColumnIndex("updated_at"));
+                                challanDetails.put(obChallanDetails);
+
+                                Log.e("Details:", challanDetails.toString());
+
+
+                            } while (c2.moveToNext());
+                        }
+
+                    }
+
+
+                    if (c2.getCount() >= 1) {
+                        parrentData.put("challan_details", challanDetails);
+                        parrentData.put("remarks_type", remarks_type);
+                        parrentData.put("challan_date", getCurrentDate());
+                        parrentData.put("temp_id", cursort.getString(0));
+                        parrentData.put("challan_create_time", update_at);
+                        parrentData.put("challan_no", challan_no);
+                        parrentData.put("store_id", getPreference("Store_Id"));
+                        parrentData.put("office_id", getPreference("Office_Id"));
+
+
+                        list.put(parrentData);
+
+
+                    }
+
+                } catch (JSONException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+            }while (cursort.moveToNext());
+
+            parrentObject.put("challan_list", list);
+            parrentObject.put("mac", getPreference("mac_number"));
+            parrentObject.put("so_id", getPreference("SO"));
+        }
+
+        Log.e("PRODUCT_RETURN LIST", parrentObject.toString());
+        return parrentObject.toString();
     }
 
     String challanResponse = "";
@@ -901,6 +1086,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
 
                     pDialog.dismiss();
+                    new  ProdcutReturn_Table().execute();
                 }
             });
 

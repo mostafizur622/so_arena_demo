@@ -33,7 +33,7 @@ public class TempData {
     public static String APP_VERSION_FOR_PUSH = "1.7.5";*/
 
 	// change on : 27/01/2022
-	public static String APP_VERSION_FOR_PUSH="1.9.7";
+	public static String APP_VERSION_FOR_PUSH="2.0.0";
     public static String APP_VERSION="VERSION("+APP_VERSION_FOR_PUSH+")";
     public static String InstituteID = "";
     public static String TargetCustomer = "";
@@ -70,6 +70,7 @@ public class TempData {
     public static String SelectedMemoID = "";
     public static String From_App = "";
     public static String MemoDateTime = "";
+    public static String MemoSync = "0";
     public static String DayCloseMemoEditable = "";
     public static String gross_value = "";
     public static String for_memo_delete = "";

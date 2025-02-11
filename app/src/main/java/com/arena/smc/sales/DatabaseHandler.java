@@ -1090,6 +1090,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "is_virtual" + " INTEGER," +
                 "parent_id" + " INTEGER," +
                 "is_useable" + " INTEGER," +
+                "product_display_name" + " VARCHAR," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_PRODUCT_TABLE);
@@ -1611,6 +1612,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "ncp_challan" + " VARCHAR," +
                 "total_discount" + " DOUBLE," +
                 "provided_bonus" + " INTEGER," +
+                "memoSync" + " VARCHAR," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_MEMOS);
@@ -2344,7 +2346,8 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     public void UpdateTable(HashMap<String, String> map, String tableName, String updateCullumn, String UpdateCullumnValue) {
         String Query = "UPDATE " + tableName + " SET ";
         for (Entry<String, String> entry : map.entrySet()) {
-            Query = Query + entry.getKey() + "= '" + entry.getValue() + "',";
+            String value = entry.getValue().replace("'", "''");  // Escaping single quotes
+            Query = Query + entry.getKey() + "= '" + value + "',";
         }
         Query = Query.substring(0, Query.length() - 1) + " WHERE " + updateCullumn + "= " + UpdateCullumnValue;
         Log.e("Query", Query);

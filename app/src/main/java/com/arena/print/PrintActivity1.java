@@ -1528,8 +1528,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
 //
 //            }
 
-            if(MemoDetails.discount_info!="") {
-                discountTxt.setText("Discount:" + discount_info);
+            if(MemoDetails.discount_info_display_product!="") {
+                discountTxt.setText("Discount:" + MemoDetails.discount_info_display_product);
                 extra.setVisibility(View.VISIBLE);
             }
             else

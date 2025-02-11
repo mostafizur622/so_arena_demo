@@ -660,7 +660,7 @@ public class PrintAllMemosActivity extends ParentActivity
 
 
 //                    String  MemoDetails="SELECT product_id, quantity, price FROM memo_details WHERE memo_no='"+memo_no+"'";
-                    String  MemoDetails="SELECT MD.product_id,P.product_name ,MD.quantity, MD.price FROM memo_details MD LEFT JOIN products P ON(MD.product_id=P.product_id) WHERE MD.memo_no='"+memo_no+"' and MD.product_type='0'";
+                    String  MemoDetails="SELECT MD.product_id,P.product_name ,MD.quantity, MD.price,MD.virtual_product_id FROM memo_details MD LEFT JOIN products P ON(MD.product_id=P.product_id) WHERE MD.memo_no='"+memo_no+"' and MD.product_type='0'";
 //                    Cursor c3 = db.rawQuery("SELECT T.thana_name FROM markets M LEFT JOIN thana T ON(M.market_id=T.market_id) WHERE market_id='"+market_id+"'");
                     Log.e("MemoDetails","MemoDetails: "+MemoDetails);
 
@@ -671,7 +671,12 @@ public class PrintAllMemosActivity extends ParentActivity
                         {
                             do{
                                 String product_id = cursor.getString(0);
-                                String product_name = cursor.getString(1);
+                                String product_name;
+                                if(Integer.parseInt(cursor.getString(4))>0 ){
+                                    product_name = getProductNameForPrint(cursor.getString(4));
+                                }else{
+                                    product_name = getProductNameForPrint(cursor.getString(0));
+                                }
                                 String quantity = cursor.getString(2);
                                 String price = cursor.getString(3);
                                 String total_price=roundTwoDecimals(cursor.getDouble(2)*cursor.getDouble(3));
@@ -709,7 +714,8 @@ public class PrintAllMemosActivity extends ParentActivity
                         {
                             do {
                                 String product_id = cur2.getString(0);
-                                String product_name = cur2.getString(1);
+                                //String product_name = cur2.getString(1);
+                                String product_name = getProductNameForPrint(cur2.getString(0));
                                 String quantity = cur2.getString(2);
                                 String Gift2= product_name+"("+quantity+")";
                                 Gift1 = Gift1+","+Gift2;
@@ -731,7 +737,8 @@ public class PrintAllMemosActivity extends ParentActivity
                         {
                             do {
                                 String product_id = cur.getString(0);
-                                String product_name = cur.getString(1);
+                                //String product_name = cur.getString(1);
+                                String product_name = getProductNameForPrint(cur.getString(0));
                                 String quantity = cur.getString(2);
                                 String Bonus2= product_name+"("+quantity+")";
                                 Bonus1 = Bonus1+","+Bonus2;
@@ -798,7 +805,23 @@ public class PrintAllMemosActivity extends ParentActivity
 
     }
 
+    public static String getProductNameForPrint(String product_id) {
+        DatabaseHandler db = new DatabaseHandler(BaseApplication.context);
+        String product_name ="";
+        String query = "SELECT case when product_display_name is null or product_display_name='null' then product_name else product_display_name end   from products WHERE product_id ='" + product_id + "'";
+        Cursor c1 = db.rawQuery(query);
+        Log.e("query_product_name",query);
+        if (c1 != null) {
+            if (c1.moveToFirst()) {
+                do {
+                    product_name = c1.getString(0);
 
+                } while (c1.moveToNext());
+            }
+
+        }
+        return product_name;
+    }
 
     public String roundTwoDecimals(double d)
     {

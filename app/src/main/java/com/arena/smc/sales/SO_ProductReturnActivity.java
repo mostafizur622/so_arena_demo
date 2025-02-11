@@ -193,6 +193,7 @@ public class SO_ProductReturnActivity extends ParentActivity implements OnClickL
 				    savePreference("MarketPosition", ""+arg2);
 				    _MarketID = MarketID.get(arg2);
 					OutletAllTableParse(_MarketID);
+					TempData.MarketID=MarketID.get(arg2);
 				   
 				  
 			}

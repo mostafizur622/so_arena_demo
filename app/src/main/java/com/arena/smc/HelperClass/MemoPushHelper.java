@@ -16,7 +16,10 @@ import com.google.gson.Gson;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
@@ -93,6 +96,7 @@ public class MemoPushHelper extends Helper {
                     String from_app = c6.getString(c6.getColumnIndex("from_app"));
                     String isDistibutor = c6.getString(c6.getColumnIndex("isDistibutor"));
                     String total_discount = c6.getString(c6.getColumnIndex("total_discount"));
+                    String memoIsPushed = c6.getString(c6.getColumnIndex("memoSync"));
                     String start_time= c6.getString(c6.getColumnIndex(Constants.MEMO_START_TIME));
                     String end_time =c6.getString(c6.getColumnIndex(Constants.MEMO_END_TIME));
                     Cursor c7 = db.rawQuery("SELECT * FROM memo_details WHERE memo_no='" + memo_no + "'");
@@ -371,7 +375,7 @@ public class MemoPushHelper extends Helper {
                         }
                     }
 
-                    MemosJsonValue = memos_Json(getMacNumber(), memo_no, memo_date, getSo(), outlet_id, market_id, getTerotoryID(), gross_value, cash_received, Latitude, Longitude, from_app, isDistibutor, ItemListFromDB, ItemListFromDBExpire, VALUE, CREDITCOLLECTIONPUSH, INSTALLMENTPUSH, DEPOSITPUSH, db, total_discount,start_time,end_time);
+                    MemosJsonValue = memos_Json(getMacNumber(), memo_no, memo_date, getSo(), outlet_id, market_id, getTerotoryID(), gross_value, cash_received, Latitude, Longitude, from_app, isDistibutor, ItemListFromDB, ItemListFromDBExpire, VALUE, CREDITCOLLECTIONPUSH, INSTALLMENTPUSH, DEPOSITPUSH, db, total_discount,start_time,end_time,memoIsPushed);
                     jsonWhole.add(MemosJsonValue);
                     ItemListFromDB.clear();
                 } while (c6.moveToNext());
@@ -389,7 +393,7 @@ public class MemoPushHelper extends Helper {
                              ArrayList<HashMap<String, String>> arraylistPayment, ArrayList<HashMap<String,
             String>> arraylistCollection, ArrayList<HashMap<String, String>> arraylistInstrument,
                              ArrayList<HashMap<String, String>> arraylistDeposit, DatabaseHandler db,
-                             String total_discount,String start_time ,String endTime) {
+                             String total_discount,String start_time ,String endTime,String memoIsPushed) {
 
         try {
             String Json = "";
@@ -408,7 +412,34 @@ public class MemoPushHelper extends Helper {
             JSONObject ob = new JSONObject();
 //          ob.put("bill",TempData.Total);
             ob.put("memo_no", memo_no);
-            ob.put("memo_date", memo_date);
+            //ob.put("memo_date", memo_date);
+            /*change Rabbi vai at 12-05-2024*/
+            if (memoIsPushed.equals("1")){
+                ob.put("memo_date", memo_date);
+                ob.put("isPrevious","0");
+            }else {
+
+               String currentdatetime = ParentActivity.getCurrentDateTime24();
+               String cdate = ParentActivity.getCurrentDate();
+
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+                try {
+                    String memoDateIn = memo_date.substring(0,10);
+                    Date currentDateParsed = sdf.parse(cdate);
+                    Date memoDateParsed = sdf.parse(memoDateIn);
+                    if (currentDateParsed.after(memoDateParsed)) {
+                        ob.put("memo_date", currentdatetime);
+                        ob.put("isPrevious","1");
+                    } else {
+                        ob.put("memo_date", memo_date);
+                        ob.put("isPrevious","0");
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+
+            }
             ob.put("sales_person_id", sales_person_id);
             ob.put("outlet_id", outlet_id);
             ob.put("market_id", market_id);
@@ -741,6 +772,7 @@ public class MemoPushHelper extends Helper {
                         map.put("isDistibutor", isDist);
                         map.put("total_discount", total_discount);
                         map.put("updated_at", updated_at);
+                        map.put("memoSync", "1");
                         db.InsertTable(map, "memos");
 
 
@@ -882,8 +914,16 @@ public class MemoPushHelper extends Helper {
                 if (jsonObjMemo.getString("status").equalsIgnoreCase("1")) {
                     //IMPEMENT IN NEXT VERSION
                     //String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0 AND memo_no='"+memo_no+"'";
-                    String queryMemoUpdte = "UPDATE memos SET isPushed=1,editable=0, for_memo_delete = 1 WHERE isPushed=0 and memo_no='" + jsonObjMemo.getString("memo_no") + "'";
-                    Log.e("queryMemoUpdte", queryMemoUpdte);
+                    /*change by rabbi vai at 12-5-2024*/
+                   // String queryMemoUpdte = "UPDATE memos SET isPushed=1,editable=0, for_memo_delete = 1 WHERE isPushed=0 and memo_no='" + jsonObjMemo.getString("memo_no") + "'";
+                   String webStatus=jsonObjMemo.getString("webstatus");
+                    String queryMemoUpdte;
+                    if (webStatus.equalsIgnoreCase("1")){
+                        queryMemoUpdte = "UPDATE memos SET isPushed=1, editable=0, for_memo_delete=1, memo_date='" + ParentActivity.getCurrentDate() + "',memo_date_time='" + ParentActivity.getCurrentDateTime24() + "' WHERE isPushed=0 and memo_no='" + jsonObjMemo.getString("memo_no") + "'";
+                    }else {
+                        queryMemoUpdte = "UPDATE memos SET isPushed=1, editable=0, for_memo_delete=1 WHERE isPushed=0 and memo_no='" + jsonObjMemo.getString("memo_no") + "'";
+                    }
+                    Log.e("queryMemoUpdate1", queryMemoUpdte);
                     db.excQuery(queryMemoUpdte);
                 }
 

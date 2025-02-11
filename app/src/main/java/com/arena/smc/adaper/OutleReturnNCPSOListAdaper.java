@@ -138,10 +138,10 @@ public class OutleReturnNCPSOListAdaper extends BaseAdapter {
 
 	    Log.e("isPushed..........", "..."+mapContent.get("ispush"));
 	    
-	    if(mapContent.get("ispush").equals("1"))
-	    	ActionBtn.setVisibility(View.INVISIBLE);
-	    else
-	    	ActionBtn.setVisibility(View.VISIBLE);
+//	    if(mapContent.get("ispush").equals("1"))
+//	    	ActionBtn.setVisibility(View.INVISIBLE);
+//	    else
+//	    	ActionBtn.setVisibility(View.VISIBLE);
 	    
 	 /*  Cursor c5=db.rawQuery("SELECT isPushed FROM ncp_returns WHERE outlet_id='"+outlet_id+"' and isPushed = '1'");
 	    

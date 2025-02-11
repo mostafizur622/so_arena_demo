@@ -2774,7 +2774,11 @@ public class SyncActivity extends ParentActivity {
 
                 responsPayment = JsonParse.makeServiceCall(url,mh.generatePushJson().toString());
                 Log.e("Ncp_memo_create: ", responsPayment);
-
+                JSONObject jsonObject=new JSONObject(responsPayment);
+                JSONObject responseObject= jsonObject.getJSONObject("memo");
+                if (responseObject.getString("status").equalsIgnoreCase("1")){
+                    db.excQuery("update ncp_memo set is_pushed='1' WHERE is_pushed = 0");
+                }
 
             } catch (Exception e) {
             }
@@ -4363,8 +4367,12 @@ public class SyncActivity extends ParentActivity {
                         do {
 
                             JSONObject ob1 = new JSONObject();
-
-                            String market_id = c2.getString(2);
+                            String market_id="";
+                            if(c2.getString(2).equalsIgnoreCase("null")){
+                                 market_id = "";
+                            }else {
+                                 market_id = c2.getString(2);
+                            }
                             String outlet_id = c2.getString(3);
                             String challan_no = c2.getString(4);
                             String challan_date = c2.getString(5);
@@ -4444,7 +4452,7 @@ public class SyncActivity extends ParentActivity {
                             JSONObject jsonObj = new JSONObject(response);
                             JSONObject ncp_collection = jsonObj.getJSONObject("ncp_collection");
                             if (ncp_collection.getString("status").equalsIgnoreCase("1")) {
-                                db.excQuery("UPDATE ncp_returns SET isStored=1");
+                                db.excQuery("UPDATE ncp_returns SET isStored=1,isPushed=1");
                             }
 
                         }

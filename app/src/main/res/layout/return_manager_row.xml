@@ -40,14 +40,27 @@
             android:layout_marginBottom="1dp"
            
             
-            android:layout_weight="20"
+            android:layout_weight="10"
              android:background="@color/table_bg_color"
             android:gravity="center_vertical|right"
             android:paddingRight="5dp"
             android:textColor="@color/table_text_color"
             android:textSize="12sp"
             android:textStyle="bold" />
-        
+
+        <TextView
+            android:id="@+id/date"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_weight="20"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="10sp"
+            android:textStyle="bold" />
         <TextView
             android:id="@+id/Outlettxt"
             android:layout_width="0dp"
@@ -55,15 +68,15 @@
             android:layout_marginBottom="1dp"
             android:layout_marginLeft="1dp"
             
-            android:layout_weight="30"
+            android:layout_weight="20"
              android:background="@color/table_bg_color"
             android:gravity="center_vertical|right"
             android:paddingRight="5dp"
             android:textColor="@color/table_text_color"
             android:textSize="12sp"
             android:textStyle="bold" />
-        
-       
+
+
         
         
         <RelativeLayout
@@ -85,8 +98,7 @@
             
             <ImageView
             android:id="@+id/ViewBtn"
-         
-            android:layout_width="50dp"
+            android:layout_width="match_parent"
             android:layout_height="35dp"
             android:src="@drawable/processbtn"
             android:layout_marginLeft="5dp"

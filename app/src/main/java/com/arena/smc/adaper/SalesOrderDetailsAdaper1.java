@@ -138,7 +138,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     TextView NameTv, TPrice, txtTotal, txtCredit, txtDueChanged, txtTotalVat, Tvat, discount_details, txtBonusPolicy, netpayable;
     EditText QuantityEd, etPayment, UPrice;
     ImageView ActionBtn;
-    String product_name = "", Quantity = "", quantity = "", product_id = "", has_combination = "", general_price = "",amount_quantity = "";
+    String product_name = "", Quantity = "", quantity = "", product_id = "", has_combination = "", general_price = "", amount_quantity = "";
     String outlet_ID = "";
     String vatValue = "";
     String date, memodate;
@@ -146,6 +146,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     String vat;
     Double Total_Discount = 0.0;
     String Discounttext = "";
+    public static String DiscounttextForPrint = "";
     TextView txtBonus;
     String vatvalue = "";
     double tableQty = 0.0;
@@ -166,7 +167,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     //16 Nov, 2021
     ArrayList<ExclusionOutlet> exclusionOutletArrayList;
-    android.app.AlertDialog.Builder builder ;
+    android.app.AlertDialog.Builder builder;
 
     public SalesOrderDetailsAdaper1(Context context, ArrayList<HashMap<String, String>> arraylistContent, String _SO_ID, String outlet_ID) {
         this.context = context;
@@ -469,6 +470,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
         Total_Discount = 0.0;
         Discounttext = "";
+        DiscounttextForPrint = "";
         txtBonusPolicy.setText("");
         discount_details.setText(Discounttext);
         root_product_id.clear();
@@ -564,6 +566,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             discounttype.put(map.get("product_id"), "0");
 
                             Discounttext = Discounttext + getDiscountText(map.get("product_id"), roundTwoDecimal(discountval * Double.parseDouble(map.get("quantity"))));
+                            DiscounttextForPrint = DiscounttextForPrint + getDiscounttextForPrint(map.get("product_id"), roundTwoDecimal(discountval * Double.parseDouble(map.get("quantity"))));
 
                         }
                     }
@@ -655,10 +658,11 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             return c.getString(0);
 
-        }else
+        } else
             return "Dispenser";
 
     }
+
     public void BonusCalculation(ArrayList<HashMap<String, String>> itemListContent) {
 
 
@@ -668,15 +672,14 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             txtBonus.setText("");
 
-           // Bonus.clear();
-
+            // Bonus.clear();
 
 
             String bonusString = "";
             TempData.BonusShowList.clear();
             // Bonus.addAll(BPbonus_product);
             for (int i = 0; i < Bonus.size(); i++) {
-                bonusString = bonusString + Bonus.get(i).get("item") + "(" + Bonus.get(i).get("quantity") + " " +Bonus.get(i).get("unit")+ ")";
+                bonusString = bonusString + Bonus.get(i).get("item") + "(" + Bonus.get(i).get("quantity") + " " + Bonus.get(i).get("unit") + ")";
 
                 HashMap<String, String> product_map = new HashMap<String, String>();
 
@@ -696,7 +699,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 txtBonus.setVisibility(View.VISIBLE);
                 txtBonus.setText(bonusString);// there are three types of bonus here txtbonus== product bonus
                 TempData.Test = BonusItemList.toString();
-                TempData.ProductBonusSave =bonusString;
+                TempData.ProductBonusSave = bonusString;
                 Log.e("openbonus", bonusString);
 
             } else
@@ -824,9 +827,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         policyIdsArrList = policyIdsArrayList;
 
 
-
         double total_qty_Of_set = 0.00;
-        if(chekckValidity()) {
+        if (chekckValidity()) {
             for (int i = 0; i < SET_PRODUCTS.length; i++) {
                 double cartqty = Double.parseDouble(getPreference(SET_PRODUCTS[i]));
                 total_qty_Of_set += cartqty;
@@ -841,14 +843,14 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
 
             }
-            if (total_qty_Of_set<5){
+            if (total_qty_Of_set < 5) {
                 setbounseligible = false;
             }
             Bonus.clear();
             Log.e("set_bonus", in_qty + " " + setbounseligible + " ");
             Double bonusqty = in_qty * BONUSQTY;
-            Double bonusableqty = Double.parseDouble(chekcVanQty(bonusqty,BONUS_PRODUCT_ID));
-            if (setbounseligible && bonusableqty>0) {
+            Double bonusableqty = Double.parseDouble(chekcVanQty(bonusqty, BONUS_PRODUCT_ID));
+            if (setbounseligible && bonusableqty > 0) {
 
                /* HashMap<String, String> map = new HashMap<>();
                 map.put("product_id", BONUS_PRODUCT_ID);
@@ -871,9 +873,6 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     BPSelected_product.add(map);*/
 
 
-
-
-
 //                HashMap<String, String> map = new HashMap<>();
 //                map.put("product_id", BONUS_PRODUCT_ID);
 //                map.put("item", getProductName(BONUS_PRODUCT_ID));
@@ -881,16 +880,15 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 //                map.put("unit", getsaleUnit_name(BONUS_PRODUCT_ID));
 //                Bonus.add(map);
             }
-        }else {
+        } else {
             setbounseligible = false;
         }
-
 
 
         if (policyIdsArrayList.size() == 0)
             return;
         for (int i = 0; i < policyIdsArrayList.size(); i++) {
-                policyIds.add(policyIdsArrayList.get(i).getPolicy_id());
+            policyIds.add(policyIdsArrayList.get(i).getPolicy_id());
         }
 
         String policyIdsString = TextUtils.join(", ", policyIds);// Convert policy ids arrayList to string
@@ -922,14 +920,11 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         //-------- making policy wise product list--- end------------------------------------------------------------------------------
 
 
-
-
         for (int i = 0; i < policyIdsArrayList.size(); i++) {
             String policyProductsId = policyProductMap.get(policyIdsArrayList.get(i).getPolicy_id());
             if (policyProductsId == null || checkPolicyCapability(policyIdsArrayList.get(i).getPolicy_id())) {
                 continue;
             }
-
 
 
             Log.e("policyProductsId", policyProductsId);
@@ -941,16 +936,16 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             for (int ar = 0; ar < policyProductsIdArray.length; ar++) {
                 Integer product_id = Integer.valueOf(policyProductsIdArray[ar]);
-                Double quentity = checkTargetQty(String.valueOf(product_id),ParseDouble(getPreference(String.valueOf(product_id))),policyIdsArrayList.get(i).getPolicy_id()) ;
-                if (setbounseligible){
-                    if(Arrays.asList(SET_PRODUCTS).contains(String.valueOf(product_id)) && !policyIdsArrayList.get(i).getPolicy_id().equalsIgnoreCase(POLICY_ID)){
+                Double quentity = checkTargetQty(String.valueOf(product_id), ParseDouble(getPreference(String.valueOf(product_id))), policyIdsArrayList.get(i).getPolicy_id());
+                if (setbounseligible) {
+                    if (Arrays.asList(SET_PRODUCTS).contains(String.valueOf(product_id)) && !policyIdsArrayList.get(i).getPolicy_id().equalsIgnoreCase(POLICY_ID)) {
                         quentity -= in_qty;
                     }
                 }
-                Log.e("quentiry_product_id", quentity + "---" + product_id+"  "+priceMap.toString());
+                Log.e("quentiry_product_id", quentity + "---" + product_id + "  " + priceMap.toString());
                 CartProductQtysum += quentity;
-                if (priceMap.get(product_id + "")!=null)
-                cart_policy_value += (quentity * Double.parseDouble(priceMap.get(product_id + "")));
+                if (priceMap.get(product_id + "") != null)
+                    cart_policy_value += (quentity * Double.parseDouble(priceMap.get(product_id + "")));
             }
 
             Log.e("product_id_quentity", String.valueOf(CartProductQtysum));
@@ -993,7 +988,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     Log.e("minMemoVal__", String.valueOf(memoTotal));
                     continue;
                 }
-                if (!qty_value_flag.equals("1") &&   (Double.valueOf(policyWiseSlabArrayList.get(po).getMin_qty()) > CartProductQtysum || Double.valueOf(policyWiseSlabArrayList.get(po).getMin_value()) > cart_policy_value)) {
+                if (!qty_value_flag.equals("1") && (Double.valueOf(policyWiseSlabArrayList.get(po).getMin_qty()) > CartProductQtysum || Double.valueOf(policyWiseSlabArrayList.get(po).getMin_value()) > cart_policy_value)) {
                     Log.e("policyWiseSlabArrayListT1", new Gson().toJson(policyWiseSlabArrayList.get(po)));
 
                     continue;
@@ -1010,7 +1005,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                         String cartProductId = getPreference(String.valueOf(exProductId));
                         Log.e("cartProductId", cartProductId);
 
-                        Double cartProductQty =checkTargetQty(String.valueOf(exProductId), Double.parseDouble(getPreference(String.valueOf(exProductId))),exclusionArrayList.get(exc).getDis_bonus_policy_id());
+                        Double cartProductQty = checkTargetQty(String.valueOf(exProductId), Double.parseDouble(getPreference(String.valueOf(exProductId))), exclusionArrayList.get(exc).getDis_bonus_policy_id());
 
                         try {
                             String exMinQty = exclusionArrayList.get(exc).getMin_qty();
@@ -1045,10 +1040,10 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                         int exProductId = Integer.parseInt(inclusionArrayList.get(in).getProduct_id());
 
                         String cartProductId = getPreference(String.valueOf(exProductId));
-                        Double cartProductQty =checkTargetQty(String.valueOf(exProductId), Double.parseDouble(getPreference(String.valueOf(exProductId))),inclusionArrayList.get(in).getDis_bonus_policy_id());
+                        Double cartProductQty = checkTargetQty(String.valueOf(exProductId), Double.parseDouble(getPreference(String.valueOf(exProductId))), inclusionArrayList.get(in).getDis_bonus_policy_id());
                         Log.e("cartProductId", cartProductId);
 
-                       // String cartProductQty = getPreference(String.valueOf(exProductId));
+                        // String cartProductQty = getPreference(String.valueOf(exProductId));
 
                         String exMinQty = inclusionArrayList.get(in).getMin_qty();
 
@@ -1200,7 +1195,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 policyMap.put("setSelection", "1");
                 policyMap.put("disSelection", selected_policy_type);
 
-                    policyArrayList.add(policyMap);
+                policyArrayList.add(policyMap);
                 Log.e("PolicyArrayList_3", new Gson().toJson(policyArrayList));
                 if (selected_policy_type.equals("1")) {
                     Double price_ad = 0.0, price = 0.0, discount = 0.0;
@@ -1286,6 +1281,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     if (Double.parseDouble(roundTwoDecimal(discount)) > 0.0) {
                         Discounttext = Discounttext + getDiscountText(policyProductsIdArray[ar], roundTwoDecimal(discount));
                         discount_data = Discounttext;
+                        DiscounttextForPrint = DiscounttextForPrint + getDiscounttextForPrint(policyProductsIdArray[ar], roundTwoDecimal(discount));
+                        DiscounttextForPrint = DiscounttextForPrint;
                         Log.i(TAG, "discount_data_: " + new Gson().toJson(discount_data));
                     }
                     Total_Discount = Total_Discount + discount;
@@ -1309,9 +1306,9 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
     private boolean checkPolicyCapability(String policyId) {
-        if (policyId.equalsIgnoreCase(TempData.SPPolicyID)){
+        if (policyId.equalsIgnoreCase(TempData.SPPolicyID)) {
             return specialPolicyHelper.checkOutlet(TempData.OutletID);
-        }else {
+        } else {
             return false;
         }
 
@@ -1321,42 +1318,42 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         String stockQtyquey = "SELECT SUM(quantity) as quantity FROM  van_stocks WHERE product_id='" + bonusProductId + "'";
         Log.e("STOCK_QUERY:", stockQtyquey);
 
-        Double stockQty=0.00;
+        Double stockQty = 0.00;
 
         Cursor cursor1 = db.rawQuery(stockQtyquey, "Bonus_product_Policy7");
 
         if (cursor1 != null) {
             if (cursor1.moveToFirst()) {
 
-                stockQty = cursor1.getDouble(0)-Double.parseDouble(getPreference(bonusProductId));
+                stockQty = cursor1.getDouble(0) - Double.parseDouble(getPreference(bonusProductId));
 
             }
 
         }
-        Log.e("stock_qty",stockQty+"  "+bonusqty);
-        if (stockQty<=bonusqty){
-            return roundTwoDecimal(stockQty)+"";
-        }else {
-            return roundTwoDecimal(bonusqty)+"";
+        Log.e("stock_qty", stockQty + "  " + bonusqty);
+        if (stockQty <= bonusqty) {
+            return roundTwoDecimal(stockQty) + "";
+        } else {
+            return roundTwoDecimal(bonusqty) + "";
         }
     }
 
     private boolean chekckValidity() {
 
-       String query = "select \n" +
+        String query = "select \n" +
                 "     pt.policy_id," +
                 "     pt.policy_name," +
                 "     pt.start_date," +
                 "     pt.end_date " +
                 "    from Policy_Table pt" +
-                 " where\n" +
-               "'" + memodate + "' between pt.start_date and pt.end_date and pt.policy_id='"+POLICY_ID+"'" ;
+                " where\n" +
+                "'" + memodate + "' between pt.start_date and pt.end_date and pt.policy_id='" + POLICY_ID + "'";
 
-             Cursor c =  db.rawQuery(query);
+        Cursor c = db.rawQuery(query);
 
-             if (c.getCount()>0 && c!=null){
-                 return true;
-             }
+        if (c.getCount() > 0 && c != null) {
+            return true;
+        }
 
         return false;
     }
@@ -1372,7 +1369,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         } else return 0;
     }
 
-    public void onlyBonus(String policyType, String optionId, String policyId, String policyName, String minQty,String cart_value,String min_value) {
+    public void onlyBonus(String policyType, String optionId, String policyId, String policyName, String minQty, String cart_value, String min_value) {
         policyBonusProductArrayList = db.getBonusProductList(optionId, "");
         policyBonusProductArrList = policyBonusProductArrayList;
         Log.i(TAG, "policyBonusProductArrayList: " + new Gson().toJson(policyBonusProductArrayList));
@@ -1395,7 +1392,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         HashMap<String, HashMap<String, HashMap<String, String>>> set_map = new HashMap<>();
         HashMap<String, HashMap<String, String>> product_map = new HashMap<>();
         String set = "1";
-        double dispenser_bonus_qty=0.00;
+        double dispenser_bonus_qty = 0.00;
         for (int vs = 0; vs < policyBonusProductArrayList.size(); vs++) {
 
             String bonus_qty = policyBonusProductArrayList.get(vs).getBonus_qty();
@@ -1403,21 +1400,21 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             String bonus_product_id = policyBonusProductArrayList.get(vs).getBonus_product_id();
 
 
-            if (policyId.equalsIgnoreCase(POLICY_ID)){
-                if (setbounseligible){
-                  bonus_qty =  String.valueOf(in_qty* Double.parseDouble(bonus_qty));
-                }else {
+            if (policyId.equalsIgnoreCase(POLICY_ID)) {
+                if (setbounseligible) {
+                    bonus_qty = String.valueOf(in_qty * Double.parseDouble(bonus_qty));
+                } else {
                     continue;
                 }
-            }else {
-                if (Double.parseDouble(minQty)>0)
+            } else {
+                if (Double.parseDouble(minQty) > 0)
                     bonus_qty = String.valueOf(((Double.parseDouble(bonus_qty) * Double.parseDouble(Quantity)) / Double.parseDouble(minQty))); // Bonus Policy Change nasir vai for Joya 8 s belt
                 else {
                     bonus_qty = String.valueOf(((Double.parseDouble(bonus_qty) * Double.parseDouble(cart_value)) / Double.parseDouble(min_value))); // Bonus Policy Change nasir vai for Joya 8 s belt
 
                 }
             }
-            Log.e("bonuscal",Quantity+" "+minQty+" "+bonus_qty+" "+((Double.parseDouble(bonus_qty) * Double.parseDouble(Quantity)) / Double.parseDouble(minQty)));
+            Log.e("bonuscal", Quantity + " " + minQty + " " + bonus_qty + " " + ((Double.parseDouble(bonus_qty) * Double.parseDouble(Quantity)) / Double.parseDouble(minQty)));
             bonus_qty = String.valueOf(Math.floor(Float.parseFloat(bonus_qty)));
 
             String mesurement_unit_id = policyBonusProductArrayList.get(vs).getUnit_id();
@@ -1444,20 +1441,20 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     Double qty = 0.00;
                     try {
                         qty = Double.parseDouble(getPreference(bonus_product_id));
-                    }catch (Exception e){
+                    } catch (Exception e) {
 
                     }
 
 
                     stockQty = cursor1.getDouble(0) - qty;
 
-                    Log.e("stockQty1112",stockQty+" "+cursor1.getDouble(0)+" "+qty+" "+bonus_product_id);
+                    Log.e("stockQty1112", stockQty + " " + cursor1.getDouble(0) + " " + qty + " " + bonus_product_id);
 
 
-                    if (Bonus.size()>0){
-                        stockQty-=Double.parseDouble(Bonus.get(0).get("quantity"));
+                    if (Bonus.size() > 0) {
+                        stockQty -= Double.parseDouble(Bonus.get(0).get("quantity"));
                     }
-                    Log.e("stock_check",bonus_product_id+" "+bonus_qty+" "+mesurement_unit_id+" "+( stockQty));
+                    Log.e("stock_check", bonus_product_id + " " + bonus_qty + " " + mesurement_unit_id + " " + (stockQty));
                     double bonusqty = Double.parseDouble(ConvertToDispencer(bonus_product_id, bonus_qty, mesurement_unit_id));
 
                     dispenser_bonus_qty = bonusqty;
@@ -1483,18 +1480,16 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     );
 
 
-
-
 //                    if (vs==policyBonusProductArrayList.size()-1 && provide_qty <bonusqty )
 //                        noBonusDailog(1,bonus_product_id);
-                    Log.e("stockQty1114",stockQty+" ");
-                    if (stockQty <= 0 ) {
-                        Log.e("stockQty1115",stockQty+" ");
-                        if (vs==policyBonusProductArrayList.size()-1 && provide_qty <bonusqty )
-                            noBonusDailog(1,bonus_product_id);
+                    Log.e("stockQty1114", stockQty + " ");
+                    if (stockQty <= 0) {
+                        Log.e("stockQty1115", stockQty + " ");
+                        if (vs == policyBonusProductArrayList.size() - 1 && provide_qty < bonusqty)
+                            noBonusDailog(1, bonus_product_id);
                         continue;
                     }
-
+                    Log.e("bonusTTT1", bonusqty + " " + bonus_product_id);
                     if (
                             OldBPSelected_bonus.get(policyId) != null
                                     && OldBPSelected_bonus.get(policyId).get(set) != null
@@ -1516,48 +1511,49 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     ) {
 
 
-
+                        Log.e("bonusTT", ConvertToDispencer(bonus_product_id,provide_qty+"",OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("measurement_unit_id")) +" "+ bonusqty+" ");
                         if (
                                 OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)) != null
                                         && OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty") != null
-                                        && Double.valueOf(OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty")) > 0.0 && provide_qty < bonusqty
+                                        && Double.valueOf(OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty")) > 0.0 && Double.parseDouble(ConvertToDispencer(bonus_product_id,provide_qty+"",OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("measurement_unit_id"))) < bonusqty
                         ) {
-                            Log.e("bonus_value_eif0016", stockQty+" "+bonusqty+" "+bonus_value + " " + mesurement_unit_id+"  "+provide_qty);
+                            Log.e("bonus_value_eif0016", stockQty + " " + bonusqty + " " + bonus_value + " " + mesurement_unit_id + "  " + provide_qty);
+                            Log.e("Selected_bonus_old+TTT", new Gson().toJson(OldBPSelected_bonus));
                             bonus_value = Double.valueOf(OldBPSelected_bonus.get(policyId).get(set).get(String.valueOf(bonus_product_id)).get("qty"));
-                            provide_qty +=bonus_value;
+
+                            provide_qty += bonus_value;
                             if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
                                 selected = "true";
                         } else {
                             bonus_value = 0.0;
                             selected = "false";
                         }
-                    }
-                    else {
+                    } else {
                         Log.e("bonus_value_eif0012", stockQty + " " + bonusqty + " " + bonus_value + " " + mesurement_unit_id + "  " + provide_qty);
 
 
                         Log.e("set_bonus", bonus_value + "");
 
-                            if (stockQty > 0 && provide_qty < bonusqty) {
-                                if (stockQty <= (bonusqty - provide_qty)) {
-                                    bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
-                                            policyBonusProductArrayList.get(vs).getBonus_product_id(),
-                                            String.valueOf(stockQty), mesurement_unit_id));
-                                    provide_qty += stockQty;
+                        if (stockQty > 0 && provide_qty < bonusqty) {
+                            if (stockQty <= (bonusqty - provide_qty)) {
+                                bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
+                                        policyBonusProductArrayList.get(vs).getBonus_product_id(),
+                                        String.valueOf(stockQty), mesurement_unit_id));
+                                provide_qty += stockQty;
 //                                if(stockQty<(bonusqty - provide_qty) )
 //                                noBonusDailog(3,policyBonusProductArrayList.get(vs).getBonus_product_id());
 
-                                } else if (stockQty >= (bonusqty - provide_qty)) {
-                                    bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
-                                            policyBonusProductArrayList.get(vs).getBonus_product_id(),
-                                            String.valueOf((bonusqty - provide_qty)), mesurement_unit_id));
-                                    provide_qty += (bonusqty - provide_qty);
-                                    Log.e("bonus_value_eif", bonus_value + "");
-                                }
-                                if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
-                                    selected = "true";
+                            } else if (stockQty >= (bonusqty - provide_qty)) {
+                                bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
+                                        policyBonusProductArrayList.get(vs).getBonus_product_id(),
+                                        String.valueOf((bonusqty - provide_qty)), mesurement_unit_id));
+                                provide_qty += (bonusqty - provide_qty);
+                                Log.e("bonus_value_eif", bonus_value + "");
                             }
-                            Log.e("bonus_value_eif0013", bonus_value + " " + provide_qty);
+                            if (checkDefaultProduct(policyBonusProductArrList.get(0).getPolicy_id(), bonus_product_id))
+                                selected = "true";
+                        }
+                        Log.e("bonus_value_eif0013", bonus_value + " " + provide_qty);
 //                        if (vs==policyBonusProductArrayList.size()-1 && provide_qty !=bonus_value )
 //                            noBonusDailog(16,bonus_product_id);
 
@@ -1570,9 +1566,9 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             }
 
-            Log.e("stockQty1116",(vs==policyBonusProductArrayList.size()-1)+""+provide_qty+" "+dispenser_bonus_qty);
-            if (vs==policyBonusProductArrayList.size()-1 && provide_qty <dispenser_bonus_qty )
-                noBonusDailog(1,bonus_product_id);
+            Log.e("stockQty1116", (vs == policyBonusProductArrayList.size() - 1) + "" + provide_qty + " " + dispenser_bonus_qty);
+            if (vs == policyBonusProductArrayList.size() - 1 && provide_qty < dispenser_bonus_qty)
+                noBonusDailog(1, bonus_product_id);
 
             Log.e("bonus_value", bonus_value + "");
             HashMap<String, String> map = new HashMap<>();
@@ -1603,7 +1599,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             map1.put("measurement_unit_id", mesurement_unit_id);
             map1.put("relation", "OR");
             bonus_list_view.add(map1);
-            Log.e("Debug_T#2",map1.toString());
+            Log.e("Debug_T#2", map1.toString());
 
         }
 
@@ -1618,19 +1614,19 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
     private double checkTargetQty(String ProductId, double qty, String policyId) {
-       Double availableqty =  bonusTargetHelper.getAvailableQty(policyId,ProductId);
-        if (availableqty==-10000.00){
+        Double availableqty = bonusTargetHelper.getAvailableQty(policyId, ProductId);
+        if (availableqty == -10000.00) {
             return qty;
         }
-        Log.e("checkTargetQty",availableqty+" "+qty);
+        Log.e("checkTargetQty", availableqty + " " + qty);
 
         if (TempData.editMemo.equalsIgnoreCase("true")) {
-            availableqty+=getmemoQtyForTarget(policyId,ProductId);
+            availableqty += getmemoQtyForTarget(policyId, ProductId);
         }
 
-        Log.e("checkTargetQty",product_id+" "+policyId+" "+availableqty+" "+qty);
-        if (availableqty<qty)
-           return 0.0;
+        Log.e("checkTargetQty", product_id + " " + policyId + " " + availableqty + " " + qty);
+        if (availableqty < qty)
+            return 0.0;
         else {
             return qty;
         }
@@ -1640,11 +1636,11 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     private Double getmemoQtyForTarget(String policyId, String productId) {
         Double quantity = 0.00;
-        Cursor memo_product = db.rawQuery("select quantity,unit_id from memo_details where memo_no='" + TempData.SalesMemoNo + "' and product_id ='" + productId + "' and target_policy='"+policyId+"'", "getmemoqty");
+        Cursor memo_product = db.rawQuery("select quantity,unit_id from memo_details where memo_no='" + TempData.SalesMemoNo + "' and product_id ='" + productId + "' and target_policy='" + policyId + "'", "getmemoqty");
         memo_product.moveToFirst();
-        if (memo_product!=null && memo_product.getCount()>0){
+        if (memo_product != null && memo_product.getCount() > 0) {
 
-            quantity=Double.parseDouble(bonusTargetHelper.ConvertToDispencer(productId,memo_product.getString(0),memo_product.getString(1)));
+            quantity = Double.parseDouble(bonusTargetHelper.ConvertToDispencer(productId, memo_product.getString(0), memo_product.getString(1)));
         }
 
         return quantity;
@@ -1654,8 +1650,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     private boolean checkoldBP(HashMap<String, String> map, double stockQty) {
 
 
-        if (map==null){
-            Log.e("map","null");
+        if (map == null) {
+            Log.e("map", "null");
             return false;
         }
 
@@ -1665,7 +1661,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 //
 //            return false;
 //        }
-        if (Double.parseDouble(map.get("qty"))<=stockQty){
+        if (Double.parseDouble(map.get("qty")) <= stockQty) {
 
             return true;
         }
@@ -1689,10 +1685,11 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         }
 
     }
+
     private String getDefaultProduct(String policy_id) {
 
         Cursor c = db.rawQuery("select product_id from policy_default_product where policy_id =" + policy_id);
-        Log.e("dproduct55555", "select * from policy_default_product where policy_id =" + policy_id );
+        Log.e("dproduct55555", "select * from policy_default_product where policy_id =" + policy_id);
         c.moveToFirst();
         if (c.getCount() > 0 && c != null) {
             return c.getString(0);
@@ -1777,7 +1774,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     );
 
                                     if (stockQty <= 0.0) {
-                                        noBonusDailog(5,bonus_product_id);
+                                        noBonusDailog(5, bonus_product_id);
                                         continue;
                                     } else {
                                         if (
@@ -1864,7 +1861,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             map1.put("measurement_unit_id", mesurement_unit_id);
                             map1.put("relation", "AND");
                             bonus_list_view.add(map1);
-                            Log.e("Debug_T#1",map1.toString());
+                            Log.e("Debug_T#1", map1.toString());
 
                         }
                     }//-------------------------end of AND
@@ -1939,7 +1936,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     );
 
                                     if (stockQty <= 0.0) {
-                                        noBonusDailog(6,bonus_product_id);
+                                        noBonusDailog(6, bonus_product_id);
                                         continue;
                                     }
                                     if (
@@ -1981,8 +1978,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
                                                         String.valueOf(stockQty), mesurement_unit_id));
                                                 provide_qty += stockQty;
-                                                if(stockQty<(bonusqty - provide_qty))
-                                                noBonusDailog(7, policyBonusProductArrList.get(0).getBonus_product_id());
+                                                if (stockQty < (bonusqty - provide_qty))
+                                                    noBonusDailog(7, policyBonusProductArrList.get(0).getBonus_product_id());
                                             } else if (stockQty >= (bonusqty - provide_qty)) {
                                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
@@ -2025,7 +2022,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             map1.put("measurement_unit_id", mesurement_unit_id);
                             map1.put("relation", "OR");
                             bonus_list_view.add(map1);
-                            Log.e("Debug_T#7",map1.toString());
+                            Log.e("Debug_T#7", map1.toString());
                         }
 
                         Log.i(TAG, "BPbonus_product: " + new Gson().toJson(BPbonus_product));
@@ -2142,7 +2139,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
 
                                     if (stockQty <= 0.0) {
-                                        noBonusDailog(9,bonus_product_id);
+                                        noBonusDailog(9, bonus_product_id);
                                         continue;
                                     } else {
 
@@ -2197,7 +2194,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             map1.put("measurement_unit_id", mesurement_unit_id);
                             map1.put("relation", "AND");
                             bonus_list_view.add(map1);
-                            Log.e("Debug_T#6",map1.toString());
+                            Log.e("Debug_T#6", map1.toString());
                             Log.e("stockQty", stockQty + "");
 
                         }
@@ -2265,7 +2262,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                             " memo Qty:" + getmemoqty(bonus_product_id)
                                     );
                                     if (stockQty <= 0.0) {
-                                        noBonusDailog(10,bonus_product_id);
+                                        noBonusDailog(10, bonus_product_id);
                                         continue;
                                     }
                                     if (
@@ -2307,8 +2304,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
                                                         String.valueOf(stockQty), mesurement_unit_id));
                                                 provide_qty += stockQty;
-                                                if(stockQty<(bonusqty - provide_qty) )
-                                                noBonusDailog(11,policyBonusProductArrList.get(0).getBonus_product_id());
+                                                if (stockQty < (bonusqty - provide_qty))
+                                                    noBonusDailog(11, policyBonusProductArrList.get(0).getBonus_product_id());
                                             } else if (stockQty >= (bonusqty - provide_qty)) {
                                                 bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
                                                         policyBonusProductArrList.get(0).getBonus_product_id(),
@@ -2354,7 +2351,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             map1.put("measurement_unit_id", mesurement_unit_id);
                             map1.put("relation", "OR");
                             bonus_list_view.add(map1);
-                            Log.e("Debug_T#5",map1.toString());
+                            Log.e("Debug_T#5", map1.toString());
                         }
 
                     } // end of OR---------------
@@ -2431,7 +2428,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     " memo Qty:" + getmemoqty(bonus_product_id)
                             );
                             if (stockQty <= 0.0) {
-                                noBonusDailog(13,bonus_product_id);
+                                noBonusDailog(13, bonus_product_id);
                                 continue;
                             }
                             if (
@@ -2515,7 +2512,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     map1.put("measurement_unit_id", mesurement_unit_id);
                     map1.put("relation", "AND");
                     bonus_list_view.add(map1);
-                    Log.e("Debug_T#4",map1.toString());
+                    Log.e("Debug_T#4", map1.toString());
 
                     HashMap<String, String> policyMap = new HashMap<String, String>();
                     policyMap.put("policy_type", policyType);
@@ -2593,7 +2590,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                             Log.d("", " ");
 
                             if (stockQty <= 0.0) {
-                                noBonusDailog(14,bonus_product_id);
+                                noBonusDailog(14, bonus_product_id);
                                 continue;
                             }
                             if (
@@ -2637,8 +2634,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                                 policyBonusProductArrList.get(0).getBonus_product_id(),
                                                 String.valueOf(stockQty), mesurement_unit_id));
                                         provide_qty += stockQty;
-                                        if(stockQty<(bonusqty - provide_qty) )
-                                        noBonusDailog(15, policyBonusProductArrList.get(0).getBonus_product_id());
+                                        if (stockQty < (bonusqty - provide_qty))
+                                            noBonusDailog(15, policyBonusProductArrList.get(0).getBonus_product_id());
                                     } else if (stockQty >= (bonusqty - provide_qty)) {
                                         bonus_value = Double.parseDouble(ConvertDisToBonusMeasurement(
                                                 policyBonusProductArrList.get(0).getBonus_product_id(),
@@ -2683,7 +2680,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                     map1.put("measurement_unit_id", mesurement_unit_id);
                     map1.put("relation", "OR");
                     bonus_list_view.add(map1);
-                    Log.e("Debug_T#3",map1.toString());
+                    Log.e("Debug_T#3", map1.toString());
 
 
                 }
@@ -2700,20 +2697,19 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         BPBonusProductView.put(policyId, bonus_list_view);
     }
 
-    private void noBonusDailog(int pos,String product_id) {
-        String  product_name = getProductName(product_id);
-        Log.e("show","not_data"+pos);
+    private void noBonusDailog(int pos, String product_id) {
+        String product_name = getProductName(product_id);
+        Log.e("show", "not_data" + pos);
         not_bonus = 1;
-        if (alert!=null){
-            if (alert.isShowing()){
+        if (alert != null) {
+            if (alert.isShowing()) {
                 return;
             }
         }
 
 
-
         builder.setTitle("warning1")
-        .setMessage("Not enough Bonus Quantity For "+product_name)
+                .setMessage("Not enough Bonus Quantity For " + product_name)
                 .setCancelable(false)
                 .setPositiveButton("OK", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
@@ -3291,10 +3287,10 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
     private String getProduct_id(String productId) {
 
-        Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id='"+productId+"'");
+        Cursor virtual_cursor = db.rawQuery("select is_virtual,parent_id from products where product_id='" + productId + "'");
         virtual_cursor.moveToFirst();
-        if (virtual_cursor.getCount()>0 && virtual_cursor!=null){
-            if (virtual_cursor.getInt(0)==1){
+        if (virtual_cursor.getCount() > 0 && virtual_cursor != null) {
+            if (virtual_cursor.getInt(0) == 1) {
                 return virtual_cursor.getString(1);
             }
         }
@@ -3452,7 +3448,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                         c.close();
 
                         if (TempData.editMemo.equalsIgnoreCase("true")) {
-                            Cursor c1 = db.rawQuery("SELECT quantity  FROM memo_details WHERE  product_id = '" + getProduct_id(itemListContent.get(position).get("product_id") )+ "' AND memo_no='" + TempData.SalesMemoNo + "'" + " And price > 0");
+                            Cursor c1 = db.rawQuery("SELECT quantity  FROM memo_details WHERE  product_id = '" + getProduct_id(itemListContent.get(position).get("product_id")) + "' AND memo_no='" + TempData.SalesMemoNo + "'" + " And price > 0");
                             if (c1 != null) {
                                 if (c1.moveToFirst()) {
                                     do {
@@ -3539,7 +3535,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                         double stockqty = 0;
                         String QUANTITY = "";
                         QUANTITY = "" + giventQty;
-                        priceMap.put(mapContent.get("product_id"),s.toString());
+                        priceMap.put(mapContent.get("product_id"), s.toString());
                         open_bonus.add(mapContent.get("product_id"));
                         Log.e("quantity..........", "" + QUANTITY);
                         policyArrayList.clear();
@@ -3729,6 +3725,20 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
         return line;
     }
 
+    private String getDiscounttextForPrint(String product_id, String discount) {
+        String line = "";
+        String productsquery = "SELECT product_id,(CASE WHEN (product_display_name IS NOT NULL AND product_display_name!='') THEN  product_display_name ELSE  product_name END) as product_display_name FROM  products  WHERE product_id='" + product_id + "' limit 1";
+        Log.e("DiscountQuery:", productsquery + " " + discount);
+        Cursor cursor = db.rawQuery(productsquery, "Bonus_product_Policy8");
+        cursor.moveToFirst();
+        if (cursor != null && cursor.getCount() > 0) {
+
+            line = cursor.getString(1) + "(" + discount + "),";
+        }
+        cursor.close();
+        return line;
+    }
+
 
     private String ConvertToDispencer(String product_id, String quantity, String measurement_unit_id) {
         if (measurement_unit_id == null || measurement_unit_id.equalsIgnoreCase("null")) {
@@ -3855,7 +3865,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             e.printStackTrace();
         }
 
-        Log.e("stockQty1111",Qty+" "+bonus_product_id);
+        Log.e("stockQty1111", Qty + " " + bonus_product_id);
         return Qty;
     }
 
@@ -3884,12 +3894,13 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             e.printStackTrace();
         }
 
-        Log.e("stockQty1111",Qty+" "+bonus_product_id);
+        Log.e("stockQty1111", Qty + " " + bonus_product_id);
         return Qty;
     }
+
     private double getmemoqtyForVirtual(String bonus_product_id) {
         Double Qty = 0.0;
-        int virtual_product_id=0;
+        int virtual_product_id = 0;
         try {
             Cursor memo_product = db.rawQuery("select quantity,unit_id,product_id,virtual_product_id from memo_details where memo_no='" + TempData.SalesMemoNo + "' and product_id ='" + bonus_product_id + "'", "getmemoqty");
 
@@ -3904,11 +3915,11 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                         || memo_product.getString(1).equalsIgnoreCase("")
                         ) {
 
-                            if (virtual_product_id==0)
-                            Qty += Double.parseDouble(memo_product.getString(0));
+                            if (virtual_product_id == 0)
+                                Qty += Double.parseDouble(memo_product.getString(0));
                         } else {
-                            if (virtual_product_id==0)
-                            Qty += Double.parseDouble(ConvertToDispencer(bonus_product_id, memo_product.getString(0), memo_product.getString(1)));
+                            if (virtual_product_id == 0)
+                                Qty += Double.parseDouble(ConvertToDispencer(bonus_product_id, memo_product.getString(0), memo_product.getString(1)));
                         }
                     } while (memo_product.moveToNext());
                 }
@@ -3918,18 +3929,15 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             e.printStackTrace();
         }
 
-        Log.e("stockQty1111",Qty+" "+bonus_product_id);
+        Log.e("stockQty1111", Qty + " " + bonus_product_id);
 
-        if (Qty<=0){
+        if (Qty <= 0) {
             Qty = getVirtualQty(bonus_product_id);
         }
 
 
-
         return Qty;
     }
-
-
 
 
     private void setOnlydiscount(String option_id, String discount_type, double discount_amount, String option_product_id, String policy_id, String recall_Qty, String policy_type, String deduct_from_value) {
@@ -3951,8 +3959,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                 }
                 cursor.close();
             } else {
-                if (priceMap.get(option_product_id)!=null)
-                price = Double.parseDouble(priceMap.get(option_product_id));
+                if (priceMap.get(option_product_id) != null)
+                    price = Double.parseDouble(priceMap.get(option_product_id));
             }
 
 

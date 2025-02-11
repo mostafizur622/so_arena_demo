@@ -5,6 +5,8 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
+import com.arena.smc.sales.ncpRequisition.NcpRequisition;
+import com.arena.smc.sales.ncpRequisition.RequisitionReport;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 
@@ -37,8 +39,8 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 		"NCP Stock Status","Replacement to Outlet"
 	};*/
 
-	public static final String[] titles = new String[] { "NCP Collection","NCP Collection List", "Product Send To Area Office",
-			"Replacement to Outlet","Replacement History"
+	public static final String[] titles = new String[] { "NCP Collection","NCP Collection List",
+			"Replacement to Outlet","Replacement History","NCP Product Send To Area Office","NCP Collection Report"
 	};
 
 	public static final Integer[] images = { R.drawable.ic_launcher,
@@ -170,11 +172,11 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 			startActivity(intent);
 			finish();  
 			break;
-		case 2:
-			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NCPSendToASOActivity.class);
-			startActivity(intent);
-			finish();  
-			break;
+//		case 2:
+//			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NCPSendToASOActivity.class);
+//			startActivity(intent);
+//			finish();
+//			break;
 
 //		case 3:
 //			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, SO_Receive_ProductActivity.class);
@@ -189,19 +191,28 @@ public class SO_Product_Return_NCP_ListActivity extends ParentActivity implement
 //			finish();
 //			break;
 
-		case 3:
+		case 2:
 			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, ReturnManagementActivity.class);
 			startActivity(intent);
 			finish();  
 			break;
 
-		case 4:
+		case 3:
 			intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NcpMemoActivity.class);
 			startActivity(intent);
 			finish();
 				break;
-			
-		
+
+			case 4:
+				intent = new Intent(SO_Product_Return_NCP_ListActivity.this, NcpRequisition.class);
+				startActivity(intent);
+				finish();
+				break;
+			case 5:
+				intent = new Intent(SO_Product_Return_NCP_ListActivity.this, RequisitionReport.class);
+				startActivity(intent);
+				finish();
+				break;
 
 		default:
 			break;

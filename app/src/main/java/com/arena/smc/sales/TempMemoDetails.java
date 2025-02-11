@@ -253,6 +253,7 @@ BonusTargetHelper bonusTargetHelper ;
 					map.put("total_discount",total_discount);
 					map.put("provided_bonus", "0");
 					map.put("updated_at", updated_at);
+					map.put("memoSync", "1");
 					db.InsertTable(map, "memos");
 
 

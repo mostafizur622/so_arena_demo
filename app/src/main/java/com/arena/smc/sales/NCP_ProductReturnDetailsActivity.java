@@ -95,6 +95,7 @@ public class NCP_ProductReturnDetailsActivity extends ParentActivity implements 
 		DisplayMetrics dm = new DisplayMetrics();
 		getWindowManager().getDefaultDisplay().getMetrics(dm);
 		int width=dm.widthPixels/20;
+		Log.e("MarketID",TempData.MarketID);
 
 
 		Log.e("NCP PRODUCT RETRUN DEATILS",TempData.RerurnProductDetails.toString());

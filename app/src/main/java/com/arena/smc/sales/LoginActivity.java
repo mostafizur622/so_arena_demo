@@ -1955,6 +1955,7 @@ public class LoginActivity extends ParentActivity {
 
                                 String sale_unit_id = obj.getString("sales_measurement_unit_id");// Added 21 April 2021
                                 String base_unit_id = obj.getString("base_measurement_unit_id");// Added 21 April 2021
+                                String product_display_name = obj.getString("product_display_name");// Added 21 April 2021
 
                                 if (name.equals("SOMA-JECT")) {
                                     Log.d("isinjectable", is_injectable + "productname" + name);
@@ -1975,6 +1976,7 @@ public class LoginActivity extends ParentActivity {
                                 map.put("price_bonus_end", price_bonus_end);
                                 map.put("is_injectable", is_injectable);
                                 map.put("qty_in_base", qty_in_base);
+                                map.put("product_display_name", product_display_name);
                                 map.put("is_useable", "0");
                                 if (obj.has("is_virtual")){
                                     String is_virtual = obj.getString("is_virtual");
@@ -6252,6 +6254,7 @@ public class LoginActivity extends ParentActivity {
                                 map.put("isDistibutor", isDist);
                                 map.put("total_discount", total_discount);
                                 map.put("updated_at", updated_at);
+                                map.put("memoSync", "1");
                                 db.InsertTable(map, "memos");
 
 
@@ -6529,6 +6532,7 @@ public class LoginActivity extends ParentActivity {
                                     map.put("isDistibutor", isDist);
                                     map.put("total_discount", total_discount);
                                     map.put("updated_at", updated_at);
+                                    map.put("memoSync", "1");
                                     db.InsertTable(map, "memos");
 
 
@@ -6831,7 +6835,7 @@ public class LoginActivity extends ParentActivity {
                                 double collected_qty = (data.get("collected_qty")==null)? 0.00 : data.getDouble("collected_qty");
                                 double return_qty = data.getDouble("return_qty");
                                 String remarks = data.getString("remarks");
-                                String remarks_type = data.has("remarks_type")?data.getString("remarks_type"):"";
+                                String remarks_type = data.has("ncp_type_id")?data.getString("ncp_type_id"):"";
                                 String isPushed = data.getString("isPushed");
                                 String updated_at = data.getString("updated_at");
 
@@ -6877,7 +6881,7 @@ public class LoginActivity extends ParentActivity {
 			                        "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +")";
 			                db.execSQL(CREATE_PRODUCT_RETURNS_NCB);*/
 
-                                if (return_qty - collected_qty != 0.00) {
+                                //if (return_qty - collected_qty != 0.00) {
                                     HashMap<String, String> map1 = new HashMap<String, String>();
                                     map1.put("so_id", so_id);
                                     map1.put("market_id", market_id);
@@ -6902,7 +6906,7 @@ public class LoginActivity extends ParentActivity {
                                     map1.put("updated_at", updated_at);
 
                                     db.InsertTable(map1, "ncp_returns");
-                                }
+                                //}
 
 
                                 //if(!db.checkDuplicateForNCP_Collection("ncp_returns", product_id, batch_no, exp_date, outlet_id, challan_no))

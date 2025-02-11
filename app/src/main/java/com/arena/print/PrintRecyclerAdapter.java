@@ -43,7 +43,7 @@ public class PrintRecyclerAdapter extends RecyclerView.Adapter<PrintRecyclerAdap
         String total_price = String.valueOf(roundTwoDecimals(Double.parseDouble(itemsList.get(i).get("price")) * Double.parseDouble(itemsList.get(i).get("quantity"))));
 
 
-        holder.itemName.setText(itemsList.get(i).get("product_name")+"("+itemsList.get(i).get("unit_title")+")");
+        holder.itemName.setText(itemsList.get(i).get("product_display_name")+"("+itemsList.get(i).get("unit_title")+")");
 
             holder.vat.setText(itemsList.get(i).get("vat"));
 

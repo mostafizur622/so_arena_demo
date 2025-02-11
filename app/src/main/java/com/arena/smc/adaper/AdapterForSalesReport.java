@@ -198,7 +198,7 @@ public class AdapterForSalesReport extends BaseAdapter {
 				TempData.MarketID="";
 				TempData.From_App="";
 				TempData.DayCloseMemoEditable="";
-				Cursor c =db.rawQuery("SELECT _id,memo_no, isPushed,outlet_id,memo_date,market_id, from_app, memo_date_time, teritory_id, editable, gross_value,for_memo_delete FROM memos where memo_no='"+memoNO+"'");
+				Cursor c =db.rawQuery("SELECT _id,memo_no, isPushed,outlet_id,memo_date,market_id, from_app, memo_date_time, teritory_id, editable, gross_value,for_memo_delete,memoSync FROM memos where memo_no='"+memoNO+"'");
 				if(c!=null)
 				{
 					
@@ -216,6 +216,7 @@ public class AdapterForSalesReport extends BaseAdapter {
 						TempData.DayCloseMemoEditable = c.getString(9);
 						TempData.gross_value = c.getString(10);
 						TempData.for_memo_delete = c.getString(11);
+						TempData.MemoSync = c.getString(12);
 
 						Log.e("OutletID test------",TempData.OutletID);
 						Log.e("MemoTotalView test----",TempData.MemoTotalView);

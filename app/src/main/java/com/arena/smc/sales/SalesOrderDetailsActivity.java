@@ -86,6 +86,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
     String for_memo_delete = "";
     String MemosDate = "";
     String MemoDateTime = "";
+    String MemoSyncStatus = "";
     String date = "";
     String editableAllow = "0";
     DatabaseHandler db;
@@ -669,6 +670,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     for_memo_delete = TempData.for_memo_delete;
                     MemosDate = TempData.MemoDate;
                     MemoDateTime = TempData.MemoDateTime;
+                    MemoSyncStatus=TempData.MemoSync;
                     new EditMemoDatabaseHelper().UpdateVan(SalesOrderDetailsActivity.this, memoNo);
                     SalesMemoNO(false);
                     editableAllow = TempData.DayCloseMemoEditable;
@@ -677,6 +679,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     FromApp = "1";
                     for_memo_delete = "0";
                     MemosDate = DatePicker.getText().toString().trim();
+                    MemoSyncStatus="0";
                     MemoDateTime = getCurrentDateTime();
                     SalesMemoNO(true);
                     editableAllow = "0";
@@ -1178,6 +1181,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     //for_memo_delete="1";
                     MemosDate = TempData.MemoDate;
                     MemoDateTime = TempData.MemoDateTime;
+                    MemoSyncStatus = TempData.MemoSync;
 
                     new EditMemoDatabaseHelper().UpdateVan(SalesOrderDetailsActivity.this, memoNo);
                     SalesMemoNO(false);
@@ -1187,6 +1191,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     for_memo_delete = "0";
                     MemosDate = DatePicker.getText().toString().trim();
                     MemoDateTime = getCurrentDateTime();
+                    MemoSyncStatus = "0";
                     SalesMemoNO(true);
                     editableAllow = "0";
                 }
@@ -1330,8 +1335,8 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 else {
                     idn.putExtra("From", "SalesOrderDetails");
                 }
-
-                MemoDetails.discount_info = ((TextView) findViewById(R.id.discount_details)).getText().toString().trim();
+                //MemoDetails.discount_info = ((TextView) findViewById(R.id.discount_details)).getText().toString().trim();
+                MemoDetails.discount_info_display_product = SalesOrderDetailsAdaper1.DiscounttextForPrint;
                 TempData.txtBonusPolicy = ((TextView) findViewById(R.id.txtBonusPolicy)).getText().toString().trim();
                 startActivity(idn);
 
@@ -1361,7 +1366,12 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             if (cursor.moveToFirst()) {
                 String product_name = "";
                 do {
-
+                    String product_name1;
+                    if(Integer.parseInt(cursor.getString(2))>0 ){
+                        product_name1 = MemoDetails.getProductNameForPrint(cursor.getString(2));
+                    }else{
+                        product_name1 = MemoDetails.getProductNameForPrint(cursor.getString(0));
+                    }
                     Log.e("product_id: ", cursor.getString(0));
                     Log.e("quantity: ", cursor.getString(1));
 
@@ -1383,6 +1393,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     HashMap<String, String> map = new HashMap<String, String>();
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(2)));
                     map.put("product_name", MemoDetails.getProductName(cursor.getString(0)));
+                    map.put("product_display_name", product_name1);
                     map.put("quantity", cursor.getString(1));
                     map.put("unit_id", cursor.getString(3));
                     map.put("unit_title", Unit_name);
@@ -1424,6 +1435,12 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             if (cursor.moveToFirst()) {
                 String product_name = "";
                 do {
+                    String product_name1;
+                    if(Integer.parseInt(cursor.getString(3))>0 ){
+                        product_name1 = MemoDetails.getProductNameForPrint(cursor.getString(3));
+                    }else{
+                        product_name1 = MemoDetails.getProductNameForPrint(cursor.getString(0));
+                    }
                     Cursor c1 = db.rawQuery("SELECT product_name From products WHERE product_id='" + cursor.getString(0) + "'");
                     if (c1 != null) {
                         if (c1.moveToFirst()) {
@@ -1436,6 +1453,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     HashMap<String, String> map = new HashMap<String, String>();
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(3)));
                     map.put("product_name", MemoDetails.getProductName(cursor.getString(0)));
+                    map.put("product_display_name", product_name1);
                     map.put("quantity", cursor.getString(1));
                     map.put("Unit_id", cursor.getString(2));
                     bonusList.add(map);
@@ -1458,6 +1476,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
             HashMap<String, String> product_map = new HashMap<String, String>();
 
             product_map.put("bonus_name", map.get("product_name"));
+            product_map.put("product_display_name", map.get("product_display_name"));
             product_map.put("product_name", map.get("product_name"));
             product_map.put("product_id", map.get("product_id"));
             product_map.put("unit_id", map.get("Unit_id"));
@@ -1715,6 +1734,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map1.put("is_active", "1");
         map1.put("Latitude", lat);
         map1.put("Longitude", lng);
+        map1.put("memoSync", MemoSyncStatus);
         String outlate = "0";
         if (TempData.OutletCatagoryID.equalsIgnoreCase("17")) {
             outlate = "1";
@@ -2050,6 +2070,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
         HashMap<String, String> map = new HashMap<String, String>();
         map.put("product_name", MemoDetails.getProductName(product_id));
+        map.put("product_display_name", MemoDetails.getProductNameForPrint(product_id));
         map.put("quantity", quantity);
         map.put("price", price);
         map.put("vat", vat);

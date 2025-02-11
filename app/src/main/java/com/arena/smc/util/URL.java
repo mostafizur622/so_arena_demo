@@ -14,7 +14,7 @@ public class URL {
         Log.e("context1234", "Null");
     }
     public String DOMAIN = getPreference("get_url"); /// live
-    public static String DOMAIN1 = "http://182.160.103.236:8079/api_data197_retrives/"; /// live
+    public static String DOMAIN1 = "http://182.160.103.236:8079/api_data200_retrives/"; /// live
     //public String DOMAIN = "http://202.126.123.157/BLVMS/index.php/";/// live
     //production------------------------------------------------------------------------------------
     // public  static String DOMAIN = "http://202.126.123.157/smc_test/api_data174_retrives/";
@@ -72,7 +72,7 @@ public class URL {
     public String GetMetarials = DOMAIN + "get_inventory_status.json";
     public String GetReturnChallan = DOMAIN + "get_return_challan.json";
     public String CreatetReturnChallan = DOMAIN + "create_return_challan.json";
-    public String NCPCreatetReturnChallan = DOMAIN + "create_so_ncp_return_challan.json";
+    public String NCPCreatetReturnChallan = DOMAIN + "create_so_ncp_return_challan1.json";
     public String NCPCOLLECTION = DOMAIN + "update_ncp_collection_list.json";
     public String Get_NCPCOLLECTION = DOMAIN + "get_ncp_collection_list.json";
     public String Get_NCP_STOCK = DOMAIN + "get_ncp_stock.json";
@@ -110,6 +110,8 @@ public class URL {
     public String UpdatePushTime = DOMAIN + "update_data_push_time.json";
     public String TotalMemoPush = DOMAIN + "create_total_memo.json";
     public String DayClose = DOMAIN + "create_day_close.json";
+    public String SubmitNCPRequisition = DOMAIN + "create_temp_return_challans";
+    public String GetNcpReport = DOMAIN + "get_ncp_report.json";
     public String Update_So_Current_Inventory = DOMAIN + "update_so_current_inventory.json";
     public String BonusParty = DOMAIN + "get_stamp_target_info.json";
     public String Get_Memo_List = DOMAIN + "get_memo_list.json";

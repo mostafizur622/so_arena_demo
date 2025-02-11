@@ -248,6 +248,7 @@ public class TempMemo extends ParentActivity implements  OnClickListener{
 					map.put("isDistibutor",isDistributor);
 					map.put("total_discount",total_discount);
 					map.put("updated_at", updated_at);
+					map.put("memoSync", "1");
 					db.InsertTable(map, "memos");
 
 					HashMap<String,String> map1=new HashMap<String,String>();

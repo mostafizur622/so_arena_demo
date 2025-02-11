@@ -192,7 +192,7 @@ public class AdpaterForProductReturn extends BaseAdapter {
 				
 				if(spOutlet.getSelectedItemPosition()>=1)
 				{
-				 TempData.MarketID=marketID;
+				// TempData.MarketID=marketID;
 				context.startActivity(new Intent(context,NCP_ProductReturnDetailsActivity.class));
 				((Activity) context).finish();
 				}

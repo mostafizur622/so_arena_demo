@@ -56,6 +56,7 @@ public class MemoDetails extends ParentActivity {
     HashMap<String, String> map;
     TextView txtBonus, txtGift, txtTotal, txtPayment, txtCredit, txtDueChange, txtVat, total_discount, txtdiscount;
     public static String discount_info = "";
+    public static String discount_info_display_product = "";
     DatabaseHandler db;
     BonusTargetHelper bonusTargetHelper;
     ArrayList<HashMap<String, String>> Data;
@@ -208,7 +209,7 @@ public class MemoDetails extends ParentActivity {
                 TempData.editMemo = "true";
                 Log.e("editMemo No:", TempData.SalesMemoNo = TempData.SelectedMemoID);
 
-                Cursor c = db.rawQuery("SELECT _id,memo_no, isPushed,outlet_id,memo_date,market_id, from_app, memo_date_time, teritory_id, editable, gross_value,for_memo_delete FROM memos where memo_no='" + TempData.SalesMemoNo + "'");
+                Cursor c = db.rawQuery("SELECT _id,memo_no, isPushed,outlet_id,memo_date,market_id, from_app, memo_date_time, teritory_id, editable, gross_value,for_memo_delete,memoSync FROM memos where memo_no='" + TempData.SalesMemoNo + "'");
                 if (c != null) {
 
                     Log.e("NOt", "null" + c.getCount());
@@ -226,6 +227,7 @@ public class MemoDetails extends ParentActivity {
                             TempData.DayCloseMemoEditable = c.getString(9);
                             TempData.gross_value = c.getString(10);
                             TempData.for_memo_delete = c.getString(11);
+                            TempData.MemoSync = c.getString(12);
 
                             Log.e("FiscalYearID test------", "~~~~~~" + TempData.OutletID);
                             Log.e("MemoTotalView test----", "~~~~~~" + TempData.MemoTotalView);
@@ -490,10 +492,11 @@ public class MemoDetails extends ParentActivity {
     private void SaleAbleList() {
         // TODO Auto-generated method stub
         discount_info = "";
+        discount_info_display_product="";
         Data = new ArrayList<HashMap<String, String>>();
         Data.clear();
         String memo_id = "";
-        memo_id = "SELECT product_id, quantity, price, vat,discount_type,discount_amount,virtual_product_id,Unit_id FROM memo_details WHERE memo_no='" + TempData.SelectedMemoID + "' AND product_type='0'";
+        memo_id = "SELECT product_id, quantity, price, vat,discount_type,discount_amount,virtual_product_id,Unit_id,virtual_product_id FROM memo_details WHERE memo_no='" + TempData.SelectedMemoID + "' AND product_type='0'";
         Log.e("MemoDetails", memo_id);
 
         Cursor cursor = db.rawQuery(memo_id);
@@ -502,6 +505,12 @@ public class MemoDetails extends ParentActivity {
 
                 do {
                     String product_name = getProductName(cursor.getString(0));
+                    String product_display_name;
+                    if(Integer.parseInt(cursor.getString(8))>0 ){
+                        product_display_name = getProductNameForPrint(cursor.getString(8));
+                    }else{
+                        product_display_name = getProductNameForPrint(cursor.getString(0));
+                    }
 
                     Log.e("vatprice", roundTwoDecimals(cursor.getDouble(3)));
                     Double price = cursor.getDouble(2) - getDiscountAmount(cursor.getString(0),TempData.SelectedMemoID);
@@ -511,6 +520,7 @@ public class MemoDetails extends ParentActivity {
 
                     map = new HashMap<String, String>();
                     map.put("product_name", product_name);
+                    map.put("product_display_name",product_display_name);
                     map.put("quantity", String.valueOf(cursor.getDouble(1)));
                     map.put("unit_id", cursor.getString(7));
                     map.put("unit_title", getUnitname(cursor.getString(7)));
@@ -529,6 +539,12 @@ public class MemoDetails extends ParentActivity {
                             cursor.getInt(4),
                             cursor.getDouble(5),
                             product_name);
+                    discount_info_display_product = discount_info_display_product + getdiscount(
+                            cursor.getDouble(1),
+                            cursor.getDouble(2),
+                            cursor.getInt(4),
+                            cursor.getDouble(5),
+                            product_display_name);
 
                     Log.e("discount_info", String.valueOf(discount_info));
 
@@ -589,6 +605,23 @@ public class MemoDetails extends ParentActivity {
                 "WHEN p.is_virtual==11 \n" +
                 "THEN (SELECT product_name from products WHERE product_id = p.parent_id) \n" +
                 "ELSE p.product_name end as product_name from products as p  WHERE  product_id='" + product_id + "'";
+        Cursor c1 = db.rawQuery(query);
+        Log.e("query_product_name",query);
+        if (c1 != null) {
+            if (c1.moveToFirst()) {
+                do {
+                    product_name = c1.getString(0);
+
+                } while (c1.moveToNext());
+            }
+
+        }
+        return product_name;
+    }
+    public static String getProductNameForPrint(String product_id) {
+       DatabaseHandler db = new DatabaseHandler(BaseApplication.context);
+        String product_name ="";
+        String query = "SELECT case when product_display_name is null or product_display_name='null' then product_name else product_display_name end   from products  WHERE product_id ='" + product_id + "'";
         Cursor c1 = db.rawQuery(query);
         Log.e("query_product_name",query);
         if (c1 != null) {
@@ -863,6 +896,13 @@ public class MemoDetails extends ParentActivity {
             if (cursor.moveToFirst()) {
                 String product_name = "";
                 do {
+                    String product_name1;
+                    if(Integer.parseInt(cursor.getString(3))>0 ){
+                        product_name1 = getProductNameForPrint(cursor.getString(3));
+                    }else{
+                        product_name1 = getProductNameForPrint(cursor.getString(0));
+                    }
+
                     Cursor c1 = db.rawQuery("SELECT product_name From products WHERE product_id='" + cursor.getString(0) + "'");
                     if (c1 != null) {
                         if (c1.moveToFirst()) {
@@ -875,6 +915,7 @@ public class MemoDetails extends ParentActivity {
                     HashMap<String, String> map = new HashMap<String, String>();
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(3)));
                     map.put("product_name", getProductName(cursor.getString(0)));
+                    map.put("product_display_name", product_name1);
                     map.put("quantity", cursor.getString(1));
                     map.put("Unit_id", cursor.getString(2));
                     bonusList.add(map);
@@ -898,6 +939,7 @@ public class MemoDetails extends ParentActivity {
 
             product_map.put("bonus_name", map.get("product_name"));
             product_map.put("product_name", map.get("product_name"));
+            product_map.put("product_display_name", map.get("product_display_name"));
             product_map.put("product_id", map.get("product_id"));
             product_map.put("unit_title", Unit_name);
             product_map.put("unit_id", map.get("Unit_id"));
@@ -1002,7 +1044,12 @@ public class MemoDetails extends ParentActivity {
             if (cursor.moveToFirst()) {
                 String product_name = "";
                 do {
-
+                    String product_name1;
+                    if(Integer.parseInt(cursor.getString(2))>0 ){
+                        product_name1 = MemoDetails.getProductNameForPrint(cursor.getString(2));
+                    }else{
+                        product_name1 = MemoDetails.getProductNameForPrint(cursor.getString(0));
+                    }
                     Log.e("product_id: ", cursor.getString(0));
                     Log.e("quantity: ", cursor.getString(1));
 
@@ -1024,6 +1071,7 @@ public class MemoDetails extends ParentActivity {
                     HashMap<String, String> map = new HashMap<String, String>();
                     map.put("product_id", swapProductID(cursor.getString(0),cursor.getString(2)));
                     map.put("product_name", getProductName(cursor.getString(0)));
+                    map.put("product_display_name", product_name1);
                     map.put("quantity", cursor.getString(1));
                     map.put("unit_id", cursor.getString(3));
                     map.put("unit_title", Unit_name);

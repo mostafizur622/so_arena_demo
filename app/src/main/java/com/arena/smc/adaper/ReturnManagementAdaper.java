@@ -107,9 +107,10 @@ public class ReturnManagementAdaper extends BaseAdapter {
 		TextView NameTv = (TextView)view2.findViewById(R.id.ProductNametxt);
 		TextView QuantityTv = (TextView)view2.findViewById(R.id.Quantitytxt);
 		TextView OutletTv = (TextView)view2.findViewById(R.id.Outlettxt);
-		
+		TextView date = (TextView)view2.findViewById(R.id.date);
+
 		ImageView ActionBtn = (ImageView)view2.findViewById(R.id.ViewBtn);
-		
+
 
 	   
 		HashMap<String, String> mapContent = new HashMap<String, String>();
@@ -129,12 +130,14 @@ public class ReturnManagementAdaper extends BaseAdapter {
 	    final String quantity= mapContent.get("quantity");
 	    final String id= mapContent.get("id");
 	    final String challan_no= mapContent.get("challan_no");
+	    final String dateC= mapContent.get("date");
 
 				
 		NameTv.setText(product_name);
 		QuantityTv.setText(quantity);
 		OutletTv.setText(outlet_name);
-		
+		date.setText(dateC);
+
 
 		ActionBtn.setOnClickListener(new OnClickListener() {
 			

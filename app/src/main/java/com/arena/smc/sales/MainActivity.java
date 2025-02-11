@@ -34,6 +34,7 @@ import android.widget.Toast;
 
 import com.arena.smc.HelperClass.ChallanPushHelper;
 import com.arena.smc.HelperClass.MemoPushHelper;
+import com.arena.smc.HelperClass.NcpMemoHelper;
 import com.arena.smc.util.AppManager;
 import com.arena.smc.util.DatabaseBackManager;
 import com.arena.smc.util.ParentActivity;
@@ -722,7 +723,7 @@ public class MainActivity extends ParentActivity {
                 }
             });
             pDialog.dismiss();
-
+            new AsyncNcpMemoPush().execute();
         }
     }
 
@@ -832,7 +833,225 @@ public class MainActivity extends ParentActivity {
         return parrentObject.toString();
     }
 
+    String responsPayment1;
+    class AsyncNcpMemoPush extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
 
+            pDialog = new ProgressDialog(MainActivity.this);
+            pDialog.setMessage(" Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+
+            try {
+
+                String url = URL.CREATE_NCP_MEMO;
+
+
+
+                NcpMemoHelper mh = new NcpMemoHelper(MainActivity.this);
+
+                responsPayment1 = JsonParse.makeServiceCall(url,mh.generatePushJson().toString());
+                Log.e("Ncp_memo_create: ", responsPayment1);
+                JSONObject jsonObject=new JSONObject(responsPayment1);
+                JSONObject responseObject= jsonObject.getJSONObject("memo");
+                if (responseObject.getString("status").equalsIgnoreCase("1")){
+                    db.excQuery("update ncp_memo set is_pushed='1' WHERE is_pushed = 0");
+                }
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+                        if (responsPayment1 != null) {
+
+                            Log.e("responsPaymentpayment ", responsPayment1);
+                            JSONObject jsonObj = new JSONObject(responsPayment1);
+                            if (jsonObj.getJSONObject("credit_collection").getString("status").equalsIgnoreCase("1")) {
+                                String UpdateQuery = "UPDATE credit_collections SET isPushed=1 WHERE isPushed=0";
+                                db.excQuery(UpdateQuery);
+                            }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+
+
+                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+
+                    pDialog.dismiss();
+                }
+            });
+
+            new ProdcutReplacementToOutlet_Table().execute();
+        }
+
+    }
+    class ProdcutReplacementToOutlet_Table extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            pDialog = new ProgressDialog(MainActivity.this);
+            pDialog.setMessage("Product Replacement To Outlet. Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.NCPCOLLECTION;
+
+                Log.e("url12", url);
+
+//				String memo_no1="";
+
+                JSONObject ob = new JSONObject();
+                JSONArray arrJson = new JSONArray();
+
+                String query = "SELECT *FROM ncp_returns WHERE isStored=0";
+                Cursor c2 = db.rawQuery(query,null);
+                int count2 = c2.getCount();
+
+                if (c2 != null) {
+                    if (c2.moveToFirst()) {
+                        do {
+                            try {
+                                // Create the JSON object for each record
+                                JSONObject ob1 = new JSONObject();
+
+                                // Check if the market_id is null or "null" in string
+                                String market_id = c2.getString(2);
+                                if ("null".equalsIgnoreCase(market_id)) {
+                                    market_id = "";  // Assign an empty string if it's "null"
+                                }
+
+                                // Fetch values from the cursor and assign them to variables
+                                String outlet_id = c2.getString(3);
+                                String challan_no = c2.getString(4);
+                                String challan_date = c2.getString(5);
+                                String product_id = c2.getString(6);
+                                String quantity = c2.getString(8);
+                                String provide_quantity = c2.getString(9);
+                                String unit = c2.getString(10);
+                                String batch_no = c2.getString(11);
+                                String expire_date = c2.getString(12);
+                                String product_category_id = c2.getString(13);
+                                String remarks = c2.getString(14);
+                                String isPushed = c2.getString(15);
+                                String remarks_type = c2.getString(c2.getColumnIndex("remarks_type"));
+                                String updated_at = c2.getString(c2.getColumnIndex("updated_at"));
+
+                                // Fill the JSON object with data
+                                ob1.put("so_id", getPreference("SO"));
+                                ob1.put("market_id", market_id);
+                                ob1.put("outlet_id", outlet_id);
+                                ob1.put("challan_no", challan_no);
+                                ob1.put("challan_date", challan_date);
+                                ob1.put("product_id", product_id);
+                                ob1.put("batch_no", batch_no);
+                                ob1.put("exp_date", expire_date);
+                                ob1.put("unit_id", unit);
+                                ob1.put("product_category_id", product_category_id);
+                                ob1.put("collected_qty", quantity);
+                                ob1.put("return_qty", provide_quantity);
+                                ob1.put("remarks", remarks);
+                                ob1.put("remarks_type", remarks_type);
+                                ob1.put("isPushed", isPushed);
+                                ob1.put("challan_create_time", updated_at);
+
+                                // Add the current JSON object to the JSON array
+                                arrJson.put(ob1);
+
+                            } catch (JSONException e) {
+                                // Log any issues when creating JSON objects
+                                Log.e("JSONException", "Error creating JSON object: " + e.getMessage());
+                            } catch (Exception e) {
+                                // Log any other errors
+                                Log.e("Error", "Error processing row: " + e.getMessage());
+                            }
+                        } while (c2.moveToNext());
+                    }
+                }
+
+// Now, put the array into the final object
+                try {
+                    ob.put("ncp_collection", arrJson);
+                    ob.put("mac", MAC_Number);
+                    ob.put("so_id", getPreference("SO"));
+                } catch (JSONException e) {
+                    // Log any issues while putting data into the final object
+                    Log.e("JSONException", "Error adding to final JSON: " + e.getMessage());
+                }
+
+// Log the resulting JSON
+                Log.e("ncp_collection", "ncp_collection: " + ob.toString());
+
+                response = JsonParse.makeServiceCall(url, ob.toString());
+
+                Log.e("responseNCP COLLECTION", "" + response);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    Log.e("response NCP COLLECTION", response);
+
+
+                    try {
+
+                        if (response != null) {
+                            JSONObject jsonObj = new JSONObject(response);
+                            JSONObject ncp_collection = jsonObj.getJSONObject("ncp_collection");
+                            if (ncp_collection.getString("status").equalsIgnoreCase("1")) {
+                                db.excQuery("UPDATE ncp_returns SET isStored=1,isPushed=1");
+                            }
+
+                        }
+                        pDialog.dismiss();
+
+                    } catch (Exception e) {
+                        //pDialog112.dismiss();
+                        Toast.makeText(MainActivity.this, Constants.SERVER_MESSAGE, Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+
+        }
+    }
     String challanResponse = "";
     String ExpireDate = "";
 

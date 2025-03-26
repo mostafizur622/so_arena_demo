@@ -446,6 +446,18 @@
                     android:textColor="#000"
                     android:textSize="@dimen/_15sdp"
                     android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/totalSD"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:gravity="end"
+                    android:layout_marginBottom="@dimen/linegap"
+                    android:textColor="#000"
+                    android:visibility="visible"
+                    android:textSize="@dimen/_15sdp"
+                    android:textStyle="bold"
+                    />
 
                 <TextView
                     android:id="@+id/Recived"
@@ -665,6 +677,18 @@
                         android:textSize="@dimen/_13sdp"
                         android:textStyle="bold"
                         />
+                    <TextView
+                        android:id="@+id/totalSDInVat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:gravity="end"
+                        android:layout_marginBottom="@dimen/linegap"
+                        android:textColor="#000"
+                        android:visibility="visible"
+                        android:textSize="@dimen/_13sdp"
+                        android:textStyle="bold"
+                        />
 
                 </LinearLayout>
                 <TextView
@@ -672,7 +696,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_10sdp"
-                    android:text="Price: SD NA &amp; Including VAT"
+                    android:text="Price: Including SD &amp; VAT (Where Applicable)"
                     android:layout_marginBottom="@dimen/linegap"
                     android:gravity="start"
                     android:textColor="#000"

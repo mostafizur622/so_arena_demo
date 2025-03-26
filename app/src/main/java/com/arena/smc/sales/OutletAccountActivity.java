@@ -644,7 +644,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
                                    }
 
                                 } else {
-                                    new GettingReadyForSales().execute();
+                                   // new GettingReadyForSales().execute();
                                     Toast.makeText(OutletAccountActivity.this, "Please turn On Internet TO Sync", Toast.LENGTH_LONG).show();
                                 }
 

@@ -197,6 +197,7 @@ public class PullUpdatePrice extends ParentActivity {
                             String sale_unit_id = obj.getString("sales_measurement_unit_id");// Added 21 April 2021
                             String base_unit_id = obj.getString("base_measurement_unit_id");// Added 21 April 2021
                             String product_display_name = obj.getString("product_display_name");// Added 21 April 2021
+                            String isSD = obj.optString("is_sd");// Added 11-02-2024
 
                             HashMap<String, String> map = new HashMap<String, String>();
                             map.put("so_id", getPreference("SO"));
@@ -214,7 +215,7 @@ public class PullUpdatePrice extends ParentActivity {
                             map.put("is_injectable", is_injectable);
                             map.put("qty_in_base", qty_in_base);
                             map.put("product_display_name", product_display_name);
-
+                            map.put("is_sd", isSD);// Added 11-02-2024
                             if (obj.has("is_virtual")){
                                 String is_virtual = obj.getString("is_virtual");
                                 map.put("is_virtual", is_virtual);

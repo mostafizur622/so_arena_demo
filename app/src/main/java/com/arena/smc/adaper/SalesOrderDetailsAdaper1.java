@@ -1117,7 +1117,9 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                 policy_id,
                                 "0",
                                 policyWiseSlabArrayList.get(effective_options_slab_index).getPolicy_type(),
-                                policyWiseSlabArrayList.get(effective_options_slab_index).getDeduct_from_value()
+                                policyWiseSlabArrayList.get(effective_options_slab_index).getDeduct_from_value(),
+                                policyWiseSlabArrayList.get(effective_options_slab_index).getMin_qty(),
+                                String.valueOf(CartProductQtysum)
                         );
 
                     }
@@ -1217,7 +1219,9 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
                                     policy_id,
                                     "0",
                                     policyWiseSlabArrayList.get(effective_options_slab_index).getPolicy_type(),
-                                    policyWiseSlabArrayList.get(effective_options_slab_index).getDeduct_from_value()
+                                    policyWiseSlabArrayList.get(effective_options_slab_index).getDeduct_from_value(),
+                                    policyWiseSlabArrayList.get(effective_options_slab_index).getMin_qty(),
+                                    String.valueOf(CartProductQtysum)
                             );
 
                         }
@@ -1276,7 +1280,13 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
             for (int ar = 0; ar < policyProductsIdArray.length; ar++) {
                 if (discountmapview.get(policyProductsIdArray[ar]) != null) {
-                    Double discount = Double.parseDouble(discountmapview.get(policyProductsIdArray[ar])) * Double.parseDouble(getPreference(policyProductsIdArray[ar]));
+                    Double discount=0.0;
+                    //if(policyWiseSlabArrayList.get(effective_options_slab_index).getPolicy_id().equals("6199")){
+                     //    discount = Double.parseDouble(discountmapview.get(policyProductsIdArray[ar]));
+                   // }else {
+                         discount = Double.parseDouble(discountmapview.get(policyProductsIdArray[ar])) * Double.parseDouble(getPreference(policyProductsIdArray[ar]));
+                  //  }
+
                     Log.e("discount=", discount + " " + discountmapview.get(policyProductsIdArray[ar]) + " " + Double.parseDouble(getPreference(policyProductsIdArray[ar])));
                     if (Double.parseDouble(roundTwoDecimal(discount)) > 0.0) {
                         Discounttext = Discounttext + getDiscountText(policyProductsIdArray[ar], roundTwoDecimal(discount));
@@ -1291,7 +1301,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
 
 
             if (Total_Discount > 0.0) {
-                discount.setText(roundTwoDecimal(Total_Discount) + "");
+                discount.setText(Math.round(Total_Discount) + "");
                 discount.setVisibility(View.VISIBLE);
                 discount_details.setText(discount_data.substring(0, Discounttext.length() - 1));
             } /*else
@@ -3940,9 +3950,8 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
     }
 
 
-    private void setOnlydiscount(String option_id, String discount_type, double discount_amount, String option_product_id, String policy_id, String recall_Qty, String policy_type, String deduct_from_value) {
+    private void setOnlydiscount(String option_id, String discount_type, double discount_amount, String option_product_id, String policy_id, String recall_Qty, String policy_type, String deduct_from_value,String minQty,String qty) {
         Log.e("dis_count_type", discount_type);
-
         try {
             //discount_type 0 % and 1 amount
             Double price_ad = 0.0, price = 0.0, discount = 0.0;
@@ -3969,7 +3978,37 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             if (Integer.parseInt(discount_type) == 0) {
                 discount = (price / 100.00) * discount_amount;
             } else {
-                discount = discount_amount;
+                if(policy_id.equals(TempData.NEW_DISCOUNT_POLICY) || policy_id.equals(TempData.NEW_DISCOUNT_POLICY2)){
+                    Log.e("c_policy_Id",policy_id);
+                    double quantity = Double.parseDouble(qty);
+                    double minQuantity = Double.parseDouble(minQty);
+                    double extraQuantity = quantity % minQuantity;
+                    Log.e("extraQuantity12", extraQuantity + "");
+                    double adjustedQuantity = quantity - extraQuantity;
+                    double minvalue=price*quantity;
+                    String query2 = "select * from policy_product_Option\n" +
+                            "where \n" +
+                            "policy_id=" + policy_id + "\n" + "\n" +
+                            "AND min_qty <= " + extraQuantity + "\n" +
+                            "and (min_qty!=0 and min_qty <=" + extraQuantity + "\n" + "\n" +
+                            " or min_value <=" + minvalue + ")\n" + "\n" +
+                            "order by min_qty desc,min_value desc";
+                    Cursor cursor = db.rawQuery(query2);
+                    Log.e("startQuery",query2);
+                    cursor.moveToFirst();
+                    if (cursor != null && cursor.getCount() > 0) {
+                        double extraDiscount=Double.parseDouble(cursor.getString(cursor.getColumnIndex("discount_amount")));
+                        Log.e("discountQuery12", cursor.getString(cursor.getColumnIndex("discount_amount"))) ;
+                        discount = discount_amount/Double.parseDouble(minQty)*adjustedQuantity+extraDiscount;
+
+                    }else {
+                        discount = discount_amount/Double.parseDouble(minQty)*adjustedQuantity;
+                    }
+                    discount = discount / quantity;
+                    cursor.close();
+                }else {
+                    discount = discount_amount;
+                }
             }
             price_ad = price - discount;
 

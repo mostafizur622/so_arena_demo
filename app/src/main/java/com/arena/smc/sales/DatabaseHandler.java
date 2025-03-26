@@ -55,6 +55,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final String TABLE_BONUS_ITEMS = "bonus_items";
     private static final String TABLE_SESSION_PRODUCT = "session_product";
     private static final String TABLE_FRACTION_SLABE = "product_fraction_slab";
+    public static final String TABLE_SD_PERCENTAGE = "sd_percentage";
 
     private static final String TABLE_DOCTOR_TYPE = "doctor_type";
     private static final String TABLE_DOCTOR_QUALIFICATION = "doctor_qualification";
@@ -1091,6 +1092,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "parent_id" + " INTEGER," +
                 "is_useable" + " INTEGER," +
                 "product_display_name" + " VARCHAR," +
+                "is_sd" + " VARCHAR," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_PRODUCT_TABLE);
@@ -2023,6 +2025,15 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 ")";
         db.execSQL(discount_policy);
 
+        //.................................SD_VAT ...........................................
+        String CREATE_SD_PERCENTAGE = "CREATE TABLE IF NOT EXISTS " + TABLE_SD_PERCENTAGE + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "product_type" + " INTEGER," +
+                "product_id" + " INTEGER," +
+                "sd_percentage" + " DOUBLE," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(CREATE_SD_PERCENTAGE);
 
 
 

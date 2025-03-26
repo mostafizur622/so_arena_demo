@@ -1956,6 +1956,7 @@ public class LoginActivity extends ParentActivity {
                                 String sale_unit_id = obj.getString("sales_measurement_unit_id");// Added 21 April 2021
                                 String base_unit_id = obj.getString("base_measurement_unit_id");// Added 21 April 2021
                                 String product_display_name = obj.getString("product_display_name");// Added 21 April 2021
+                                String isSD = obj.optString("is_sd");// Added 11-02-2024
 
                                 if (name.equals("SOMA-JECT")) {
                                     Log.d("isinjectable", is_injectable + "productname" + name);
@@ -1977,6 +1978,7 @@ public class LoginActivity extends ParentActivity {
                                 map.put("is_injectable", is_injectable);
                                 map.put("qty_in_base", qty_in_base);
                                 map.put("product_display_name", product_display_name);
+                                map.put("is_sd", isSD);
                                 map.put("is_useable", "0");
                                 if (obj.has("is_virtual")){
                                     String is_virtual = obj.getString("is_virtual");
@@ -8982,13 +8984,85 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
-            new Get_NCP_VAT_AND_Price().execute();
+            new Get_SD_VAT().execute();
 
         }
 
     }
 
+    class Get_SD_VAT extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("SD Price Loading.......");
+        }
 
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.GET_SD_VAT;
+
+                RESPONSE = JsonParse.makeServiceCall(url);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Json", "GETSDPRICE: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("res");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data12 = jsonArray.getJSONObject(i);
+                                JSONObject data = data12.getJSONObject("SdProduct");
+
+                                String product_type = data.getString("product_type");
+                                String product_id = data.getString("product_id");
+                                String sd_percentage = data.getString("sd_percentage");
+
+                                HashMap<String, String> map2 = new HashMap<String, String>();
+                                map2.put("product_type", product_type);
+                                map2.put("product_id", product_id);
+                                map2.put("sd_percentage", sd_percentage);
+
+                                if (!db.checkDuplicate(DatabaseHandler.TABLE_SD_PERCENTAGE, "product_id", product_id))
+                                    db.InsertTable(map2, DatabaseHandler.TABLE_SD_PERCENTAGE);
+                                else
+                                    db.UpdateTable(map2, DatabaseHandler.TABLE_SD_PERCENTAGE, "product_id", product_id);
+
+                            }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
+            new Get_NCP_VAT_AND_Price().execute();
+
+        }
+
+    }
     class Get_NCP_VAT_AND_Price extends AsyncTask<String, String, String> {
         @Override
         protected void onPreExecute() {

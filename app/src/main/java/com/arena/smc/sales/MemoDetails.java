@@ -642,7 +642,8 @@ public class MemoDetails extends ParentActivity {
             return "";
         }
 
-        return product_name + "(" + (roundTwoDecimals(disamount * qty)) + ")";
+        //return product_name + "(" + (roundTwoDecimals(disamount * qty)) + ")";
+        return product_name + "(" + (Math.round(disamount * qty)) + ")";
 
     }
 

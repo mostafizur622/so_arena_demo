@@ -138,7 +138,32 @@ public NcpMemoHelper(Context context) {
 
         return list;
     }
+    @SuppressLint("Range")
+    public ArrayList<NcpMemoDetails> getMemoDetails2(String memo_no){
+        ArrayList<NcpMemoDetails> list = new ArrayList<>();
 
+        Cursor c = db.rawQuery("select * from "+TABLE_NAME_NCP_MEMO_DETAILS+" where ncp_memo_no='"+memo_no+"'");
+
+        c.moveToFirst();
+        if (c.getCount()>0 && c!=null){
+            do {
+                String ncp_memo_no = c.getString(c.getColumnIndex("ncp_memo_no"));
+                String product_id= c.getString(c.getColumnIndex("product_id"));
+                String vat= c.getString(c.getColumnIndex("vat"));
+                String price= c.getString(c.getColumnIndex("price"));
+                String quantity= c.getString(c.getColumnIndex("quantity"));
+
+                NcpMemoDetails ncpMemoDetails = new NcpMemoDetails(ncp_memo_no,product_id,vat,price,quantity);
+                ncpMemoDetails.setProduct_name("");
+                list.add(ncpMemoDetails);
+
+            }while (c.moveToNext());
+
+
+        }
+
+        return list;
+    }
     @SuppressLint("Range")
     public JSONObject generatePushJson(){
         JSONArray mainarray = new JSONArray();
@@ -163,7 +188,7 @@ public NcpMemoHelper(Context context) {
 
                 JSONObject memoObject =  memo.modelToJsonObject();
                 JSONArray detailsArr = new JSONArray();
-                ArrayList<NcpMemoDetails> memoDetails =  getMemoDetails(ncp_memo_no);
+                ArrayList<NcpMemoDetails> memoDetails =  getMemoDetails2(ncp_memo_no);
                 for (int i = 0 ; i<memoDetails.size() ; i++){
 
                     JSONObject obj = memoDetails.get(i).modelToJsonObject();

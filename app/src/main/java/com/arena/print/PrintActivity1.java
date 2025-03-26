@@ -43,6 +43,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -52,6 +53,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.arena.smc.adaper.AdapterForMemoDetails;
 import com.arena.smc.sales.DatabaseHandler;
 import com.arena.smc.sales.MemoDetails;
 import com.arena.smc.sales.OutletAccountActivity;
@@ -161,6 +163,8 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
     //private static final String SPP_UUID = "00001101-0000-1000-8000-00805F9B34FB";
     boolean disconnect= true;
     double bonusvat = 0.0;
+    Double totalSD = 0.0;
+    TextView totaSDText,totalSDInVat;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -245,16 +249,20 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
                 return false;
             }
         };
-
+        totaSDText=findViewById(R.id.totalSD);
+        totalSDInVat=findViewById(R.id.totalSDInVat);
         printRecylerview.setLayoutManager(mLayoutManager);
         nonSellAbleProduct.setLayoutManager(nLayoutManager);
         mAdapter = new PrintRecyclerAdapter(this, TempData.INVOICE_DETAILS);
         Log.e("BonusShowList", BonusShowList.size()+"");
          ArrayList<HashMap<String, String>> nonsellable = new ArrayList<HashMap<String, String>>();
+         nonsellable.clear();
          nonsellable.addAll(TempData.BonusShowList);
          nonsellable.addAll(TempData.GiftArrayList);
          if (nonsellable.size()==0){
              nonsellablelay.setVisibility(View.GONE);
+             totalSDInVat.setVisibility(View.GONE);
+             totaSDText.setVisibility(View.VISIBLE);
          }
         nAdapter = new PrintUnitRecyclerAdapter(this, nonsellable,db);
         printRecylerview.setAdapter(mAdapter);
@@ -328,6 +336,16 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
         new Handler().postDelayed(() -> {
             try {
                 MakeText();
+                Log.e("size12", String.valueOf(nonsellable.size()));
+                if(nonsellable.size()!=0){
+                    try {
+                        totalSDInVat.setVisibility(View.VISIBLE);
+                        Log.e("myTotalSD",totalSD.toString());
+                        totaSDText.setVisibility(View.GONE);
+                    }catch (NumberFormatException e){
+                        e.printStackTrace();
+                    }
+                }
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -1768,9 +1786,138 @@ public class PrintActivity1 extends ParentActivity implements PrinterObserver {
             }
         },100);
 
+        try {
+            SdCalculation();
+        }catch (NullPointerException | NumberFormatException e){
+            e.printStackTrace();
+        }
 
     }
+    private void SdCalculation() {
+        double totalSD = 0.0;
+        // Corrected Query String
+        String query = "SELECT product_id, quantity, price, vat, discount_type, discount_amount, virtual_product_id, Unit_id, virtual_product_id " +
+                "FROM memo_details WHERE memo_no='" + TempData.SalesMemoNo + "' AND product_type='0'";
 
+        Log.e("MemoDetailsQuery", query);
+
+        Cursor cursor = db.rawQuery(query, null); // Corrected query execution
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Log.e("vatprice", roundTwoDecimals(cursor.getDouble(3)));
+
+                Double price = cursor.getDouble(2) - getDiscountAmount(cursor.getString(0), TempData.SalesMemoNo);
+
+                if (getIsSd(cursor.getString(0)).equals("1")) {
+                    double sd_vat=get_sd_vat(cursor.getString(0));
+                    Double sd = calculateSD(price, sd_vat, cursor.getDouble(1));
+                    totalSD += sd; // Accumulate totalSD
+                }
+            } while (cursor.moveToNext());
+
+            cursor.close();
+        } else {
+            Log.e("Cursor", "No data found.");
+        }
+        // Handle Bonus Items
+        Log.e("BonusSize", String.valueOf(TempData.BonusShowList.size()));
+        for (int i = 0; i < TempData.BonusShowList.size(); i++) {
+            if (getIsSd(TempData.BonusShowList.get(i).get("product_id")).equals("1")) {
+                double sd_vat=get_sd_vat(TempData.BonusShowList.get(i).get("product_id"));
+                Double sd = calculateSD(
+                        Double.parseDouble(TempData.BonusShowList.get(i).get("price")),
+                        sd_vat,
+                        Double.parseDouble(TempData.BonusShowList.get(i).get("quantity"))
+                );
+                totalSD += sd; // Accumulate totalSD
+            }
+        }
+        for (int i = 0; i < TempData.GiftArrayList.size(); i++) {
+            if (getIsSd(TempData.GiftArrayList.get(i).get("product_id")).equals("1")) {
+                double sd_vat=get_sd_vat(TempData.GiftArrayList.get(i).get("product_id"));
+                Double sd = calculateSD(
+                        Double.parseDouble(TempData.GiftArrayList.get(i).get("price")),
+                        sd_vat,
+                        Double.parseDouble(TempData.GiftArrayList.get(i).get("quantity"))
+                );
+                totalSD += sd; // Accumulate totalSD
+            }
+        }
+
+        // Update UI with Final Total SD
+        totaSDText.setText("Total SD: " + roundTwoDecimals(totalSD));
+        totalSDInVat.setText("Total SD: " + roundTwoDecimals(totalSD));
+    }
+    public static String getIsSd(String product_id) {
+        DatabaseHandler db = new DatabaseHandler(BaseApplication.context);
+        String isSd ="";
+        String query = "SELECT is_sd from products WHERE  product_id='" + product_id + "'";
+        Cursor c1 = db.rawQuery(query);
+        Log.e("query_product_name",query);
+        if (c1 != null) {
+            if (c1.moveToFirst()) {
+                do {
+                    isSd = c1.getString(0);
+
+                } while (c1.moveToNext());
+            }
+
+        }
+        return isSd;
+    }
+
+    public static Double get_sd_vat(String product_id) {
+        DatabaseHandler db = new DatabaseHandler(BaseApplication.context);
+        double vat_percentage =0.0;
+        String query = "SELECT sd_percentage from sd_percentage WHERE  product_id='" + product_id + "'";
+        Cursor c1 = db.rawQuery(query);
+        Log.e("query_product_name",query);
+        if (c1 != null) {
+            if (c1.moveToFirst()) {
+                do {
+                    vat_percentage = Double.parseDouble(c1.getString(0));
+
+                } while (c1.moveToNext());
+            }
+
+        }
+        return vat_percentage;
+    }
+    private Double calculateSD(double price, double vat, double quantity) {
+        Log.e("vat", String.valueOf(vat));
+        double vatvalue = vat + 100 ;
+        Log.e("vatvalue", String.valueOf(vatvalue));
+        Double totalVat = vatvalue / 100;
+        Log.e("totalVat", String.valueOf(totalVat));
+        Double productTotalPrice=price * quantity;
+        Log.e("productTotalPrice", String.valueOf(productTotalPrice));
+        Double vatFree=productTotalPrice / totalVat ;
+        Log.e("vatFree",vatFree.toString());
+        double vatFree1=vatFree / totalVat;
+        Log.e("vatFree1",String.valueOf(vatFree1));
+        double actualVat= vat/100;
+        Log.e("actualVat",String.valueOf(actualVat));
+        double actualSDPrice = vatFree1 * actualVat;
+        Log.e("actualSDPrice", String.valueOf(actualSDPrice));
+        Log.e("sdPrice",totalSD+" "+price);
+        return actualSDPrice;
+    }
+    private double getDiscountAmount(String product_id, String selectedMemoID) {
+
+        String  memo_id = "SELECT product_id, quantity, price, vat,discount_type,discount_amount,virtual_product_id FROM memo_details WHERE memo_no='" +selectedMemoID + "' AND product_type='0' and product_id='"+product_id+"'";
+        Log.e("getDiscountAmount",memo_id);
+        Cursor c = db.rawQuery(memo_id);
+        c.moveToFirst();
+        Double discount = 0.0;
+        if (c.getCount()>0 && c!=null){
+            discount = c.getDouble(5);
+        }
+
+        Log.e("DiscountQQQ",discount+" ");
+        return discount;
+
+    }
     @RequiresApi(api = Build.VERSION_CODES.N)
     private boolean getencoding(String outletName) {
 

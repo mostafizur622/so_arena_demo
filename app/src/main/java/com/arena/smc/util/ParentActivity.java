@@ -1448,7 +1448,7 @@ public class ParentActivity extends AppCompatActivity {
 
 
 	public class GetTimeDate extends AsyncTask<String, String, String> {
-		String Url="http://202.126.123.157/smc_only_dms/api_data_dist145_retrives/get_system_current_date_time.json";
+		String Url="http://182.160.103.234:8079/api_data_dist150_retrives/get_system_current_date_time.json";
 		ArrayList<String> VALUE;
 		String RESPONSE = "";
 

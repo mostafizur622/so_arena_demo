@@ -7,6 +7,7 @@ import android.database.Cursor;
 import com.arena.smc.HelperClass.Model.NcpMemo;
 import com.arena.smc.HelperClass.Model.NcpMemoDetails;
 import com.arena.smc.sales.DatabaseHandler;
+import com.arena.smc.util.ParentActivity;
 import com.google.gson.JsonObject;
 
 import org.json.JSONArray;
@@ -178,7 +179,8 @@ public NcpMemoHelper(Context context) {
                 String outlet_id= c.getString(c.getColumnIndex("outlet_id"));
                 String market_id= c.getString(c.getColumnIndex("market_id"));
                 String challan_no= c.getString(c.getColumnIndex("challan_no"));
-                String memo_create_date_time= c.getString(c.getColumnIndex("memo_create_date_time"));
+                //String memo_create_date_time= c.getString(c.getColumnIndex("memo_create_date_time"));
+                String memo_create_date_time= ParentActivity.getCurrentDateTime24();
                 String gross_value= c.getString(c.getColumnIndex("gross_value"));
                 String date= c.getString(c.getColumnIndex("date"));
                 String is_pushed= c.getString(c.getColumnIndex("is_pushed"));

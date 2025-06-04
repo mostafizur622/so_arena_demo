@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.arena.smc.adaper.ProductNameForAddVehicleAdaper;
+import com.arena.smc.sales.productRecquisition.ProductRequisition;
+import com.arena.smc.sales.productRecquisition.ProductRequisitionEditCopy;
+import com.arena.smc.sales.productRecquisition.ProductRequisitionList;
 import com.arena.smc.util.DatabaseBackManager;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
@@ -56,7 +59,7 @@ public class SO_AccountActivity extends ParentActivity implements  OnClickListen
 			"Day Close","Database Backup","Change Password","Stock Comparison Report","Attendance","About","FAQ"
 	};
 
-	public static final Integer[] images = { R.drawable.ic_launcher, 
+	public static final Integer[] images = { R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,
 		R.drawable.ic_launcher,

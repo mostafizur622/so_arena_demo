@@ -436,6 +436,9 @@ public class SyncActivity extends ParentActivity {
 
     private boolean checkTime() {
         //return true;
+        if(URL.DOMAIN.contains("157")){
+            return true;
+        }
         if (getPreference("lastSyncTime").equalsIgnoreCase("NO PREFERENCE")){
             return true;
         }
@@ -2777,7 +2780,7 @@ public class SyncActivity extends ParentActivity {
                 JSONObject jsonObject=new JSONObject(responsPayment);
                 JSONObject responseObject= jsonObject.getJSONObject("memo");
                 if (responseObject.getString("status").equalsIgnoreCase("1")){
-                    db.excQuery("update ncp_memo set is_pushed='1' WHERE is_pushed = 0");
+                    db.excQuery("update ncp_memo set memo_create_date_time='" + ParentActivity.getCurrentDateTime24() + "',date='" + ParentActivity.getCurrentDate() + "',is_pushed='1' WHERE is_pushed = 0");
                 }
 
             } catch (Exception e) {
@@ -5461,7 +5464,82 @@ public class SyncActivity extends ParentActivity {
             pDialog.dismiss();
 
 
-            Toast.makeText(getApplicationContext(), "Data push succesfully done!", Toast.LENGTH_LONG).show();
+            new AsyncTradeOfferPolicy().execute();
+
+        }
+    }
+    class AsyncTradeOfferPolicy extends AsyncTask<String, String, String> {
+        String responseOutletVisit = "";
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(SyncActivity.this);
+            pDialog.setMessage("Trade Offer Policy Loading Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.TradeOfferPolicy;
+                JSONObject ob = new JSONObject();
+                try {
+                    ob.put("mac", MAC_Number);
+                    ob.put("so_id", getPreference("SO"));
+
+                } catch (JSONException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                    Log.e("Jsone", e.getMessage());
+                }
+
+                responseOutletVisit = JsonParse.makeServiceCall(url, ob.toString());
+                Log.e("TradeOfferPolicy", "response: " + responseOutletVisit);
+                JSONObject jsonObject=new JSONObject(responseOutletVisit.toString());
+                JSONArray array=jsonObject.getJSONArray("policy_data");
+                for (int i =0 ; i<array.length();i++){
+                    JSONObject policyOBject=array.getJSONObject(i);
+                    String policyId=policyOBject.getString("policy_id");
+                    String bonusApplicable=policyOBject.getString("policy_applicable");
+                    Log.e("policyId",policyId);
+                    Log.e("bonusApplicable",bonusApplicable);
+                    String queryUpdateTable = "UPDATE " + "Policy_Table" + " SET " + "bonus_applicable" + "='" + bonusApplicable + "'  WHERE " + "policy_id" + "='" + policyId + "'";
+                    db.excQuery(queryUpdateTable);
+                }
+
+            }
+            catch (Exception e) {
+            }
+
+
+            return null;
+        }
+
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    Log.e("--", "response Outlet" + responseOutletVisit);
+
+
+
+
+                }
+            });
+            pDialog.dismiss();
+
+            Toast.makeText(getApplicationContext(), "Data push successfully done!", Toast.LENGTH_LONG).show();
 
             Intent idn = new Intent(SyncActivity.this, SyncActivity.class);
             idn.putExtra("ActivityFrom", "Main");
@@ -5470,7 +5548,6 @@ public class SyncActivity extends ParentActivity {
 
         }
     }
-
     //..................................................................DELETE MEMO PUSH....................................................
     public ArrayList DeleteMemos() {
         ItemListFromDB.clear();

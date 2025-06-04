@@ -112,7 +112,9 @@ public class URL {
     public String TotalMemoPush = DOMAIN + "create_total_memo.json";
     public String DayClose = DOMAIN + "create_day_close.json";
     public String SubmitNCPRequisition = DOMAIN + "create_temp_return_challans";
+    public String SubmitProductRequisition = DOMAIN + "create_so_product_requisition";
     public String GetNcpReport = DOMAIN + "get_ncp_report.json";
+    public String GetProductRequisitionReport = DOMAIN + "get_so_product_requisition_list.json";
     public String Update_So_Current_Inventory = DOMAIN + "update_so_current_inventory.json";
     public String BonusParty = DOMAIN + "get_stamp_target_info.json";
     public String Get_Memo_List = DOMAIN + "get_memo_list.json";
@@ -143,6 +145,7 @@ public class URL {
     public String DELETE_OUTLET = DOMAIN + "delete_outlets";
     public String DELETE_DEPOSIT = DOMAIN + "delete_deposits";
     public String OUTLET_Visit = DOMAIN + "create_outlet_visit.json";
+    public String TradeOfferPolicy = DOMAIN + "policy_bonus_applicable_checking.json";
     public String CreateInstrumentNo = DOMAIN + "create_installment_no";
     public String CurrentStockwithoutBatch = DOMAIN + "get_current_stock_without_batch.json";
     public String Attendance_history = DOMAIN + "so_check_in_out_history.json";

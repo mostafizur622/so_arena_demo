@@ -1314,6 +1314,7 @@ public class PullUpdatePrice extends ParentActivity {
                             map.put("policy_name", policy_table.getString("name"));
                             map.put("end_date", policy_table.getString("end_date"));
                             map.put("updated_at", policy_table.getString("updated_at"));
+                            map.put("bonus_applicable", policy_table.getString("policy_applicable"));
                             db.InsertTable(map, "Policy_Table");
                         } catch (Exception e) {
                             Log.e("policy_tablex1", e.getMessage());

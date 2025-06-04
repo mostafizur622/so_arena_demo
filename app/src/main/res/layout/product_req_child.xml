@@ -1,0 +1,129 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/table_broader_color"
+        android:orientation="horizontal"
+        android:weightSum="100" >
+        <TextView
+            android:id="@+id/req_no"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_marginRight="1dp"
+            android:layout_weight="25"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+
+        <TextView
+            android:id="@+id/req_date"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_weight="35"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="1dp"
+            android:layout_marginLeft="1dp"
+            android:layout_weight="18"
+            android:background="@color/table_bg_color"
+            android:gravity="center_vertical|right"
+            android:paddingRight="5dp"
+            android:textColor="@color/table_text_color"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_weight="22"
+            android:weightSum="3"
+            android:orientation="horizontal"
+            android:layout_height="match_parent">
+            <ImageView
+                android:id="@+id/view"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="1dp"
+                android:layout_marginLeft="1dp"
+                android:layout_weight="1.5"
+                android:padding="3dp"
+                android:src="@drawable/ic_baseline_preview_24"
+                android:background="@color/table_bg_color"
+                android:gravity="center_vertical|right"
+                android:textColor="@color/table_text_color"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:tint="@color/title_bg_color" />
+
+
+            <LinearLayout
+                android:id="@+id/copyL"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                android:layout_marginBottom="1dp"
+                android:layout_weight="1.5">
+                <ImageView
+                    android:id="@+id/copy"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="1dp"
+                    android:layout_weight="1"
+                    android:padding="3dp"
+                    android:src="@drawable/baseline_copy_all_24"
+                    android:background="@color/table_bg_color"
+                    android:gravity="center_vertical|right"
+                    android:paddingRight="5dp"
+                    android:textColor="@color/table_text_color"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:tint="@color/title_bg_color" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/editL"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                android:layout_marginBottom="1dp"
+                android:layout_weight="1.5">
+                <ImageView
+                    android:id="@+id/edit"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="3dp"
+                    android:src="@drawable/baseline_edit_24"
+                    android:background="@color/table_bg_color"
+                    android:gravity="center_vertical|right"
+                    android:paddingRight="5dp"
+                    android:textColor="@color/table_text_color"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:tint="@color/title_bg_color" />
+            </LinearLayout>
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+</LinearLayout>

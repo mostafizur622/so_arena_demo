@@ -57,6 +57,10 @@
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".productRecquisition.ProductRequisitionEditCopy"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="false" />
+        <activity
             android:name=".ncpRequisition.RequisitionReport"
             android:exported="false" />
         <activity
@@ -75,6 +79,15 @@
             android:name=".Attendance_History"
             android:exported="false" />
         <activity
+            android:name=".productRecquisition.ProductRequisition"
+            android:exported="false" />
+        <activity
+            android:name=".productRecquisition.ProductRequisitionList"
+            android:exported="false" />
+        <activity
+            android:name=".productRecquisition.ProductRequisitionDetails"
+            android:exported="false" />
+        <activity
             android:name=".Attendance"
             android:exported="false" />
         <activity android:name="com.arena.kotlin.OfferDetailsActivity" />
@@ -85,6 +98,7 @@
         <activity
             android:name=".policy_set_for_dis_or_bonus"
             android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan"
             android:theme="@style/Theme.AppCompat.Translucent" />
         <activity
             android:name=".Difference_Between_Web_And_Stock"
@@ -179,6 +193,7 @@
         <activity
             android:name="com.arena.policy_set"
             android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan"
             android:theme="@style/Theme.AppCompat.Translucent" />
         <activity
             android:name=".SO_Receive_ProductActivity"

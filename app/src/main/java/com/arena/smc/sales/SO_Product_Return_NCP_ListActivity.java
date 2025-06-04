@@ -7,6 +7,8 @@ import java.util.Locale;
 
 import com.arena.smc.sales.ncpRequisition.NcpRequisition;
 import com.arena.smc.sales.ncpRequisition.RequisitionReport;
+import com.arena.smc.sales.productRecquisition.ProductRequisition;
+import com.arena.smc.sales.productRecquisition.ProductRequisitionList;
 import com.arena.smc.util.ParentActivity;
 import com.arena.smc.util.TempData;
 

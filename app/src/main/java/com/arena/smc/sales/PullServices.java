@@ -2704,6 +2704,7 @@ public class PullServices {
                         map.put("start_date", policy_table.getString("start_date"));
                         map.put("policy_name",policy_table.getString("name"));
                         map.put("end_date", policy_table.getString("end_date"));
+                        map.put("bonus_applicable", policy_table.getString("policy_applicable"));
                         db.InsertTable(map, "Policy_Table");
 
                         for (int t = 0; t < policy_group.length(); t++) {

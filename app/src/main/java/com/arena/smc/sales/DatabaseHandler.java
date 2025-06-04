@@ -1913,6 +1913,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "policy_name" + " TEXT," +
                 "start_date" + " DATE," +
                 "end_date" + " DATE," +
+                "bonus_applicable" + " VARCHAR," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(Policy_Table);
@@ -2842,7 +2843,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "left join DiscountBonusPolicyToSpecialGroupSo spg on spg.discount_bonus_policy_id=pt.policy_id and spg.reffrence_id in (" + specialGroupId + ")\n" +
                 "where\n" +
                 "'" + memodate + "' between pt.start_date and pt.end_date\n" + excluding_condition+
-                " and prp.root_product_id in (" + rootProductId + ")\n" +
+                "and pt.bonus_applicable=1 and prp.root_product_id in (" + rootProductId + ")\n" +
                 " and (beo._id is not null or beoc._id is not null or spg.id is not null)\n" +
                 "group by \n" +
                 "pt.policy_id,\n" +

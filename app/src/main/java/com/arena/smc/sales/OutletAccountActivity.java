@@ -135,7 +135,9 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
     RelativeLayout offer_lay;
     DatabaseHandler db;
-
+    ArrayList<HashMap<String, String>> ItemListFromDB = new ArrayList<HashMap<String, String>>();
+    String memo_no = "";
+    static String StoreId = "";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -200,7 +202,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
         OuletlinkBtn = (ImageView)findViewById(R.id.OuletlinkBtn);
 
         itemName = radio_SalesMemo.getText().toString();
-
+        StoreId = getPreference("Store_Id");
 
         savePreference("offer_id","0");
         radio_GPSUpdate.setOnClickListener(new OnClickListener() {
@@ -1255,7 +1257,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
                         }
                         pDialog.dismiss();
-
+                        new AsyncTradeOfferPolicy().execute();
                     } catch (Exception e) {
                         //pDialog112.dismiss();
                         Toast.makeText(OutletAccountActivity.this, Constants.SERVER_MESSAGE, Toast.LENGTH_LONG).show();
@@ -1315,6 +1317,434 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
 
         }
 
+    }
+    class AsyncTradeOfferPolicy extends AsyncTask<String, String, String> {
+        String responseOutlet = "";
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(OutletAccountActivity.this);
+            pDialog.setMessage("Trade Offer Policy Loading Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+            try {
+                String url = URL.TradeOfferPolicy;
+                JSONObject ob = new JSONObject();
+                try {
+                    ob.put("so_id", getPreference("SO"));
+
+                } catch (JSONException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                    Log.e("Jsone", e.getMessage());
+                }
+
+                responseOutlet = JsonParse.makeServiceCall(url, ob.toString());
+                Log.e("TradeOfferPolicy", "response: " + responseOutlet);
+                JSONObject jsonObject=new JSONObject(responseOutlet.toString());
+                JSONArray array=jsonObject.getJSONArray("policy_data");
+                for (int i =0 ; i<array.length();i++){
+                    JSONObject policyOBject=array.getJSONObject(i);
+                    String policyId=policyOBject.getString("policy_id");
+                    String bonusApplicable=policyOBject.getString("policy_applicable");
+                    Log.e("policyId",policyId);
+                    Log.e("bonusApplicable",bonusApplicable);
+                    String queryUpdateTable = "UPDATE " + "Policy_Table" + " SET " + "bonus_applicable" + "='" + bonusApplicable + "'  WHERE " + "policy_id" + "='" + policyId + "'";
+                    db.excQuery(queryUpdateTable);
+                }
+
+            }
+            catch (Exception e) {
+            }
+
+
+            return null;
+        }
+
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                }
+            });
+            pDialog.dismiss();
+            new AsyncMemo_Table_LOG().execute();
+        }
+    }
+
+    class AsyncMemo_Table_LOG extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+
+            super.onPreExecute();
+            pDialog = new ProgressDialog(OutletAccountActivity.this);
+            pDialog.setMessage(" Updating memo_LOG. Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            //Log.e("HHHHHHHHHHHHHHHHHHH","*************MEMOS()**===***" +Memos());
+            try {
+                // String url=URL.Memos;
+                String url = URL.DELETED_MEMO_LOG;
+
+                JSONObject requestJson = Memos_LOG();
+
+                Log.e("listsize", requestJson.toString() + "");
+
+                Log.e("request_push_Service", requestJson.toString());
+
+                responseMemos = JsonParse.makeServiceCall(url, requestJson.toString());
+
+                Log.e("response_push_service", responseMemos);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+                        if (responseMemos != null) {
+                            JSONObject jsonMemo = new JSONObject(responseMemos);
+                            JSONObject jsonObjMemo = jsonMemo.getJSONObject("memo");
+                            Log.e("STATUS_push", jsonObjMemo.getString("status"));
+
+                            if (jsonObjMemo.getString("status").equalsIgnoreCase("1")) {
+                                //IMPEMENT IN NEXT VERSION
+                                //String queryMemoUpdte="UPDATE memos SET isPushed=1 WHERE isPushed=0 AND memo_no='"+memo_no+"'";
+                                String queryMemoUpdte = "UPDATE memos_LOG SET isPushed=1 WHERE isPushed=0";
+                                String delete = "UPDATE memos_LOG SET isPushed=1 WHERE isPushed=0";
+                                Log.e("queryMemoUpdte_push", queryMemoUpdte);
+                                db.excQuery(queryMemoUpdte);
+                            }
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {/*Toast.makeText(getApplicationContext(), Constants.SERVER_MESSAGE, 1000).show();*/}
+                }
+            });
+
+            pDialog.dismiss();
+
+            new AsyncDeleteMemo_Table().execute();
+
+        }
+
+    }
+
+    public JSONObject Memos_LOG() throws JSONException {
+        ItemListFromDB.clear();
+        String MemosJsonValue2 = "", MemosJsonValue1 = "", MemosJsonValue = "";
+        String MemosDetailsJsonValue2 = "", MemosDetailsJsonValue1 = "", MemosDetailsJsonValue = "";
+        JSONArray jsonWhole = new JSONArray();
+
+        Log.e("SharePref In memo", "............." + getPreference("PushUnPushed"));
+
+        if (getPreference("PushUnPushed").equalsIgnoreCase("NO PREFERENCE")) {
+            db.excQuery("UPDATE memos SET isPushed=0 WHERE isPushed=1");
+        }
+
+        Cursor c6 = db.rawQuery("SELECT * FROM memos_LOG WHERE isPushed=0 AND market_id NOT LIKE 'MK%' AND outlet_id NOT LIKE 'O%'");
+        Log.e("MemoCount:", "............." + c6.getCount());
+        if (c6 != null) {
+            if (c6.moveToFirst()) {
+                do {
+                    memo_no = c6.getString(c6.getColumnIndex("memo_no"));
+                    //String memo_date = c6.getString(c6.getColumnIndex("memo_date"));
+                    String memo_date = c6.getString(c6.getColumnIndex("updated_at"));
+                    String outlet_id = c6.getString(c6.getColumnIndex("outlet_id"));
+                    String market_id = c6.getString(c6.getColumnIndex("market_id"));
+                    String gross_value = c6.getString(c6.getColumnIndex("gross_value"));
+                    String cash_received = c6.getString(c6.getColumnIndex("cash_received"));
+                    String credit_amount = c6.getString(c6.getColumnIndex("credit_amount"));
+                    String is_active = c6.getString(c6.getColumnIndex("is_active"));
+                    String Latitude = "" + c6.getDouble(c6.getColumnIndex("Latitude"));
+                    String Longitude = "" + c6.getDouble(c6.getColumnIndex("Longitude"));
+                    String delete_time = "" + c6.getString(c6.getColumnIndex("delete_time"));
+                    String start_time= c6.getString(c6.getColumnIndex(Constants.MEMO_START_TIME));
+                    String end_time = c6.getString(c6.getColumnIndex(Constants.MEMO_END_TIME));
+                    String isDeleted = "" + c6.getString(c6.getColumnIndex("isDeleted"));
+                    String temp_id = "" + c6.getString(c6.getColumnIndex("temp_id"));
+                    Cursor c7 = db.rawQuery("SELECT * FROM memo_details_LOG WHERE memo_no='" + memo_no + "' and memo_pid='" + c6.getString(0) + "'");
+                    if (c7 != null) {
+                        if (c7.moveToFirst()) {
+                            do {
+                                String memo_id = c7.getString(c7.getColumnIndex("memo_no"));
+                                String product_id = c7.getString(c7.getColumnIndex("product_id"));
+                                String current_inventory_id = c7.getString(c7.getColumnIndex("current_inventory_id"));
+                                String product_type = c7.getString(c7.getColumnIndex("product_type"));
+                                String sales_qty = c7.getString(c7.getColumnIndex("quantity"));
+                                String price = c7.getString(c7.getColumnIndex("price"));
+                                String is_bonus = c7.getString(c7.getColumnIndex("is_bonus"));
+                                String product_price_id = "";
+                                String bonus_product_id = c7.getString(c7.getColumnIndex("bonus_id"));
+                                String measurement_unit_id = "0";
+                                String bonus_qty = "0";
+                                String bonus_inventory_id = "0";
+                                product_price_id = "0";
+
+                                HashMap<String, String> product_list_map = new HashMap<String, String>();
+                                product_list_map.put("memo_id", memo_id);
+                                product_list_map.put("product_id", product_id);
+                                product_list_map.put("current_inventory_id", current_inventory_id);
+                                product_list_map.put("product_type", product_type);
+                                product_list_map.put("sales_qty", sales_qty);
+                                product_list_map.put("is_bonus", is_bonus);
+
+                                if (price.equalsIgnoreCase(""))
+                                    product_list_map.put("price", "0");
+                                else
+                                    product_list_map.put("price", price);
+
+                                product_list_map.put("product_price_id", product_price_id);
+                                product_list_map.put("bonus_product_id", bonus_product_id);
+                                product_list_map.put("measurement_unit_id", measurement_unit_id);
+                                product_list_map.put("bonus_qty", bonus_qty);
+                                product_list_map.put("bonus_inventory_id", bonus_inventory_id);
+                                product_list_map.put("product_price_id", product_price_id);
+                                ItemListFromDB.add(product_list_map);
+
+                            } while (c7.moveToNext());
+
+                        }
+                    }
+
+
+                    jsonWhole.put(memos_Json_LOG(getPreference("mac"), memo_no, memo_date, getPreference("SO"), outlet_id, market_id,  db.SingleTerritoryId("1"), gross_value, cash_received, Latitude, Longitude, isDeleted, delete_time, temp_id, ItemListFromDB,start_time,end_time));
+
+
+                    ItemListFromDB.clear();
+                } while (c6.moveToNext());
+            }
+        }
+
+        JSONObject mainobj = new JSONObject();
+        mainobj.put("memo_log", jsonWhole);
+
+        JSONObject jsonObject = new JSONObject();
+
+        jsonObject.put("mac", getPreference("mac"));
+        jsonObject.put("so_id", getPreference("SO"));
+
+        mainobj.put("user_info", jsonObject);
+
+
+        //  Log.e("EEEEEEEEEEEEEEEEEEEE", "EEEEEEEEEEEEEEEEEEEEEE jsonWhole "+mainobj.toString());
+
+
+        return mainobj;
+    }
+
+    public static JSONObject memos_Json_LOG(String mac, String memo_no, String memo_date, String sales_person_id, String outlet_id, String market_id, String territory_id, String gross_value, String cash_recieved, String latitude, String longitude, String isDeleted, String delete_time, String temp_id, ArrayList<HashMap<String, String>> arraylistContent,String start_time ,String endTime) {
+        JSONObject ob1222 = new JSONObject();
+        try {
+            String Json = "";
+
+            JSONArray ParentArray = new JSONArray();
+            JSONArray ChildArray = new JSONArray();
+            JSONObject ob111 = new JSONObject();
+
+            JSONObject ob = new JSONObject();
+            //ob.put("bill",TempData.Total);
+            ob.put("memo_no", memo_no);
+            ob.put("memo_date", memo_date);
+            ob.put("sales_person_id", sales_person_id);
+            ob.put("outlet_id", outlet_id);
+            ob.put("market_id", market_id);
+            ob.put("territory_id", territory_id);
+            ob.put("gross_value", gross_value);
+            ob.put("cash_recieved", cash_recieved);
+            ob.put("latitude", latitude);
+            ob.put("longitude", longitude);
+            ob.put("isDeleted", isDeleted);
+            ob.put("delete_time", delete_time);
+            ob.put("temp_id", temp_id);
+            Log.e("start_end",start_time+" T "+endTime);
+            ob.put(Constants.MEMO_START_TIME, start_time);
+            ob.put(Constants.MEMO_END_TIME, endTime);
+            ob.put("store_id", StoreId);
+
+            Log.e("MEMO SIZE:", "" + arraylistContent.size());
+
+            for (int i = 0; i < arraylistContent.size(); i++) {
+                HashMap<String, String> map = arraylistContent.get(i);
+                JSONObject ob1 = new JSONObject();
+                ob1.put("product_id", map.get("product_id"));
+                Log.e("UUUUUUUUUUUUUUUUUUUU", "UUUUUUUUUUUUUUUUUUUUUUUU" + map.get("product_id"));
+                ob1.put("current_inventory_id", map.get("current_inventory_id"));
+                ob1.put("product_type", map.get("product_type"));
+                ob1.put("measurement_unit_id", map.get("measurement_unit_id"));
+                ob1.put("sales_qty", map.get("sales_qty"));
+
+                if (map.get("price").equalsIgnoreCase(""))
+                    ob1.put("price", "0");
+                else
+                    ob1.put("price", map.get("price"));
+
+                ob1.put("product_price_id", map.get("product_price_id"));
+                ob1.put("bonus_qty", map.get("bonus_qty"));
+                ob1.put("bonus_product_id", map.get("bonus_product_id"));
+                ob1.put("bonus_inventory_id", map.get("bonus_inventory_id"));
+
+                ChildArray.put(ob1);
+            }
+
+            ob.put("memo_details", ChildArray);
+            ob1222.put("memo_list", ob);
+
+            Log.e("deleteMemoJson", ob1222.toString());
+            return ob1222;
+
+
+        } catch (Exception e) {
+
+        }
+
+        return ob1222;
+    }
+
+    //-----------------------------DeleteMemo_Table-------------------------------------
+    class AsyncDeleteMemo_Table extends AsyncTask<String, String, String> {
+        String responseDeleteMemo = "";
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            pDialog = new ProgressDialog(OutletAccountActivity.this);
+            pDialog.setMessage("Delete Memos Please wait.....");
+            pDialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            pDialog.setIndeterminate(false);
+            pDialog.setCancelable(false);
+            pDialog.show();
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            try {
+                String url = URL.DELETE_MEMOS;
+
+                Log.e("url", url);
+
+
+                JSONObject ob = new JSONObject();
+                JSONArray arrJson = new JSONArray();
+
+                Cursor c2 = db.rawQuery("SELECT * FROM delete_memos WHERE isPushed='0'");
+                int count2 = c2.getCount();
+
+                if (c2 != null) {
+                    if (c2.moveToFirst()) {
+                        do {
+
+                            JSONObject ob1 = new JSONObject();
+
+                            String memoNo = c2.getString(c2.getColumnIndex("memo_no"));
+                            Log.e("memoNo", " memoNo:  " + memoNo);
+                            try {
+                                ob1.put("memo_no", memoNo);
+
+                            } catch (Exception e) {
+                            }
+
+                            arrJson.put(ob1);
+
+                        } while (c2.moveToNext());
+                    }
+
+                    try {
+                        ob.put("delete_memos", arrJson);
+                        ob.put("mac", getPreference("mac"));
+                        ob.put("so_id", getPreference("SO"));
+                    } catch (JSONException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                    }
+                }
+
+                Log.e("memoNo", "memoNo: " + ob.toString());
+                Log.e("memoNo", "memoNo: " + ob.toString().length());
+
+
+                if (ob.toString().length() > 19) {
+                    Log.e("memoNo", "memoNo:ggggg " + ob.toString().length());
+                    responseDeleteMemo = JsonParse.makeServiceCall(url, ob.toString());
+                }
+
+
+                Log.e("response_memoNo", "" + responseDeleteMemo);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    Log.e("response_memoNo", responseDeleteMemo);
+
+
+                    try {
+
+                        if (responseDeleteMemo != null) {
+                            JSONObject jsonObj12 = new JSONObject(responseDeleteMemo);
+                            JSONObject memoNo12 = jsonObj12.getJSONObject("memo");
+                            if (memoNo12.getString("status").equalsIgnoreCase("1")) {
+                                String queryMemoUpdte = "UPDATE delete_memos SET isPushed=1 WHERE isPushed=0";
+                                Log.e("queryMemoUpdte", queryMemoUpdte);
+                                db.excQuery(queryMemoUpdte);
+                            }
+
+                        }
+
+
+                    } catch (Exception e) {
+                        Toast.makeText(OutletAccountActivity.this, Constants.SERVER_MESSAGE, Toast.LENGTH_LONG).show();
+                    }
+
+                    pDialog.dismiss();
+
+                }
+            });
+
+            pDialog.dismiss();
+            Toast.makeText(getApplicationContext(), "Data push successfully done!", Toast.LENGTH_LONG).show();
+        }
     }
     private void ThanaParse()
     {

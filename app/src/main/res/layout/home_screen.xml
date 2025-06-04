@@ -182,309 +182,367 @@
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:orientation="vertical"
-            android:layout_weight="90"
-            android:layout_marginTop="-5dp"
-            android:weightSum="4">
+       <androidx.core.widget.NestedScrollView
+           android:layout_width="match_parent"
+           android:layout_weight="90"
+           android:layout_height="0dp">
+           <LinearLayout
+               android:layout_width="match_parent"
+               android:layout_height="match_parent"
+               android:orientation="vertical"
+               android:layout_weight="100"
+               android:layout_marginTop="-5dp"
+               android:weightSum="5">
 
-            <LinearLayout
-                android:id="@+id/lay1"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+               <LinearLayout
+                   android:id="@+id/lay1"
+                   android:layout_width="match_parent"
+                   android:layout_height="0dp"
+                   android:layout_weight="1"
+                   android:orientation="vertical">
 
-                <LinearLayout
+                   <LinearLayout
+                       android:layout_width="match_parent"
+                       android:layout_height="100sp"
+                       android:layout_gravity="center"
+                       android:gravity="center_horizontal"
+                       android:orientation="horizontal"
+                       android:weightSum="99" >
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="3dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_SOAccount"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/so_accout" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="3dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_OutletAcoount"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:layout_gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/outlet_account" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="3dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_Deposit"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/so_deposit" >
+                           </ImageView>
+                       </LinearLayout>
+                   </LinearLayout>
+
+               </LinearLayout>
+
+
+               <LinearLayout
+                   android:id="@+id/lay2"
+                   android:layout_width="match_parent"
+                   android:layout_height="0dp"
+                   android:layout_weight="1"
+                   android:orientation="vertical">
+
+                   <LinearLayout
+                       android:layout_width="match_parent"
+                       android:layout_height="100dp"
+                       android:layout_gravity="center"
+                       android:gravity="center_horizontal"
+                       android:orientation="horizontal"
+
+                       android:weightSum="99" >
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btnDoctorVisit"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/so_docotor_visit" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_ReturnManagement"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:layout_gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/sync" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btnProductRequisition"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:visibility="visible"
+                               android:src="@drawable/product_requisition" />
+                       </LinearLayout>
+                   </LinearLayout>
+               </LinearLayout>
+
+
+               <LinearLayout
+                   android:id="@+id/lay3"
+                   android:layout_width="match_parent"
+                   android:layout_height="0dp"
+                   android:layout_weight="1"
+                   android:orientation="vertical">
+
+                   <LinearLayout
+                       android:layout_width="match_parent"
+                       android:layout_height="100dp"
+                       android:layout_gravity="center"
+                       android:gravity="center_horizontal"
+                       android:orientation="horizontal"
+                       android:weightSum="99" >
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_Gift_Issue"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/so_gift_issue" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_ProductReturnNCP"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:layout_gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/so_product_return_ncp" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_Due_List"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/collectionlist" />
+                       </LinearLayout>
+                   </LinearLayout>
+               </LinearLayout>
+
+
+               <LinearLayout
+                   android:id="@+id/lay4"
+                   android:layout_width="match_parent"
+                   android:layout_height="0dp"
+                   android:layout_weight="1"
+                   android:orientation="vertical">
+                   <LinearLayout
+                       android:layout_width="match_parent"
+                       android:layout_height="100dp"
+                       android:layout_gravity="center"
+                       android:gravity="center_horizontal"
+                       android:orientation="horizontal"
+                       android:weightSum="99" >
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btnReport"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:visibility="visible"
+                               android:src="@drawable/so_reports" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btnEdit"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:layout_gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/so_others" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btnCredit"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:visibility="visible"
+                               android:src="@drawable/credit_list"
+                               />
+                       </LinearLayout>
+                   </LinearLayout>
+
+               </LinearLayout>
+               <LinearLayout
+                   android:id="@+id/lay5"
+                   android:layout_width="match_parent"
+                   android:layout_height="0dp"
+                   android:layout_weight="1"
+                   android:orientation="vertical">
+                   <LinearLayout
+                       android:layout_width="match_parent"
+                       android:layout_height="100dp"
+                       android:layout_gravity="center"
+                       android:gravity="center_horizontal"
+                       android:orientation="horizontal"
+                       android:weightSum="99" >
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:id="@+id/btn_Session"
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:src="@drawable/so_session" />
+                       </LinearLayout>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:layout_gravity="center"
+                           android:layout_weight="33"
+                           android:gravity="center"
+                           android:visibility="invisible"
+                           android:padding="5dp" >
+
+                           <ImageView
+                               android:layout_width="wrap_content"
+                               android:layout_height="wrap_content"
+                               android:gravity="center"
+                               android:padding="5dp"
+                               android:visibility="visible"
+                               android:src="@drawable/credit_list"
+                               />
+                       </LinearLayout>
+                   </LinearLayout>
+
+               </LinearLayout>
+               <!-- <ScrollView
+                    android:id="@+id/ScrollViewbg"
                     android:layout_width="match_parent"
-                    android:layout_height="100sp"
-                    android:layout_gravity="center"
-                    android:gravity="center_horizontal"
-                    android:orientation="horizontal"
-                   android:weightSum="99" >
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="3dp" >
+                        android:layout_height="0dp"
+                        android:orientation="vertical"
+                        android:weightSum="4">
 
-                        <ImageView
-                            android:id="@+id/btn_SOAccount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/so_accout" />
+
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="3dp" >
-
-                        <ImageView
-                            android:id="@+id/btn_OutletAcoount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/outlet_account" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="3dp" >
-
-                        <ImageView
-                            android:id="@+id/btn_Deposit"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/so_deposit" >
-                        </ImageView>
-                    </LinearLayout>
-            </LinearLayout>
+                </ScrollView>-->
 
            </LinearLayout>
-
-
-            <LinearLayout
-                android:id="@+id/lay2"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_gravity="center"
-                    android:gravity="center_horizontal"
-                    android:orientation="horizontal"
-
-                    android:weightSum="99" >
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btnDoctorVisit"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/so_docotor_visit" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btn_ReturnManagement"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/sync" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btn_Session"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/so_session" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:id="@+id/lay3"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_gravity="center"
-                    android:gravity="center_horizontal"
-                    android:orientation="horizontal"
-                    android:weightSum="99" >
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btn_Gift_Issue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/so_gift_issue" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btn_ProductReturnNCP"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/so_product_return_ncp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btn_Due_List"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/collectionlist" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-
-
-            <LinearLayout
-                android:id="@+id/lay4"
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_gravity="center"
-                    android:gravity="center_horizontal"
-                    android:orientation="horizontal"
-                    android:weightSum="99" >
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btnReport"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:visibility="visible"
-                            android:src="@drawable/so_reports" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btnEdit"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:padding="5dp"
-                            android:src="@drawable/so_others" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_weight="33"
-                        android:gravity="center"
-                        android:padding="5dp" >
-
-                        <ImageView
-                            android:id="@+id/btnCredit"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="5dp"
-                            android:visibility="visible"
-                            android:src="@drawable/credit_list"
-                            />
-                    </LinearLayout>
-                </LinearLayout>
-
-            </LinearLayout>
-           <!-- <ScrollView
-                android:id="@+id/ScrollViewbg"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:orientation="vertical"
-                    android:weightSum="4">
-
-
-                </LinearLayout>
-
-            </ScrollView>-->
-
-        </LinearLayout>
+       </androidx.core.widget.NestedScrollView>
 
 
         <!---->

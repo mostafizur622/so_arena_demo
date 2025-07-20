@@ -721,7 +721,7 @@ public class MemoDetails extends ParentActivity {
         // Then Insert all products in Product Boolean Table for that outlet id
 
         //Cursor c3 = db.rawQuery("SELECT * FROM products ORDER BY product_order ASC");
-        Cursor c3 = db.rawQuery("SELECT P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id FROM products P INNER JOIN so_stocks SS ON P.product_id=SS.product_id group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC");
+        Cursor c3 = db.rawQuery("SELECT P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id FROM products P INNER JOIN so_stocks SS ON P.product_id=SS.product_id WHERE P.is_active ='1' group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC");
         if (c3 != null) {
             if (c3.moveToFirst()) {
                 do {

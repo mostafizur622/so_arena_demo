@@ -2222,7 +2222,7 @@ public class OutletAccountActivity extends ParentActivity implements OnClickList
             Log.e("TempData.tempMarket", ".................."+MarketSp.getSelectedItem().toString());
             Log.e("TempData.tempThana", ".............."+ThanaSp.getSelectedItem().toString());
 
-            Cursor c2 = db.rawQuery("SELECT P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id FROM products P INNER JOIN so_stocks SS ON P.product_id=SS.product_id group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC");
+            Cursor c2 = db.rawQuery("SELECT P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id FROM products P INNER JOIN so_stocks SS ON P.product_id=SS.product_id WHERE P.is_active ='1' group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC");
             if (c2 != null) {
                 if (c2.moveToFirst()) {
                     do {

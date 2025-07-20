@@ -1659,6 +1659,7 @@ public class PullServices {
                                 String base_unit_id = obj.getString("base_measurement_unit_id");// Added 21 April 2021
                                 String product_display_name = obj.getString("product_display_name");// Added 21 April 2021
                                 String isSD = obj.optString("is_sd");// Added 11-02-2024
+                                String is_active = obj.optString("is_active");// Added 08-07-2025
 
                                 HashMap<String, String> map = new HashMap<String, String>();
                                 map.put("so_id", getPreference("SO"));
@@ -1682,7 +1683,7 @@ public class PullServices {
                                 map.put("base_unit_id", base_unit_id);// Added 21 April 2021
                                 map.put("product_display_name", product_display_name);// Added 21 April 2021
                                 map.put("is_sd", isSD);// Added 11-02-2024
-
+                                map.put("is_active", is_active);// Added 08-07-2025
                                 if (action.equalsIgnoreCase("1") && !db.checkDuplicate("products", "product_id", id))
                                     db.InsertTable(map, "products");
                                 else

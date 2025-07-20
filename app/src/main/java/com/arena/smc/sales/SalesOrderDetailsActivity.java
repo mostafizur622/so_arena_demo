@@ -567,6 +567,18 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     Log.e("productId: ", "" + productId);
                     Log.e("Quantity: ", "" + Quantity);
                     Log.e("SalesMemoNo: ", "" + TempData.SalesMemoNo);
+                    if (Quantity==0.0){
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(getApplicationContext(), "Product Quantity 0 is not excepted", Toast.LENGTH_SHORT).show();
+                                SavePrintButton.setEnabled(true);
+                                SaveBtn.setEnabled(true);
+                            }
+                        });
+                        return;
+                    }
+
 
                     String Memoquery = "SELECT SUM(quantity) FROM memo_details WHERE "+ checkProductType(productId)+"='" + productId + "' and memo_no='" + TempData.SalesMemoNo + "'";
                     Cursor c3 = db.rawQuery(Memoquery);
@@ -1081,7 +1093,17 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                     Log.e("productId: ", "" + productId);
                     Log.e("Quantity : ", "" + Quantity);
 
-
+                    if (Quantity==0.0){
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(getApplicationContext(), "Product Quantity 0 is not excepted", Toast.LENGTH_SHORT).show();
+                                SavePrintButton.setEnabled(true);
+                                SaveBtn.setEnabled(true);
+                            }
+                        });
+                        return;
+                    }
                     Log.e("SalesMemoNo : ", "" + TempData.SalesMemoNo);
 
                     Log.e("memo_query", "SELECT SUM(quantity) FROM memo_details WHERE "+ checkProductType(productId)+"='" + productId + "' and memo_no='" + TempData.SalesMemoNo + "'");

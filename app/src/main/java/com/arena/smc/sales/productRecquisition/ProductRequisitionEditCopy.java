@@ -331,7 +331,7 @@ public class ProductRequisitionEditCopy extends ParentActivity implements View.O
 
         recyclerView =findViewById(R.id.list);
         String query = "";
-        query = "SELECT P.product_id,P.product_name,P.base_unit_id,P.product_category_id FROM products P WHERE product_type_id='1' group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC";
+        query = "SELECT P.product_id,P.product_name,P.base_unit_id,P.product_category_id FROM products P WHERE product_type_id='1' AND is_active = '1' group by P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id ORDER BY P.product_order ASC";
 
         Cursor c = db.rawQuery(query);
 
@@ -395,9 +395,14 @@ public class ProductRequisitionEditCopy extends ParentActivity implements View.O
                                 String productId = product.getProductId();
                                 String quantity = product.getQuantity();
                                 String baseUnit = product.getUnit();
+                                String productName = product.getProductName();
                                 String batchNumber = product.getBatchNumber();
                                 String expireDate = product.getExpireDate();
-
+                                // Check if quantity is valid
+                                if (quantity == null || quantity.isEmpty() || quantity.equals("Qty") || quantity.equals("0") || quantity.equals("0.0") || quantity.equals("0.00")) {
+                                    Toast.makeText(ProductRequisitionEditCopy.this, "Please provide a valid quantity for " + productName, Toast.LENGTH_SHORT).show();
+                                    return; // Exit if any product has invalid data
+                                }
                                 // Log valid products
                                 Log.e("Selected Product", product.getProductName() + " - Qty: " + quantity + " - Product ID: " + productId + " - Base Uit: "+ baseUnit + " - Batch Number: "+ batchNumber + " - Exp Date: "+ expireDate);
                                 try {
@@ -602,7 +607,7 @@ public class ProductRequisitionEditCopy extends ParentActivity implements View.O
                             // ✅ Fetch product list from DB
                             productList.clear(); // Important
                             String query = "SELECT P.product_id,P.product_name,P.base_unit_id,P.product_category_id " +
-                                    "FROM products P WHERE product_type_id='1' " +
+                                    "FROM products P WHERE product_type_id='1' AND is_active = '1'" +
                                     "GROUP BY P.product_id,P.so_id,P.product_name,P.quantity,P.product_category_id,P.product_type_id " +
                                     "ORDER BY P.product_order ASC";
 

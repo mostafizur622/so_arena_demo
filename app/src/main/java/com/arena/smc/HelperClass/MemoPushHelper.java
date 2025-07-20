@@ -21,6 +21,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
 
@@ -458,8 +460,16 @@ public class MemoPushHelper extends Helper {
 
             Log.e("MEMO SIZE:", "" + arraylistContent.size());
             Log.e("itemListFromDB", new Gson().toJson(arraylistContent));
+            //Set<String> seenJsonKeys = new HashSet<>();
             for (int i = 0; i < arraylistContent.size(); i++) {
                 HashMap<String, String> map = arraylistContent.get(i);
+//                String uniqueKey = map.get("product_id") + "_" + map.get("price");
+//                if (seenJsonKeys.contains(uniqueKey)) {
+//                    Log.w("DuplicateSkipped", "Duplicate JSON skipped for: " + uniqueKey);
+//                    continue;
+//                }
+//                seenJsonKeys.add(uniqueKey); // mark as added
+//                Log.d("uniqueKey",uniqueKey);
                 JSONObject ob1 = new JSONObject();
                 ob1.put("product_id", map.get("product_id"));
                 Log.e("", "product_id: " + map.get("product_id"));

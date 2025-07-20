@@ -28,7 +28,7 @@ public class SplashActivity extends ParentActivity {
      //savePreference("get_url", "http://202.126.123.157/esales_live/api_data200_retrives/");// virtual_product -----
         // savePreference("get_url", "http://182.160.103.236:8079/api_data999_retrives/");// virtual_product -----
       // savePreference("get_url", "http://182.160.103.236:8079/api_data195_Retrives/");// virtual_product -----
-       savePreference("get_url", "http://182.160.103.236:8079/api_data202_retrives/");// virtual_product -----
+       savePreference("get_url", "http://182.160.103.236:8079/api_data203_retrives/");// virtual_product -----
      //  savePreference("get_url", "http://182.160.103.236:8079/api_data_modify_v1_retrives/");// virtual_product -----
 
 

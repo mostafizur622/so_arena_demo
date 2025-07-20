@@ -1093,6 +1093,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "is_useable" + " INTEGER," +
                 "product_display_name" + " VARCHAR," +
                 "is_sd" + " VARCHAR," +
+                "is_active" + " VARCHAR," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_PRODUCT_TABLE);

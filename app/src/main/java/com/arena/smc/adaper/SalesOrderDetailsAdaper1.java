@@ -1410,6 +1410,7 @@ public class SalesOrderDetailsAdaper1 extends BaseAdapter {
             String bonus_product_id = policyBonusProductArrayList.get(vs).getBonus_product_id();
 
 
+            Log.e("-----BonusQty",bonus_qty);
             if (policyId.equalsIgnoreCase(POLICY_ID)) {
                 if (setbounseligible) {
                     bonus_qty = String.valueOf(in_qty * Double.parseDouble(bonus_qty));

@@ -594,7 +594,7 @@ sendData(senddata);
 			receiptHeadBuffer.append("\n");
 			receiptHeadBuffer.append("Memo# Draft");
 			receiptHeadBuffer.append("\n");
-			receiptHeadBuffer.append(Util.center("SMC Enterprise Ltd.",40));
+			receiptHeadBuffer.append(Util.center("Arena Phone BD Ltd.",40));
 			receiptHeadBuffer.append("\n");
 			receiptHeadBuffer.append("Area Office: "+getPreference("office_name"));
 			receiptHeadBuffer.append("\n");

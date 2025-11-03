@@ -89,6 +89,7 @@ public class URL {
     public String GetInstrument = DOMAIN + "get_instrument_type.json";
     public String GET_NCP_VAT_PRICE = DOMAIN + "get_product_vat_price_list.json";
     public String GET_SD_VAT = DOMAIN + "get_sd_product.json";
+    public String GET_MARKET_INACTIVE_PRODUCT = DOMAIN + "territory_wise_market_product_controls.json";
 
     public String Inbox_Designation_Table = DOMAIN + "get_user_groups.json";
     public String General_Notice_Table = DOMAIN + "get_inbox_message.json";

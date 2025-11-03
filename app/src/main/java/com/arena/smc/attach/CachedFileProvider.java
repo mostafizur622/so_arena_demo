@@ -21,7 +21,7 @@ public class CachedFileProvider extends ContentProvider {
 	private static final String CLASS_NAME = "CachedFileProvider";
 
 	// The authority is the symbolic name for the provider class
-	public static final String AUTHORITY = "com.arena.smc.sales.provider";
+	public static final String AUTHORITY = "com.arena.arena_so_sales.provider";
 
 	// UriMatcher used to match against incoming requests
 	private UriMatcher uriMatcher;

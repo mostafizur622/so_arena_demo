@@ -17,11 +17,14 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.Window;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -106,7 +109,10 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
 
     String product_name, product_type_id;
     //private static BixolonPrinter bxlPrinter = null;
-
+    Spinner memoTypeSpinner;
+    ArrayList<String> MemoTypeID = new ArrayList<String>();
+    ArrayList<String> MemoTypeName = new ArrayList<String>();
+    String saveMemoType = "0"; // 0 for Cash, 1 for Credit
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -456,9 +462,41 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                 }
             }
         });
+        memoTypeSpinner = (Spinner) findViewById(R.id.memoType);
+        CashCreditParse();
+        memoTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> arg0, View arg1,
+                                       int arg2, long arg3) {
+                // TODO Auto-generated method stub
+                saveMemoType = MemoTypeID.get(arg2);
+                if (saveMemoType.equals("0")){
+                    etPayment.setEnabled(false);
+                } else {
+                    etPayment.setEnabled(true);
+                }
+                Log.e("memoType", "Selected: " + saveMemoType);
+            }
+            @Override
+            public void onNothingSelected(AdapterView<?> arg0) {
+                // TODO Auto-generated method stub
+            }
+        });
+    }
+    private void CashCreditParse() {
+        MemoTypeID.clear();
+        MemoTypeName.clear();
+
+        MemoTypeID.add("0");
+        MemoTypeName.add("Cash");
+        MemoTypeID.add("1");
+        MemoTypeName.add("Credit");
+
+        ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(SalesOrderDetailsActivity.this, R.layout.spinner_text, MemoTypeName);
+        dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        memoTypeSpinner.setAdapter(dataAdapter);
 
     }
-
 
     @Override
     protected void onRestart() {
@@ -577,6 +615,28 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                             }
                         });
                         return;
+                    }
+                    //check cash credit memo type when memo value is not less
+                    double dueAmount = 0.0;
+                    double memo_value = Double.parseDouble((Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"");
+                    double paid_amount = (Double.parseDouble(etPayment.getText().toString())+Double.parseDouble(total_discount.getText().toString()));
+                    Log.e("payment amount:", etPayment.getText().toString());
+                    if (paid_amount == 0.0) {
+                        dueAmount = memo_value;
+                    } else {
+                        dueAmount = memo_value - paid_amount;
+                    }
+                    if (saveMemoType.equals("1") && dueAmount == 0.0){
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(getApplicationContext(), "You select memo type is credit but not collect any amount!", Toast.LENGTH_SHORT).show();
+                                SavePrintButton.setEnabled(true);
+                                SaveBtn.setEnabled(true);
+                            }
+                        });
+                        return;
+
                     }
 
 
@@ -1103,6 +1163,28 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
                             }
                         });
                         return;
+                    }
+                    //check cash credit memo type when memo value is not less
+                    double dueAmount = 0.0;
+                    double memo_value = Double.parseDouble((Double.parseDouble(TotalPrice.getText().toString())+ Double.parseDouble(total_discount.getText().toString().trim()))+"");
+                    double paid_amount = (Double.parseDouble(etPayment.getText().toString())+Double.parseDouble(total_discount.getText().toString()));
+                    Log.e("payment amount:", etPayment.getText().toString());
+                    if (paid_amount == 0.0) {
+                        dueAmount = memo_value;
+                    } else {
+                        dueAmount = memo_value - paid_amount;
+                    }
+                    if (saveMemoType.equals("1") && dueAmount == 0.0){
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(getApplicationContext(), "You select memo type is credit but not collect any amount!", Toast.LENGTH_SHORT).show();
+                                SavePrintButton.setEnabled(true);
+                                SaveBtn.setEnabled(true);
+                            }
+                        });
+                        return;
+
                     }
                     Log.e("SalesMemoNo : ", "" + TempData.SalesMemoNo);
 
@@ -1757,6 +1839,7 @@ public class SalesOrderDetailsActivity extends ParentActivity implements OnClick
         map1.put("Latitude", lat);
         map1.put("Longitude", lng);
         map1.put("memoSync", MemoSyncStatus);
+        map1.put("memoType", saveMemoType);
         String outlate = "0";
         if (TempData.OutletCatagoryID.equalsIgnoreCase("17")) {
             outlate = "1";

@@ -67,7 +67,7 @@ public class SO_TargetActivity extends ParentActivity implements  OnClickListene
 
 		HeaderTitleTv = (TextView)findViewById(R.id.txtTitleName);
 		CodeNoTv = (TextView)findViewById(R.id.txtSOCode);
-		HeaderTitleTv.setText("SMC Products Target");
+		HeaderTitleTv.setText("Products Target");
 		CodeNoTv.setText(getPreference("SO"));
 
 		initiateButtons(btnBack, R.id.btn_back);

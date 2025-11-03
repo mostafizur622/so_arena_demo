@@ -158,13 +158,13 @@ public class FAQ extends ParentActivity implements View.OnClickListener {
         Answer28=(TextView)findViewById(R.id.Answer28);*/
 
         Question1.setText("1. অ্যাপ্লিকেশন  ইনস্টল  করব  কিভাবে");
-        Answer1.setText("উত্তর: Web browser এ গিয়ে arenaphone.us/smc_sales   url টি লিখে প্রথমে ডাউনলোড করুন এবং তারপর ইনস্টল করুন");
+        Answer1.setText("উত্তর: Web browser এ গিয়ে arenaphone.us/arena_e_sales   url টি লিখে প্রথমে ডাউনলোড করুন এবং তারপর ইনস্টল করুন");
 
         Question2.setText("2. অ্যাপ্লিকেশন  আনইনস্টল  করব  কিভাবে");
-        Answer2.setText("উত্তর: SMC আইকনটি ধরে উপরে Delete Icon এ রাখলেই আন ইনস্টল হয়ে যাবে");
+        Answer2.setText("উত্তর: Arena আইকনটি ধরে উপরে Delete Icon এ রাখলেই আন ইনস্টল হয়ে যাবে");
 
         Question3.setText("3.  কিভাবে লগ ইন করব");
-        Answer3.setText("উত্তর: SMC Sales আইকনটি Click করলে User Name  & Password আসবে,সেটি Fill up করে Login এ Click করলেই Login হয়ে যাবে");
+        Answer3.setText("উত্তর: Arena Sales আইকনটি Click করলে User Name  & Password আসবে,সেটি Fill up করে Login এ Click করলেই Login হয়ে যাবে");
 
         Question4.setText("4. কোথায় চালান খুজে পাবে");
         Answer4.setText("উত্তর: SO Account Icon এ  গিয়ে Product Receive click করলেই চালান খুজে পাবেন");

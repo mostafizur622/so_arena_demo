@@ -9060,6 +9060,89 @@ public class LoginActivity extends ParentActivity {
                 }
             });
 
+            new Get_MARKET_INACTIVE_PRODUCT().execute();
+
+        }
+
+    }
+    class Get_MARKET_INACTIVE_PRODUCT extends AsyncTask<String, String, String> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            loadingName.setText("Market Inactive Product Loading.......");
+            db.excQuery("delete from market_product_controls");
+        }
+
+
+        @Override
+        protected String doInBackground(String... args) {
+
+            RESPONSE = "";
+            try {
+                String url = URL.GET_MARKET_INACTIVE_PRODUCT;
+                String requestJson = "";
+
+                JSONObject jsonObject = new JSONObject();
+                try {
+
+                    jsonObject.put("so_id", getPreference("SO"));
+                    jsonObject.put("mac", MAC_Number);
+                    jsonObject.put("office_id", getPreference("Office_Id"));
+                    jsonObject.put("territory_id", getPreference("Territory_Id"));
+
+                } catch (JSONException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+                requestJson = jsonObject.toString();
+                RESPONSE = JsonParse.makeServiceCall(url,requestJson);
+
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+
+                    try {
+
+
+                        Log.e("Inactive-Product", "Market: " + RESPONSE);
+
+
+                        if (RESPONSE != null) {
+                            JSONObject jsonObj = new JSONObject(RESPONSE);
+                            JSONArray jsonArray = jsonObj.getJSONArray("territory_wise_market_product_controls");
+
+                            for (int i = 0; i < jsonArray.length(); i++) {
+                                JSONObject data = jsonArray.getJSONObject(i);
+
+                                String market_id = data.getString("market_id");
+                                String product_id = data.getString("product_id");
+
+                                HashMap<String, String> map2 = new HashMap<String, String>();
+                                map2.put("market_id", market_id);
+                                map2.put("product_id", product_id);
+
+                               db.InsertTable(map2, DatabaseHandler.TABLE_MARKET_INACTIVE_PRODUCT);
+
+
+                            }
+
+                        } else {
+                            Log.e("ServiceHandler", "Couldn't get any data from the url");
+                        }
+                    } catch (Exception e) {
+                    }
+                }
+            });
+
             new Get_NCP_VAT_AND_Price().execute();
 
         }

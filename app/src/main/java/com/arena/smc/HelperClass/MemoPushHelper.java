@@ -101,6 +101,7 @@ public class MemoPushHelper extends Helper {
                     String memoIsPushed = c6.getString(c6.getColumnIndex("memoSync"));
                     String start_time= c6.getString(c6.getColumnIndex(Constants.MEMO_START_TIME));
                     String end_time =c6.getString(c6.getColumnIndex(Constants.MEMO_END_TIME));
+                    String memoType =c6.getString(c6.getColumnIndex("memoType"));
                     Cursor c7 = db.rawQuery("SELECT * FROM memo_details WHERE memo_no='" + memo_no + "'");
                     Log.e("Query","SELECT * FROM memo_details WHERE memo_no='" + memo_no + "' "+c7.getCount());
                     if (c7 != null) {
@@ -377,7 +378,7 @@ public class MemoPushHelper extends Helper {
                         }
                     }
 
-                    MemosJsonValue = memos_Json(getMacNumber(), memo_no, memo_date, getSo(), outlet_id, market_id, getTerotoryID(), gross_value, cash_received, Latitude, Longitude, from_app, isDistibutor, ItemListFromDB, ItemListFromDBExpire, VALUE, CREDITCOLLECTIONPUSH, INSTALLMENTPUSH, DEPOSITPUSH, db, total_discount,start_time,end_time,memoIsPushed);
+                    MemosJsonValue = memos_Json(getMacNumber(), memo_no, memo_date, getSo(), outlet_id, market_id, getTerotoryID(), gross_value, cash_received, Latitude, Longitude, from_app, isDistibutor, ItemListFromDB, ItemListFromDBExpire, VALUE, CREDITCOLLECTIONPUSH, INSTALLMENTPUSH, DEPOSITPUSH, db, total_discount,start_time,end_time,memoIsPushed,memoType);
                     jsonWhole.add(MemosJsonValue);
                     ItemListFromDB.clear();
                 } while (c6.moveToNext());
@@ -395,7 +396,7 @@ public class MemoPushHelper extends Helper {
                              ArrayList<HashMap<String, String>> arraylistPayment, ArrayList<HashMap<String,
             String>> arraylistCollection, ArrayList<HashMap<String, String>> arraylistInstrument,
                              ArrayList<HashMap<String, String>> arraylistDeposit, DatabaseHandler db,
-                             String total_discount,String start_time ,String endTime,String memoIsPushed) {
+                             String total_discount,String start_time ,String endTime,String memoIsPushed,String memoType) {
 
         try {
             String Json = "";
@@ -457,6 +458,7 @@ public class MemoPushHelper extends Helper {
             ob.put(Constants.MEMO_START_TIME, start_time);
             ob.put(Constants.MEMO_END_TIME, endTime);
             ob.put("store_id", getStoreID());
+            ob.put("memo_type", memoType); // 17 Aug 2025, Added by Mostafizur. for memo type cash or credit
 
             Log.e("MEMO SIZE:", "" + arraylistContent.size());
             Log.e("itemListFromDB", new Gson().toJson(arraylistContent));

@@ -711,7 +711,7 @@ public class PrintActivity extends ParentActivity {
 		receiptHeadBuffer.append("\n");
 		receiptHeadBuffer.append(Util.center("of Rule 40]",40));
 		receiptHeadBuffer.append("\n");
-		receiptHeadBuffer.append("SMC Enterprise Ltd.");
+		receiptHeadBuffer.append("Arena Phone BD Ltd.");
 		receiptHeadBuffer.append("\n");
 		receiptHeadBuffer.append("33, Banani C/A, Dhaka-1213");
 		receiptHeadBuffer.append("\n");

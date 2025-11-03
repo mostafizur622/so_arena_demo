@@ -78,7 +78,7 @@
                     android:background="@color/title_bg_color"
                     android:gravity="center_vertical"
                     android:paddingLeft="3dp"
-                    android:text="Copyright By SMC"
+                    android:text="Copyright By Arena"
                     android:textColor="@color/text_color"
                     android:textSize="12sp"
                     android:textStyle="bold" />

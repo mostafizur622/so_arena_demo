@@ -626,7 +626,7 @@ public class PrintStockActivity extends ParentActivity implements PrinterObserve
 
          StringBuffer receiptHeadBuffer = new StringBuffer();
          receiptHeadBuffer.append("\n");
-         receiptHeadBuffer.append(Util.center("SMC Enterprise Ltd.",40));
+         receiptHeadBuffer.append(Util.center("Arena Phone BD Ltd.",40));
          receiptHeadBuffer.append("\n");
          receiptHeadBuffer.append("Area Office: "+getPreference("office_name"));
          receiptHeadBuffer.append("\n");

@@ -516,13 +516,31 @@ public class SalesOrderActivity extends ParentActivity implements OnClickListene
         proIn = proIn + ")";
         Log.e("proIn", " " + proIn);
 
+        //Start remove market wise product for not sale
+        String productOut = "NOT IN(";
+        Cursor removeMarketWiseProductQuery = db.rawQuery("SELECT * from market_product_controls where market_id=" + "'" +TempData.MarketID + "'");
+
+        if (removeMarketWiseProductQuery != null) {
+            if (removeMarketWiseProductQuery.moveToFirst()) {
+                do {
+                    String product_id = removeMarketWiseProductQuery.getString(removeMarketWiseProductQuery.getColumnIndex("product_id"));
+                    productOut = productOut + "'" + product_id + "'" + ",";
+                } while (removeMarketWiseProductQuery.moveToNext());
+            }
+
+            if (productOut != "NOT IN(")
+                productOut = productOut.substring(0, productOut.length() - 1);
+        }
+        productOut = productOut + ")";
+        Log.e("______productOut_____", " " + productOut);
+        //End remove market wise product for not sale
         Log.e("TempDetails:", TempData.INVOICE_DETAILS_FOR_ALL_PRODUCT.toString());
 
         String query = "";
         if (!CategoryID.equalsIgnoreCase("00"))
-            query = "SELECT DISTINCT * FROM product_boolean_table WHERE product_category_id=" + "'" + CategoryID + "'" + " AND outlet_id=" + "'" + getPreference("FiscalYearID") + "'" + " AND product_id " + proIn;
+            query = "SELECT DISTINCT * FROM product_boolean_table WHERE product_category_id=" + "'" + CategoryID + "'" + " AND outlet_id=" + "'" + getPreference("FiscalYearID") + "'" + " AND product_id " + proIn+ " and product_id " + productOut;
         else
-            query = "SELECT DISTINCT * FROM product_boolean_table WHERE  product_id " + proIn + " AND outlet_id=" + "'" + getPreference("FiscalYearID") + "'";
+            query = "SELECT DISTINCT * FROM product_boolean_table WHERE  product_id " + proIn + " and product_id " + productOut + " AND outlet_id=" + "'" + getPreference("FiscalYearID") + "'";
 
         //subrata da..................................................
         ItemListFromDB.clear();

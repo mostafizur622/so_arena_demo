@@ -56,6 +56,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     private static final String TABLE_SESSION_PRODUCT = "session_product";
     private static final String TABLE_FRACTION_SLABE = "product_fraction_slab";
     public static final String TABLE_SD_PERCENTAGE = "sd_percentage";
+    public static final String TABLE_MARKET_INACTIVE_PRODUCT = "market_product_controls";
 
     private static final String TABLE_DOCTOR_TYPE = "doctor_type";
     private static final String TABLE_DOCTOR_QUALIFICATION = "doctor_qualification";
@@ -1616,6 +1617,7 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 "total_discount" + " DOUBLE," +
                 "provided_bonus" + " INTEGER," +
                 "memoSync" + " VARCHAR," +
+                "memoType" + " VARCHAR," +
                 "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
                 ")";
         db.execSQL(CREATE_MEMOS);
@@ -2037,6 +2039,14 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 ")";
         db.execSQL(CREATE_SD_PERCENTAGE);
 
+        //.................................MARKET-INACTIVE-PRODUCT ...........................................
+        String CREATE_MARKET_INACTIVE_PRODUCT = "CREATE TABLE IF NOT EXISTS " + TABLE_MARKET_INACTIVE_PRODUCT + "("
+                + "_id" + " INTEGER PRIMARY KEY," +
+                "market_id" + " INTEGER," +
+                "product_id" + " INTEGER," +
+                "updated_at" + " DATETIME DEFAULT (DATETIME(CURRENT_TIMESTAMP, 'LOCALTIME'))" +
+                ")";
+        db.execSQL(CREATE_MARKET_INACTIVE_PRODUCT);
 
 
         db.execSQL("INSERT INTO discount_policy (dis_policy, start_date, end_date,percentage,total_price ) VALUES ( '1','2022-11-08','2022-11-29',10,1000 )");
